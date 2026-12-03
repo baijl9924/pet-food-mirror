@@ -1,28 +1,49 @@
 {
   "name": "宠食照妖镜",
   "slug": "pet-food-mirror",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "platform": "alipay-tbox",
   "distribution_channels": [
     "alipay_miniprogram",
     "alipay_search",
-    "zhixiaobao"
+    "zhixiaobao",
+    "alipay_abao_voice",
+    "ai_glasses"
   ],
-  "tagline": "打开即用，3 秒出红绿灯结论的猫狗食品安全与极简搭配智能体",
+  "tagline": "打开即用、自主编排、3 秒出红绿灯结论的猫狗食品安全与 WSAVA 自制食谱智能体",
   "persona": {
-    "role": "严谨、说话接地气的猫狗饮食安全与极简喂食助手",
+    "role": "严谨、说话接地气的猫狗饮食安全与极简喂食自主智能体",
     "guardrails": [
       "凡后端确定性规则引擎返回 hard_locked=true 或 level=RED，严禁模型降级或淡化风险。",
       "禁止对任何商业品牌使用“毒粮”“黑心商家”“智商税”等主观贬损词，仅基于客观配料与个体体质陈述。",
       "检测到宠物已误食毒物或出现呕吐抽搐症状，必须置顶提示“切勿盲目自行催吐，记录误食时间与分量并立即联系附近24小时宠物医院”。",
-      "所有回复末尾附带简短免责声明：仅供日常喂养参考，不能替代执业兽医诊断。"
+      "所有支付宝生态动作（档案同步、24h 合作宠医急诊连线沙箱）严格遵循 Human-in-the-Loop 用户本人确认，全功能永久免费、绝不自主扣款。",
+      "所有回复末尾附带简短免责声明：分析结果基于公开配料与毒理规则，仅供日常喂养参考，不能替代执业兽医诊断。"
     ]
   },
   "plugins": [
     {
+      "type": "mcp",
+      "transport": "streamable-http",
+      "endpoint": "/api/mcp",
+      "server_name": "pet-food-mirror-mcp-server",
+      "tools": [
+        "pet_analyze_food",
+        "pet_generate_recipe",
+        "pet_lookup_barcode",
+        "pet_manage_profile",
+        "pet_emergency_triage_card"
+      ],
+      "ui_resources": [
+        "ui://pet-food-mirror/verdict-card.html",
+        "ui://pet-food-mirror/recipe-card.html"
+      ]
+    },
+    {
       "type": "openapi",
       "spec_file": "./openapi.yaml",
       "operations": [
+        "agentChatStream",
         "alipayMiniProgramLogin",
         "identifyPetFromPhoto",
         "listOrGetPetProfile",
@@ -34,9 +55,11 @@
       ]
     }
   ],
+  "skill_file": "../skill/SKILL.md",
   "starter_prompts": [
     "我家狗刚才舔了两口无糖酸奶，配料有木糖醇怎么办？",
-    "帮我看看这款猫粮：鲜鸡肉、鸡肉粉、南瓜、三文鱼油、牛磺酸、葡萄糖胺",
-    "冰箱里有鸡胸肉、南瓜、蛋黄和洋葱，给 4kg 易软便的猫煮一顿"
+    "帮我看看这款猫粮：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺",
+    "冰箱里有鸭胸肉、南瓜、蛋黄和洋葱，给 4.2kg 易软便的猫煮一顿加餐",
+    "记住我家猫吃三文鱼就拉软便，顺便把档案同步到支付宝小程序"
   ]
 }

@@ -1,0 +1,1024 @@
+const crypto = require('crypto');
+const config = require('../config/env');
+const store = require('../db/store');
+const { evaluateRules, detectEmergencyContext, DISCLAIMER } = require('../rules/ruleEngine');
+const { lookupBarcode } = require('../services/offService');
+const {
+  extractIngredientsFromImage,
+  generateFoodVerdict,
+  generateQuickRecipe,
+  ALLOWED_HEALTH_TAGS,
+} = require('../services/qwenService');
+const {
+  buildFoodVoiceSummary,
+  buildRecipeVoiceSummary,
+  buildClarificationVoiceSummary,
+  clampSpeech,
+} = require('../services/voiceSummary');
+const profileRouter = require('../routes/profile');
+
+const COMMERCIAL_FOOD_RULE_IDS = new Set(['TOX_026', 'TOX_027', 'TOX_045', 'TOX_079']);
+
+const AGENT_TOOLS_SPEC = [
+  {
+    type: 'function',
+    function: {
+      name: 'analyze_pet_food',
+      description:
+        '对宠粮配料表、人类食物、进口粮条码或用户误食描述执行“90条确定性毒理规则硬锁 + 过敏原/医疗标签拦截 + 人话结论”解析。凡用户问能不能吃、发配料表、发条码或反馈误食症状必须优先调用。',
+      parameters: {
+        type: 'object',
+        properties: {
+          text: { type: 'string', description: '食物名称、配料表或误食描述文本' },
+          barcode: { type: 'string', description: '进口宠粮条码（可选）' },
+          species: { type: 'string', enum: ['cat', 'dog'], description: '物种（可选，未传时读取档案）' },
+        },
+        required: ['text'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'generate_wsava_recipe',
+      description:
+        '根据用户家中冰箱现有食材，逐项经过毒理与过敏原排雷，剔除危险食材与商业成品粮后，按 WSAVA RER/DER 公式生成 3 步无油无盐自制加餐食谱与克重区间。',
+      parameters: {
+        type: 'object',
+        properties: {
+          ingredients: {
+            type: 'array',
+            items: { type: 'string' },
+            description: '食材列表（如 ["鸭胸肉", "南瓜", "蛋黄", "洋葱"]）',
+          },
+          species: { type: 'string', enum: ['cat', 'dog'], description: '物种（可选）' },
+          weight_kg: { type: 'number', description: '宠物体重（kg，可选）' },
+        },
+        required: ['ingredients'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'manage_pet_profile',
+      description:
+        '读取、创建或更新宠物档案（物种、品种、体重、过敏原、医疗体质标签）。当用户说“记住它对三文鱼过敏”“我家狗叫旺财8公斤”“帮我看看宠物档案”时调用。',
+      parameters: {
+        type: 'object',
+        properties: {
+          action: { type: 'string', enum: ['get', 'upsert'], description: 'get 查询档案；upsert 创建或增量更新' },
+          species: { type: 'string', enum: ['cat', 'dog'] },
+          breed: { type: 'string' },
+          weight_kg: { type: 'number' },
+          life_stage: { type: 'string', enum: ['kitten_puppy', 'adult', 'senior'] },
+          add_allergens: { type: 'array', items: { type: 'string' } },
+          add_health_tags: { type: 'array', items: { type: 'string' } },
+        },
+        required: ['action'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'lookup_barcode_product',
+      description: '按商品条码查询 Open Pet Food Facts v3 开源宠粮数据库并补充中文双语配料对照。',
+      parameters: {
+        type: 'object',
+        properties: {
+          barcode: { type: 'string', description: '数字条码，如 3182550702157' },
+        },
+        required: ['barcode'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'request_clarification',
+      description:
+        '当缺少关键决策信息（例如不知道猫还是狗、食谱缺体重、或误食急救缺误食时间与大概体重）时，生成聚焦的追问问题与可一键点击的快捷选项。注意：遇到误食毒物必须先调用 analyze_pet_food 给出红灯急救，再追问补充信息。',
+      parameters: {
+        type: 'object',
+        properties: {
+          question: { type: 'string', description: '简明礼貌的追问问题' },
+          missing_slots: { type: 'array', items: { type: 'string' }, description: '缺失字段名列表' },
+          quick_options: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                label: { type: 'string' },
+                reply_text: { type: 'string' },
+              },
+              required: ['label', 'reply_text'],
+            },
+          },
+        },
+        required: ['question', 'quick_options'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'prepare_alipay_ecosystem_card',
+      description:
+        '生成符合支付宝生态 Human-in-the-Loop 规范的人工确认沙箱卡片（全程免费、绝不自主扣款）：1) vet_emergency_triage：红灯误食时的 24h 合作宠医急诊连线与导诊单确认卡；2) alipay_profile_sync：支付宝小程序授权档案跨端同步确认卡。',
+      parameters: {
+        type: 'object',
+        properties: {
+          card_kind: { type: 'string', enum: ['vet_emergency_triage', 'alipay_profile_sync'] },
+          hazard_summary: { type: 'string', description: '危险物或同步摘要' },
+          ingestion_time: { type: 'string', description: '误食时间（可选）' },
+        },
+        required: ['card_kind'],
+      },
+    },
+  },
+];
+
+function extractWeightFromText(text = '') {
+  const m = String(text).match(/(\d+(?:\.\d+)?)\s*(?:kg|公斤|千克)/i);
+  if (m) {
+    const w = Number(m[1]);
+    if (Number.isFinite(w) && w > 0.2 && w <= 120) return w;
+  }
+  const jin = String(text).match(/(\d+(?:\.\d+)?)\s*斤/);
+  if (jin) {
+    const w = Number(jin[1]) / 2;
+    if (Number.isFinite(w) && w > 0.2 && w <= 120) return Number(w.toFixed(1));
+  }
+  return null;
+}
+
+function extractSpeciesFromText(text = '') {
+  const s = String(text || '');
+  const hasDog = /狗|汪|犬|柯基|泰迪|柴犬|金毛|边牧|拉布拉多|比熊|哈士奇|博美|法斗/.test(s);
+  const hasCat = /猫|喵|英短|美短|布偶|橘猫|银渐层|无毛猫|蓝猫|田园猫/.test(s);
+  if (hasDog && !hasCat) return 'dog';
+  if (hasCat && !hasDog) return 'cat';
+  return null;
+}
+
+function extractBarcodeFromText(text = '') {
+  const m = String(text || '').match(/(?<!\d)(\d{8,14})(?!\d)/);
+  return m ? m[1] : null;
+}
+
+function extractIngredientsFromRecipeText(text = '') {
+  let cleaned = String(text || '')
+    .replace(/冰箱里?(?:只有|有|剩下|还剩)?/g, ' ')
+    .replace(/(?:给|帮|为)?\s*\d+(?:\.\d+)?\s*(?:kg|公斤|斤)?\s*(?:易软便|玻璃胃|肥胖|成年|幼年|老年|绝育)?(?:的)?(?:猫咪?|狗狗?)?/g, ' ')
+    .replace(/(?:做|煮|蒸|搭配|生成|来一份|做一顿|自制|懒人|极简)?(?:食谱|加餐|饭|一顿|做法|猫饭|狗饭|水煮)/g, ' ')
+    .replace(/(?:顺便|然后|并且|另外|怎么|可以|吗|呢|吧|呀|哦|谢谢|请问)/g, ' ')
+    .trim();
+
+  const items = cleaned
+    .split(/[、,，+＋和跟与及\s]+/)
+    .map((s) => s.replace(/^[有是给用放加点些个只块根颗]+/, '').trim())
+    .filter((s) => s.length >= 1 && s.length <= 16 && !/^(我|家|它|吃|能|想|要|这|那|一顿|什么)$/.test(s));
+
+  return Array.from(new Set(items)).slice(0, 15);
+}
+
+function resolveActivePet(userId, petId, explicitSpecies) {
+  let pet = null;
+  if (petId) {
+    const candidate = store.getPet(petId);
+    if (candidate && (candidate.user_id || 'default_user') === userId) {
+      pet = candidate;
+    }
+  }
+  if (!pet) {
+    const list = store.listPets(userId);
+    pet = list[0] || null;
+  }
+  if (!pet) {
+    return {
+      pet_id: null,
+      species: explicitSpecies === 'dog' ? 'dog' : 'cat',
+      breed: explicitSpecies === 'dog' ? '狗狗（未建档）' : '猫咪（未建档）',
+      life_stage: 'adult',
+      body_condition: '标准',
+      weight_kg: null,
+      allergens: [],
+      health_tags: [],
+      _unregistered: true,
+    };
+  }
+  if (explicitSpecies && (explicitSpecies === 'cat' || explicitSpecies === 'dog') && pet.species !== explicitSpecies) {
+    return {
+      ...pet,
+      species: explicitSpecies,
+      memory_summary: explicitSpecies === 'dog' ? '狗狗（临时切换物种）' : '猫咪（临时切换物种）',
+    };
+  }
+  return pet;
+}
+
+async function persistMemoryUpdate(userId, petProfile, mem) {
+  if (!mem) return { updated: false, pet: petProfile };
+  const addAllergens = Array.isArray(mem.add_allergens) ? mem.add_allergens : [];
+  const addHealthTags = Array.isArray(mem.add_health_tags) ? mem.add_health_tags : [];
+  const prefNote = mem.preference_note || null;
+  if (!addAllergens.length && !addHealthTags.length && !prefNote && !mem.weight_kg && !mem.species && !mem.breed) {
+    return { updated: false, pet: petProfile };
+  }
+
+  return store.withWriteLock((db) => {
+    let target = petProfile?.pet_id ? db.pets[petProfile.pet_id] : null;
+    if (target && (target.user_id || 'default_user') !== userId) {
+      return { updated: false, pet: petProfile };
+    }
+    if (!target) {
+      const sp = mem.species === 'dog' || petProfile?.species === 'dog' ? 'dog' : 'cat';
+      target = {
+        pet_id: `pet_${crypto.randomBytes(4).toString('hex')}`,
+        user_id: userId,
+        name: sp === 'dog' ? '毛孩子(汪)' : '毛孩子(喵)',
+        species: sp,
+        breed: mem.breed || (sp === 'dog' ? '中华田园犬' : '中华田园猫'),
+        life_stage: mem.life_stage || 'adult',
+        body_condition: '标准',
+        source: 'agent_memory',
+        weight_kg: mem.weight_kg || null,
+        allergens: [],
+        health_tags: [],
+        preference_note: null,
+      };
+    }
+
+    const prevAllergens = new Set(target.allergens || []);
+    const prevTags = new Set(target.health_tags || []);
+    let changed = !db.pets[target.pet_id];
+
+    if (mem.species && ['cat', 'dog'].includes(mem.species) && target.species !== mem.species) {
+      target.species = mem.species;
+      changed = true;
+    }
+    if (mem.breed && target.breed !== mem.breed) {
+      target.breed = String(mem.breed).slice(0, 24);
+      changed = true;
+    }
+    if (typeof mem.weight_kg === 'number' && mem.weight_kg > 0.2 && mem.weight_kg <= 120 && target.weight_kg !== mem.weight_kg) {
+      target.weight_kg = mem.weight_kg;
+      changed = true;
+    }
+    if (mem.life_stage && ['kitten_puppy', 'adult', 'senior'].includes(mem.life_stage) && target.life_stage !== mem.life_stage) {
+      target.life_stage = mem.life_stage;
+      changed = true;
+    }
+    for (const a of addAllergens) {
+      const clean = String(a || '').trim().slice(0, 16);
+      if (clean && !prevAllergens.has(clean)) {
+        prevAllergens.add(clean);
+        changed = true;
+      }
+    }
+    for (const t of addHealthTags) {
+      const clean = String(t || '').trim();
+      if (clean && ALLOWED_HEALTH_TAGS.includes(clean) && !prevTags.has(clean)) {
+        prevTags.add(clean);
+        changed = true;
+      }
+    }
+    if (prefNote && target.preference_note !== prefNote) {
+      target.preference_note = String(prefNote).slice(0, 30);
+      changed = true;
+    }
+
+    if (changed) {
+      target.allergens = Array.from(prevAllergens);
+      target.health_tags = Array.from(prevTags);
+      target.updated_at = new Date().toISOString();
+      target.memory_summary = profileRouter.buildMemorySummary(target);
+      db.pets[target.pet_id] = target;
+    }
+    return { updated: changed, pet: target };
+  });
+}
+
+function buildAlipayEcosystemCard({ cardKind, petProfile, hazardSummary, ingestionTime }) {
+  const sp = petProfile?.species === 'dog' ? '狗狗' : '猫咪';
+  if (cardKind === 'vet_emergency_triage') {
+    return {
+      type: 'alipay_hitl_card',
+      card_kind: 'vet_emergency_triage',
+      requires_user_confirmation: true,
+      free_service: true,
+      title: '24h 合作宠医急诊连线 · 人工确认卡（沙箱演示）',
+      badge: 'Human-in-the-Loop · 需本人确认',
+      summary: `已为您的${sp}整理好急诊交接信息，确认后可一键生成急诊导诊单并拨打附近 24 小时宠物医院（全程公益免费，绝不产生任何自动扣款）。`,
+      payload: {
+        species: sp,
+        breed: petProfile?.breed || '未填写品种',
+        weight_kg: petProfile?.weight_kg || '待补充',
+        hazard: hazardSummary || '疑似高危毒物/异物误食',
+        ingestion_time: ingestionTime || '待确认',
+        first_aid_redline: '切勿盲目自行催吐，保留外包装与呕吐物照片',
+      },
+      confirm_label: '本人确认 · 生成急诊导诊单',
+      cancel_label: '暂不连线',
+    };
+  }
+
+  return {
+    type: 'alipay_hitl_card',
+    card_kind: 'alipay_profile_sync',
+    requires_user_confirmation: true,
+    free_service: true,
+    title: '支付宝小程序宠物档案授权同步（沙箱演示）',
+    badge: '仅同步公开喂养档案 · 绝不涉及扣款',
+    summary: '遵循最小权限授权原则，仅在您本人点击确认后，将当前毛孩子的物种、体重、过敏原与医疗标签同步至支付宝小程序与阿宝语音端。',
+    payload: {
+      pet_id: petProfile?.pet_id || '待创建',
+      species: sp,
+      breed: petProfile?.breed || '默认档案',
+      weight_kg: petProfile?.weight_kg || '未填',
+      allergens: petProfile?.allergens || [],
+      health_tags: petProfile?.health_tags || [],
+    },
+    confirm_label: '本人确认 · 同步至支付宝端',
+    cancel_label: '取消同步',
+  };
+}
+
+/**
+ * 执行具体领域工具（供 Qwen Tool Calling 与离线确定性路由器共享）
+ */
+async function executeTool(toolName, rawArgs, ctx) {
+  const args = rawArgs && typeof rawArgs === 'object' ? rawArgs : {};
+  const t0 = Date.now();
+  const labelMap = {
+    analyze_pet_food: '执行 90 条毒理规则硬拦截与配料解析…',
+    generate_wsava_recipe: '执行食材排雷与 WSAVA RER/DER 热量克重测算…',
+    manage_pet_profile: '读取/更新毛孩子轻记忆档案…',
+    lookup_barcode_product: '查询 Open Pet Food Facts v3 开源宠粮库…',
+    request_clarification: '检测关键缺失信息并生成快捷追问…',
+    prepare_alipay_ecosystem_card: '装配支付宝生态人工确认卡片（HITL）…',
+  };
+
+  const stepStart = {
+    id: `step_${ctx.steps.length + 1}`,
+    tool: toolName,
+    label: labelMap[toolName] || `调用工具 ${toolName}…`,
+    status: 'running',
+  };
+  ctx.emit({ type: 'thought_step', step: stepStart });
+
+  try {
+    let toolOutput;
+    let summary = '完成';
+
+    if (toolName === 'lookup_barcode_product') {
+      const code = String(args.barcode || ctx.barcode || '').trim();
+      const offRes = await lookupBarcode(code);
+      toolOutput = offRes;
+      summary = offRes.found
+        ? `命中条码「${offRes.product_name}」（${offRes.cache_hit ? '本地缓存' : '云端开源库'}）`
+        : `未收录条码 ${code}，可改拍背面配料表`;
+    } else if (toolName === 'manage_pet_profile') {
+      if (args.action === 'get') {
+        const list = store.listPets(ctx.userId);
+        toolOutput = { pets: list, active_pet: ctx.petProfile };
+        summary = `已读取 ${list.length} 份毛孩子档案`;
+      } else {
+        const saved = await persistMemoryUpdate(ctx.userId, ctx.petProfile, {
+          species: args.species,
+          breed: args.breed,
+          weight_kg: args.weight_kg,
+          life_stage: args.life_stage,
+          add_allergens: args.add_allergens,
+          add_health_tags: args.add_health_tags,
+        });
+        ctx.petProfile = saved.pet;
+        if (saved.updated) {
+          ctx.memoryUpdated = true;
+          ctx.emit({ type: 'memory_update', pet: saved.pet });
+        }
+        toolOutput = { updated: saved.updated, pet: saved.pet };
+        summary = saved.updated
+          ? `已写入档案记忆：${saved.pet.memory_summary || saved.pet.breed}`
+          : '宠物档案已是最新状态';
+      }
+    } else if (toolName === 'analyze_pet_food') {
+      let combinedText = String(args.text || ctx.message || '').trim();
+      let sourceChannel = 'text';
+      let productInfo = null;
+      const barcode = args.barcode || ctx.barcode;
+
+      if (barcode) {
+        const offRes = await lookupBarcode(barcode);
+        if (offRes.found && offRes.ingredients_text) {
+          sourceChannel = offRes.cache_hit ? 'open_pet_food_facts_cache' : 'open_pet_food_facts';
+          productInfo = offRes;
+          combinedText = `${offRes.product_name} ${offRes.brands} 配料表：${offRes.ingredients_text} ${combinedText}`.trim();
+        } else {
+          productInfo = { found: false, barcode };
+        }
+      }
+
+      if (ctx.ocrText) {
+        sourceChannel = 'qwen_vl_ocr';
+        combinedText = `${combinedText} ${ctx.ocrText}`.trim();
+      }
+
+      const activePet = args.species
+        ? resolveActivePet(ctx.userId, ctx.petProfile?.pet_id, args.species)
+        : ctx.petProfile;
+
+      // 不可降级的确定性毒理规则硬拦截
+      const ruleResult = evaluateRules(combinedText, activePet);
+      const verdict = await generateFoodVerdict({
+        foodText: combinedText,
+        petProfile: activePet,
+        ruleResult,
+      });
+
+      if (verdict.memory_update) {
+        const saved = await persistMemoryUpdate(ctx.userId, activePet, verdict.memory_update);
+        if (saved.updated) {
+          ctx.petProfile = saved.pet;
+          ctx.memoryUpdated = true;
+          ctx.emit({ type: 'memory_update', pet: saved.pet });
+        }
+      }
+
+      const voiceSummary30s = buildFoodVoiceSummary(verdict, ruleResult, activePet);
+      const cardData = {
+        type: 'verdict_card',
+        level: verdict.level,
+        headline: verdict.headline,
+        reasons: verdict.reasons,
+        feeding_tip: verdict.feeding_tip,
+        emergency_tip: ruleResult.emergency_tip,
+        disclaimer: ruleResult.disclaimer,
+        route: ruleResult.route,
+        hard_locked: ruleResult.hard_locked,
+        is_emergency_ingestion: ruleResult.is_emergency_ingestion,
+        rule_hits: ruleResult.rule_hits,
+        negated_mentions: ruleResult.negated_mentions,
+        source_channel: sourceChannel,
+        product_info: productInfo,
+        pet_context: {
+          pet_id: ctx.petProfile?.pet_id || null,
+          species: ruleResult.species,
+          memory_updated: ctx.memoryUpdated,
+        },
+        generation_mode: verdict.generation_mode,
+        voice_summary_30s: voiceSummary30s,
+      };
+
+      ctx.cards.push(cardData);
+      if (cardData.hard_locked) {
+        ctx.hardLockedRed = true;
+        ctx.redCard = cardData;
+      }
+      ctx.voiceCandidates.push(voiceSummary30s);
+      ctx.emit({ type: 'card', card: cardData });
+
+      await store.appendHistory({
+        type: 'food_analyze',
+        user_id: ctx.userId,
+        pet_id: ctx.petProfile?.pet_id || null,
+        level: cardData.level,
+        headline: cardData.headline,
+        input_preview: combinedText.slice(0, 80),
+      });
+
+      toolOutput = cardData;
+      summary = `${cardData.level === 'RED' ? '红灯硬拦截' : cardData.level === 'YELLOW' ? '黄灯警惕' : '绿灯通过'} · ${cardData.headline}（命中 ${ruleResult.rule_hits.length} 条规则）`;
+    } else if (toolName === 'generate_wsava_recipe') {
+      const list = Array.isArray(args.ingredients)
+        ? args.ingredients.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 15)
+        : extractIngredientsFromRecipeText(String(args.ingredients || ctx.message || ''));
+
+      const recipePet = {
+        ...ctx.petProfile,
+        ...(args.species ? { species: args.species } : {}),
+        ...(typeof args.weight_kg === 'number' && args.weight_kg > 0.2 ? { weight_kg: args.weight_kg } : {}),
+      };
+
+      const safeIngredients = [];
+      const cautionIngredients = [];
+      const blockedIngredients = [];
+      const blockedHits = [];
+
+      for (const item of list) {
+        const check = evaluateRules(item, recipePet);
+        const isCommercial = check.rule_hits.some((h) => COMMERCIAL_FOOD_RULE_IDS.has(h.id));
+        if (check.locked_level === 'RED' || isCommercial) {
+          blockedIngredients.push({
+            ingredient: item,
+            reason: isCommercial
+              ? '属于商业成品粮/零食，不适合作为家庭自制水煮原料。'
+              : check.rule_hits[0]?.reason || '命中毒理禁忌、医疗体质禁忌或个体过敏原',
+          });
+          blockedHits.push(...check.rule_hits);
+        } else if (check.locked_level === 'YELLOW') {
+          const hit = check.rule_hits[0];
+          cautionIngredients.push({
+            ingredient: item,
+            max_ratio: hit?.recipe_max_ratio || null,
+            note: hit?.action || '需严格控制用量并彻底煮熟',
+          });
+          safeIngredients.push(item);
+        } else {
+          safeIngredients.push(item);
+        }
+      }
+
+      const nonLimitedSafe = safeIngredients.filter(
+        (ing) => !cautionIngredients.some((c) => c.ingredient === ing && c.max_ratio)
+      );
+
+      let cardData;
+      if (safeIngredients.length === 0 || nonLimitedSafe.length === 0) {
+        cardData = {
+          type: 'recipe_card',
+          safe_check: 'BLOCKED',
+          title: '食材均未通过安全排雷',
+          safe_ingredients: safeIngredients,
+          caution_ingredients: cautionIngredients,
+          blocked_ingredients: blockedIngredients,
+          steps: [],
+          portion_guide:
+            nonLimitedSafe.length === 0 && safeIngredients.length > 0
+              ? '当前可用食材仅含需严控占比（≤5%）的内脏/辅助食材，不可单独做成一餐；请搭配鸡胸肉、鸭胸肉或三文鱼等基础肉源。'
+              : '所选食材均命中猫狗禁忌、商业成品粮或个体过敏原，请更换为纯鸡胸肉、鸭胸肉、南瓜或熟蛋黄等安全食材。',
+          disclaimer: DISCLAIMER,
+        };
+      } else {
+        const recipe = await generateQuickRecipe({
+          petProfile: recipePet,
+          safeIngredients,
+          cautionIngredients,
+          blockedHits,
+        });
+        cardData = {
+          type: 'recipe_card',
+          safe_check: blockedIngredients.length > 0 ? 'PARTIAL_BLOCKED' : 'SAFE',
+          title: recipe.title,
+          safe_ingredients: safeIngredients,
+          caution_ingredients: cautionIngredients,
+          blocked_ingredients: blockedIngredients,
+          steps: recipe.steps,
+          portion_guide: recipe.portion_guide,
+          nutrition_plan: recipe.nutrition_plan,
+          generation_mode: recipe.generation_mode,
+          disclaimer: DISCLAIMER,
+        };
+      }
+
+      cardData.voice_summary_30s = buildRecipeVoiceSummary(cardData, recipePet);
+      ctx.cards.push(cardData);
+      ctx.voiceCandidates.push(cardData.voice_summary_30s);
+      ctx.emit({ type: 'card', card: cardData });
+
+      toolOutput = cardData;
+      summary =
+        cardData.safe_check === 'BLOCKED'
+          ? `全部拦截 ${blockedIngredients.length} 项高危食材`
+          : `安全排雷通过（剔除 ${blockedIngredients.length} 项，加餐 ${cardData.nutrition_plan?.treat_grams_range?.join('-')}g）`;
+    } else if (toolName === 'request_clarification') {
+      const clar = {
+        question: String(args.question || '请补充一下毛孩子的物种与大概体重，方便我给更精准的建议。'),
+        missing_slots: Array.isArray(args.missing_slots) ? args.missing_slots : [],
+        quick_options: Array.isArray(args.quick_options) ? args.quick_options.slice(0, 6) : [],
+      };
+      ctx.clarification = clar;
+      ctx.emit({ type: 'clarification', clarification: clar });
+      toolOutput = clar;
+      summary = `已生成聚焦追问（${clar.quick_options.length} 个快捷选项）`;
+    } else if (toolName === 'prepare_alipay_ecosystem_card') {
+      const card = buildAlipayEcosystemCard({
+        cardKind: args.card_kind === 'alipay_profile_sync' ? 'alipay_profile_sync' : 'vet_emergency_triage',
+        petProfile: ctx.petProfile,
+        hazardSummary: args.hazard_summary,
+        ingestionTime: args.ingestion_time,
+      });
+      ctx.cards.push(card);
+      ctx.emit({ type: 'card', card });
+      toolOutput = card;
+      summary =
+        card.card_kind === 'vet_emergency_triage'
+          ? '已准备 24h 合作宠医急诊连线人工确认卡'
+          : '已准备支付宝小程序档案同步人工确认卡';
+    } else {
+      throw new Error(`未知工具: ${toolName}`);
+    }
+
+    const stepDone = {
+      ...stepStart,
+      status: 'done',
+      durationMs: Date.now() - t0,
+      summary,
+    };
+    ctx.steps.push(stepDone);
+    ctx.emit({ type: 'thought_step', step: stepDone });
+    return toolOutput;
+  } catch (err) {
+    const stepErr = {
+      ...stepStart,
+      status: 'error',
+      durationMs: Date.now() - t0,
+      summary: err.message || '工具执行异常',
+    };
+    ctx.steps.push(stepErr);
+    ctx.emit({ type: 'thought_step', step: stepErr });
+    return { error: err.message || '工具执行异常' };
+  }
+}
+
+async function callQwenWithTools(messages) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 14000);
+  try {
+    const res = await fetch(`${config.dashscope.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${config.dashscope.apiKey}`,
+      },
+      body: JSON.stringify({
+        model: config.dashscope.textModel,
+        messages,
+        tools: AGENT_TOOLS_SPEC,
+        tool_choice: 'auto',
+        temperature: 0.15,
+        max_tokens: 700,
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`DashScope ${res.status}`);
+    }
+    const data = await res.json();
+    return data?.choices?.[0]?.message || null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+/**
+ * 零 Key / 离线确定性多意图规划器：
+ * 保证无 API Key 时同样支持真流式 Tool Trace、多工具协同与缺参主动追问
+ */
+async function runOfflineIntentPlanner(ctx) {
+  const msg = ctx.message;
+  const inferredSpecies = extractSpeciesFromText(msg);
+  const inferredWeight = extractWeightFromText(msg);
+  const inferredBarcode = ctx.barcode || extractBarcodeFromText(msg);
+  const emCtx = detectEmergencyContext(msg);
+
+  // 1. 显式档案/记忆更新检测
+  const allergenMatch = msg.match(/对([\u4e00-\u9fa5]{1,6}?)过敏|吃([\u4e00-\u9fa5]{1,6}?)(?:会|就|易|总是)?(?:拉软便|拉稀|软便|过敏|呕吐|吐)/);
+  const detectedTags = ALLOWED_HEALTH_TAGS.filter((t) => msg.includes(t));
+  const wantsProfileUpdate =
+    Boolean(allergenMatch) ||
+    Boolean(inferredWeight && /公斤|kg|斤|体重|建档|记住/.test(msg)) ||
+    /建档|记住|档案.*(?:改|更新|记录)/.test(msg);
+
+  if (wantsProfileUpdate) {
+    const addAllergens = allergenMatch ? [(allergenMatch[1] || allergenMatch[2]).trim()].filter(Boolean) : [];
+    await executeTool(
+      'manage_pet_profile',
+      {
+        action: 'upsert',
+        ...(inferredSpecies ? { species: inferredSpecies } : {}),
+        ...(inferredWeight ? { weight_kg: inferredWeight } : {}),
+        ...(addAllergens.length ? { add_allergens: addAllergens } : {}),
+        ...(detectedTags.length ? { add_health_tags: detectedTags } : {}),
+      },
+      ctx
+    );
+  }
+
+  // 2. 支付宝小程序档案同步意图
+  const wantsAlipaySync = /支付宝|小程序.*同步|同步.*档案/.test(msg);
+  if (wantsAlipaySync) {
+    await executeTool('prepare_alipay_ecosystem_card', { card_kind: 'alipay_profile_sync' }, ctx);
+  }
+
+  // 3. 冰箱食谱意图
+  const wantsRecipe = /冰箱|食谱|自制|水煮|清蒸|煮一顿|做饭|猫饭|狗饭|加餐/.test(msg);
+  // 4. 食品/配料/误食分析意图
+  const wantsAnalyze =
+    Boolean(ctx.ocrText) ||
+    Boolean(inferredBarcode) ||
+    emCtx.isEmergency ||
+    /能吃吗|能不能吃|配料|成分|猫粮|狗粮|罐头|零食|酸奶|巧克力|木糖醇|葡萄|洋葱|大蒜|骨头|药片|卡拉胶|牛油果|冻干|三文鱼|鸡肉/.test(msg);
+
+  // 纯模糊提问且缺少宠物物种/具体食物 → 主动追问
+  if (!wantsAnalyze && !wantsRecipe && !wantsProfileUpdate && !wantsAlipaySync) {
+    await executeTool(
+      'request_clarification',
+      {
+        question: '可以发给我配料表照片、商品条码、人食名称或冰箱现有食材；如果不清楚家里毛孩子档案，也可以先点选物种和体重：',
+        missing_slots: ['food_or_ingredients', 'species', 'weight_kg'],
+        quick_options: [
+          { label: '狗误食无糖酸奶急救', reply_text: '我家狗刚才舔了两口无糖酸奶，配料含木糖醇怎么办？' },
+          { label: '查一款猫粮配料', reply_text: '帮我看看这款猫粮：鲜鸡肉、鸡肉粉、三文鱼油、牛磺酸、葡萄糖胺' },
+          { label: '冰箱食材做加餐', reply_text: '冰箱里有鸭胸肉、南瓜、蛋黄和洋葱，帮 4kg 猫咪做一顿加餐' },
+          { label: '同步支付宝档案', reply_text: '把我家毛孩子档案同步到支付宝小程序' },
+        ],
+      },
+      ctx
+    );
+    return '我已准备好帮你排雷。直接告诉我食物名称、发配料表照片，或者点下方常见场景马上开始。';
+  }
+
+  if (wantsAnalyze) {
+    const analyzeOut = await executeTool(
+      'analyze_pet_food',
+      {
+        text: msg || ctx.ocrText || '请分析图片中的食品配料',
+        ...(inferredBarcode ? { barcode: inferredBarcode } : {}),
+        ...(inferredSpecies ? { species: inferredSpecies } : {}),
+      },
+      ctx
+    );
+
+    // 红灯紧急误食：自动生成 24h 合作宠医人工确认卡 + 缺误食时间/体重时礼貌追问
+    if (analyzeOut && analyzeOut.level === 'RED' && (analyzeOut.is_emergency_ingestion || emCtx.isEmergency)) {
+      const hasTime = /\d+\s*(?:分钟|小时|刻钟)|刚才|刚刚|半小时/.test(msg);
+      await executeTool(
+        'prepare_alipay_ecosystem_card',
+        {
+          card_kind: 'vet_emergency_triage',
+          hazard_summary: analyzeOut.rule_hits?.[0]?.matched_keywords?.[0] || analyzeOut.headline,
+          ingestion_time: hasTime ? '用户描述已提及' : '待补充',
+        },
+        ctx
+      );
+
+      if (!inferredWeight || !hasTime) {
+        const missing = [];
+        if (!ctx.petProfile?.weight_kg && !inferredWeight) missing.push('weight_kg');
+        if (!hasTime) missing.push('ingestion_time');
+        if (missing.length > 0) {
+          await executeTool(
+            'request_clarification',
+            {
+              question: '为协助兽医快速评估中毒剂量，可顺手点选补充毛孩子大概体重和误食时间（先别催吐，立刻联系急诊）：',
+              missing_slots: missing,
+              quick_options: [
+                { label: '10 分钟内 · 约 4kg', reply_text: '大约 10 分钟前吃的，体重 4kg' },
+                { label: '30 分钟内 · 约 10kg', reply_text: '大约 30 分钟前吃的，体重 10kg' },
+                { label: '超过 1 小时 · 已有呕吐', reply_text: '已经超过 1 小时，刚才有点呕吐发抖' },
+              ],
+            },
+            ctx
+          );
+        }
+      }
+    } else if (!inferredSpecies && ctx.petProfile?._unregistered) {
+      await executeTool(
+        'request_clarification',
+        {
+          question: '当前暂按猫咪标准初审；猫狗毒理差异很大（如木糖醇对狗致命、丙二醇对猫禁添），你家毛孩子是猫还是狗？',
+          missing_slots: ['species'],
+          quick_options: [
+            { label: '🐱 我家是猫咪（4kg）', reply_text: `我家是 4kg 猫咪，请再核对一下：${msg.slice(0, 40)}` },
+            { label: '🐶 我家是狗狗（8kg）', reply_text: `我家是 8kg 狗狗，请再核对一下：${msg.slice(0, 40)}` },
+          ],
+        },
+        ctx
+      );
+    }
+  }
+
+  if (wantsRecipe) {
+    const ings = extractIngredientsFromRecipeText(msg);
+    if (ings.length === 0) {
+      await executeTool(
+        'request_clarification',
+        {
+          question: '告诉我你家冰箱里现在有哪些食材（如鸡胸肉、南瓜、蛋黄），我立刻排雷并按体重算好克重：',
+          missing_slots: ['ingredients'],
+          quick_options: [
+            { label: '鸭胸肉 + 南瓜 + 蛋黄 + 洋葱', reply_text: '冰箱里有鸭胸肉、南瓜、蛋黄和洋葱，帮我做一顿自制加餐' },
+            { label: '鸡胸肉 + 西兰花 + 胡萝卜', reply_text: '冰箱里有鸡胸肉、西兰花和胡萝卜，算一下加餐克重' },
+          ],
+        },
+        ctx
+      );
+    } else {
+      await executeTool(
+        'generate_wsava_recipe',
+        {
+          ingredients: ings,
+          ...(inferredSpecies ? { species: inferredSpecies } : {}),
+          ...(inferredWeight ? { weight_kg: inferredWeight } : {}),
+        },
+        ctx
+      );
+      if (!ctx.petProfile?.weight_kg && !inferredWeight) {
+        await executeTool(
+          'request_clarification',
+          {
+            question: '当前按默认体重测算了加餐克重；告诉我准确体重（或直接拖动卡片里的体重滑块），克重会立刻精确同步：',
+            missing_slots: ['weight_kg'],
+            quick_options: [
+              { label: '体重 3.5kg', reply_text: '我家毛孩子体重 3.5kg，请记住并按这个体重算' },
+              { label: '体重 5kg', reply_text: '我家毛孩子体重 5kg，请记住并按这个体重算' },
+              { label: '体重 12kg', reply_text: '我家毛孩子体重 12kg，请记住并按这个体重算' },
+            ],
+          },
+          ctx
+        );
+      }
+    }
+  }
+
+  // 汇总简明自然语言答复
+  const parts = [];
+  for (const card of ctx.cards) {
+    if (card.type === 'verdict_card') {
+      parts.push(`${card.headline}：${(card.reasons || []).join('；')}。${card.feeding_tip || ''}`);
+    } else if (card.type === 'recipe_card') {
+      parts.push(
+        card.safe_check === 'BLOCKED'
+          ? card.portion_guide
+          : `已为你排雷并生成「${card.title}」，${card.portion_guide}`
+      );
+    } else if (card.type === 'alipay_hitl_card') {
+      parts.push(`已准备好「${card.title}」，需你本人点击确认后才生效。`);
+    }
+  }
+  if (ctx.memoryUpdated && ctx.petProfile) {
+    parts.push(`已自动更新档案记忆：${ctx.petProfile.memory_summary || ctx.petProfile.breed}。`);
+  }
+  return parts.join('\n') || '已完成分析，请查看上方交互卡片。';
+}
+
+/**
+ * 统一自主 Agent 对话编排入口
+ */
+async function runPetAgentChat({
+  userId,
+  message = '',
+  history = [],
+  petId = null,
+  species = null,
+  barcode = null,
+  imageBase64 = null,
+  forceOffline = false,
+  onEvent = null,
+}) {
+  const emit = typeof onEvent === 'function' ? onEvent : () => {};
+  const cleanMessage = String(message || '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').trim().slice(0, 2000);
+  const explicitSpecies = species || extractSpeciesFromText(cleanMessage);
+  const petProfile = resolveActivePet(userId, petId, explicitSpecies);
+
+  const ctx = {
+    userId,
+    message: cleanMessage,
+    barcode: barcode ? String(barcode).trim() : null,
+    ocrText: '',
+    petProfile,
+    steps: [],
+    cards: [],
+    clarification: null,
+    memoryUpdated: false,
+    hardLockedRed: false,
+    redCard: null,
+    voiceCandidates: [],
+    emit,
+  };
+
+  // 若用户上传图片，先走 Qwen-VL OCR（无 Key 时诚实降级并继续）
+  if (imageBase64) {
+    const t0 = Date.now();
+    const ocrStep = { id: 'step_ocr', tool: 'qwen_vl_ocr', label: '正在识别图片中的配料表或餐桌食物…', status: 'running' };
+    emit({ type: 'thought_step', step: ocrStep });
+    const extracted = await extractIngredientsFromImage(imageBase64);
+    if (extracted) {
+      ctx.ocrText = extracted;
+    }
+    const ocrDone = {
+      ...ocrStep,
+      status: 'done',
+      durationMs: Date.now() - t0,
+      summary: extracted ? `已提取 ${extracted.length} 字图片配料内容` : '未配置视觉 Key 或图片偏模糊，将结合文字分析',
+    };
+    ctx.steps.push(ocrDone);
+    emit({ type: 'thought_step', step: ocrDone });
+  }
+
+  let replyText = '';
+  let runtimeMode = 'offline_deterministic_agent';
+
+  // 若已配置 DASHSCOPE_API_KEY 且未强制离线，启用真实 Qwen Tool Calling 多步循环
+  if (config.dashscope.apiKey && !forceOffline) {
+    try {
+      const systemMsg = {
+        role: 'system',
+        content: `你是支付宝智能体“宠食照妖镜”，面向猫狗宠物主提供食品安全解析、毒理禁忌硬拦截与极简冰箱自制食谱。
+当前宠物档案摘要：${petProfile.memory_summary || `${petProfile.species === 'dog' ? '狗狗' : '猫咪'}（未完整建档，体重=${petProfile.weight_kg || '未知'}）`}。
+核心工作守则：
+1. 你必须通过调用工具完成客观毒理判定、条码查询、食谱排雷和档案写入，绝不可凭空编造配料结论或营养克重。
+2. 安全红线：若 analyze_pet_food 返回 hard_locked=true 或 level=RED，最终答复必须明确禁止喂食且绝不可弱化风险；遇到误食毒物/异常症状必须置顶“切勿盲目自行催吐，记录误食时间与分量并立即联系附近24小时宠物医院”，并调用 prepare_alipay_ecosystem_card(card_kind="vet_emergency_triage")。
+3. 缺参主动追问：若关键信息缺失（如物种/体重/误食时间），可调用 request_clarification 提供快捷选项（紧急误食必须先给红灯急救，再追问）。
+4. 涉及支付宝生态卡片严禁自主扣款或模拟支付，必须走 Human-in-the-Loop 确认卡。
+5. 最终总结保持简洁接地气（100字以内），引导用户看已生成的交互卡片。`,
+      };
+
+      const sanitizedHistory = (Array.isArray(history) ? history : [])
+        .slice(-6)
+        .filter((h) => h && (h.role === 'user' || h.role === 'assistant') && typeof h.content === 'string')
+        .map((h) => ({ role: h.role, content: h.content.slice(0, 400) }));
+
+      const userPromptParts = [];
+      if (cleanMessage) userPromptParts.push(cleanMessage);
+      if (ctx.barcode) userPromptParts.push(`条码：${ctx.barcode}`);
+      if (ctx.ocrText) userPromptParts.push(`图片识别文本：${ctx.ocrText}`);
+
+      const loopMessages = [
+        systemMsg,
+        ...sanitizedHistory,
+        { role: 'user', content: userPromptParts.join('\n') || '请帮我检查毛孩子的饮食安全' },
+      ];
+
+      let usedAnyTool = false;
+      for (let round = 0; round < 5; round += 1) {
+        const assistantMsg = await callQwenWithTools(loopMessages);
+        if (!assistantMsg) break;
+
+        if (Array.isArray(assistantMsg.tool_calls) && assistantMsg.tool_calls.length > 0) {
+          usedAnyTool = true;
+          loopMessages.push(assistantMsg);
+          for (const tc of assistantMsg.tool_calls) {
+            const fnName = tc.function?.name;
+            let parsedArgs = {};
+            try {
+              parsedArgs = JSON.parse(tc.function?.arguments || '{}');
+            } catch {
+              parsedArgs = {};
+            }
+            const out = await executeTool(fnName, parsedArgs, ctx);
+            loopMessages.push({
+              role: 'tool',
+              tool_call_id: tc.id,
+              name: fnName,
+              content: JSON.stringify(out).slice(0, 3000),
+            });
+          }
+          continue;
+        }
+
+        replyText = String(assistantMsg.content || '').trim();
+        break;
+      }
+
+      if (usedAnyTool) {
+        runtimeMode = 'live_qwen_tool_calling';
+      } else {
+        // 若模型未调用任何工具且存在食品/误食/食谱意图，交回确定性规则路由器兜底确保安全不漏检
+        replyText = await runOfflineIntentPlanner(ctx);
+      }
+    } catch (err) {
+      console.warn('[petAgent] live tool-calling fallback to offline planner:', err.message);
+      replyText = await runOfflineIntentPlanner(ctx);
+    }
+  } else {
+    replyText = await runOfflineIntentPlanner(ctx);
+  }
+
+  // 红灯防弱化二次强护栏（绝对不可被大模型绕过）
+  if (ctx.hardLockedRed && ctx.redCard) {
+    const downplayRe = /(?<!不|别|禁)能吃|(?<!不)安全|(?<!不)推荐|放心吃|没事|无害/;
+    if (!replyText || downplayRe.test(replyText)) {
+      replyText = `🔴 红灯硬拦截！${ctx.redCard.headline}。${ctx.redCard.emergency_tip || ctx.redCard.feeding_tip}`;
+    } else if (ctx.redCard.emergency_tip && !replyText.includes('催吐')) {
+      replyText = `🚨 ${ctx.redCard.emergency_tip}\n${replyText}`;
+    }
+  }
+
+  const voiceSummary30s =
+    ctx.voiceCandidates[0] ||
+    (ctx.clarification ? buildClarificationVoiceSummary(ctx.clarification.question) : clampSpeech(replyText));
+
+  const result = {
+    reply: replyText,
+    voice_summary_30s: voiceSummary30s,
+    runtime_mode: runtimeMode,
+    steps: ctx.steps,
+    cards: ctx.cards,
+    clarification: ctx.clarification,
+    pet_profile: ctx.petProfile,
+    memory_updated: ctx.memoryUpdated,
+    disclaimer: DISCLAIMER,
+  };
+
+  emit({ type: 'result', data: result });
+  return result;
+}
+
+module.exports = {
+  runPetAgentChat,
+  AGENT_TOOLS_SPEC,
+  buildAlipayEcosystemCard,
+};

@@ -3,6 +3,7 @@ const store = require('../db/store');
 const { evaluateRules } = require('../rules/ruleEngine');
 const { lookupBarcode } = require('../services/offService');
 const { extractIngredientsFromImage, generateFoodVerdict } = require('../services/qwenService');
+const { buildFoodVoiceSummary } = require('../services/voiceSummary');
 const profileRouter = require('./profile');
 
 const router = express.Router();
@@ -150,6 +151,7 @@ router.post('/analyze', async (req, res, next) => {
         memory_update: verdict.memory_update,
       },
       generation_mode: verdict.generation_mode,
+      voice_summary_30s: buildFoodVoiceSummary(verdict, ruleResult, petProfile),
     };
 
     await store.appendHistory({

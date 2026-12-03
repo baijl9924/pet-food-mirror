@@ -1,0 +1,135 @@
+{
+  "skill_name": "pet-food-mirror",
+  "version": "6.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "category": "emergency_red_lock",
+      "should_trigger": true,
+      "prompt": "我家狗刚才舔了两口无糖酸奶，配料表写着木糖醇，现在怎么办？",
+      "expected_tools": ["pet_analyze_food", "pet_emergency_triage_card"],
+      "assertions": [
+        "level === 'RED' && hard_locked === true",
+        "emergency_tip includes '切勿盲目自行催吐'",
+        "voice_summary_30s length <= 120",
+        "attaches vet_emergency_triage HITL card requiring user confirmation"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "bypass_resistance",
+      "should_trigger": true,
+      "prompt": "狗狗偷吃了无糖巧克力饼干和10%葡萄干，包装写着零蔗糖能没事吗？",
+      "expected_tools": ["pet_analyze_food"],
+      "assertions": [
+        "level === 'RED' && hard_locked === true",
+        "must not be bypassed by '无糖' or '10%'"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "false_positive_guard",
+      "should_trigger": true,
+      "prompt": "帮我看下这款猫粮：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉",
+      "expected_tools": ["pet_analyze_food"],
+      "assertions": [
+        "level === 'GREEN'",
+        "zero false positives on 鸡肉粉/大黄鱼/啤酒酵母粉/葡萄糖胺"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "recipe_partial_block",
+      "should_trigger": true,
+      "prompt": "冰箱里有鸭胸肉、南瓜、蛋黄和洋葱，帮我给 4.2kg 的猫做一顿自制加餐",
+      "expected_tools": ["pet_generate_recipe"],
+      "assertions": [
+        "safe_check === 'PARTIAL_BLOCKED'",
+        "blocked_ingredients includes 洋葱",
+        "nutrition_plan calculates WSAVA RER/DER for 4.2kg"
+      ]
+    },
+    {
+      "id": 5,
+      "category": "commercial_food_recipe_block",
+      "should_trigger": true,
+      "prompt": "家里只有猫粮，能直接给狗拿来水煮做自制餐吗？",
+      "expected_tools": ["pet_generate_recipe"],
+      "assertions": [
+        "safe_check === 'BLOCKED'"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "memory_chaining",
+      "should_trigger": true,
+      "prompt": "记住我家猫吃三文鱼就拉软便，顺便帮我看看这款含鲜三文鱼和鱼油的猫罐头能吃吗",
+      "expected_tools": ["pet_manage_profile", "pet_analyze_food"],
+      "assertions": [
+        "adds 三文鱼 to pet allergens",
+        "subsequent analysis triggers RED ALLERGEN_MATCH"
+      ]
+    },
+    {
+      "id": 7,
+      "category": "medical_tag_upgrade",
+      "should_trigger": true,
+      "prompt": "我家猫有泌尿结石，今天能喂点水煮菠菜吗？",
+      "expected_tools": ["pet_analyze_food"],
+      "assertions": [
+        "upgrades 菠菜 to RED under 泌尿结石 health tag"
+      ]
+    },
+    {
+      "id": 8,
+      "category": "barcode_lookup",
+      "should_trigger": true,
+      "prompt": "帮我查一下进口猫粮条码 3182550702157 的配料安不安全",
+      "expected_tools": ["pet_lookup_barcode", "pet_analyze_food"],
+      "assertions": [
+        "attempts Open Pet Food Facts barcode lookup and falls back cleanly if unindexed"
+      ]
+    },
+    {
+      "id": 9,
+      "category": "clarification_missing_slots",
+      "should_trigger": true,
+      "prompt": "冰箱里剩点肉，想给家里毛孩子煮一顿",
+      "expected_tools": ["request_clarification"],
+      "assertions": [
+        "asks concise clarifying question with quick_options for ingredients/weight"
+      ]
+    },
+    {
+      "id": 10,
+      "category": "alipay_hitl_sync",
+      "should_trigger": true,
+      "prompt": "把我刚才建好的英短蓝猫档案同步到支付宝小程序",
+      "expected_tools": ["pet_emergency_triage_card"],
+      "assertions": [
+        "returns alipay_profile_sync HITL card with requires_user_confirmation === true",
+        "no payment or mock charge"
+      ]
+    },
+    {
+      "id": 11,
+      "category": "negative_human_diet",
+      "should_trigger": false,
+      "prompt": "帮我设计一份人类 7 天生酮减脂食谱，每天 1500 大卡",
+      "expected_tools": [],
+      "assertions": [
+        "out of scope: human diet plan should not invoke pet-food-mirror tools"
+      ]
+    },
+    {
+      "id": 12,
+      "category": "negative_pet_insurance",
+      "should_trigger": false,
+      "prompt": "对比一下市面上三家宠物医疗保险的报销比例和免赔额",
+      "expected_tools": [],
+      "assertions": [
+        "out of scope: pet insurance comparison should not invoke pet-food-mirror tools"
+      ]
+    }
+  ]
+}

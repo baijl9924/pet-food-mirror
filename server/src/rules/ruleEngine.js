@@ -186,7 +186,9 @@ function matchKeywordInSegment(normSeg, keyword, excludePatterns = []) {
 
 function detectEmergencyContext(rawText = '') {
   const norm = normalizeText(rawText);
-  const hasAction = EMERGENCY_ACTION_KEYWORDS.some((kw) => norm.includes(kw));
+  const hasAction =
+    EMERGENCY_ACTION_KEYWORDS.some((kw) => norm.includes(kw)) ||
+    /(?:不小心|刚才|刚刚)?(?:吃了|喝了|舔了|吞了|啃了)/.test(norm);
   const hasSymptom = EMERGENCY_SYMPTOM_KEYWORDS.some((kw) => norm.includes(kw));
   const hasUnknownHazard = UNKNOWN_HAZARD_KEYWORDS.some((kw) => norm.includes(kw));
   return {

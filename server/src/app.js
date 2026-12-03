@@ -7,6 +7,8 @@ const { authMiddleware, signToken } = require('./middleware/auth');
 const profileRoutes = require('./routes/profile');
 const analyzeRoutes = require('./routes/analyze');
 const recipeRoutes = require('./routes/recipe');
+const agentRoutes = require('./routes/agent');
+const { createMcpRouter } = require('./mcp/mcpServer');
 const alipayOAuth = require('./services/alipayOAuth');
 
 const app = express();
@@ -79,13 +81,15 @@ if (config.nodeEnv !== 'production' || process.env.ENABLE_DEMO_SANDBOX === 'true
 
 app.get('/health', (_req, res) => {
   if (config.nodeEnv === 'production') {
-    return res.json({ ok: true, service: 'pet-food-mirror', version: '5.0.0' });
+    return res.json({ ok: true, service: 'pet-food-mirror', version: '6.0.0' });
   }
   return res.json({
     ok: true,
     service: 'pet-food-mirror',
-    version: '5.0.0',
+    version: '6.0.0',
     qwen_configured: Boolean(config.dashscope.apiKey),
+    mcp_endpoint: '/api/mcp',
+    agent_endpoint: '/api/agent/chat',
   });
 });
 
@@ -132,6 +136,8 @@ app.post('/api/auth/alipay-login', rateLimiter({ max: 15 }), async (req, res, ne
 app.use('/api/pet', authMiddleware, rateLimiter({ max: 40 }), profileRoutes);
 app.use('/api/food', authMiddleware, rateLimiter({ max: 25 }), analyzeRoutes);
 app.use('/api/recipe', authMiddleware, rateLimiter({ max: 25 }), recipeRoutes);
+app.use('/api/agent', authMiddleware, rateLimiter({ max: 30 }), agentRoutes);
+app.use('/api/mcp', rateLimiter({ max: 60 }), createMcpRouter());
 
 app.use((err, _req, res, _next) => {
   if (err && err.type === 'entity.too.large') {

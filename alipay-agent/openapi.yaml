@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
-  title: 宠食照妖镜（支付宝百宝箱智能体插件 API）
-  version: 5.0.0
+  title: 宠食照妖镜（支付宝阿宝 / AHA / 百宝箱智能体 API）
+  version: 6.0.0
   description: >
-    面向猫狗宠物主的食物安全解析、毒理禁忌硬拦截与极简冰箱自制食谱智能体接口。
-    支持一键挂载至支付宝「百宝箱」（Tbox），多端分发至支付宝小程序、支付宝搜索与「支小宝」。
+    面向猫狗宠物主的自主对话编排、毒理禁忌硬拦截、WSAVA 自制食谱与标准 Streamable HTTP MCP 智能体接口。
+    全功能永久免费开放，同时提供 /api/mcp（含 SEP-1865 MCP Apps ui:// 交互卡片）与 <=30 秒阿宝语音口播版。
 servers:
   - url: https://your-production-domain.example
     description: 生产环境 HTTPS 域名（接入百宝箱前替换为实际域名）
@@ -42,6 +42,33 @@ components:
 security:
   - BearerAuth: []
 paths:
+  /api/agent/chat:
+    post:
+      operationId: agentChatStream
+      summary: 统一自然语言与多模态自主 Agent 对话编排接口（支持 NDJSON 流式工具调用链）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message: { type: string, description: 自然语言诉求、配料表、误食情况或冰箱食材 }
+                history:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      role: { type: string, enum: [user, assistant] }
+                      content: { type: string }
+                pet_id: { type: string }
+                species: { type: string, enum: [cat, dog] }
+                barcode: { type: string }
+                image_base64: { type: string }
+                stream: { type: boolean, default: true }
+      responses:
+        '200':
+          description: 返回流式 NDJSON（thought_step/card/clarification/result）或完整 JSON 响应（含 voice_summary_30s）
   /api/pet/identify:
     post:
       operationId: identifyPetFromPhoto

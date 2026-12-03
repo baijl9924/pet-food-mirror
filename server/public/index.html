@@ -2,130 +2,863 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宠食照妖镜 · 宠物食品安全助手</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f0fdfa" />
+  <title>宠食照妖镜 · 猫狗食品安全自主智能体</title>
   <style>
-    :root { --blue:#1677ff; --green:#00b578; --red:#ff4d4f; --yellow:#faad14; --bg:#f4f6fa; --card:#ffffff; --text:#1f2329; --muted:#6b7280; }
+    :root {
+      --bg: #f0fdfa;
+      --bg-desk: #e4f3f0;
+      --surface: #ffffff;
+      --surface-soft: #f5fbfa;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #ccfbf1;
+      --accent: #c2410c;
+      --accent-soft: #ffedd5;
+      --text: #134e4a;
+      --text-strong: #0b2f2d;
+      --muted: #475569;
+      --border: #bfeae3;
+      --border-soft: #e2f2ef;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --yellow: #b45309;
+      --yellow-bg: #fffbeb;
+      --yellow-border: #fcd34d;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 8px rgba(13, 78, 74, 0.06);
+      --shadow-md: 0 12px 32px rgba(13, 78, 74, 0.1);
+    }
+
     * { box-sizing: border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; background:#e9eef5; color:var(--text); display:flex; justify-content:center; padding:20px 12px; }
-    .phone { width:100%; max-width:430px; background:var(--bg); border-radius:28px; box-shadow:0 20px 60px rgba(15,23,42,.18); overflow:hidden; border:6px solid #1e293b; }
-    .topbar { background:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eef0f4; }
-    .topbar h1 { margin:0; font-size:17px; font-weight:800; }
-    .free-pill { font-size:12px; background:#ecfdf5; color:#047857; padding:4px 10px; border-radius:999px; font-weight:600; }
-    .tabs { display:flex; background:#fff; border-bottom:1px solid #eef0f4; }
-    .tab { flex:1; text-align:center; padding:10px 0; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
-    .tab.active { color:var(--blue); border-bottom-color:var(--blue); }
-    .body { padding:14px; max-height:76vh; overflow-y:auto; }
-    .card { background:var(--card); border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:0 4px 14px rgba(15,23,42,.04); }
-    .pet-bar { display:flex; justify-content:space-between; align-items:center; font-size:13px; }
-    .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
-    .chip { padding:5px 10px; border-radius:999px; font-size:12px; background:#f2f4f8; color:#4b5563; cursor:pointer; border:1px solid transparent; }
-    .chip.active { background:#e6f4ff; color:var(--blue); border-color:var(--blue); font-weight:600; }
-    textarea, input, select { width:100%; padding:10px 12px; border:1px solid #e2e8f0; border-radius:10px; font-size:13px; margin-top:6px; font-family:inherit; }
-    .btn { width:100%; border:none; border-radius:12px; padding:11px; font-size:14px; font-weight:700; cursor:pointer; margin-top:8px; }
-    .btn-primary { background:linear-gradient(135deg,#1677ff,#00b578); color:#fff; }
-    .btn-blue { background:var(--blue); color:#fff; }
-    .btn-outline { background:#eef4ff; color:var(--blue); }
-    .verdict { border-radius:16px; padding:14px; margin-top:10px; border:2px solid #ddd; }
-    .verdict.RED { background:#fff1f0; border-color:var(--red); }
-    .verdict.YELLOW { background:#fffbe6; border-color:var(--yellow); }
-    .verdict.GREEN { background:#f6ffed; border-color:#52c41a; }
-    .verdict h3 { margin:4px 0 8px; font-size:18px; }
-    .emergency { background:#ffccc7; color:#a8071a; padding:10px; border-radius:10px; font-size:12px; font-weight:700; margin-top:8px; }
-    .muted { color:var(--muted); font-size:12px; line-height:1.5; }
-    .hidden { display:none; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg-desk);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: rgba(13, 148, 136, 0.14);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      z-index: 200;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 12px; }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      body { padding: 14px; }
+      .shell {
+        height: calc(100dvh - 28px);
+        border-radius: 24px;
+        border: 1px solid var(--border);
+      }
+    }
+
+    /* 顶部轻量上下文胶囊栏 */
+    .topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pet-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 150ms, border-color 150ms;
+      max-width: 190px;
+    }
+    .pet-capsule:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .pet-capsule-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 150ms, border-color 150ms;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-soft); border-color: var(--border); }
+    .icon-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* 主对话流区域 */
+    .stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overscroll-behavior: contain;
+    }
+
+    /* Welcome + Prompts (Ant Design X RICH Awaken) */
+    .welcome-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .welcome-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .welcome-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-strong);
+      text-wrap: balance;
+    }
+    .welcome-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .free-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+    }
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (min-width: 460px) {
+      .prompts-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .prompt-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-height: 58px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text-strong);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 150ms, border-color 150ms, transform 150ms;
+    }
+    .prompt-btn:hover { background: var(--primary-soft); border-color: var(--primary); transform: translateY(-1px); }
+    .prompt-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .prompt-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* 消息气泡 */
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 100%;
+    }
+    .msg-row.user { align-items: flex-end; }
+    .msg-row.assistant { align-items: flex-start; }
+
+    .bubble {
+      max-width: 92%;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 14px;
+      word-break: break-word;
+    }
+    .bubble.user {
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble.assistant {
+      width: 100%;
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      border-bottom-left-radius: 4px;
+    }
+    .user-img-preview {
+      margin-top: 8px;
+      max-width: 180px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.35);
+      display: block;
+    }
+
+    /* ThoughtChain 思考与工具调用链 */
+    .thought-chain {
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+    .thought-chain summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 28px;
+    }
+    .thought-chain summary::-webkit-details-marker { display: none; }
+    .tc-list {
+      margin: 8px 0 2px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-left: 2px solid var(--border);
+      padding-left: 10px;
+    }
+    .tc-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .tc-main { min-width: 0; flex: 1; }
+    .tc-tool { font-weight: 700; color: var(--text-strong); }
+    .tc-summary { color: var(--muted); font-size: 12px; margin-top: 1px; }
+    .tc-ms {
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* 对话内可交互业务卡片 */
+    .biz-card {
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+    .biz-card.RED { background: var(--red-bg); border-color: var(--red-border); color: #7f1d1d; }
+    .biz-card.YELLOW { background: var(--yellow-bg); border-color: var(--yellow-border); color: #78350f; }
+    .biz-card.GREEN { background: var(--green-bg); border-color: var(--green-border); color: #064e3b; }
+
+    .verdict-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.78);
+    }
+    .biz-card h3 { margin: 8px 0 6px; font-size: 17px; font-weight: 800; }
+    .reason-list { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+    .reason-list li { margin: 4px 0; }
+    .emergency-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #fee2e2;
+      border: 1px solid #f87171;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .voice-bar {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms, border-color 150ms;
+    }
+    .btn-sm:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .btn-sm.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-sm.primary:hover { background: var(--primary-hover); }
+    .btn-sm.danger { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* WSAVA 克重滑块调节卡 */
+    .wsava-kpi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-cell {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .kpi-num { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .slider-wrap { margin: 10px 0; }
+    .slider-wrap input[type="range"] { width: 100%; accent-color: var(--primary); height: 28px; cursor: pointer; }
+    .steps-ol { margin: 8px 0; padding-left: 18px; font-size: 13px; }
+    .steps-ol li { margin: 5px 0; }
+
+    /* 支付宝生态 HITL 确认卡 */
+    .hitl-card {
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    .hitl-card.urgent {
+      border-color: #f87171;
+      background: #fff5f5;
+      color: #7f1d1d;
+    }
+    .hitl-kv {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 9px 10px;
+      border-radius: 10px;
+    }
+    .hitl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    /* 缺参追问快捷 Chips */
+    .clarify-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--primary);
+    }
+    .clarify-q { font-size: 13px; font-weight: 700; color: var(--text-strong); margin-bottom: 8px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip-btn {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms, border-color 150ms;
+    }
+    .chip-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+    .reply-text {
+      font-size: 14px;
+      color: var(--text-strong);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .disclaimer-line {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 底部多模态 Sender */
+    .sender-wrap {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border-soft);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .attach-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .attach-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .attach-pill button {
+      border: none;
+      background: transparent;
+      color: var(--text-strong);
+      cursor: pointer;
+      font-weight: 800;
+      padding: 0 2px;
+    }
+    .sender-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-soft);
+      padding: 6px 8px;
+      transition: border-color 150ms;
+    }
+    .sender-box:focus-within { border-color: var(--primary); background: var(--surface); }
+    .sender-box textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-size: 14px;
+      color: var(--text-strong);
+      padding: 8px 4px;
+      min-height: 40px;
+      max-height: 110px;
+      line-height: 1.45;
+      outline: none;
+    }
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 150ms;
+    }
+    .send-btn:hover { background: var(--primary-hover); }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .sender-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms, border-color 150ms;
+    }
+    .tool-chip:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .tool-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* 轻量抽屉（档案与历史，零页面跳转） */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 120;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.hidden { display: none; }
+    .drawer {
+      width: min(92vw, 390px);
+      height: 100%;
+      background: var(--surface);
+      padding: 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+    .drawer-head h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--text-strong); }
+    .field-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field-group label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .field-group input, .field-group select {
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--text-strong);
+    }
+    .tag-btn {
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tag-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .history-item {
+      padding: 9px 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .hidden { display: none !important; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 1s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .spin { animation: none; }
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="phone">
-    <div class="topbar">
-      <h1>🐾 宠食照妖镜</h1>
-      <span class="free-pill">免费开放 · 不限次</span>
-    </div>
-    <div class="tabs">
-      <div class="tab active" data-tab="scan" onclick="switchTab('scan')">照妖镜</div>
-      <div class="tab" data-tab="recipe" onclick="switchTab('recipe')">冰箱食谱</div>
-      <div class="tab" data-tab="profile" onclick="switchTab('profile')">毛孩子档案</div>
-      <div class="tab" data-tab="history" onclick="switchTab('history')">历史</div>
-    </div>
+  <a class="skip-link" href="#chatMain">跳转到对话主区域</a>
 
-    <div class="body">
-      <!-- 扫描页 -->
-      <div id="panel-scan">
-        <div class="card pet-bar">
-          <div id="activePetSummary">未建档（默认：猫咪）</div>
-          <a href="javascript:void(0)" onclick="switchTab('profile')" style="color:#1677ff;font-size:12px;text-decoration:none;font-weight:600;">切换/修改 ›</a>
+  <div class="shell">
+    <!-- 顶部轻量上下文胶囊 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
         </div>
-
-        <div class="card">
-          <div style="font-weight:700;font-size:14px;">拍配料 / 扫条码 / 问一句</div>
-          <div class="chips">
-            <span class="chip" onclick="fillPreset('无糖酸奶，配料：生牛乳、木糖醇。我家狗已经吃了两口怎么办')">🚨 狗误食木糖醇</span>
-            <span class="chip" onclick="fillPreset('鲜鸡肉、鸡肉粉、三文鱼油、牛磺酸、葡萄糖胺、氯化钠、无乳糖羊奶粉')">🟢 优质粮防误杀</span>
-            <span class="chip" onclick="fillPreset('无糖巧克力饼干、10%葡萄干')">🔴 无糖巧克力绕过测试</span>
-            <span class="chip" onclick="fillPreset('配料表：肉类及其制品、玉米、动物油脂、BHT、卡拉胶')">🟡 模糊肉粉+卡拉胶</span>
-          </div>
-          <textarea id="foodText" rows="3" placeholder="输入食物名称、配料表或问题（支持粘贴 OCR 文本）..."></textarea>
-          <input id="barcodeInput" placeholder="可选：输入进口粮条码（如 3182550702157）" />
-          <div style="display:flex;gap:8px;margin-top:6px;">
-            <input type="file" id="foodImg" accept="image/*" style="margin:0;padding:6px;" />
-            <button class="btn btn-outline" style="width:auto;margin:0;white-space:nowrap;padding:0 12px;" onclick="startVoice()">🎙️ 语音</button>
-          </div>
-          <button class="btn btn-primary" onclick="runAnalyze()">3 秒出红绿灯结论</button>
+        <div style="min-width:0;">
+          <h1 class="brand-title">宠食照妖镜</h1>
+          <div class="brand-sub">自主毒理智能体 · MCP Apps / 阿宝语音</div>
         </div>
-
-        <div id="analyzeResult"></div>
       </div>
 
-      <!-- 食谱页 -->
-      <div id="panel-recipe" class="hidden">
-        <div class="card">
-          <div style="font-weight:700;font-size:14px;">🍲 冰箱懒人自制食谱（WSAVA RER/DER 测算）</div>
-          <div class="muted" style="margin-top:4px;">自动剔除毒物、结石/肾病禁忌与个体过敏原</div>
-          <input id="recipeInput" value="鸭胸肉、南瓜、蛋黄、洋葱" placeholder="如：鸡胸肉 + 南瓜 + 蛋黄" />
-          <button class="btn btn-primary" onclick="runRecipe()">排雷并生成 3 步做法</button>
+      <div class="top-actions">
+        <button type="button" id="petCapsuleBtn" class="pet-capsule" onclick="openDrawer('profile')" aria-label="切换或编辑毛孩子档案">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+          </svg>
+          <span id="petCapsuleLabel" class="pet-capsule-text">默认猫咪 · 点此建档</span>
+        </button>
+        <button type="button" class="icon-btn" onclick="openDrawer('history')" aria-label="查看历史记录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 对话主区域（Ant Design X RICH: Welcome + Prompts + Bubble + ThoughtChain + 业务卡片） -->
+    <main id="chatMain" class="stream" aria-live="polite">
+      <section class="welcome-card" id="welcomeCard" aria-label="智能体欢迎引导">
+        <div class="welcome-head">
+          <div>
+            <h2>一句话拍配料、防误食、算克重</h2>
+            <p>90 条权威毒理规则硬锁定底线，自动编排条码/OCR/轻记忆/WSAVA 热量公式，全功能永久免费。</p>
+          </div>
+          <span class="free-badge">免费不限次</span>
         </div>
-        <div id="recipeResult"></div>
+
+        <div class="prompts-grid">
+          <button type="button" class="prompt-btn" onclick="sendPreset('我家狗刚才舔了两口无糖酸奶，配料表写着木糖醇，现在怎么办？')">
+            <span class="prompt-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              狗误食木糖醇急救
+            </span>
+            <span class="prompt-desc">红灯硬拦截 + 24h 宠医确认卡 + 追问体重时间</span>
+          </button>
+
+          <button type="button" class="prompt-btn" onclick="sendPreset('帮我看看这款猫粮安不安全：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉')">
+            <span class="prompt-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              优质猫粮防误杀测试
+            </span>
+            <span class="prompt-desc">验证啤酒酵母粉/葡萄糖胺/鸡肉粉零误杀</span>
+          </button>
+
+          <button type="button" class="prompt-btn" onclick="sendPreset('冰箱里有鸭胸肉、南瓜、蛋黄和洋葱，帮我给 4.2kg 易软便的猫做一顿自制加餐')">
+            <span class="prompt-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.2" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
+              冰箱排雷 + WSAVA 克重卡
+            </span>
+            <span class="prompt-desc">自动剔除洋葱 + 拖动体重滑块实时重算克重</span>
+          </button>
+
+          <button type="button" class="prompt-btn" onclick="sendPreset('记住我家猫吃三文鱼就拉软便，顺便帮我看看这款含鲜三文鱼的猫罐头能吃吗，并准备支付宝小程序同步')">
+            <span class="prompt-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.2" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 7.05 11.5 7.35 11.76a1 1 0 0 0 1.3 0C13 21.5 20 15.4 20 10a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+              轻记忆联动 + 支付宝同步卡
+            </span>
+            <span class="prompt-desc">自动写入过敏原 → 立刻红灯拦截 → 人工确认同步</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部多模态 Sender -->
+    <footer class="sender-wrap">
+      <div id="attachBar" class="attach-bar hidden"></div>
+
+      <div class="sender-box">
+        <label for="chatInput" class="skip-link">输入配料表、食物名称、误食情况或冰箱食材</label>
+        <textarea
+          id="chatInput"
+          rows="1"
+          name="message"
+          autocomplete="off"
+          placeholder="问一句：猫能吃无糖酸奶吗？或粘贴配料表、冰箱食材…"
+        ></textarea>
+        <button type="button" id="sendBtn" class="send-btn" onclick="handleSend()" aria-label="发送消息">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+          </svg>
+        </button>
       </div>
 
-      <!-- 档案页 -->
-      <div id="panel-profile" class="hidden">
-        <div class="card">
-          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">我的毛孩子（支持多宠切换）</div>
-          <div id="petList" class="chips"></div>
-          <button class="btn btn-outline" onclick="resetPetForm()">+ 新建毛孩子档案</button>
+      <div class="sender-tools">
+        <div class="tool-group">
+          <input type="file" id="imgInput" accept="image/*" class="hidden" />
+          <button type="button" class="tool-chip" onclick="document.getElementById('imgInput').click()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            拍配料
+          </button>
+          <button type="button" class="tool-chip" onclick="promptBarcode()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>
+            输条码
+          </button>
+          <button type="button" class="tool-chip" onclick="startVoice()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            语音
+          </button>
         </div>
-        <div class="card">
-          <div style="font-weight:700;font-size:14px;">编辑 / 确认档案</div>
-          <input type="hidden" id="petId" />
-          <label class="muted">物种</label>
-          <select id="petSpecies"><option value="cat">🐱 猫咪</option><option value="dog">🐶 狗狗</option></select>
-          <label class="muted">品种</label>
-          <input id="petBreed" value="英短蓝猫" />
-          <label class="muted">生命阶段</label>
+        <button type="button" id="offlineToggle" class="tool-chip" onclick="toggleOfflineDemo()" title="零 Key 确定性规则路由模式">
+          离线演示：关
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 轻量抽屉：多宠档案管理 & 历史记录 -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">毛孩子档案</h2>
+        <button type="button" class="icon-btn" onclick="closeDrawer()" aria-label="关闭抽屉">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="drawerProfilePane">
+        <div class="field-group">
+          <label>已建档毛孩子（支持无限多宠切换）</label>
+          <div id="petChipList" class="chip-row"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn-sm" onclick="resetPetForm()">新建毛孩子档案</button>
+          <button type="button" class="btn-sm" onclick="triggerAlipaySyncCard()">同步至支付宝小程序</button>
+        </div>
+
+        <input type="hidden" id="petId" />
+        <div class="field-group">
+          <label for="petSpecies">物种</label>
+          <select id="petSpecies"><option value="cat">猫咪</option><option value="dog">狗狗</option></select>
+        </div>
+        <div class="field-group">
+          <label for="petBreed">品种</label>
+          <input id="petBreed" autocomplete="off" value="英短蓝猫" placeholder="如：英短蓝猫、柯基…" />
+        </div>
+        <div class="field-group">
+          <label for="petStage">生命阶段</label>
           <select id="petStage"><option value="kitten_puppy">幼年</option><option value="adult" selected>成年</option><option value="senior">老年</option></select>
-          <label class="muted">体况</label>
+        </div>
+        <div class="field-group">
+          <label for="petBody">体况</label>
           <select id="petBody"><option value="偏瘦">偏瘦</option><option value="标准" selected>标准</option><option value="偏胖">偏胖</option></select>
-          <label class="muted">体重 (kg)</label>
-          <input id="petWeight" type="number" step="0.1" value="4.2" />
-          <label class="muted">已知过敏原（逗号分隔）</label>
-          <input id="petAllergens" value="鸡肉" placeholder="如：鸡肉、牛肉" />
-          <label class="muted">体质/医疗标签（点击多选）</label>
-          <div id="healthTagChips" class="chips"></div>
-          <button class="btn btn-blue" onclick="saveProfile()">保存并启用档案</button>
+        </div>
+        <div class="field-group">
+          <label for="petWeight">体重 (kg)</label>
+          <input id="petWeight" type="number" inputmode="decimal" step="0.1" value="4.2" />
+        </div>
+        <div class="field-group">
+          <label for="petAllergens">已知过敏原（逗号或顿号分隔）</label>
+          <input id="petAllergens" autocomplete="off" placeholder="如：鸡肉、三文鱼…" />
+        </div>
+        <div class="field-group">
+          <label>医疗 / 体质标签（自动联动红灯升级）</label>
+          <div id="healthTagChips" class="chip-row"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="btn-sm primary" style="flex:1;justify-content:center;min-height:42px;" onclick="saveProfile()">保存并启用档案</button>
+          <button type="button" id="deletePetBtn" class="btn-sm danger hidden" style="min-height:42px;" onclick="deleteCurrentPet()">删除</button>
         </div>
       </div>
 
-      <!-- 历史页 -->
-      <div id="panel-history" class="hidden">
-        <div class="card">
-          <div style="font-weight:700;font-size:14px;">最近扫描记录</div>
-          <div id="historyList" class="muted" style="margin-top:8px;">暂无记录</div>
-        </div>
-      </div>
-
-      <div class="muted" style="text-align:center;margin-top:10px;">
-        分析结果基于公开配料与毒理规则，仅供日常喂养参考，不能替代执业兽医诊断。
+      <div id="drawerHistoryPane" class="hidden">
+        <div id="historyList">加载中…</div>
       </div>
     </div>
   </div>
@@ -133,6 +866,15 @@
   <script>
     const ALL_TAGS = ['易软便','玻璃胃','泌尿结石','肾病','胰腺炎','糖尿病','肥胖','已绝育','挑食'];
     let token = localStorage.getItem('pfm_token') || '';
+    let pets = [];
+    let activePet = null;
+    let selectedTags = new Set();
+    let conversationHistory = [];
+    let pendingImageBase64 = null;
+    let pendingBarcode = null;
+    let forceOffline = false;
+    let isStreaming = false;
+
     function escapeHtml(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
@@ -141,9 +883,6 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
-    let petCache = [];
-    let activePet = null;
-    let selectedTags = new Set(['易软便']);
 
     async function api(path, method = 'GET', body = null) {
       const headers = { 'Content-Type': 'application/json' };
@@ -155,100 +894,189 @@
     }
 
     async function ensureAuth() {
-      if (!token) {
-        const res = await api('/api/auth/guest', 'POST');
-        token = res.data.token;
-        localStorage.setItem('pfm_token', token);
+      try {
+        if (!token) {
+          const res = await api('/api/auth/guest', 'POST');
+          token = res.data.token;
+          localStorage.setItem('pfm_token', token);
+        }
+        await loadPets();
+      } catch (e) {
+        if (e && e.status === 401) {
+          localStorage.removeItem('pfm_token');
+          token = '';
+          const res = await api('/api/auth/guest', 'POST');
+          token = res.data.token;
+          localStorage.setItem('pfm_token', token);
+          await loadPets();
+        }
       }
-      await loadPets();
     }
 
     async function loadPets() {
       const res = await api('/api/pet/profile');
-      const pets = res.data || [];
-      if (pets.length > 0 && !activePet) activePet = pets[0];
-      renderPetList(pets);
-      renderActivePet();
-      renderTagChips();
+      pets = res.data || [];
+      if (pets.length > 0) {
+        const matched = activePet ? pets.find(p => p.pet_id === activePet.pet_id) : null;
+        activePet = matched || pets[0];
+      } else {
+        activePet = null;
+      }
+      renderPetCapsule();
+      renderDrawerPets();
     }
 
-    function renderActivePet() {
-      const el = document.getElementById('activePetSummary');
+    function renderPetCapsule() {
+      const el = document.getElementById('petCapsuleLabel');
       if (!activePet) {
-        el.textContent = '未建档（默认：猫咪）';
+        el.textContent = '默认猫咪 · 点此建档';
         return;
       }
-      el.textContent = `${activePet.species === 'dog' ? '🐶' : '🐱'} ${activePet.breed} · ${activePet.weight_kg || '-'}kg`;
+      const sp = activePet.species === 'dog' ? '狗' : '猫';
+      const w = activePet.weight_kg ? activePet.weight_kg + 'kg' : '';
+      const aCount = (activePet.allergens || []).length;
+      const extra = aCount > 0 ? ` · 忌${aCount}` : '';
+      el.textContent = `${activePet.breed || sp}${w ? ' ' + w : ''}${extra}`;
     }
 
-    function renderPetList(pets) {
-      petCache = pets;
-      const wrap = document.getElementById('petList');
+    function renderDrawerPets() {
+      const wrap = document.getElementById('petChipList');
       wrap.innerHTML = '';
       if (!pets.length) {
-        wrap.innerHTML = '<span class="muted">还没有宠物档案，填写下方表单立即创建</span>';
-        return;
+        wrap.innerHTML = '<span style="font-size:12px;color:#475569;">暂无档案，填写下方信息立即创建。</span>';
+      } else {
+        pets.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tag-btn' + (activePet && activePet.pet_id === p.pet_id ? ' selected' : '');
+          btn.textContent = `${p.species === 'dog' ? '[狗]' : '[猫]'} ${p.breed}${p.weight_kg ? ' ' + p.weight_kg + 'kg' : ''}`;
+          btn.addEventListener('click', () => selectPet(p));
+          wrap.appendChild(btn);
+        });
       }
-      pets.forEach((p) => {
-        const span = document.createElement('span');
-        span.className = 'chip' + (activePet && activePet.pet_id === p.pet_id ? ' active' : '');
-        span.textContent = `${p.species === 'dog' ? '🐶' : '🐱'} ${p.breed}`;
-        span.addEventListener('click', () => selectPet(p));
-        wrap.appendChild(span);
-      });
+      if (activePet) fillPetForm(activePet);
+      else renderTagChips();
     }
 
-    function selectPet(p) {
-      activePet = p;
-      document.getElementById('petId').value = p.pet_id;
-      document.getElementById('petSpecies').value = p.species;
-      document.getElementById('petBreed').value = p.breed;
-      document.getElementById('petStage').value = p.life_stage;
+    function fillPetForm(p) {
+      document.getElementById('petId').value = p.pet_id || '';
+      document.getElementById('petSpecies').value = p.species || 'cat';
+      document.getElementById('petBreed').value = p.breed || '';
+      document.getElementById('petStage').value = p.life_stage || 'adult';
       document.getElementById('petBody').value = p.body_condition || '标准';
       document.getElementById('petWeight').value = p.weight_kg || '';
       document.getElementById('petAllergens').value = (p.allergens || []).join('、');
       selectedTags = new Set(p.health_tags || []);
-      renderActivePet();
+      document.getElementById('deletePetBtn').classList.toggle('hidden', !p.pet_id);
       renderTagChips();
-      loadPets();
+    }
+
+    function selectPet(p) {
+      activePet = p;
+      renderPetCapsule();
+      renderDrawerPets();
     }
 
     function resetPetForm() {
       document.getElementById('petId').value = '';
       document.getElementById('petBreed').value = '';
+      document.getElementById('petWeight').value = '';
       document.getElementById('petAllergens').value = '';
       selectedTags = new Set();
+      document.getElementById('deletePetBtn').classList.add('hidden');
       renderTagChips();
     }
 
     function renderTagChips() {
-      document.getElementById('healthTagChips').innerHTML = ALL_TAGS.map(t => `<span class="chip ${selectedTags.has(t)?'active':''}" onclick="toggleTag('${t}')">${t}</span>`).join('');
+      const wrap = document.getElementById('healthTagChips');
+      wrap.innerHTML = '';
+      ALL_TAGS.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tag-btn' + (selectedTags.has(tag) ? ' selected' : '');
+        btn.textContent = tag;
+        btn.addEventListener('click', () => {
+          if (selectedTags.has(tag)) selectedTags.delete(tag);
+          else selectedTags.add(tag);
+          renderTagChips();
+        });
+        wrap.appendChild(btn);
+      });
     }
-    function toggleTag(t) { selectedTags.has(t) ? selectedTags.delete(t) : selectedTags.add(t); renderTagChips(); }
 
     async function saveProfile() {
-      try {
-        const allergens = document.getElementById('petAllergens').value.split(/[、,，\s]+/).filter(Boolean);
-        const res = await api('/api/pet/profile', 'POST', {
-          pet_id: document.getElementById('petId').value || undefined,
-          species: document.getElementById('petSpecies').value,
-          breed: document.getElementById('petBreed').value || '毛孩子',
-          life_stage: document.getElementById('petStage').value,
-          body_condition: document.getElementById('petBody').value,
-          weight_kg: document.getElementById('petWeight').value ? Number(document.getElementById('petWeight').value) : undefined,
-          allergens,
-          health_tags: Array.from(selectedTags),
-        });
-        activePet = res.data;
-        await loadPets();
-        alert('档案已保存！');
-        switchTab('scan');
-      } catch (e) {
-        alert(e.error || '保存失败');
-      }
+      const allergens = document.getElementById('petAllergens').value.split(/[、,，\s]+/).filter(Boolean);
+      const res = await api('/api/pet/profile', 'POST', {
+        pet_id: document.getElementById('petId').value || undefined,
+        species: document.getElementById('petSpecies').value,
+        breed: document.getElementById('petBreed').value || '毛孩子',
+        life_stage: document.getElementById('petStage').value,
+        body_condition: document.getElementById('petBody').value,
+        weight_kg: document.getElementById('petWeight').value ? Number(document.getElementById('petWeight').value) : undefined,
+        allergens,
+        health_tags: Array.from(selectedTags),
+      });
+      activePet = res.data;
+      await loadPets();
+      closeDrawer();
     }
 
-    function fillPreset(t) { document.getElementById('foodText').value = t; }
+    async function deleteCurrentPet() {
+      const id = document.getElementById('petId').value;
+      if (!id) return;
+      if (!confirm('确认删除该毛孩子档案？删除后其过敏原记忆将清除。')) return;
+      await api('/api/pet/profile/' + encodeURIComponent(id), 'DELETE');
+      activePet = null;
+      await loadPets();
+      resetPetForm();
+    }
+
+    function openDrawer(mode) {
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      const isHist = mode === 'history';
+      document.getElementById('drawerTitle').textContent = isHist ? '最近排雷历史' : '毛孩子档案与记忆';
+      document.getElementById('drawerProfilePane').classList.toggle('hidden', isHist);
+      document.getElementById('drawerHistoryPane').classList.toggle('hidden', !isHist);
+      if (isHist) loadHistory();
+      else loadPets();
+    }
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+    }
+    document.getElementById('drawerBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'drawerBackdrop') closeDrawer();
+    });
+
+    async function loadHistory() {
+      const res = await api('/api/food/history');
+      const items = res.data || [];
+      const wrap = document.getElementById('historyList');
+      if (!items.length) {
+        wrap.innerHTML = '<div style="font-size:13px;color:#475569;">暂无扫描记录，发送第一条食物消息开始检测。</div>';
+        return;
+      }
+      wrap.innerHTML = items.map(h => `
+        <div class="history-item">
+          <strong>[${escapeHtml(h.level)}] ${escapeHtml(h.headline)}</strong>
+          <div style="color:#475569;margin-top:3px;">${escapeHtml(h.input_preview)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAttachBar() {
+      const bar = document.getElementById('attachBar');
+      const pills = [];
+      if (pendingImageBase64) {
+        pills.push('<span class="attach-pill">已附压缩图片 <button type="button" aria-label="移除图片" onclick="clearImage()">×</button></span>');
+      }
+      if (pendingBarcode) {
+        pills.push(`<span class="attach-pill">条码 ${escapeHtml(pendingBarcode)} <button type="button" aria-label="移除条码" onclick="clearBarcode()">×</button></span>`);
+      }
+      bar.innerHTML = pills.join('');
+      bar.classList.toggle('hidden', pills.length === 0);
+    }
+    function clearImage() { pendingImageBase64 = null; document.getElementById('imgInput').value = ''; renderAttachBar(); }
+    function clearBarcode() { pendingBarcode = null; renderAttachBar(); }
 
     function fileToCompressedBase64(file) {
       return new Promise((resolve, reject) => {
@@ -269,80 +1097,371 @@
       });
     }
 
-    async function runAnalyze() {
-      const text = document.getElementById('foodText').value.trim();
-      const barcode = document.getElementById('barcodeInput').value.trim();
-      const file = document.getElementById('foodImg').files[0];
-      let image_base64 = undefined;
-      if (file) image_base64 = await fileToCompressedBase64(file);
+    document.getElementById('imgInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      pendingImageBase64 = await fileToCompressedBase64(file);
+      renderAttachBar();
+    });
 
-      try {
-        const res = await api('/api/food/analyze', 'POST', {
-          pet_id: activePet ? activePet.pet_id : undefined,
-          text: text || undefined,
-          barcode: barcode || undefined,
-          image_base64,
-        });
-        const d = res.data;
-        document.getElementById('analyzeResult').innerHTML = `
-          <div class="verdict ${d.level}">
-            <div style="font-size:12px;font-weight:700;">${d.level==='RED'?'🔴 红灯 · 绝对不能吃':d.level==='YELLOW'?'🟡 黄灯 · 少吃或注意':'🟢 绿灯 · 放心吃'}</div>
-            <h3>${escapeHtml(d.headline)}</h3>
-            ${d.reasons.map(r => `<div style="font-size:13px;margin:4px 0;">• ${escapeHtml(r)}</div>`).join('')}
-            <div style="font-size:13px;margin-top:8px;font-weight:600;">💡 建议：${escapeHtml(d.feeding_tip)}</div>
-            ${d.emergency_tip ? `<div class="emergency">🚨 ${escapeHtml(d.emergency_tip)}</div>` : ''}
-            ${d.pet_context && d.pet_context.memory_updated ? `<div class="muted" style="margin-top:6px;color:#1677ff;">🧠 已自动记忆本次过敏/体质反馈</div>` : ''}
-          </div>`;
-        if (d.pet_context && d.pet_context.memory_updated) await loadPets();
-      } catch (e) {
-        alert(e.error || '解析失败');
+    function promptBarcode() {
+      const code = prompt('请输入进口宠粮数字条码（如 3182550702157）：', pendingBarcode || '');
+      if (code && code.trim()) {
+        pendingBarcode = code.trim();
+        renderAttachBar();
       }
-    }
-
-    async function runRecipe() {
-      const raw = document.getElementById('recipeInput').value.trim();
-      try {
-        const res = await api('/api/recipe/quick', 'POST', {
-          pet_id: activePet ? activePet.pet_id : undefined,
-          ingredients: raw,
-        });
-        const d = res.data;
-        document.getElementById('recipeResult').innerHTML = `
-          <div class="card">
-            <h3 style="margin:0 0 8px;font-size:16px;">🍲 ${escapeHtml(d.title || '安全检查结果')}</h3>
-            ${d.blocked_ingredients?.length ? `<div class="emergency">⚠️ 已自动剔除：${d.blocked_ingredients.map(b=>escapeHtml(b.ingredient)+'（'+escapeHtml(b.reason.slice(0,22))+'）').join('；')}</div>` : ''}
-            ${(d.steps || []).map((s,i)=>`<div style="font-size:13px;margin:6px 0;">${i+1}. ${escapeHtml(s)}</div>`).join('')}
-            <div style="background:#eef4ff;color:#0958d9;padding:10px;border-radius:10px;font-size:12px;margin-top:8px;">⚖️ ${escapeHtml(d.portion_guide)}</div>
-          </div>`;
-      } catch (e) {
-        alert(e.error || '生成失败');
-      }
-    }
-
-    async function loadHistory() {
-      const res = await api('/api/food/history');
-      const items = res.data || [];
-      document.getElementById('historyList').innerHTML = items.length
-        ? items.map(h => `<div style="padding:8px 0;border-bottom:1px solid #f0f0f0;"><strong>[${escapeHtml(h.level)}] ${escapeHtml(h.headline)}</strong><div class="muted">${escapeHtml(h.input_preview)}</div></div>`).join('')
-        : '暂无记录';
     }
 
     function startVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return alert('当前浏览器不支持 Web Speech API，请直接输入文字。');
+      if (!SR) {
+        alert('当前浏览器暂不支持语音转文字，可直接打字或点击快捷场景。');
+        return;
+      }
       const rec = new SR();
       rec.lang = 'zh-CN';
-      rec.onresult = (e) => { document.getElementById('foodText').value = e.results[0][0].transcript; };
+      rec.onresult = (e) => {
+        const input = document.getElementById('chatInput');
+        input.value = (input.value ? input.value + ' ' : '') + e.results[0][0].transcript;
+      };
       rec.start();
     }
 
-    function switchTab(name) {
-      ['scan','recipe','profile','history'].forEach(t => {
-        document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
-        document.querySelector(`.tab[data-tab="${t}"]`).classList.toggle('active', t === name);
-      });
-      if (name === 'history') loadHistory();
+    function toggleOfflineDemo() {
+      forceOffline = !forceOffline;
+      const btn = document.getElementById('offlineToggle');
+      btn.textContent = forceOffline ? '离线演示：开' : '离线演示：关';
+      btn.classList.toggle('active', forceOffline);
     }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，口播文本：' + text);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+
+    function appendUserBubble(text, imgDataUrl, barcode) {
+      const stream = document.getElementById('chatMain');
+      const row = document.createElement('div');
+      row.className = 'msg-row user';
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble user';
+      let html = `<div>${escapeHtml(text || (barcode ? '查询条码 ' + barcode : '请帮我识别这张食品配料表'))}</div>`;
+      if (imgDataUrl) {
+        html += `<img class="user-img-preview" src="${imgDataUrl}" alt="用户上传的待检测食品图片" width="180" height="120" />`;
+      }
+      bubble.innerHTML = html;
+      row.appendChild(bubble);
+      stream.appendChild(row);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function createAssistantContainer() {
+      const stream = document.getElementById('chatMain');
+      const row = document.createElement('div');
+      row.className = 'msg-row assistant';
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble assistant';
+
+      const tc = document.createElement('details');
+      tc.className = 'thought-chain';
+      tc.open = true;
+      tc.innerHTML = `
+        <summary>
+          <span class="tc-title">智能体工具编排链（执行中…）</span>
+          <span class="tc-count" style="font-variant-numeric:tabular-nums;">0 步</span>
+        </summary>
+        <ul class="tc-list"></ul>
+      `;
+
+      const replyBox = document.createElement('p');
+      replyBox.className = 'reply-text';
+      const cardsBox = document.createElement('div');
+      const clarifyBox = document.createElement('div');
+      const disclaimer = document.createElement('div');
+      disclaimer.className = 'disclaimer-line';
+
+      bubble.appendChild(tc);
+      bubble.appendChild(replyBox);
+      bubble.appendChild(cardsBox);
+      bubble.appendChild(clarifyBox);
+      bubble.appendChild(disclaimer);
+      row.appendChild(bubble);
+      stream.appendChild(row);
+      stream.scrollTop = stream.scrollHeight;
+
+      return { row, tc, replyBox, cardsBox, clarifyBox, disclaimer, stepMap: new Map() };
+    }
+
+    function upsertThoughtStep(ui, step) {
+      const list = ui.tc.querySelector('.tc-list');
+      let li = ui.stepMap.get(step.id || step.tool);
+      if (!li) {
+        li = document.createElement('li');
+        li.className = 'tc-item';
+        list.appendChild(li);
+        ui.stepMap.set(step.id || step.tool, li);
+      }
+      const statusIcon =
+        step.status === 'done'
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+          : step.status === 'error'
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>'
+          : '<svg class="spin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+
+      li.innerHTML = `
+        <div class="tc-main">
+          <div class="tc-tool" style="display:flex;align-items:center;gap:6px;">${statusIcon}<span>${escapeHtml(step.label || step.tool)}</span></div>
+          ${step.summary ? `<div class="tc-summary">${escapeHtml(step.summary)}</div>` : ''}
+        </div>
+        <span class="tc-ms">${typeof step.durationMs === 'number' ? step.durationMs + 'ms' : '运行中'}</span>
+      `;
+      ui.tc.querySelector('.tc-count').textContent = `${ui.stepMap.size} 步`;
+    }
+
+    function renderCard(cardsBox, card) {
+      const el = document.createElement('div');
+      if (card.type === 'verdict_card') {
+        el.className = 'biz-card ' + escapeHtml(card.level || 'GREEN');
+        const badgeText =
+          card.level === 'RED' ? '红灯严禁 · 确定性硬拦截' : card.level === 'YELLOW' ? '黄灯注意 · 控量或观察' : '绿灯放心 · 未见毒理雷区';
+        const hitPills = (card.rule_hits || []).slice(0, 4).map(h =>
+          `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.75);font-size:11px;font-weight:700;margin:3px 4px 0 0;">${escapeHtml(h.matched_keywords?.[0] || h.category)}${h.ingredient_position ? ' · 第' + h.ingredient_position + '位' : ''}</span>`
+        ).join('');
+
+        el.innerHTML = `
+          <div class="verdict-header">
+            <span class="level-pill">${escapeHtml(badgeText)}</span>
+            <span style="font-size:11px;opacity:.8;">${card.hard_locked ? '规则已锁死防幻觉' : '双层校验'}</span>
+          </div>
+          <h3>${escapeHtml(card.headline)}</h3>
+          ${hitPills ? `<div style="margin-bottom:6px;">${hitPills}</div>` : ''}
+          <ul class="reason-list">${(card.reasons || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
+          <div style="font-size:13px;font-weight:700;margin-top:6px;">建议：${escapeHtml(card.feeding_tip || '')}</div>
+          ${card.emergency_tip ? `<div class="emergency-box">急救红线：${escapeHtml(card.emergency_tip)}</div>` : ''}
+          ${card.voice_summary_30s ? `
+            <div class="voice-bar">
+              <div><strong>阿宝语音 / AI 眼镜 30 秒口播：</strong>${escapeHtml(card.voice_summary_30s)}</div>
+              <button type="button" class="btn-sm voice-play-btn">朗读</button>
+            </div>
+          ` : ''}
+        `;
+        const playBtn = el.querySelector('.voice-play-btn');
+        if (playBtn) playBtn.addEventListener('click', () => speakText(card.voice_summary_30s));
+      } else if (card.type === 'recipe_card') {
+        el.className = 'biz-card';
+        const np = card.nutrition_plan || { weight_kg: 4, der_factor: 1.2, rer_kcal: 198, der_kcal: 238, treat_grams_range: [21, 31] };
+        const cid = 'rc_' + Math.random().toString(36).slice(2, 8);
+        el.innerHTML = `
+          <div class="verdict-header">
+            <span class="level-pill" style="background:#ccfbf1;color:#134e4a;">WSAVA 自制食谱 · 克重调节卡</span>
+            <strong id="${cid}_w" style="font-variant-numeric:tabular-nums;color:#0d9488;">${Number(np.weight_kg).toFixed(1)} kg</strong>
+          </div>
+          <h3>${escapeHtml(card.title || '极简水煮加餐')}</h3>
+          ${card.blocked_ingredients?.length ? `<div class="emergency-box">已自动剔除高危食材：${card.blocked_ingredients.map(b => escapeHtml(b.ingredient) + '（' + escapeHtml(b.reason.slice(0, 26)) + '）').join('；')}</div>` : ''}
+          ${card.safe_check !== 'BLOCKED' ? `
+            <div class="slider-wrap">
+              <label for="${cid}_slider" style="font-size:12px;color:#475569;font-weight:600;">拖动体重滑块，实时按 RER=70×W^0.75 重算单次加餐克重：</label>
+              <input id="${cid}_slider" type="range" min="1" max="35" step="0.5" value="${Math.min(35, Math.max(1, Number(np.weight_kg) || 4))}" />
+            </div>
+            <div class="wsava-kpi">
+              <div class="kpi-cell"><div class="kpi-num" id="${cid}_rer">${np.rer_kcal}</div><div class="kpi-label">静息 RER (kcal)</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="${cid}_der">${np.der_kcal}</div><div class="kpi-label">每日 DER (kcal)</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="${cid}_grams">${np.treat_grams_range[0]}-${np.treat_grams_range[1]}g</div><div class="kpi-label">建议加餐克重</div></div>
+            </div>
+            <ol class="steps-ol">${(card.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
+          ` : `<div style="font-size:13px;margin-top:8px;">${escapeHtml(card.portion_guide || '')}</div>`}
+          ${card.voice_summary_30s ? `
+            <div class="voice-bar">
+              <div><strong>阿宝语音 30 秒口播：</strong>${escapeHtml(card.voice_summary_30s)}</div>
+              <button type="button" class="btn-sm voice-play-btn">朗读</button>
+            </div>
+          ` : ''}
+        `;
+        const slider = el.querySelector(`#${cid}_slider`);
+        if (slider) {
+          const factor = Number(np.der_factor) || 1.2;
+          slider.addEventListener('input', (ev) => {
+            const w = Number(ev.target.value);
+            const rer = Math.round(70 * Math.pow(w, 0.75));
+            const der = Math.round(rer * factor);
+            const minG = Math.max(15, Math.round((der * 0.1) / 1.15));
+            const maxG = Math.max(minG + 10, Math.round((der * 0.15) / 1.15));
+            el.querySelector(`#${cid}_w`).textContent = w.toFixed(1) + ' kg';
+            el.querySelector(`#${cid}_rer`).textContent = rer;
+            el.querySelector(`#${cid}_der`).textContent = der;
+            el.querySelector(`#${cid}_grams`).textContent = `${minG}-${maxG}g`;
+          });
+        }
+        const playBtn = el.querySelector('.voice-play-btn');
+        if (playBtn) playBtn.addEventListener('click', () => speakText(card.voice_summary_30s));
+      } else if (card.type === 'alipay_hitl_card') {
+        const isUrgent = card.card_kind === 'vet_emergency_triage';
+        el.className = 'biz-card hitl-card' + (isUrgent ? ' urgent' : '');
+        const p = card.payload || {};
+        const kvEntries = Object.entries(p).map(([k, v]) =>
+          `<div><strong>${escapeHtml(k)}：</strong>${escapeHtml(Array.isArray(v) ? (v.join('、') || '无') : v)}</div>`
+        ).join('');
+        el.innerHTML = `
+          <div class="verdict-header">
+            <span class="level-pill">${escapeHtml(card.badge || 'Human-in-the-Loop')}</span>
+            <span style="font-size:11px;font-weight:700;">免费公益 · 零扣款</span>
+          </div>
+          <h3>${escapeHtml(card.title)}</h3>
+          <div style="font-size:13px;">${escapeHtml(card.summary)}</div>
+          <div class="hitl-kv">${kvEntries}</div>
+          <div class="hitl-actions">
+            <button type="button" class="btn-sm ${isUrgent ? 'danger' : 'primary'} hitl-confirm-btn">${escapeHtml(card.confirm_label || '本人确认')}</button>
+            <button type="button" class="btn-sm hitl-cancel-btn">${escapeHtml(card.cancel_label || '暂不执行')}</button>
+          </div>
+          <div class="hitl-status" style="font-size:12px;margin-top:8px;font-weight:600;"></div>
+        `;
+        const statusEl = el.querySelector('.hitl-status');
+        el.querySelector('.hitl-confirm-btn').addEventListener('click', (ev) => {
+          ev.currentTarget.disabled = true;
+          statusEl.textContent = isUrgent
+            ? '已由您本人确认：急诊交接导诊单已就绪（沙箱演示，免费公益不产生任何扣款），请立即携带包装照片联系附近 24 小时宠物医院。'
+            : '已由您本人确认：公开喂养档案已准备好同步至支付宝小程序与阿宝语音端（沙箱演示，遵循最小权限授权原则）。';
+        });
+        el.querySelector('.hitl-cancel-btn').addEventListener('click', () => {
+          statusEl.textContent = '已取消该操作，不会向外部发送任何数据。';
+        });
+      }
+      cardsBox.appendChild(el);
+    }
+
+    function renderClarification(clarifyBox, clar) {
+      if (!clar || !clar.question) return;
+      const box = document.createElement('div');
+      box.className = 'clarify-box';
+      box.innerHTML = `<div class="clarify-q">${escapeHtml(clar.question)}</div><div class="chip-row"></div>`;
+      const row = box.querySelector('.chip-row');
+      (clar.quick_options || []).forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip-btn';
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => sendMessage(opt.reply_text));
+        row.appendChild(btn);
+      });
+      clarifyBox.innerHTML = '';
+      clarifyBox.appendChild(box);
+    }
+
+    async function sendMessage(textOverride = null) {
+      if (isStreaming) return;
+      const input = document.getElementById('chatInput');
+      const msgText = (textOverride != null ? textOverride : input.value).trim();
+      const img = pendingImageBase64;
+      const barcode = pendingBarcode;
+      if (!msgText && !img && !barcode) return;
+
+      if (textOverride == null) input.value = '';
+      clearImage();
+      clearBarcode();
+
+      if (!token) await ensureAuth();
+
+      appendUserBubble(msgText, img, barcode);
+      const ui = createAssistantContainer();
+      isStreaming = true;
+      document.getElementById('sendBtn').disabled = true;
+
+      const streamEl = document.getElementById('chatMain');
+      let finalResult = null;
+
+      try {
+        const res = await fetch('/api/agent/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + token,
+          },
+          body: JSON.stringify({
+            message: msgText,
+            history: conversationHistory.slice(-6),
+            pet_id: activePet ? activePet.pet_id : undefined,
+            barcode: barcode || undefined,
+            image_base64: img || undefined,
+            stream: true,
+            force_offline: forceOffline,
+          }),
+        });
+
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.error || '请求失败 (' + res.status + ')');
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed) continue;
+            const ev = JSON.parse(trimmed);
+            if (ev.type === 'thought_step' && ev.step) {
+              upsertThoughtStep(ui, ev.step);
+            } else if (ev.type === 'card' && ev.card) {
+              renderCard(ui.cardsBox, ev.card);
+            } else if (ev.type === 'clarification' && ev.clarification) {
+              renderClarification(ui.clarifyBox, ev.clarification);
+            } else if (ev.type === 'memory_update' && ev.pet) {
+              activePet = ev.pet;
+              await loadPets();
+            } else if (ev.type === 'result' && ev.data) {
+              finalResult = ev.data;
+            } else if (ev.type === 'error') {
+              throw new Error(ev.error || '智能体流式响应中断');
+            }
+            streamEl.scrollTop = streamEl.scrollHeight;
+          }
+        }
+
+        if (finalResult) {
+          const modeLabel = finalResult.runtime_mode === 'live_qwen_tool_calling' ? 'Qwen 自主编排' : '确定性规则编排';
+          ui.tc.querySelector('.tc-title').textContent = `思考与工具调用链已完成（${modeLabel}）`;
+          ui.replyBox.textContent = finalResult.reply || '';
+          ui.disclaimer.textContent = finalResult.disclaimer || '';
+          conversationHistory.push({ role: 'user', content: msgText || '[图片/条码]' });
+          conversationHistory.push({ role: 'assistant', content: finalResult.reply || '已完成分析' });
+        }
+      } catch (err) {
+        ui.tc.querySelector('.tc-title').textContent = '执行遇到异常';
+        ui.replyBox.textContent = '未能完成本次解析：' + (err.message || '请检查网络后重试。');
+      } finally {
+        isStreaming = false;
+        document.getElementById('sendBtn').disabled = false;
+        streamEl.scrollTop = streamEl.scrollHeight;
+      }
+    }
+
+    function handleSend() { sendMessage(null); }
+    function sendPreset(text) { sendMessage(text); }
+    function triggerAlipaySyncCard() {
+      closeDrawer();
+      sendMessage('把我当前毛孩子的档案同步到支付宝小程序');
+    }
+
+    document.getElementById('chatInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSend();
+      }
+    });
 
     ensureAuth();
   </script>

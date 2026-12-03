@@ -2,6 +2,7 @@ const express = require('express');
 const store = require('../db/store');
 const { evaluateRules, DISCLAIMER } = require('../rules/ruleEngine');
 const { generateQuickRecipe } = require('../services/qwenService');
+const { buildRecipeVoiceSummary } = require('../services/voiceSummary');
 
 const router = express.Router();
 
@@ -111,20 +112,23 @@ router.post('/quick', async (req, res, next) => {
       blockedHits,
     });
 
+    const responsePayload = {
+      safe_check: blockedIngredients.length > 0 ? 'PARTIAL_BLOCKED' : 'SAFE',
+      title: recipe.title,
+      safe_ingredients: safeIngredients,
+      caution_ingredients: cautionIngredients,
+      blocked_ingredients: blockedIngredients,
+      steps: recipe.steps,
+      portion_guide: recipe.portion_guide,
+      nutrition_plan: recipe.nutrition_plan,
+      generation_mode: recipe.generation_mode,
+      disclaimer: DISCLAIMER,
+    };
+    responsePayload.voice_summary_30s = buildRecipeVoiceSummary(responsePayload, petProfile);
+
     return res.json({
       ok: true,
-      data: {
-        safe_check: blockedIngredients.length > 0 ? 'PARTIAL_BLOCKED' : 'SAFE',
-        title: recipe.title,
-        safe_ingredients: safeIngredients,
-        caution_ingredients: cautionIngredients,
-        blocked_ingredients: blockedIngredients,
-        steps: recipe.steps,
-        portion_guide: recipe.portion_guide,
-        nutrition_plan: recipe.nutrition_plan,
-        generation_mode: recipe.generation_mode,
-        disclaimer: DISCLAIMER,
-      },
+      data: responsePayload,
     });
   } catch (err) {
     return next(err);

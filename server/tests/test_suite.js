@@ -112,9 +112,11 @@ async function run() {
     // 安全头 CSP 校验
     const healthRes = await reqJson(baseUrl, '/health');
     assert.ok(healthRes.headers.get('content-security-policy').includes("default-src 'self'"));
-    assert.strictEqual(healthRes.data.version, '5.0.0');
+    assert.strictEqual(healthRes.data.version, '6.0.0');
+    assert.strictEqual(healthRes.data.mcp_endpoint, '/api/mcp');
+    assert.strictEqual(healthRes.data.agent_endpoint, '/api/agent/chat');
     passed += 1;
-    console.log('  ✓ 安全响应头 (CSP) 与版本号 (5.0.0) 校验通过');
+    console.log('  ✓ 安全响应头 (CSP) 与版本号 (6.0.0) 及 MCP/Agent 端点校验通过');
 
     // 非法 Token 401
     const badAuth = await reqJson(baseUrl, '/api/pet/profile', { token: 'fake.invalid.token' });
@@ -200,13 +202,136 @@ async function run() {
     assert.strictEqual(htmlRes.status, 200);
     const htmlText = String(htmlRes.data);
     assert.ok(htmlText.includes('escapeHtml'));
+    assert.ok(htmlText.includes('thought-chain') && htmlText.includes('/api/agent/chat'));
     assert.ok(!htmlText.includes('模拟支付') && !htmlText.includes('mock-confirm') && !htmlText.includes('payModal'));
     const delSelf = await reqJson(baseUrl, `/api/pet/profile/${petId}`, { method: 'DELETE', token: token1 });
     assert.strictEqual(delSelf.status, 200);
     passed += 1;
-    console.log('  ✓ H5 页面 (防 XSS、无模拟支付残留) 与本人删除档案通过');
+    console.log('  ✓ H5 对话式页面 (防 XSS、ThoughtChain、无模拟支付残留) 与本人删除档案通过');
 
-    console.log(`\n✅ Round 5 final test suite passed (${passed}/${passed} checks)!`);
+    console.log('=== 3. 自主 Agent 流式编排、缺参追问、标准 MCP + MCP Apps (ui://) 与 SKILL 自测 ===');
+
+    // 3.1 /api/agent/chat 真 NDJSON 流式推送：红灯急诊 + 24h宠医HITL确认卡 + 追问体重时间 + 30秒口播
+    const streamRes = await fetch(`${baseUrl}/api/agent/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token1}` },
+      body: JSON.stringify({
+        message: '我家狗吃了无糖酸奶，配料有木糖醇怎么办',
+        stream: true,
+        force_offline: true,
+      }),
+    });
+    assert.strictEqual(streamRes.status, 200);
+    const streamEvents = (await streamRes.text()).trim().split('\n').map((l) => JSON.parse(l));
+    assert.ok(streamEvents.some((e) => e.type === 'thought_step' && e.step.status === 'running'));
+    assert.ok(streamEvents.some((e) => e.type === 'thought_step' && e.step.status === 'done'));
+    const streamFinal = streamEvents.find((e) => e.type === 'result')?.data;
+    assert.ok(streamFinal, '缺少最终 result 事件');
+    const redCard = streamFinal.cards.find((c) => c.type === 'verdict_card');
+    assert.strictEqual(redCard.level, 'RED');
+    assert.strictEqual(redCard.hard_locked, true);
+    assert.ok(redCard.emergency_tip.includes('切勿盲目自行催吐'));
+    const vetCard = streamFinal.cards.find((c) => c.type === 'alipay_hitl_card' && c.card_kind === 'vet_emergency_triage');
+    assert.ok(vetCard && vetCard.requires_user_confirmation === true && vetCard.free_service === true);
+    assert.ok(streamFinal.voice_summary_30s.length > 10 && streamFinal.voice_summary_30s.length <= 120);
+    passed += 1;
+    console.log('  ✓ /api/agent/chat NDJSON 真流式 Tool Trace + 红灯硬锁 + 24h宠医HITL卡 + 30秒口播通过');
+
+    // 3.2 多工具协同：同轮写入过敏原轻记忆并立即触发红灯过敏拦截
+    const chainRes = await reqJson(baseUrl, '/api/agent/chat', {
+      method: 'POST',
+      token: token2,
+      body: {
+        message: '记住我家猫吃三文鱼就拉软便，顺便帮我看看这款鲜三文鱼猫罐头能吃吗',
+        force_offline: true,
+      },
+    });
+    assert.strictEqual(chainRes.status, 200);
+    assert.strictEqual(chainRes.data.data.memory_updated, true);
+    const chainedVerdict = chainRes.data.data.cards.find((c) => c.type === 'verdict_card');
+    assert.strictEqual(chainedVerdict.level, 'RED');
+    assert.ok(chainedVerdict.rule_hits.some((h) => h.id === 'ALLERGEN_MATCH'));
+    passed += 1;
+    console.log('  ✓ 自主 Agent 同轮多工具协同（轻记忆落库 → 过敏原红灯硬拦截）通过');
+
+    // 3.3 缺参主动追问
+    const clarifyRes = await reqJson(baseUrl, '/api/agent/chat', {
+      method: 'POST',
+      token: token2,
+      body: { message: '冰箱里剩点肉，想煮一顿加餐', force_offline: true },
+    });
+    assert.strictEqual(clarifyRes.status, 200);
+    assert.ok(clarifyRes.data.data.clarification && clarifyRes.data.data.clarification.quick_options.length >= 2);
+    passed += 1;
+    console.log('  ✓ 缺参主动追问（clarification + quick_options）通过');
+
+    // 3.4 标准 Streamable HTTP MCP Server + SEP-1865 MCP Apps (ui://) + Prompts
+    const mcpPost = (payload) =>
+      fetch(`${baseUrl}/api/mcp`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json, text/event-stream',
+        },
+        body: JSON.stringify(payload),
+      }).then(async (r) => ({ status: r.status, json: await r.json() }));
+
+    const mcpInit = await mcpPost({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'initialize',
+      params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.0' } },
+    });
+    assert.strictEqual(mcpInit.status, 200);
+    assert.strictEqual(mcpInit.json.result.serverInfo.name, 'pet-food-mirror-mcp-server');
+
+    const mcpTools = await mcpPost({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
+    assert.strictEqual(mcpTools.json.result.tools.length, 5);
+    const analyzeTool = mcpTools.json.result.tools.find((t) => t.name === 'pet_analyze_food');
+    assert.strictEqual(analyzeTool._meta?.ui?.resourceUri, 'ui://pet-food-mirror/verdict-card.html');
+
+    const mcpCall = await mcpPost({
+      jsonrpc: '2.0',
+      id: 3,
+      method: 'tools/call',
+      params: {
+        name: 'pet_analyze_food',
+        arguments: { text: '无糖酸奶，配料：木糖醇', species: 'dog' },
+      },
+    });
+    assert.strictEqual(mcpCall.json.result.structuredContent.level, 'RED');
+    assert.ok(mcpCall.json.result.structuredContent.voice_summary_30s.length <= 120);
+
+    const mcpResRead = await mcpPost({
+      jsonrpc: '2.0',
+      id: 4,
+      method: 'resources/read',
+      params: { uri: 'ui://pet-food-mirror/recipe-card.html' },
+    });
+    assert.strictEqual(mcpResRead.json.result.contents[0].mimeType, 'text/html;profile=mcp-app');
+    assert.ok(mcpResRead.json.result.contents[0].text.includes('weightRange'));
+
+    const mcpPrompt = await mcpPost({
+      jsonrpc: '2.0',
+      id: 5,
+      method: 'prompts/get',
+      params: { name: 'quick_food_safety_check', arguments: { species: 'dog', food_text: '青提' } },
+    });
+    assert.ok(mcpPrompt.json.result.messages[0].content.text.includes('pet_analyze_food'));
+    passed += 1;
+    console.log('  ✓ 标准 Streamable HTTP MCP Server（5 工具 + 2 张 ui:// MCP Apps + Prompts）全链路通过');
+
+    // 3.5 skill/SKILL.md 与 12 条意图自测集完整性校验
+    const skillPath = path.resolve(__dirname, '../../skill/SKILL.md');
+    const evalsPath = path.resolve(__dirname, '../../skill/evals/evals.json');
+    assert.ok(fs.existsSync(skillPath) && fs.readFileSync(skillPath, 'utf8').includes('pet_analyze_food'));
+    const evalsJson = JSON.parse(fs.readFileSync(evalsPath, 'utf8'));
+    assert.ok(evalsJson.evals.length >= 10);
+    assert.ok(evalsJson.evals.some((e) => e.should_trigger === false));
+    passed += 1;
+    console.log(`  ✓ skill/SKILL.md 与 ${evalsJson.evals.length} 条意图自测集（含正反例）校验通过`);
+
+    console.log(`\n✅ Pet-Food-Mirror v6.0 test suite passed (${passed}/${passed} checks)!`);
   } finally {
     server.close();
     if (fs.existsSync(tmpDb)) fs.unlinkSync(tmpDb);
