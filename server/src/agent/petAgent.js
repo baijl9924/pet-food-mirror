@@ -167,24 +167,45 @@ function extractBarcodeFromText(text = '') {
   return m ? m[1] : null;
 }
 
+function extractBreedFromText(text = '') {
+  const s = String(text || '');
+  const breedMap = [
+    ['英短蓝猫', '英短蓝猫'], ['英短', '英短'], ['美短', '美短'], ['布偶', '布偶猫'],
+    ['银渐层', '银渐层'], ['金渐层', '金渐层'], ['橘猫', '橘猫'], ['无毛猫', '无毛猫'],
+    ['蓝猫', '蓝猫'], ['田园猫', '中华田园猫'], ['三花', '三花猫'],
+    ['柯基', '柯基'], ['泰迪', '泰迪'], ['柴犬', '柴犬'], ['金毛', '金毛'],
+    ['边牧', '边牧'], ['拉布拉多', '拉布拉多'], ['比熊', '比熊'], ['哈士奇', '哈士奇'],
+    ['博美', '博美'], ['法斗', '法斗'], ['萨摩耶', '萨摩耶'], ['雪纳瑞', '雪纳瑞'],
+    ['田园犬', '中华田园犬'],
+  ];
+  for (const [kw, label] of breedMap) {
+    if (s.includes(kw)) return label;
+  }
+  return null;
+}
+
 function extractIngredientsFromRecipeText(text = '') {
   let cleaned = String(text || '')
-    .replace(/冰箱里?(?:只有|有|剩下|还剩)?/g, ' ')
-    .replace(/(?:请|帮我|给我|帮|给|为)\s*\d*(?:\.\d+)?\s*(?:kg|公斤|斤)?\s*(?:易软便|玻璃胃|肥胖|成年|幼年|老年|绝育)?(?:的)?(?:猫咪?|狗狗?)?/g, ' ')
+    .replace(/冰箱里?(?:只有|有|剩下|还剩|剩了|剩)?/g, ' ')
+    .replace(/(?:还有|还剩|外加|加上|顺便|以及)/g, ' ')
+    .replace(/(?:半个|一个|两个|几个|一点|一些|少许|几块|两块|一块|几根|几颗)/g, ' ')
+    .replace(/(?:请|帮我|给我|帮|给|为)\s*\d*(?:\.\d+)?\s*(?:kg|公斤|斤)?\s*(?:易软便|玻璃胃|肥胖|成年|幼年|老年|绝育)?(?:的)?(?:英短蓝猫|英短|美短|布偶猫?|银渐层|金渐层|橘猫|蓝猫|柯基|泰迪|柴犬|金毛|边牧|比熊|法斗|拉布拉多|猫咪?|狗狗?)?/g, ' ')
+    .replace(/(?:英短蓝猫|英短|美短|布偶猫?|银渐层|金渐层|橘猫|蓝猫|柯基|泰迪|柴犬|金毛|边牧|比熊|法斗|拉布拉多|中华田园猫|中华田园犬)/g, ' ')
+    .replace(/(?:易软便|玻璃胃|泌尿结石|胰腺炎|糖尿病|已绝育)/g, ' ')
     .replace(/\d+(?:\.\d+)?\s*(?:kg|公斤|斤)/gi, ' ')
-    .replace(/(?:做|煮|蒸|搭配|生成|来一份|做一顿|自制|懒人|极简)?(?:食谱|加餐|饭|一顿|做法|猫饭|狗饭|水煮)/g, ' ')
+    .replace(/(?:做|煮|蒸|炖|搭配|生成|来一份|做一顿|煮一顿|煮顿|做顿|自制|懒人|极简)?(?:食谱|加餐|饭|一顿|顿|做法|猫饭|狗饭|水煮)/g, ' ')
     .replace(/(?:顺便|然后|并且|另外|怎么|可以|吗|呢|吧|呀|哦|谢谢|请问|帮我|给我|猫咪?|狗狗?)/g, ' ')
     .trim();
 
   const items = cleaned
     .split(/[、,，+＋和跟与及\s]+/)
-    .map((s) => s.replace(/^[有是给用放加点些个只块根颗]+/, '').trim())
-    .filter((s) => s.length >= 1 && s.length <= 16 && !/^(我|家|它|吃|能|想|要|这|那|一顿|什么|帮我|给我|猫|狗|的)$/.test(s));
+    .map((s) => s.replace(/^[有是给用放加点些个只块根颗剩]+/, '').trim())
+    .filter((s) => s.length >= 1 && s.length <= 16 && !/^(我|家|它|吃|能|想|要|这|那|一顿|什么|帮我|给我|猫|狗|的|肉|菜|点肉|剩肉|剩菜)$/.test(s));
 
   return Array.from(new Set(items)).slice(0, 15);
 }
 
-function resolveActivePet(userId, petId, explicitSpecies) {
+function resolveActivePet(userId, petId, explicitSpecies, explicitBreed = null) {
   let pet = null;
   if (petId) {
     const candidate = store.getPet(petId);
@@ -200,7 +221,7 @@ function resolveActivePet(userId, petId, explicitSpecies) {
     return {
       pet_id: null,
       species: explicitSpecies === 'dog' ? 'dog' : 'cat',
-      breed: explicitSpecies === 'dog' ? '狗狗（未建档）' : '猫咪（未建档）',
+      breed: explicitBreed || (explicitSpecies === 'dog' ? '狗狗（未建档）' : '猫咪（未建档）'),
       life_stage: 'adult',
       body_condition: '标准',
       weight_kg: null,
@@ -213,6 +234,7 @@ function resolveActivePet(userId, petId, explicitSpecies) {
     return {
       ...pet,
       species: explicitSpecies,
+      breed: explicitBreed || (explicitSpecies === 'dog' ? '狗狗' : '猫咪'),
       memory_summary: explicitSpecies === 'dog' ? '狗狗（临时切换物种）' : '猫咪（临时切换物种）',
     };
   }
@@ -309,19 +331,24 @@ function buildAlipayEcosystemCard({ cardKind, petProfile, hazardSummary, ingesti
       card_kind: 'vet_emergency_triage',
       requires_user_confirmation: true,
       free_service: true,
-      title: '24h 合作宠医急诊连线 · 人工确认卡（沙箱演示）',
-      badge: 'Human-in-the-Loop · 需本人确认',
-      summary: `已为您的${sp}整理好急诊交接信息，确认后可一键生成急诊导诊单并拨打附近 24 小时宠物医院（全程公益免费，绝不产生任何自动扣款）。`,
+      title: '24小时宠物急诊交接单',
+      badge: '本人确认后生成',
+      summary: `已按${sp}当前情况整理好送医交接要点。点击确认后，会生成可直接发给值班兽医的完整说明；全程免费，不触发任何扣费。`,
+      checklist: [
+        '先收走剩余食物与包装，防止二次舔食',
+        '拍下配料表或呕吐物，留给接诊医生判断剂量',
+        '切勿自行灌盐水、灌肥皂水或盲目催吐',
+      ],
       payload: {
         species: sp,
         breed: petProfile?.breed || '未填写品种',
         weight_kg: petProfile?.weight_kg || '待补充',
-        hazard: hazardSummary || '疑似高危毒物/异物误食',
-        ingestion_time: ingestionTime || '待确认',
-        first_aid_redline: '切勿盲目自行催吐，保留外包装与呕吐物照片',
+        hazard: hazardSummary || '疑似高危毒物或异物误食',
+        ingestion_time: ingestionTime || '待补充',
+        first_aid_redline: '切勿盲目自行催吐，保留包装与呕吐物照片',
       },
-      confirm_label: '本人确认 · 生成急诊导诊单',
-      cancel_label: '暂不连线',
+      confirm_label: '确认生成急诊交接单',
+      cancel_label: '暂不生成',
     };
   }
 
@@ -330,19 +357,19 @@ function buildAlipayEcosystemCard({ cardKind, petProfile, hazardSummary, ingesti
     card_kind: 'alipay_profile_sync',
     requires_user_confirmation: true,
     free_service: true,
-    title: '支付宝小程序宠物档案授权同步（沙箱演示）',
-    badge: '仅同步公开喂养档案 · 绝不涉及扣款',
-    summary: '遵循最小权限授权原则，仅在您本人点击确认后，将当前毛孩子的物种、体重、过敏原与医疗标签同步至支付宝小程序与阿宝语音端。',
+    title: '同步喂养档案到支付宝小程序',
+    badge: '本人确认后同步',
+    summary: '只会在你点确认后，把这只毛孩子的物种、体重、忌口和体质标签同步到支付宝小程序与阿宝语音端，不涉及支付或扣费。',
     payload: {
       pet_id: petProfile?.pet_id || '待创建',
       species: sp,
       breed: petProfile?.breed || '默认档案',
-      weight_kg: petProfile?.weight_kg || '未填',
+      weight_kg: petProfile?.weight_kg || '未填写',
       allergens: petProfile?.allergens || [],
       health_tags: petProfile?.health_tags || [],
     },
-    confirm_label: '本人确认 · 同步至支付宝端',
-    cancel_label: '取消同步',
+    confirm_label: '确认同步档案',
+    cancel_label: '暂不同步',
   };
 }
 
@@ -353,12 +380,12 @@ async function executeTool(toolName, rawArgs, ctx) {
   const args = rawArgs && typeof rawArgs === 'object' ? rawArgs : {};
   const t0 = Date.now();
   const labelMap = {
-    analyze_pet_food: '执行 90 条毒理规则硬拦截与配料解析…',
-    generate_wsava_recipe: '执行食材排雷与 WSAVA RER/DER 热量克重测算…',
-    manage_pet_profile: '读取/更新毛孩子轻记忆档案…',
-    lookup_barcode_product: '查询 Open Pet Food Facts v3 开源宠粮库…',
-    request_clarification: '检测关键缺失信息并生成快捷追问…',
-    prepare_alipay_ecosystem_card: '装配支付宝生态人工确认卡片（HITL）…',
+    analyze_pet_food: '核对 90 条猫狗毒理库与过敏原档案',
+    generate_wsava_recipe: '逐项排查高危食材并按体重算克重',
+    manage_pet_profile: '读取或更新毛孩子喂养档案',
+    lookup_barcode_product: '查询商品条码与配料信息',
+    request_clarification: '整理待补充的关键信息',
+    prepare_alipay_ecosystem_card: '整理需本人确认的服务单',
   };
 
   const stepStart = {
@@ -670,6 +697,7 @@ async function callQwenWithTools(messages) {
 async function runOfflineIntentPlanner(ctx) {
   const msg = ctx.message;
   const inferredSpecies = extractSpeciesFromText(msg);
+  const inferredBreed = extractBreedFromText(msg);
   const inferredWeight = extractWeightFromText(msg);
   const inferredBarcode = ctx.barcode || extractBarcodeFromText(msg);
   const emCtx = detectEmergencyContext(msg);
@@ -689,6 +717,7 @@ async function runOfflineIntentPlanner(ctx) {
       {
         action: 'upsert',
         ...(inferredSpecies ? { species: inferredSpecies } : {}),
+        ...(inferredBreed ? { breed: inferredBreed } : {}),
         ...(inferredWeight ? { weight_kg: inferredWeight } : {}),
         ...(addAllergens.length ? { add_allergens: addAllergens } : {}),
         ...(detectedTags.length ? { add_health_tags: detectedTags } : {}),
@@ -697,38 +726,37 @@ async function runOfflineIntentPlanner(ctx) {
     );
   }
 
-  // 2. 支付宝小程序档案同步意图
+  // 2. 支付宝小程序档案同步意图（放到核验与食谱之后再出卡，确保主结论排在第一位）
   const wantsAlipaySync = /支付宝|小程序.*同步|同步.*档案/.test(msg);
-  if (wantsAlipaySync) {
-    await executeTool('prepare_alipay_ecosystem_card', { card_kind: 'alipay_profile_sync' }, ctx);
-  }
 
   // 3. 冰箱食谱意图
-  const wantsRecipe = /冰箱|食谱|自制|水煮|清蒸|煮一顿|做饭|猫饭|狗饭|加餐/.test(msg);
-  // 4. 食品/配料/误食分析意图
+  const wantsRecipe = /冰箱|食谱|自制|水煮|清蒸|煮一顿|煮顿|做饭|猫饭|狗饭|加餐/.test(msg);
+  // 4. 食品/配料/误食分析意图（纯冰箱做饭请求由食谱引擎内部逐项排雷，避免重复叠卡片）
+  const explicitAnalyzeCue = /能吃吗|能不能吃|配料|成分|猫粮|狗粮|罐头|零食/.test(msg);
   const wantsAnalyze =
     Boolean(ctx.ocrText) ||
     Boolean(inferredBarcode) ||
     emCtx.isEmergency ||
-    /能吃吗|能不能吃|配料|成分|猫粮|狗粮|罐头|零食|酸奶|巧克力|木糖醇|葡萄|洋葱|大蒜|骨头|药片|卡拉胶|牛油果|冻干|三文鱼|鸡肉/.test(msg);
+    explicitAnalyzeCue ||
+    (!wantsRecipe && /酸奶|巧克力|木糖醇|葡萄|青提|洋葱|大蒜|骨头|药片|卡拉胶|牛油果|冻干|三文鱼|鸡肉/.test(msg));
 
   // 纯模糊提问且缺少宠物物种/具体食物 → 主动追问
   if (!wantsAnalyze && !wantsRecipe && !wantsProfileUpdate && !wantsAlipaySync) {
     await executeTool(
       'request_clarification',
       {
-        question: '可以发给我配料表照片、商品条码、人食名称或冰箱现有食材；如果不清楚家里毛孩子档案，也可以先点选物种和体重：',
+        question: '直接说食物名称、拍背面配料表，或者报一下冰箱里剩的食材；也可以先点下面常见情况试一下：',
         missing_slots: ['food_or_ingredients', 'species', 'weight_kg'],
         quick_options: [
-          { label: '狗误食无糖酸奶急救', reply_text: '我家狗刚才舔了两口无糖酸奶，配料含木糖醇怎么办？' },
-          { label: '查一款猫粮配料', reply_text: '帮我看看这款猫粮：鲜鸡肉、鸡肉粉、三文鱼油、牛磺酸、葡萄糖胺' },
-          { label: '冰箱食材做加餐', reply_text: '冰箱里有鸭胸肉、南瓜、蛋黄和洋葱，帮 4kg 猫咪做一顿加餐' },
-          { label: '同步支付宝档案', reply_text: '把我家毛孩子档案同步到支付宝小程序' },
+          { label: '狗舔了含木糖醇酸奶', reply_text: '我家柯基刚偷舔了两口0蔗糖酸奶，配料表写着木糖醇，现在怎么办？' },
+          { label: '看一款成猫粮配料表', reply_text: '帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉' },
+          { label: '冰箱剩菜煮顿加餐', reply_text: '冰箱里剩鸭胸肉、南瓜、蛋黄，还有半个洋葱，给 4.2kg 易软便英短煮顿加餐' },
+          { label: '同步档案到支付宝', reply_text: '把我当前毛孩子的档案同步到支付宝小程序' },
         ],
       },
       ctx
     );
-    return '我已准备好帮你排雷。直接告诉我食物名称、发配料表照片，或者点下方常见场景马上开始。';
+    return '告诉我你想查什么食物，或者直接点下面的常见场景。';
   }
 
   if (wantsAnalyze) {
@@ -745,12 +773,13 @@ async function runOfflineIntentPlanner(ctx) {
     // 红灯紧急误食：自动生成 24h 合作宠医人工确认卡 + 缺误食时间/体重时礼貌追问
     if (analyzeOut && analyzeOut.level === 'RED' && (analyzeOut.is_emergency_ingestion || emCtx.isEmergency)) {
       const hasTime = /\d+\s*(?:分钟|小时|刻钟)|刚才|刚刚|半小时/.test(msg);
+      const timeMatch = msg.match(/(?:大约|大概)?\s*(?:\d+\s*(?:分钟|小时)前?|刚才|刚刚|半小时内?)/);
       await executeTool(
         'prepare_alipay_ecosystem_card',
         {
           card_kind: 'vet_emergency_triage',
           hazard_summary: analyzeOut.rule_hits?.[0]?.matched_keywords?.[0] || analyzeOut.headline,
-          ingestion_time: hasTime ? '用户描述已提及' : '待补充',
+          ingestion_time: timeMatch ? timeMatch[0].trim() : '待补充',
         },
         ctx
       );
@@ -763,12 +792,12 @@ async function runOfflineIntentPlanner(ctx) {
           await executeTool(
             'request_clarification',
             {
-              question: '为协助兽医快速评估中毒剂量，可顺手点选补充毛孩子大概体重和误食时间（先别催吐，立刻联系急诊）：',
+              question: '补一下大概体重和吃下去的时间，我立刻更新到急诊交接单（先别催吐）：',
               missing_slots: missing,
               quick_options: [
                 { label: '10 分钟内 · 约 4kg', reply_text: '大约 10 分钟前吃的，体重 4kg' },
                 { label: '30 分钟内 · 约 10kg', reply_text: '大约 30 分钟前吃的，体重 10kg' },
-                { label: '超过 1 小时 · 已有呕吐', reply_text: '已经超过 1 小时，刚才有点呕吐发抖' },
+                { label: '超过 1 小时 · 已呕吐', reply_text: '已经超过 1 小时，刚才有点呕吐发抖' },
               ],
             },
             ctx
@@ -779,11 +808,11 @@ async function runOfflineIntentPlanner(ctx) {
       await executeTool(
         'request_clarification',
         {
-          question: '当前暂按猫咪标准初审；猫狗毒理差异很大（如木糖醇对狗致命、丙二醇对猫禁添），你家毛孩子是猫还是狗？',
+          question: '当前暂按猫咪标准核对；猫狗禁忌差别很大（比如木糖醇对狗致命），你家是猫还是狗？',
           missing_slots: ['species'],
           quick_options: [
-            { label: '🐱 我家是猫咪（4kg）', reply_text: `我家是 4kg 猫咪，请再核对一下：${msg.slice(0, 40)}` },
-            { label: '🐶 我家是狗狗（8kg）', reply_text: `我家是 8kg 狗狗，请再核对一下：${msg.slice(0, 40)}` },
+            { label: '我家是猫咪（约 4kg）', reply_text: `我家是 4kg 猫咪，再帮我核对一下：${msg.slice(0, 40)}` },
+            { label: '我家是狗狗（约 8kg）', reply_text: `我家是 8kg 狗狗，再帮我核对一下：${msg.slice(0, 40)}` },
           ],
         },
         ctx
@@ -797,11 +826,11 @@ async function runOfflineIntentPlanner(ctx) {
       await executeTool(
         'request_clarification',
         {
-          question: '告诉我你家冰箱里现在有哪些食材（如鸡胸肉、南瓜、蛋黄），我立刻排雷并按体重算好克重：',
+          question: '告诉我冰箱里现在有哪些食材，我先排雷再按体重算好克重：',
           missing_slots: ['ingredients'],
           quick_options: [
-            { label: '鸭胸肉 + 南瓜 + 蛋黄 + 洋葱', reply_text: '冰箱里有鸭胸肉、南瓜、蛋黄和洋葱，帮我做一顿自制加餐' },
-            { label: '鸡胸肉 + 西兰花 + 胡萝卜', reply_text: '冰箱里有鸡胸肉、西兰花和胡萝卜，算一下加餐克重' },
+            { label: '鸭胸肉 + 南瓜 + 蛋黄 + 洋葱', reply_text: '冰箱里剩鸭胸肉、南瓜、蛋黄，还有半个洋葱，给 4.2kg 易软便英短煮顿加餐' },
+            { label: '鸡胸肉 + 西兰花 + 胡萝卜', reply_text: '冰箱里有鸡胸肉、西兰花和胡萝卜，按体重算一下加餐克重' },
           ],
         },
         ctx
@@ -820,12 +849,12 @@ async function runOfflineIntentPlanner(ctx) {
         await executeTool(
           'request_clarification',
           {
-            question: '当前按默认体重测算了加餐克重；告诉我准确体重（或直接拖动卡片里的体重滑块），克重会立刻精确同步：',
+            question: '先按常见体重算了克重；可以直接拖卡片里的体重滑块，或者点下面把真实体重存进档案：',
             missing_slots: ['weight_kg'],
             quick_options: [
-              { label: '体重 3.5kg', reply_text: '我家毛孩子体重 3.5kg，请记住并按这个体重算' },
-              { label: '体重 5kg', reply_text: '我家毛孩子体重 5kg，请记住并按这个体重算' },
-              { label: '体重 12kg', reply_text: '我家毛孩子体重 12kg，请记住并按这个体重算' },
+              { label: '体重 3.5kg', reply_text: '我家毛孩子体重 3.5kg，帮我记住并按这个算' },
+              { label: '体重 5kg', reply_text: '我家毛孩子体重 5kg，帮我记住并按这个算' },
+              { label: '体重 12kg', reply_text: '我家毛孩子体重 12kg，帮我记住并按这个算' },
             ],
           },
           ctx
@@ -834,25 +863,39 @@ async function runOfflineIntentPlanner(ctx) {
     }
   }
 
-  // 汇总简明自然语言答复
+  if (wantsAlipaySync) {
+    await executeTool('prepare_alipay_ecosystem_card', { card_kind: 'alipay_profile_sync' }, ctx);
+  }
+
+  // 汇总简明自然语言答复（不把卡片全文再重复一遍）
   const parts = [];
   for (const card of ctx.cards) {
     if (card.type === 'verdict_card') {
-      parts.push(`${card.headline}：${(card.reasons || []).join('；')}。${card.feeding_tip || ''}`);
+      if (card.level === 'RED') {
+        parts.push(card.emergency_tip ? `${card.headline}。${card.emergency_tip}` : `${card.headline}，具体原因和避坑项看下面安检签。`);
+      } else if (card.level === 'YELLOW') {
+        parts.push(`${card.headline}，${card.feeding_tip || '注意控量并观察便便。'}`);
+      } else {
+        parts.push(`${card.headline}，配料核对与喂食建议已整理在下方。`);
+      }
     } else if (card.type === 'recipe_card') {
       parts.push(
         card.safe_check === 'BLOCKED'
           ? card.portion_guide
-          : `已为你排雷并生成「${card.title}」，${card.portion_guide}`
+          : `已排雷并算出加餐克重，可直接在下方拖动体重微调并勾选做饭步骤。`
       );
     } else if (card.type === 'alipay_hitl_card') {
-      parts.push(`已准备好「${card.title}」，需你本人点击确认后才生效。`);
+      parts.push(
+        card.card_kind === 'vet_emergency_triage'
+          ? '急诊交接单已备好，核对信息后点下方确认即可一键复制给医生。'
+          : '同步确认单已备好，核对范围后点确认才会同步到支付宝。'
+      );
     }
   }
   if (ctx.memoryUpdated && ctx.petProfile) {
-    parts.push(`已自动更新档案记忆：${ctx.petProfile.memory_summary || ctx.petProfile.breed}。`);
+    parts.push(`已记住档案更新：${ctx.petProfile.memory_summary || ctx.petProfile.breed}。`);
   }
-  return parts.join('\n') || '已完成分析，请查看上方交互卡片。';
+  return parts.join('\n') || '核验已完成，请查看下方结果卡片。';
 }
 
 /**
@@ -872,7 +915,8 @@ async function runPetAgentChat({
   const emit = typeof onEvent === 'function' ? onEvent : () => {};
   const cleanMessage = String(message || '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').trim().slice(0, 2000);
   const explicitSpecies = species || extractSpeciesFromText(cleanMessage);
-  const petProfile = resolveActivePet(userId, petId, explicitSpecies);
+  const explicitBreed = extractBreedFromText(cleanMessage);
+  const petProfile = resolveActivePet(userId, petId, explicitSpecies, explicitBreed);
 
   const ctx = {
     userId,
@@ -992,9 +1036,9 @@ async function runPetAgentChat({
   if (ctx.hardLockedRed && ctx.redCard) {
     const downplayRe = /(?<!不|别|禁)能吃|(?<!不)安全|(?<!不)推荐|放心吃|没事|无害/;
     if (!replyText || downplayRe.test(replyText)) {
-      replyText = `🔴 红灯硬拦截！${ctx.redCard.headline}。${ctx.redCard.emergency_tip || ctx.redCard.feeding_tip}`;
+      replyText = `红灯禁喂：${ctx.redCard.headline}。${ctx.redCard.emergency_tip || ctx.redCard.feeding_tip}`;
     } else if (ctx.redCard.emergency_tip && !replyText.includes('催吐')) {
-      replyText = `🚨 ${ctx.redCard.emergency_tip}\n${replyText}`;
+      replyText = `急救提醒：${ctx.redCard.emergency_tip}\n${replyText}`;
     }
   }
 

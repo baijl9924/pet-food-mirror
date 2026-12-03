@@ -338,10 +338,10 @@ async function generateFoodVerdict({ foodText, petProfile, ruleResult }) {
   // 确定性离线/无 Key 高质量人话兜底
   const topHit = ruleResult.rule_hits[0];
   if (finalLevel === 'RED' && topHit) {
-    const posText = topHit.ingredient_position ? `配料第 ${topHit.ingredient_position} 位` : '食物/描述中';
+    const posText = topHit.ingredient_position ? `配料第 ${topHit.ingredient_position} 位` : '食物中';
     return {
       level: 'RED',
-      headline: ruleResult.route === 'EMERGENCY_TRIAGE_HARD_LOCK' ? '紧急拦截！立刻就医' : '红灯！绝对不能吃',
+      headline: ruleResult.route === 'EMERGENCY_TRIAGE_HARD_LOCK' ? '紧急拦截，立刻联系急诊' : '禁喂，检出高危禁忌',
       reasons: [
         `${posText}检出「${topHit.matched_keywords[0]}」（${topHit.category}）`,
         topHit.reason.slice(0, 48),
@@ -356,7 +356,7 @@ async function generateFoodVerdict({ foodText, petProfile, ruleResult }) {
     const posText = topHit.ingredient_position ? `配料第 ${topHit.ingredient_position} 位` : '配料中';
     return {
       level: 'YELLOW',
-      headline: '黄灯：少吃或注意',
+      headline: '慎喂，需控量并观察',
       reasons: [
         `${posText}含「${topHit.matched_keywords[0]}」（${topHit.category}）`,
         topHit.reason.slice(0, 48),
@@ -370,8 +370,8 @@ async function generateFoodVerdict({ foodText, petProfile, ruleResult }) {
   if (finalLevel === 'YELLOW' && ruleResult.route === 'EMERGENCY_OBSERVATION') {
     return {
       level: 'YELLOW',
-      headline: '黄灯：误食请密切观察',
-      reasons: ['已发生误食且食物不在已知安全白名单内', '请核对原包装是否含葱蒜粉、木糖醇或高盐调料'],
+      headline: '已误食，请密切观察',
+      reasons: ['该食物不在安全白名单内，需留意消化与精神反应', '先核对原包装是否含葱蒜粉、木糖醇或重盐调料'],
       feeding_tip: ruleResult.emergency_tip,
       memory_update: structuredMemory,
       generation_mode: 'deterministic_rule_engine',
@@ -381,15 +381,15 @@ async function generateFoodVerdict({ foodText, petProfile, ruleResult }) {
   const greenHits = ruleResult.rule_hits.filter((h) => h.level === 'GREEN');
   return {
     level: 'GREEN',
-    headline: '绿灯：未见明显雷区',
+    headline: '放心，未见常见毒理雷区',
     reasons:
       greenHits.length > 0
-        ? [`检出优质成分「${greenHits.map((g) => g.matched_keywords[0]).slice(0, 3).join('、')}」`, '未命中猫狗毒理红线及已知过敏原']
-        : ['未命中猫狗毒理红线与常见争议添加剂', '建议同时核对包装粗蛋白/钙磷比指标'],
+        ? [`包含优质成分「${greenHits.map((g) => g.matched_keywords[0]).slice(0, 3).join('、')}」`, '未命中猫狗毒理禁忌及已记录过敏原']
+        : ['未命中猫狗毒理禁忌与常见争议添加剂', '建议一并核对包装粗蛋白与钙磷比'],
     feeding_tip:
       petProfile?.species === 'cat'
-        ? '首次换粮建议 7 天循序过渡，可加少量温水或冻干碎辅助骗水。'
-        : '按体重控制每日喂食克重，新粮建议与旧粮按 1:3 起步混喂观察便便。',
+        ? '首次换粮建议 7 天循序过渡，可拌少量温水或冻干碎帮它多喝水。'
+        : '按体重控制每日克重，新粮建议先与旧粮按 1:3 混喂观察便便。',
     memory_update: structuredMemory,
     generation_mode: 'deterministic_rule_engine',
   };

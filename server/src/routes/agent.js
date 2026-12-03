@@ -70,9 +70,11 @@ router.post('/chat', async (req, res, next) => {
         onEvent: writeEvent,
       });
     } catch (err) {
+      const errMsg = err instanceof Error ? err.message : '本次核验中断，请稍后重试';
       writeEvent({
         type: 'error',
-        message: err instanceof Error ? err.message : 'Agent 流式推理异常',
+        error: errMsg,
+        message: errMsg,
       });
     } finally {
       if (!res.writableEnded) res.end();
