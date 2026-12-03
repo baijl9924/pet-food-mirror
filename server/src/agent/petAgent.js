@@ -170,15 +170,16 @@ function extractBarcodeFromText(text = '') {
 function extractIngredientsFromRecipeText(text = '') {
   let cleaned = String(text || '')
     .replace(/冰箱里?(?:只有|有|剩下|还剩)?/g, ' ')
-    .replace(/(?:给|帮|为)?\s*\d+(?:\.\d+)?\s*(?:kg|公斤|斤)?\s*(?:易软便|玻璃胃|肥胖|成年|幼年|老年|绝育)?(?:的)?(?:猫咪?|狗狗?)?/g, ' ')
+    .replace(/(?:请|帮我|给我|帮|给|为)\s*\d*(?:\.\d+)?\s*(?:kg|公斤|斤)?\s*(?:易软便|玻璃胃|肥胖|成年|幼年|老年|绝育)?(?:的)?(?:猫咪?|狗狗?)?/g, ' ')
+    .replace(/\d+(?:\.\d+)?\s*(?:kg|公斤|斤)/gi, ' ')
     .replace(/(?:做|煮|蒸|搭配|生成|来一份|做一顿|自制|懒人|极简)?(?:食谱|加餐|饭|一顿|做法|猫饭|狗饭|水煮)/g, ' ')
-    .replace(/(?:顺便|然后|并且|另外|怎么|可以|吗|呢|吧|呀|哦|谢谢|请问)/g, ' ')
+    .replace(/(?:顺便|然后|并且|另外|怎么|可以|吗|呢|吧|呀|哦|谢谢|请问|帮我|给我|猫咪?|狗狗?)/g, ' ')
     .trim();
 
   const items = cleaned
     .split(/[、,，+＋和跟与及\s]+/)
     .map((s) => s.replace(/^[有是给用放加点些个只块根颗]+/, '').trim())
-    .filter((s) => s.length >= 1 && s.length <= 16 && !/^(我|家|它|吃|能|想|要|这|那|一顿|什么)$/.test(s));
+    .filter((s) => s.length >= 1 && s.length <= 16 && !/^(我|家|它|吃|能|想|要|这|那|一顿|什么|帮我|给我|猫|狗|的)$/.test(s));
 
   return Array.from(new Set(items)).slice(0, 15);
 }

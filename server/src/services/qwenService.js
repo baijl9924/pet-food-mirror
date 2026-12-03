@@ -438,9 +438,10 @@ async function generateQuickRecipe({ petProfile, safeIngredients, cautionIngredi
   }
 
   const mainText = safeIngredients.join(' + ');
+  const shortMain = safeIngredients.slice(0, 3).join('·');
   const ratioNote = cautionIngredients.length > 0 ? `特别注意：${cautionRulesText}。` : '';
   return {
-    title: `${mainText.slice(0, 10)}极简水煮加餐`,
+    title: `${shortMain}极简水煮加餐`,
     steps: [
       `将 ${mainText} 彻底洗净，肉类去骨切 1cm 小丁、果蔬去皮去籽切碎（全程零油零盐零调料）。${ratioNote}`,
       '冷水下锅水煮或上锅清蒸 10-12 分钟至完全熟透（杜绝生蛋白与寄生虫），瓜果压泥。',
