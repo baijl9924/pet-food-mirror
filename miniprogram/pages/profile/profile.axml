@@ -1,0 +1,74 @@
+<view class="container">
+  <!-- 多宠切换区 -->
+  <view a:if="{{pets.length > 0}}" class="card">
+    <view class="field-label" style="margin-top:0;">我的毛孩子（点选切换）</view>
+    <view class="tag-wrap">
+      <view
+        a:for="{{pets}}"
+        a:key="pet_id"
+        class="tag-chip {{item.pet_id === pet_id ? 'tag-chip-active' : ''}}"
+        data-id="{{item.pet_id}}"
+        onTap="onSwitchPet"
+      >
+        {{item.species === 'dog' ? '🐶' : '🐱'}} {{item.breed}}
+      </view>
+      <view class="tag-chip tag-add" onTap="onNewPet">+ 新增毛孩子</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">📸 拍张毛孩子照片，AI 自动建档</view>
+    <view class="subtitle">识别物种、品种与生命阶段，你只需一键确认或微调</view>
+    <button class="btn-primary" onTap="onIdentifyByPhoto" loading="{{identifying}}">
+      拍图 / 相册选图自动识别
+    </button>
+    <view a:if="{{editableHint}}" class="hint-badge">{{editableHint}}</view>
+  </view>
+
+  <view class="card">
+    <view class="field-label">物种（必选）</view>
+    <view class="chip-row">
+      <view class="chip {{species === 'cat' ? 'chip-active' : ''}}" data-val="cat" onTap="onSelectSpecies">🐱 猫咪</view>
+      <view class="chip {{species === 'dog' ? 'chip-active' : ''}}" data-val="dog" onTap="onSelectSpecies">🐶 狗狗</view>
+    </view>
+
+    <view class="field-label">生命阶段（点选即可微调）</view>
+    <view class="chip-row">
+      <view class="chip {{life_stage === 'kitten_puppy' ? 'chip-active' : ''}}" data-val="kitten_puppy" onTap="onSelectStage">幼年</view>
+      <view class="chip {{life_stage === 'adult' ? 'chip-active' : ''}}" data-val="adult" onTap="onSelectStage">成年</view>
+      <view class="chip {{life_stage === 'senior' ? 'chip-active' : ''}}" data-val="senior" onTap="onSelectStage">老年</view>
+    </view>
+
+    <view class="field-label">体况（用于精准测算 RER/DER 热量）</view>
+    <view class="chip-row">
+      <view class="chip {{body_condition === '偏瘦' ? 'chip-active' : ''}}" data-val="偏瘦" onTap="onSelectBody">偏瘦</view>
+      <view class="chip {{body_condition === '标准' ? 'chip-active' : ''}}" data-val="标准" onTap="onSelectBody">标准</view>
+      <view class="chip {{body_condition === '偏胖' ? 'chip-active' : ''}}" data-val="偏胖" onTap="onSelectBody">偏胖</view>
+    </view>
+
+    <view class="field-label">品种</view>
+    <input class="field-input" value="{{breed}}" placeholder="如：英短蓝猫、柴犬" onInput="onInputBreed" />
+
+    <view class="field-label">体重（kg，可选）</view>
+    <input class="field-input" type="digit" value="{{weight_kg}}" placeholder="如：4.2" onInput="onInputWeight" />
+
+    <view class="field-label">已知过敏原（可选，逗号分隔）</view>
+    <input class="field-input" value="{{allergensText}}" placeholder="如：鸡肉、三文鱼（不填也可，后续自动记忆）" onInput="onInputAllergens" />
+
+    <view class="field-label">体质 / 医疗饮食标签（可多选，自动联动红灯升级）</view>
+    <view class="tag-wrap">
+      <view
+        a:for="{{allHealthTags}}"
+        a:key="name"
+        class="tag-chip {{item.selected ? 'tag-chip-active' : ''}}"
+        data-name="{{item.name}}"
+        onTap="onToggleHealthTag"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <button class="btn-primary save-btn" onTap="onSaveProfile" loading="{{saving}}">确认并保存档案</button>
+    <button a:if="{{pet_id}}" class="btn-danger" onTap="onDeletePet">删除当前档案</button>
+  </view>
+</view>

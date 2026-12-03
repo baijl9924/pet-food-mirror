@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/profile/profile",
+    "pages/result/result",
+    "pages/history/history"
+  ],
+  "window": {
+    "defaultTitle": "宠食照妖镜",
+    "titleBarColor": "#FFFFFF",
+    "backgroundColor": "#F7F8FA"
+  }
+}

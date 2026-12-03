@@ -1,0 +1,205 @@
+openapi: 3.0.3
+info:
+  title: 宠食照妖镜（支付宝百宝箱智能体插件 API）
+  version: 5.0.0
+  description: >
+    面向猫狗宠物主的食物安全解析、毒理禁忌硬拦截与极简冰箱自制食谱智能体接口。
+    支持一键挂载至支付宝「百宝箱」（Tbox），多端分发至支付宝小程序、支付宝搜索与「支小宝」。
+servers:
+  - url: https://your-production-domain.example
+    description: 生产环境 HTTPS 域名（接入百宝箱前替换为实际域名）
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    PetProfile:
+      type: object
+      properties:
+        pet_id: { type: string }
+        name: { type: string }
+        species: { type: string, enum: [cat, dog] }
+        breed: { type: string }
+        life_stage: { type: string, enum: [kitten_puppy, adult, senior] }
+        body_condition: { type: string, enum: [偏瘦, 标准, 偏胖] }
+        weight_kg: { type: number, nullable: true }
+        allergens: { type: array, items: { type: string } }
+        health_tags: { type: array, items: { type: string } }
+        memory_summary: { type: string }
+    FoodVerdict:
+      type: object
+      properties:
+        level: { type: string, enum: [GREEN, YELLOW, RED] }
+        headline: { type: string }
+        reasons: { type: array, items: { type: string } }
+        feeding_tip: { type: string }
+        emergency_tip: { type: string, nullable: true }
+        hard_locked: { type: boolean }
+        route: { type: string }
+        disclaimer: { type: string }
+security:
+  - BearerAuth: []
+paths:
+  /api/pet/identify:
+    post:
+      operationId: identifyPetFromPhoto
+      summary: 拍毛孩子照片 AI 自动识别并预填宠物档案
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [image_base64]
+              properties:
+                image_base64: { type: string, description: 压缩后的宠物照片 Base64 }
+      responses:
+        '200':
+          description: 识别成功，返回可点击微调的预填档案
+  /api/pet/profile:
+    get:
+      operationId: listOrGetPetProfile
+      summary: 查询当前用户的宠物档案列表或单只档案
+      parameters:
+        - name: pet_id
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        '200':
+          description: 返回宠物档案
+    post:
+      operationId: upsertPetProfile
+      summary: 创建或更新极简宠物档案（支持多宠与体质标签）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetProfile'
+      responses:
+        '200':
+          description: 保存成功
+        '402':
+          description: 超出免费版单宠上限，需引导开通月卡
+  /api/food/analyze:
+    post:
+      operationId: analyzePetFood
+      summary: 拍配料表、扫条码或问人食，3秒出红绿灯安全结论
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pet_id: { type: string }
+                species: { type: string, enum: [cat, dog] }
+                barcode: { type: string, description: 进口粮条码（优先查 Open Pet Food Facts） }
+                image_base64: { type: string, description: 压缩后的配料表或食物照片 }
+                text: { type: string, description: 配料文本或自然语言提问 }
+      responses:
+        '200':
+          description: 返回红绿灯结论卡片
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoodVerdict'
+        '402':
+          description: 今日免费次数已用完，返回支付宝升级套餐
+        '404':
+          description: 开源库未收录该条码，引导直接拍配料表
+        '422':
+          description: 图像模糊无法识别，引导重拍（不扣次数）
+  /api/food/history:
+    get:
+      operationId: listFoodAnalyzeHistory
+      summary: 查询最近扫描与排雷记录
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20 }
+      responses:
+        '200':
+          description: 返回历史记录列表
+  /api/recipe/quick:
+    post:
+      operationId: generateQuickPetRecipe
+      summary: 冰箱懒人自制食谱（自动毒理排雷 + WSAVA RER/DER 克重测算）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ingredients]
+              properties:
+                pet_id: { type: string }
+                species: { type: string, enum: [cat, dog] }
+                ingredients:
+                  oneOf:
+                    - type: string
+                    - type: array
+                      items: { type: string }
+      responses:
+        '200':
+          description: 返回 3 步水煮做法与按体重计算的加餐克重区间
+        '400':
+          description: 食材为空或超出数量/字数上限（最多15种、单条≤20字、总长≤300字）
+        '402':
+          description: 今日免费额度已用完，返回支付宝升级套餐
+  /api/billing/status:
+    get:
+      operationId: queryAlipaySubscriptionStatus
+      summary: 查询当前用户会员状态与每日剩余免费次数
+      responses:
+        '200':
+          description: 返回订阅与额度状态
+  /api/billing/order:
+    post:
+      operationId: initializeAlipaySubscriptionOrder
+      summary: 创建支付宝月卡或按次包订阅订单
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                plan_id: { type: string, enum: [monthly_pro, times_10] }
+      responses:
+        '200':
+          description: 返回订单号与支付宝收银台支付链接
+  /api/auth/alipay-login:
+    post:
+      operationId: alipayMiniProgramLogin
+      summary: 支付宝小程序 auth_code 换取服务端签名会话 Token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [auth_code]
+              properties:
+                auth_code: { type: string }
+      responses:
+        '200':
+          description: 返回签名 Bearer Token
+  /api/pet/profile/{pet_id}:
+    delete:
+      operationId: deletePetProfile
+      summary: 删除当前用户指定的宠物档案
+      parameters:
+        - name: pet_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: 删除成功
+        '403':
+          description: 无权删除他人档案

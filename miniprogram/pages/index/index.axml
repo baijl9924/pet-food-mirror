@@ -1,0 +1,65 @@
+<view class="container">
+  <!-- 顶部宠物胶囊 + 额度/历史入口 -->
+  <view class="top-row">
+    <view class="pet-bar" onTap="goProfile">
+      <view a:if="{{activePet}}">
+        <text class="pet-tag">{{activePet.species === 'dog' ? '🐶' : '🐱'}}</text>
+        <text class="pet-name">{{activePet.breed}} · {{stageLabel}}</text>
+      </view>
+      <view a:else>
+        <text class="pet-empty">✨ 3 秒 AI 拍图建档</text>
+      </view>
+      <text class="pet-action">切换 ›</text>
+    </view>
+    <view class="history-pill" onTap="goHistory">历史</view>
+  </view>
+
+  <view class="quota-strip" onTap="onOpenUpgrade">
+    <text>{{quotaText}}</text>
+    <text class="quota-link">{{isPro ? '会员生效中' : '升级无限次 ›'}}</text>
+  </view>
+
+  <!-- 首页单一核心入口：拍一下 / 问一句 -->
+  <view class="hero-card card">
+    <view class="hero-title">打开即用 · 3 秒出红绿灯</view>
+    <view class="hero-sub">拍配料表、扫条码，或直接问人食能不能吃</view>
+
+    <view class="main-btn-wrap">
+      <button class="main-camera-btn" onTap="onTakeFoodPhoto" loading="{{loading}}">
+        📷 拍配料 / 拍人食
+      </button>
+      <button class="scan-btn" onTap="onScanBarcode" disabled="{{loading}}">
+        🔍 扫进口粮条码
+      </button>
+    </view>
+
+    <view class="quick-ask-box">
+      <input
+        class="ask-input"
+        placeholder="问一句：如“无糖酸奶含木糖醇狗能吃吗？”"
+        value="{{queryText}}"
+        onInput="onInputText"
+      />
+      <button class="ask-submit" onTap="onAskText" disabled="{{loading}}">查一下</button>
+    </view>
+  </view>
+
+  <!-- 极简冰箱自制食谱入口 -->
+  <view class="card">
+    <view class="section-title">🍲 冰箱懒人自制食谱</view>
+    <view class="section-desc">自动排雷毒物与过敏原，按 WSAVA RER/DER 测算加餐克重</view>
+    <view class="quick-ask-box">
+      <input
+        class="ask-input"
+        placeholder="如：鸭胸肉 + 南瓜 + 蛋黄"
+        value="{{recipeInput}}"
+        onInput="onInputRecipe"
+      />
+      <button class="ask-submit recipe-btn" onTap="onGenerateRecipe" disabled="{{loading}}">出食谱</button>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    分析结果基于公开配料与毒理规则，仅供日常喂养参考，不能替代执业兽医诊断。
+  </view>
+</view>

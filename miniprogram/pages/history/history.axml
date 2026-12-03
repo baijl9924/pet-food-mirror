@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="card">
+    <view class="hist-title">📜 最近排雷与扫描记录</view>
+    <view a:if="{{items.length === 0}}" class="empty-tip">暂无扫描记录，回首页拍一下配料表试试吧～</view>
+    <view a:for="{{items}}" a:key="created_at" class="hist-item">
+      <view class="hist-head">
+        <text class="badge badge-{{item.level}}">{{item.level}}</text>
+        <text class="hist-headline">{{item.headline}}</text>
+      </view>
+      <view class="hist-preview">{{item.input_preview}}</view>
+    </view>
+  </view>
+</view>

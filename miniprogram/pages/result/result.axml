@@ -1,0 +1,82 @@
+<view class="container">
+  <!-- 红绿灯结论卡片 -->
+  <view a:if="{{mode === 'analyze' && result}}">
+    <view class="verdict-card level-{{result.level}}">
+      <view class="verdict-badge">{{levelBadge}}</view>
+      <view class="verdict-headline">{{result.headline}}</view>
+
+      <view class="verdict-block">
+        <view class="block-label">核心原因</view>
+        <view a:for="{{result.reasons}}" a:key="*this" class="reason-line">• {{item}}</view>
+      </view>
+
+      <view class="verdict-block">
+        <view class="block-label">喂食 / 搭配建议</view>
+        <view class="tip-line">{{result.feeding_tip}}</view>
+      </view>
+
+      <view a:if="{{result.emergency_tip}}" class="emergency-box">
+        🚨 急救指引：{{result.emergency_tip}}
+      </view>
+
+      <view a:if="{{result.pet_context && result.pet_context.memory_updated}}" class="memory-pill">
+        🧠 已自动记住本次过敏/体质反馈，下次扫描将自动避雷
+      </view>
+    </view>
+
+    <view a:if="{{result.rule_hits && result.rule_hits.length > 0}}" class="card">
+      <view class="detail-title">确定性规则命中明细（{{result.rule_hits.length}}）</view>
+      <view a:for="{{result.rule_hits}}" a:key="id" class="hit-item">
+        <text class="hit-tag tag-{{item.level}}">{{item.category}}</text>
+        <text class="hit-kw">{{item.matched_keywords[0]}}</text>
+        <text a:if="{{item.ingredient_position}}" class="hit-pos">第 {{item.ingredient_position}} 位</text>
+        <view class="hit-reason">{{item.reason}}</view>
+      </view>
+    </view>
+
+    <view a:if="{{result.negated_mentions && result.negated_mentions.length > 0}}" class="card">
+      <view class="detail-title">已智能豁免的“无添加/不含”声明</view>
+      <view a:for="{{result.negated_mentions}}" a:key="id" class="hit-reason">
+        ✓ {{item.category}}（{{item.note}}，未误判为雷区）
+      </view>
+    </view>
+
+    <view class="disclaimer">{{result.disclaimer}}</view>
+  </view>
+
+  <!-- 冰箱懒人自制食谱结果 -->
+  <view a:if="{{mode === 'recipe' && recipe}}">
+    <view class="card">
+      <view class="recipe-title">🍲 {{recipe.title || '自制食谱安全检查'}}</view>
+      <view a:if="{{recipe.blocked_ingredients && recipe.blocked_ingredients.length > 0}}" class="emergency-box">
+        <view>⚠️ 已自动拦截高危/过敏食材：</view>
+        <view a:for="{{recipe.blocked_ingredients}}" a:key="ingredient">
+          • {{item.ingredient}}：{{item.reason}}
+        </view>
+      </view>
+
+      <view a:if="{{recipe.caution_ingredients && recipe.caution_ingredients.length > 0}}" class="caution-box">
+        <view>🟡 需控制用量的食材：</view>
+        <view a:for="{{recipe.caution_ingredients}}" a:key="ingredient">
+          • {{item.ingredient}}：{{item.note}}
+        </view>
+      </view>
+
+      <view a:if="{{recipe.steps && recipe.steps.length > 0}}" class="steps-box">
+        <view class="detail-title">3 步极简做法</view>
+        <view a:for="{{recipe.steps}}" a:key="*this" class="step-line">{{index + 1}}. {{item}}</view>
+      </view>
+
+      <view class="portion-box">
+        <view>⚖️ 分量建议：{{recipe.portion_guide}}</view>
+        <view a:if="{{recipe.nutrition_plan}}" class="rer-line">
+          📊 WSAVA 测算：RER {{recipe.nutrition_plan.rer_kcal}} kcal · DER {{recipe.nutrition_plan.der_kcal}} kcal（系数 {{recipe.nutrition_plan.der_factor}}）
+        </view>
+      </view>
+    </view>
+
+    <view class="disclaimer">{{recipe.disclaimer}}</view>
+  </view>
+
+  <button class="btn-secondary back-btn" onTap="goBack">再查一个</button>
+</view>

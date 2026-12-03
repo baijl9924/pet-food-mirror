@@ -1,0 +1,149 @@
+.verdict-card {
+  border-radius: 28rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  color: #1F2329;
+}
+
+.level-RED {
+  background: #FFF1F0;
+  border: 3rpx solid #FF4D4F;
+}
+
+.level-YELLOW {
+  background: #FFFBE6;
+  border: 3rpx solid #FAAD14;
+}
+
+.level-GREEN {
+  background: #F6FFED;
+  border: 3rpx solid #52C41A;
+}
+
+.verdict-badge {
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.verdict-headline {
+  font-size: 40rpx;
+  font-weight: 800;
+  margin-bottom: 24rpx;
+}
+
+.verdict-block {
+  margin-bottom: 20rpx;
+}
+
+.block-label {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-bottom: 6rpx;
+}
+
+.reason-line, .tip-line {
+  font-size: 28rpx;
+  line-height: 1.55;
+}
+
+.emergency-box {
+  margin-top: 16rpx;
+  padding: 18rpx;
+  background: #FFCCC7;
+  color: #A8071A;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.detail-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.hit-item {
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.hit-tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-right: 10rpx;
+}
+
+.tag-RED { background: #FFF1F0; color: #CF1322; }
+.tag-YELLOW { background: #FFFBE6; color: #D48806; }
+.tag-GREEN { background: #F6FFED; color: #389E0D; }
+
+.hit-kw {
+  font-weight: 700;
+  font-size: 26rpx;
+}
+
+.hit-reason {
+  font-size: 24rpx;
+  color: #4E5969;
+  margin-top: 6rpx;
+}
+
+.recipe-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 18rpx;
+}
+
+.step-line {
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+}
+
+.portion-box {
+  margin-top: 18rpx;
+  padding: 18rpx;
+  background: #F0F6FF;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  color: #0958D9;
+}
+
+.back-btn {
+  margin-top: 24rpx;
+}
+
+.memory-pill {
+  margin-top: 16rpx;
+  padding: 12rpx 18rpx;
+  background: #E6F4FF;
+  color: #0958D9;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.hit-pos {
+  margin-left: 10rpx;
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+.caution-box {
+  margin-top: 14rpx;
+  padding: 16rpx;
+  background: #FFFBE6;
+  color: #AD6800;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.rer-line {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #4E5969;
+}

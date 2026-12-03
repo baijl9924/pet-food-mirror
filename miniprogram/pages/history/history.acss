@@ -1,0 +1,10 @@
+.hist-title { font-size: 32rpx; font-weight: 700; margin-bottom: 18rpx; }
+.empty-tip { font-size: 26rpx; color: #86909C; text-align: center; padding: 40rpx 0; }
+.hist-item { padding: 18rpx 0; border-bottom: 1rpx solid #F0F0F0; }
+.hist-head { display: flex; align-items: center; gap: 12rpx; margin-bottom: 8rpx; }
+.badge { font-size: 20rpx; font-weight: 700; padding: 4rpx 12rpx; border-radius: 8rpx; }
+.badge-RED { background: #FFF1F0; color: #CF1322; }
+.badge-YELLOW { background: #FFFBE6; color: #D48806; }
+.badge-GREEN { background: #F6FFED; color: #389E0D; }
+.hist-headline { font-size: 28rpx; font-weight: 600; }
+.hist-preview { font-size: 24rpx; color: #6B7280; }
