@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宠食照妖镜 · 本地交互演示沙盒</title>
+  <title>宠食照妖镜 · 宠物食品安全助手</title>
   <style>
     :root { --blue:#1677ff; --green:#00b578; --red:#ff4d4f; --yellow:#faad14; --bg:#f4f6fa; --card:#ffffff; --text:#1f2329; --muted:#6b7280; }
     * { box-sizing: border-box; }
@@ -11,7 +11,7 @@
     .phone { width:100%; max-width:430px; background:var(--bg); border-radius:28px; box-shadow:0 20px 60px rgba(15,23,42,.18); overflow:hidden; border:6px solid #1e293b; }
     .topbar { background:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eef0f4; }
     .topbar h1 { margin:0; font-size:17px; font-weight:800; }
-    .quota-pill { font-size:12px; background:#eef4ff; color:var(--blue); padding:4px 10px; border-radius:999px; font-weight:600; cursor:pointer; }
+    .free-pill { font-size:12px; background:#ecfdf5; color:#047857; padding:4px 10px; border-radius:999px; font-weight:600; }
     .tabs { display:flex; background:#fff; border-bottom:1px solid #eef0f4; }
     .tab { flex:1; text-align:center; padding:10px 0; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
     .tab.active { color:var(--blue); border-bottom-color:var(--blue); }
@@ -34,15 +34,13 @@
     .emergency { background:#ffccc7; color:#a8071a; padding:10px; border-radius:10px; font-size:12px; font-weight:700; margin-top:8px; }
     .muted { color:var(--muted); font-size:12px; line-height:1.5; }
     .hidden { display:none; }
-    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:99; }
-    .modal { background:#fff; border-radius:18px; padding:18px; max-width:360px; width:100%; }
   </style>
 </head>
 <body>
   <div class="phone">
     <div class="topbar">
       <h1>🐾 宠食照妖镜</h1>
-      <span id="quotaPill" class="quota-pill" onclick="openPayModal()">加载额度...</span>
+      <span class="free-pill">免费开放 · 不限次</span>
     </div>
     <div class="tabs">
       <div class="tab active" data-tab="scan" onclick="switchTab('scan')">照妖镜</div>
@@ -132,17 +130,6 @@
     </div>
   </div>
 
-  <!-- 支付宝沙箱收银台弹窗 -->
-  <div id="payModal" class="modal-bg hidden">
-    <div class="modal">
-      <h3 style="margin:0 0 8px;">💎 升级照妖镜会员（支付宝沙箱）</h3>
-      <div class="muted" id="payMsg">开通月卡享受无限次扫描、多宠档案管理与长期饮食记忆。</div>
-      <button class="btn btn-blue" onclick="buyPlan('monthly_pro')">月卡会员 ¥19.90 / 30天（模拟支付）</button>
-      <button class="btn btn-outline" onclick="buyPlan('times_10')">按次加油包 ¥9.90 / 10次（模拟支付）</button>
-      <button class="btn" style="background:#f3f4f6;color:#4b5563;" onclick="closePayModal()">取消</button>
-    </div>
-  </div>
-
   <script>
     const ALL_TAGS = ['易软便','玻璃胃','泌尿结石','肾病','胰腺炎','糖尿病','肥胖','已绝育','挑食'];
     let token = localStorage.getItem('pfm_token') || '';
@@ -173,16 +160,7 @@
         token = res.data.token;
         localStorage.setItem('pfm_token', token);
       }
-      await Promise.all([refreshQuota(), loadPets()]);
-    }
-
-    async function refreshQuota() {
-      const res = await api('/api/billing/status');
-      const q = res.data;
-      const pill = document.getElementById('quotaPill');
-      if (q.is_pro) pill.textContent = '👑 月卡会员 · 无限次';
-      else if (q.remaining_times > 0) pill.textContent = `⚡ 按次包余 ${q.remaining_times} 次`;
-      else pill.textContent = `今日免费余 ${q.free_remaining_today}/${q.free_daily_limit} 次`;
+      await loadPets();
     }
 
     async function loadPets() {
@@ -266,8 +244,7 @@
         alert('档案已保存！');
         switchTab('scan');
       } catch (e) {
-        if (e.code === 'PET_LIMIT_REACHED') openPayModal(e.error);
-        else alert(e.error || '保存失败');
+        alert(e.error || '保存失败');
       }
     }
 
@@ -316,11 +293,9 @@
             ${d.emergency_tip ? `<div class="emergency">🚨 ${escapeHtml(d.emergency_tip)}</div>` : ''}
             ${d.pet_context && d.pet_context.memory_updated ? `<div class="muted" style="margin-top:6px;color:#1677ff;">🧠 已自动记忆本次过敏/体质反馈</div>` : ''}
           </div>`;
-        await refreshQuota();
         if (d.pet_context && d.pet_context.memory_updated) await loadPets();
       } catch (e) {
-        if (e.code === 'QUOTA_EXCEEDED') openPayModal(e.error);
-        else alert(e.error || '解析失败');
+        alert(e.error || '解析失败');
       }
     }
 
@@ -339,10 +314,8 @@
             ${(d.steps || []).map((s,i)=>`<div style="font-size:13px;margin:6px 0;">${i+1}. ${escapeHtml(s)}</div>`).join('')}
             <div style="background:#eef4ff;color:#0958d9;padding:10px;border-radius:10px;font-size:12px;margin-top:8px;">⚖️ ${escapeHtml(d.portion_guide)}</div>
           </div>`;
-        await refreshQuota();
       } catch (e) {
-        if (e.code === 'QUOTA_EXCEEDED' || e.status === 402) openPayModal(e.error);
-        else alert(e.error || '生成失败');
+        alert(e.error || '生成失败');
       }
     }
 
@@ -369,19 +342,6 @@
         document.querySelector(`.tab[data-tab="${t}"]`).classList.toggle('active', t === name);
       });
       if (name === 'history') loadHistory();
-    }
-
-    function openPayModal(msg) {
-      if (msg) document.getElementById('payMsg').textContent = msg;
-      document.getElementById('payModal').classList.remove('hidden');
-    }
-    function closePayModal() { document.getElementById('payModal').classList.add('hidden'); }
-    async function buyPlan(planId) {
-      const orderRes = await api('/api/billing/order', 'POST', { plan_id: planId });
-      await api('/api/billing/mock-confirm', 'POST', { out_trade_no: orderRes.data.out_trade_no });
-      closePayModal();
-      await refreshQuota();
-      alert('沙箱模拟支付成功！权益已立即生效。');
     }
 
     ensureAuth();

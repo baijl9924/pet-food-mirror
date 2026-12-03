@@ -10,10 +10,9 @@ process.env.PFM_DB_PATH = tmpDb;
 process.env.NODE_ENV = 'test';
 
 const app = require('../src/app');
-const config = require('../src/config/env');
 const { evaluateRules } = require('../src/rules/ruleEngine');
 const { calculateNutritionPlan } = require('../src/services/nutritionCalculator');
-const { verifyAlipayNotifySignature, signAlipayParams } = require('../src/mcp/alipayMcp');
+const { signAlipayParams } = require('../src/services/alipayOAuth');
 
 async function reqJson(baseUrl, urlPath, { method = 'GET', body = null, token = null, form = false } = {}) {
   const headers = {};
@@ -103,7 +102,7 @@ async function run() {
       assert.strictEqual(invalidWeight.weight_assumed, true);
     });
 
-    console.log('=== 2. 鉴权、CSP、食谱防刷、RSA2 验签、并发幂等与分桶历史测试 ===');
+    console.log('=== 2. 鉴权、CSP、食谱防刷、纯免费无支付与分桶历史测试 ===');
 
     const u1 = await reqJson(baseUrl, '/api/auth/guest', { method: 'POST' });
     const u2 = await reqJson(baseUrl, '/api/auth/guest', { method: 'POST' });
@@ -156,9 +155,9 @@ async function run() {
       body: { pet_id: petId, ingredients: ['鸭胸肉', '南瓜', '蛋黄'] },
     });
     assert.strictEqual(okRecipe.status, 200);
-    assert.strictEqual(okRecipe.data.data.quota.free_used_today, 1);
+    assert.strictEqual(okRecipe.data.data.quota, undefined);
     passed += 1;
-    console.log('  ✓ 食谱接口数量硬限 (400)、商业成品粮拦截与额度扣减正常');
+    console.log('  ✓ 食谱接口数量硬限 (400)、商业成品粮拦截与免费生成正常');
 
     // 按用户分桶历史隔离
     await reqJson(baseUrl, '/api/food/analyze', { method: 'POST', token: token1, body: { text: '鲜鸭肉、南瓜' } });
@@ -171,54 +170,41 @@ async function run() {
     passed += 1;
     console.log('  ✓ history_by_user 分桶历史记录严格跨用户隔离');
 
-    // 真实 RSA2 密钥对签名/验签 + 支付宝 OAuth 参数签名 + 5 并发回调严格幂等
-    const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', {
-      modulusLength: 2048,
-      publicKeyEncoding: { type: 'spki', format: 'pem' },
-      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
-    });
-    config.alipay.pubKey = publicKey;
-    config.alipay.appKey = privateKey;
-    config.alipay.appId = '2021000000000001';
-
-    const orderRes = await reqJson(baseUrl, '/api/billing/order', {
+    // 纯免费版校验：多宠建档无限制、连续分析无次数限制、支付/计费接口已彻底移除、OAuth RSA2 签名正常
+    const secondPet = await reqJson(baseUrl, '/api/pet/profile', {
       method: 'POST',
       token: token1,
-      body: { plan_id: 'times_10' },
+      body: { species: 'dog', breed: '柯基', life_stage: 'adult', weight_kg: 11 },
     });
-    const tradeNo = orderRes.data.data.out_trade_no;
-    const notifyParams = {
-      app_id: '2021000000000001',
-      out_trade_no: tradeNo,
-      total_amount: '9.90',
-      trade_status: 'TRADE_SUCCESS',
-    };
-    const validSign = signAlipayParams(notifyParams, privateKey);
-    assert.strictEqual(verifyAlipayNotifySignature({ ...notifyParams, sign: validSign }), true);
-
-    const concurrentNotifies = await Promise.all(
-      Array.from({ length: 5 }, () =>
-        reqJson(baseUrl, '/api/billing/alipay-notify', {
-          method: 'POST',
-          form: true,
-          body: { ...notifyParams, sign: validSign },
-        })
-      )
-    );
-    assert.ok(concurrentNotifies.every((r) => r.status === 200 && r.data === 'success'));
-    const statusAfter = await reqJson(baseUrl, '/api/billing/status', { token: token1 });
-    assert.strictEqual(statusAfter.data.data.remaining_times, 10);
+    assert.strictEqual(secondPet.status, 200);
+    for (let i = 0; i < 4; i += 1) {
+      const scanRes = await reqJson(baseUrl, '/api/food/analyze', {
+        method: 'POST',
+        token: token1,
+        body: { text: '鲜鸡肉、南瓜' },
+      });
+      assert.strictEqual(scanRes.status, 200);
+    }
+    assert.strictEqual((await reqJson(baseUrl, '/api/billing/status', { token: token1 })).status, 404);
+    assert.strictEqual((await reqJson(baseUrl, '/api/billing/mock-confirm', { method: 'POST', token: token1, body: {} })).status, 404);
+    const { privateKey } = crypto.generateKeyPairSync('rsa', {
+      modulusLength: 2048,
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    });
+    assert.ok(signAlipayParams({ app_id: '2021000000000001', code: 'auth123456' }, privateKey).length > 32);
     passed += 1;
-    console.log('  ✓ 支付宝 RSA2 加签/验签 + 5 并发回调严格幂等 (余 10 次)');
+    console.log('  ✓ 支付/计费与次数限制已彻底移除（多宠/高频分析免费畅用，/api/billing/* 返回 404）');
 
-    // H5 沙盒加载与本人删档
+    // H5 页面防 XSS、无模拟支付残留与本人删档
     const htmlRes = await reqJson(baseUrl, '/');
     assert.strictEqual(htmlRes.status, 200);
-    assert.ok(String(htmlRes.data).includes('escapeHtml'));
+    const htmlText = String(htmlRes.data);
+    assert.ok(htmlText.includes('escapeHtml'));
+    assert.ok(!htmlText.includes('模拟支付') && !htmlText.includes('mock-confirm') && !htmlText.includes('payModal'));
     const delSelf = await reqJson(baseUrl, `/api/pet/profile/${petId}`, { method: 'DELETE', token: token1 });
     assert.strictEqual(delSelf.status, 200);
     passed += 1;
-    console.log('  ✓ 本地 H5 沙盒 (防 XSS 版) 与本人删除档案通过');
+    console.log('  ✓ H5 页面 (防 XSS、无模拟支付残留) 与本人删除档案通过');
 
     console.log(`\n✅ Round 5 final test suite passed (${passed}/${passed} checks)!`);
   } finally {

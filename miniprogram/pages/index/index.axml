@@ -1,5 +1,5 @@
 <view class="container">
-  <!-- 顶部宠物胶囊 + 额度/历史入口 -->
+  <!-- 顶部宠物胶囊 + 历史入口 -->
   <view class="top-row">
     <view class="pet-bar" onTap="goProfile">
       <view a:if="{{activePet}}">
@@ -12,11 +12,6 @@
       <text class="pet-action">切换 ›</text>
     </view>
     <view class="history-pill" onTap="goHistory">历史</view>
-  </view>
-
-  <view class="quota-strip" onTap="onOpenUpgrade">
-    <text>{{quotaText}}</text>
-    <text class="quota-link">{{isPro ? '会员生效中' : '升级无限次 ›'}}</text>
   </view>
 
   <!-- 首页单一核心入口：拍一下 / 问一句 -->

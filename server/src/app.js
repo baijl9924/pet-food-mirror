@@ -7,8 +7,7 @@ const { authMiddleware, signToken } = require('./middleware/auth');
 const profileRoutes = require('./routes/profile');
 const analyzeRoutes = require('./routes/analyze');
 const recipeRoutes = require('./routes/recipe');
-const billingRoutes = require('./routes/billing');
-const alipayMcp = require('./mcp/alipayMcp');
+const alipayOAuth = require('./services/alipayOAuth');
 
 const app = express();
 
@@ -87,11 +86,10 @@ app.get('/health', (_req, res) => {
     service: 'pet-food-mirror',
     version: '5.0.0',
     qwen_configured: Boolean(config.dashscope.apiKey),
-    alipay_env: config.alipay.env,
   });
 });
 
-// 游客会话：生产环境严格禁用，防止无限刷新免费额度
+// 游客会话：生产环境可按需禁用，开发/公开演示环境允许直接体验
 app.post('/api/auth/guest', rateLimiter({ max: 10 }), (_req, res) => {
   if (config.nodeEnv === 'production') {
     return res.status(403).json({
@@ -113,7 +111,7 @@ app.post('/api/auth/alipay-login', rateLimiter({ max: 15 }), async (req, res, ne
       return res.status(400).json({ ok: false, error: '缺少有效的支付宝 auth_code' });
     }
     if (config.nodeEnv === 'production') {
-      const oauthRes = await alipayMcp.exchangeAlipayAuthCode(auth_code);
+      const oauthRes = await alipayOAuth.exchangeAlipayAuthCode(auth_code);
       if (!oauthRes.ok) {
         const status = oauthRes.code === 'ALIPAY_OAUTH_NOT_CONFIGURED' ? 501 : 401;
         return res.status(status).json({ ok: false, code: oauthRes.code, error: oauthRes.error });
@@ -134,7 +132,6 @@ app.post('/api/auth/alipay-login', rateLimiter({ max: 15 }), async (req, res, ne
 app.use('/api/pet', authMiddleware, rateLimiter({ max: 40 }), profileRoutes);
 app.use('/api/food', authMiddleware, rateLimiter({ max: 25 }), analyzeRoutes);
 app.use('/api/recipe', authMiddleware, rateLimiter({ max: 25 }), recipeRoutes);
-app.use('/api/billing', rateLimiter({ max: 20, skipPaths: ['/alipay-notify'] }), billingRoutes);
 
 app.use((err, _req, res, _next) => {
   if (err && err.type === 'entity.too.large') {

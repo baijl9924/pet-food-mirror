@@ -3,7 +3,6 @@ const store = require('../db/store');
 const { evaluateRules } = require('../rules/ruleEngine');
 const { lookupBarcode } = require('../services/offService');
 const { extractIngredientsFromImage, generateFoodVerdict } = require('../services/qwenService');
-const alipayMcp = require('../mcp/alipayMcp');
 const profileRouter = require('./profile');
 
 const router = express.Router();
@@ -27,19 +26,7 @@ router.post('/analyze', async (req, res, next) => {
       });
     }
 
-    // 1. 前置额度检查（只查不扣，避免 404/422 误扣用户免费次数）
-    const preCheck = alipayMcp.checkQuotaAvailable(userId);
-    if (!preCheck.allowed) {
-      return res.status(402).json({
-        ok: false,
-        code: 'QUOTA_EXCEEDED',
-        error: preCheck.message,
-        upgrade_plans: preCheck.upgrade_plans,
-        quota: preCheck.status,
-      });
-    }
-
-    // 2. 加载宠物档案（以服务端可信 userId 校验归属权）
+    // 1. 加载宠物档案（以服务端可信 userId 校验归属权）
     let petProfile = null;
     if (pet_id) {
       const candidate = store.getPet(pet_id);
@@ -56,7 +43,7 @@ router.post('/analyze', async (req, res, next) => {
       petProfile = { species, allergens: [], health_tags: [], memory_summary: species === 'dog' ? '狗狗（临时切换物种）' : '猫咪（临时切换物种）' };
     }
 
-    // 3. 获取待分析食品文本
+    // 2. 获取待分析食品文本
     let sourceChannel = 'text';
     let productInfo = null;
     let combinedText = String(text || '').trim();
@@ -81,7 +68,7 @@ router.post('/analyze', async (req, res, next) => {
         return res.status(422).json({
           ok: false,
           code: 'OCR_EMPTY',
-          error: '未能从图片中清晰识别配料表，请对准配料表重新拍摄或直接输入食物名称（本次未扣减额度）。',
+          error: '未能从图片中清晰识别配料表，请对准配料表重新拍摄或直接输入食物名称。',
         });
       }
     }
@@ -90,34 +77,22 @@ router.post('/analyze', async (req, res, next) => {
       return res.status(404).json({
         ok: false,
         code: 'BARCODE_NOT_FOUND',
-        error: '开源宠粮库暂未收录该条码（常见于国内小众粮），请直接拍摄背面配料表即可秒出结论（本次未扣减额度）。',
+        error: '开源宠粮库暂未收录该条码（常见于国内小众粮），请直接拍摄背面配料表即可秒出结论。',
         product_info: productInfo,
       });
     }
 
-    // 4. 第一层：确定性毒理与配料硬拦截引擎
+    // 3. 第一层：确定性毒理与配料硬拦截引擎
     const ruleResult = evaluateRules(combinedText, petProfile);
 
-    // 5. 第二层：Qwen 人话红绿灯卡片生成
+    // 4. 第二层：Qwen 人话红绿灯卡片生成
     const verdict = await generateFoodVerdict({
       foodText: combinedText,
       petProfile,
       ruleResult,
     });
 
-    // 6. 原子扣减额度（若并发刚好耗尽则返回 402）
-    const quotaConsume = await alipayMcp.timesAlipaySubscriptionConsume(userId);
-    if (!quotaConsume.allowed) {
-      return res.status(402).json({
-        ok: false,
-        code: 'QUOTA_EXCEEDED',
-        error: quotaConsume.message,
-        upgrade_plans: quotaConsume.upgrade_plans,
-        quota: quotaConsume.status,
-      });
-    }
-
-    // 7. 原子轻记忆回写（单次 withWriteLock 内完成合并，杜绝并发覆盖）
+    // 5. 原子轻记忆回写（单次 withWriteLock 内完成合并，杜绝并发覆盖）
     let memoryUpdated = false;
     if (verdict.memory_update && petProfile.pet_id) {
       memoryUpdated = await store.withWriteLock((db) => {
@@ -175,7 +150,6 @@ router.post('/analyze', async (req, res, next) => {
         memory_update: verdict.memory_update,
       },
       generation_mode: verdict.generation_mode,
-      quota: quotaConsume.status,
     };
 
     await store.appendHistory({

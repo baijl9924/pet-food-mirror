@@ -24,10 +24,8 @@ function getShanghaiDateStr(date = new Date()) {
 function createEmptyDb() {
   return {
     pets: {},
-    usage: {},
-    subscriptions: {},
-    orders: {},
     history: [],
+    history_by_user: {},
     off_cache: {},
   };
 }
@@ -133,44 +131,6 @@ function listHistory(userId = 'default_user', limit = 20) {
   return (db.history || []).filter((h) => (h.user_id || 'default_user') === userId).slice(0, limit);
 }
 
-function getSubscription(userId = 'default_user') {
-  const db = readDb();
-  return db.subscriptions[userId] || { user_id: userId, plan: 'free', active: false, remaining_times: 0 };
-}
-
-function saveSubscription(userId, sub) {
-  return withWriteLock((db) => {
-    db.subscriptions[userId] = { ...sub, user_id: userId, updated_at: new Date().toISOString() };
-    return db.subscriptions[userId];
-  });
-}
-
-function saveOrder(order) {
-  return withWriteLock((db) => {
-    db.orders[order.out_trade_no] = order;
-    return order;
-  });
-}
-
-function getOrder(outTradeNo) {
-  const db = readDb();
-  return db.orders[outTradeNo] || null;
-}
-
-function getDailyUsage(userId = 'default_user', dateStr = getShanghaiDateStr()) {
-  const db = readDb();
-  const key = `${userId}:${dateStr}`;
-  return db.usage[key] || 0;
-}
-
-function incrementDailyUsage(userId = 'default_user', dateStr = getShanghaiDateStr()) {
-  return withWriteLock((db) => {
-    const key = `${userId}:${dateStr}`;
-    db.usage[key] = (db.usage[key] || 0) + 1;
-    return db.usage[key];
-  });
-}
-
 function getCachedOffProduct(barcode) {
   const db = readDb();
   const entry = db.off_cache[barcode];
@@ -202,12 +162,6 @@ module.exports = {
   deletePet,
   appendHistory,
   listHistory,
-  getSubscription,
-  saveSubscription,
-  saveOrder,
-  getOrder,
-  getDailyUsage,
-  incrementDailyUsage,
   getCachedOffProduct,
   setCachedOffProduct,
 };

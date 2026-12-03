@@ -17,12 +17,6 @@ const config = {
     env: process.env.AP_CURRENT_ENV || 'sandbox',
     appId: process.env.AP_APP_ID || '',
     appKey: process.env.AP_APP_KEY || '',
-    pubKey: process.env.AP_PUB_KEY || '',
-    notifyUrl: process.env.AP_NOTIFY_URL || '',
-  },
-  quota: {
-    freeDailyScanLimit: Number(process.env.FREE_DAILY_SCAN_LIMIT || 3),
-    freePetLimit: Number(process.env.FREE_PET_LIMIT || 1),
   },
 };
 

@@ -1,9 +1,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const store = require('../db/store');
-const config = require('../config/env');
 const { identifyPetFromImage, ALLOWED_HEALTH_TAGS } = require('../services/qwenService');
-const alipayMcp = require('../mcp/alipayMcp');
 
 const router = express.Router();
 
@@ -52,7 +50,7 @@ router.get('/profile', (req, res) => {
 
 /**
  * POST /api/pet/profile
- * 单次 withWriteLock 原子校验多宠上限与写入，消除并发突破免费宠数限制的竞态
+ * 单次 withWriteLock 原子校验归属权并保存多宠档案
  */
 router.post('/profile', async (req, res, next) => {
   try {
@@ -64,23 +62,6 @@ router.post('/profile', async (req, res, next) => {
       const existing = body.pet_id ? db.pets[body.pet_id] : null;
       if (existing && (existing.user_id || 'default_user') !== userId) {
         return { status: 403, body: { ok: false, code: 'FORBIDDEN', error: '无权修改他人的宠物档案' } };
-      }
-
-      if (!existing) {
-        const userPets = Object.values(db.pets).filter((p) => (p.user_id || 'default_user') === userId);
-        const sub = db.subscriptions[userId];
-        const isPro = alipayMcp.isProActive(sub);
-        if (!isPro && userPets.length >= config.quota.freePetLimit) {
-          return {
-            status: 402,
-            body: {
-              ok: false,
-              code: 'PET_LIMIT_REACHED',
-              error: `免费版仅支持 ${config.quota.freePetLimit} 只宠物档案，升级月卡可解锁多宠档案管理。`,
-              upgrade_plans: Object.values(alipayMcp.PLANS),
-            },
-          };
-        }
       }
 
       const rawWeight = body.weight_kg !== undefined && body.weight_kg !== '' ? Number(body.weight_kg) : existing?.weight_kg;

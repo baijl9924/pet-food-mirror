@@ -82,8 +82,6 @@ paths:
       responses:
         '200':
           description: 保存成功
-        '402':
-          description: 超出免费版单宠上限，需引导开通月卡
   /api/food/analyze:
     post:
       operationId: analyzePetFood
@@ -107,12 +105,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/FoodVerdict'
-        '402':
-          description: 今日免费次数已用完，返回支付宝升级套餐
         '404':
           description: 开源库未收录该条码，引导直接拍配料表
         '422':
-          description: 图像模糊无法识别，引导重拍（不扣次数）
+          description: 图像模糊无法识别，引导重拍
   /api/food/history:
     get:
       operationId: listFoodAnalyzeHistory
@@ -148,30 +144,6 @@ paths:
           description: 返回 3 步水煮做法与按体重计算的加餐克重区间
         '400':
           description: 食材为空或超出数量/字数上限（最多15种、单条≤20字、总长≤300字）
-        '402':
-          description: 今日免费额度已用完，返回支付宝升级套餐
-  /api/billing/status:
-    get:
-      operationId: queryAlipaySubscriptionStatus
-      summary: 查询当前用户会员状态与每日剩余免费次数
-      responses:
-        '200':
-          description: 返回订阅与额度状态
-  /api/billing/order:
-    post:
-      operationId: initializeAlipaySubscriptionOrder
-      summary: 创建支付宝月卡或按次包订阅订单
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                plan_id: { type: string, enum: [monthly_pro, times_10] }
-      responses:
-        '200':
-          description: 返回订单号与支付宝收银台支付链接
   /api/auth/alipay-login:
     post:
       operationId: alipayMiniProgramLogin

@@ -2,7 +2,6 @@ const express = require('express');
 const store = require('../db/store');
 const { evaluateRules, DISCLAIMER } = require('../rules/ruleEngine');
 const { generateQuickRecipe } = require('../services/qwenService');
-const alipayMcp = require('../mcp/alipayMcp');
 
 const router = express.Router();
 
@@ -10,10 +9,8 @@ const COMMERCIAL_FOOD_RULE_IDS = new Set(['TOX_026', 'TOX_027', 'TOX_045', 'TOX_
 
 /**
  * POST /api/recipe/quick
- * 升级：
  * 1. 输入长度与数量硬限制（最多 15 种食材、单条 <= 20 字、总长 <= 300 字）
- * 2. 接入额度管控（前置校验 + 成功后原子扣次，防止刷爆大模型账单）
- * 3. 拦截商业成品粮/零食罐/猫条（TOX_026/027/045/079）作为水煮原料
+ * 2. 拦截商业成品粮/零食罐/猫条（TOX_026/027/045/079）作为水煮原料
  */
 router.post('/quick', async (req, res, next) => {
   try {
@@ -38,18 +35,6 @@ router.post('/quick', async (req, res, next) => {
     }
     if (ingredientList.some((i) => i.length > 20)) {
       return res.status(400).json({ ok: false, code: 'INGREDIENT_TOO_LONG', error: '单种食材名称不能超过 20 字。' });
-    }
-
-    // 前置额度检查
-    const preCheck = alipayMcp.checkQuotaAvailable(userId);
-    if (!preCheck.allowed) {
-      return res.status(402).json({
-        ok: false,
-        code: 'QUOTA_EXCEEDED',
-        error: preCheck.message,
-        upgrade_plans: preCheck.upgrade_plans,
-        quota: preCheck.status,
-      });
     }
 
     let petProfile = null;
@@ -126,17 +111,6 @@ router.post('/quick', async (req, res, next) => {
       blockedHits,
     });
 
-    const quotaConsume = await alipayMcp.timesAlipaySubscriptionConsume(userId);
-    if (!quotaConsume.allowed) {
-      return res.status(402).json({
-        ok: false,
-        code: 'QUOTA_EXCEEDED',
-        error: quotaConsume.message,
-        upgrade_plans: quotaConsume.upgrade_plans,
-        quota: quotaConsume.status,
-      });
-    }
-
     return res.json({
       ok: true,
       data: {
@@ -149,7 +123,6 @@ router.post('/quick', async (req, res, next) => {
         portion_guide: recipe.portion_guide,
         nutrition_plan: recipe.nutrition_plan,
         generation_mode: recipe.generation_mode,
-        quota: quotaConsume.status,
         disclaimer: DISCLAIMER,
       },
     });

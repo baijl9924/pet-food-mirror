@@ -30,20 +30,7 @@
         "deletePetProfile",
         "analyzePetFood",
         "generateQuickPetRecipe",
-        "listFoodAnalyzeHistory",
-        "queryAlipaySubscriptionStatus",
-        "initializeAlipaySubscriptionOrder"
-      ]
-    },
-    {
-      "type": "mcp",
-      "package": "@alipay/mcp-server-alipay",
-      "tools": [
-        "query-alipay-subscription-status",
-        "initialize-alipay-subscription-order",
-        "times-alipay-subscription-consume",
-        "create-mobile-alipay-payment",
-        "query-alipay-payment"
+        "listFoodAnalyzeHistory"
       ]
     }
   ],
