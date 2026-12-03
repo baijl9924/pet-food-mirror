@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f0fdfa" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Cpath d='M16 7l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5v-5l7-3z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E" />
   <title>宠食照妖镜 · 猫狗食品安全自主智能体</title>
   <style>
     :root {
@@ -770,7 +771,7 @@
           rows="1"
           name="message"
           autocomplete="off"
-          placeholder="问一句：猫能吃无糖酸奶吗？或粘贴配料表、冰箱食材…"
+          placeholder="问误食、粘配料表，或报冰箱食材…"
         ></textarea>
         <button type="button" id="sendBtn" class="send-btn" onclick="handleSend()" aria-label="发送消息">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1231,7 +1232,13 @@
         el.className = 'biz-card ' + escapeHtml(card.level || 'GREEN');
         const badgeText =
           card.level === 'RED' ? '红灯严禁 · 确定性硬拦截' : card.level === 'YELLOW' ? '黄灯注意 · 控量或观察' : '绿灯放心 · 未见毒理雷区';
-        const hitPills = (card.rule_hits || []).slice(0, 4).map(h =>
+        const seenHitKws = new Set();
+        const hitPills = (card.rule_hits || []).filter(h => {
+          const kw = h.matched_keywords?.[0] || h.category;
+          if (seenHitKws.has(kw)) return false;
+          seenHitKws.add(kw);
+          return true;
+        }).slice(0, 4).map(h =>
           `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.75);font-size:11px;font-weight:700;margin:3px 4px 0 0;">${escapeHtml(h.matched_keywords?.[0] || h.category)}${h.ingredient_position ? ' · 第' + h.ingredient_position + '位' : ''}</span>`
         ).join('');
 
@@ -1275,7 +1282,7 @@
               <div class="kpi-cell"><div class="kpi-num" id="${cid}_der">${np.der_kcal}</div><div class="kpi-label">每日 DER (kcal)</div></div>
               <div class="kpi-cell"><div class="kpi-num" id="${cid}_grams">${np.treat_grams_range[0]}-${np.treat_grams_range[1]}g</div><div class="kpi-label">建议加餐克重</div></div>
             </div>
-            <ol class="steps-ol">${(card.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
+            <ol class="steps-ol">${(card.steps || []).map(s => `<li>${escapeHtml(String(s).replace(/^\d+[\.\、\)\s]+/, ''))}</li>`).join('')}</ol>
           ` : `<div style="font-size:13px;margin-top:8px;">${escapeHtml(card.portion_guide || '')}</div>`}
           ${card.voice_summary_30s ? `
             <div class="voice-bar">
@@ -1305,8 +1312,19 @@
         const isUrgent = card.card_kind === 'vet_emergency_triage';
         el.className = 'biz-card hitl-card' + (isUrgent ? ' urgent' : '');
         const p = card.payload || {};
+        const HITL_LABELS = {
+          species: '物种',
+          breed: '品种',
+          weight_kg: '体重(kg)',
+          hazard: '高危成分',
+          ingestion_time: '误食时间',
+          first_aid_redline: '急救底线',
+          pet_id: '档案编号',
+          allergens: '已知过敏原',
+          health_tags: '体质标签',
+        };
         const kvEntries = Object.entries(p).map(([k, v]) =>
-          `<div><strong>${escapeHtml(k)}：</strong>${escapeHtml(Array.isArray(v) ? (v.join('、') || '无') : v)}</div>`
+          `<div><strong>${escapeHtml(HITL_LABELS[k] || k)}：</strong>${escapeHtml(Array.isArray(v) ? (v.join('、') || '无') : v)}</div>`
         ).join('');
         el.innerHTML = `
           <div class="verdict-header">
