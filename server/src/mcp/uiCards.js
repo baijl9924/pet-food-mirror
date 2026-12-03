@@ -18,20 +18,20 @@ function getVerdictCardHtml() {
   <title>宠食照妖镜 — 食品安检签</title>
   <style>
     :root {
-      --bg: var(--color-background-primary, #F5F6F3);
+      --bg: var(--color-background-primary, #FAF6EE);
       --card: var(--color-background-secondary, #FFFFFF);
-      --ink: var(--color-text-primary, #1B2320);
-      --muted: var(--color-text-secondary, #53605A);
-      --line: var(--color-border-primary, #DFE4DF);
-      --seal: #1C5D4D;
-      --red: #C62828;
-      --red-bg: #FDF2F2;
-      --red-line: #F1B9B7;
+      --ink: var(--color-text-primary, #2E231C);
+      --muted: var(--color-text-secondary, #65554A);
+      --line: var(--color-border-primary, #EAE0CF);
+      --seal: #1F6E53;
+      --red: #C8322B;
+      --red-bg: #FDF0EE;
+      --red-line: #F2BBB6;
       --red-ink: #7F1D1D;
-      --amber: #A86208;
-      --amber-line: #EBC98A;
-      --green: #1B6E4F;
-      --green-line: #9ED4BE;
+      --amber: #B26208;
+      --amber-line: #EBC880;
+      --green: #1F6E53;
+      --green-line: #9AC8AD;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
     * { box-sizing: border-box; }
@@ -207,14 +207,14 @@ function getRecipeCardHtml() {
   <title>宠食照妖镜 — 厨房加餐称重卡</title>
   <style>
     :root {
-      --bg: var(--color-background-primary, #F5F6F3);
+      --bg: var(--color-background-primary, #FAF6EE);
       --card: var(--color-background-secondary, #FFFFFF);
-      --ink: var(--color-text-primary, #1B2320);
-      --muted: var(--color-text-secondary, #53605A);
-      --line: var(--color-border-primary, #DFE4DF);
-      --seal: #1C5D4D;
-      --red-bg: #FDF2F2;
-      --red-line: #F1B9B7;
+      --ink: var(--color-text-primary, #2E231C);
+      --muted: var(--color-text-secondary, #65554A);
+      --line: var(--color-border-primary, #EAE0CF);
+      --seal: #1F6E53;
+      --red-bg: #FDF0EE;
+      --red-line: #F2BBB6;
       --red-ink: #7F1D1D;
     }
     * { box-sizing: border-box; }

@@ -8,6 +8,7 @@ const profileRoutes = require('./routes/profile');
 const analyzeRoutes = require('./routes/analyze');
 const recipeRoutes = require('./routes/recipe');
 const agentRoutes = require('./routes/agent');
+const rulesRoutes = require('./routes/rules');
 const { createMcpRouter } = require('./mcp/mcpServer');
 const alipayOAuth = require('./services/alipayOAuth');
 
@@ -133,6 +134,7 @@ app.post('/api/auth/alipay-login', rateLimiter({ max: 15 }), async (req, res, ne
   }
 });
 
+app.use('/api/rules', rateLimiter({ max: 60 }), rulesRoutes);
 app.use('/api/pet', authMiddleware, rateLimiter({ max: 40 }), profileRoutes);
 app.use('/api/food', authMiddleware, rateLimiter({ max: 25 }), analyzeRoutes);
 app.use('/api/recipe', authMiddleware, rateLimiter({ max: 25 }), recipeRoutes);
