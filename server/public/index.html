@@ -662,6 +662,35 @@
       100% { transform: translate(var(--bx1, 0px), var(--by1, -68px)) scale(1.18) rotate(var(--brot, 12deg)); opacity: 0; }
     }
 
+    /* 活宠物舞台内的实时漫画对话气泡（精巧单行，绝不遮挡抖动的小耳朵） */
+    .pet-live-bubble {
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      z-index: 5;
+      max-width: calc(100% - 10px);
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #FDBA74;
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+      pointer-events: none;
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+      animation: bubble-pop-in 260ms var(--ease-pop) 1;
+    }
+    @keyframes bubble-pop-in {
+      0% { transform: translate(-50%, 6px) scale(0.86); opacity: 0; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+
     /* 主页左侧内嵌：1,215 条大知识库搜食直喂框 */
     .home-search-wrap {
       position: relative;
@@ -778,11 +807,11 @@
       margin-top: 8px;
     }
 
-    /* 首次进入建档引导弹窗（可一键跳过先体验） */
+    /* 首次进入建档引导弹窗（对标成熟消费级 App：紧凑轻盈、一屏免滚、随时可跳过） */
     .onboard-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0.46);
+      background: rgba(28, 25, 23, 0.44);
       z-index: 210;
       display: flex;
       align-items: center;
@@ -801,44 +830,45 @@
     }
     .onboard-modal {
       width: 100%;
-      max-width: 440px;
+      max-width: 396px;
       background: var(--paper);
       border: 1px solid var(--line-strong);
-      border-radius: 26px;
-      padding: 20px 20px 18px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      border-radius: 22px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.22);
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 10px;
       transform: translateY(14px) scale(0.97);
       transition: transform 240ms var(--ease-out);
-      max-height: 90dvh;
+      max-height: 82dvh;
       overflow-y: auto;
     }
     .onboard-backdrop.is-open .onboard-modal { transform: translateY(0) scale(1); }
-    .onboard-top { display: flex; align-items: center; gap: 12px; }
+    .onboard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .onboard-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .onboard-hero-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       background: #FCEFD1;
-      border: 2px solid var(--orange-line);
-      padding: 3px;
+      border: 1.5px solid var(--orange-line);
+      padding: 2px;
       flex-shrink: 0;
       overflow: hidden;
     }
     .onboard-hero-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .onboard-sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .onboard-sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .onboard-sp-card {
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 12px;
-      border-radius: 16px;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
       border: 2px solid var(--line);
       background: var(--ground);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-press) ease, background-color var(--dur-press) ease;
@@ -849,36 +879,59 @@
       background: var(--orange-soft);
       color: var(--orange-press);
     }
-    .onboard-sp-card img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
-    .onboard-fields { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+    .onboard-sp-card img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+    .onboard-fields { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; }
     .onboard-input {
       width: 100%;
-      min-height: 38px;
-      padding: 7px 11px;
-      border-radius: 12px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 11px;
       border: 1.5px solid var(--line-strong);
       background: var(--paper);
       color: var(--ink);
       font-size: 13px;
     }
     .onboard-input:focus { border-color: var(--orange); outline: none; }
-    .onboard-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .onboard-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+    .onboard-tags {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .onboard-tags::-webkit-scrollbar { display: none; }
+    .onboard-tags .tag-btn { flex-shrink: 0; white-space: nowrap; }
+    .onboard-actions { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+    .onboard-btn-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
     .onboard-primary-btn {
       width: 100%;
-      min-height: 44px;
+      min-height: 40px;
       border: none;
-      border-radius: 14px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #FFA229 0%, #FB8500 100%);
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(251, 133, 0, 0.28);
+      box-shadow: 0 6px 14px rgba(251, 133, 0, 0.26);
       transition: transform var(--dur-press) var(--ease-out);
     }
     .onboard-primary-btn:active { transform: scale(0.98); }
-    .onboard-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .onboard-skip-btn {
+      width: 100%;
+      min-height: 40px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 13px;
+      background: var(--ground);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease;
+    }
+    .onboard-skip-btn:active { transform: scale(0.98); }
+    .onboard-sub-row { display: flex; align-items: center; justify-content: center; }
     .hero-art-img {
       width: 100%;
       height: 100%;
@@ -1021,6 +1074,48 @@
     .pet-actor.state-lie-flat .actor-rig { animation: pet-lie-flat 1.5s var(--ease-out) forwards; }
     .pet-actor.state-lie-flat .actor-soul { animation: soul-float 2.1s var(--ease-out) infinite; animation-delay: 0.35s; }
     .pet-actor.state-lie-flat .dizzy-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: dizzy-spin 2.4s linear infinite; }
+
+    /* 3.5 摸摸头专属真骨骼动效：主动仰头蹭手 + 耳朵微贴轻抖 + 交替踩奶/拍爪 + 高频摇尾 */
+    .pet-actor .actor-paw-l { transform-box: fill-box; transform-origin: 50% 50%; }
+    .pet-actor .actor-paw-r { transform-box: fill-box; transform-origin: 50% 50%; }
+    .pet-actor .actor-blush { transform-box: fill-box; transform-origin: 50% 50%; }
+    @keyframes pet-nuzzle-head {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      20% { transform: translateY(-5px) rotate(-11deg); }
+      45% { transform: translateY(-2px) rotate(11deg); }
+      70% { transform: translateY(-6px) rotate(-7deg); }
+      88% { transform: translateY(-1px) rotate(5deg); }
+    }
+    @keyframes pet-ear-bliss-l {
+      0%, 100% { transform: rotate(0deg); }
+      28%, 68% { transform: rotate(-16deg) translateY(2px); }
+    }
+    @keyframes pet-ear-bliss-r {
+      0%, 100% { transform: rotate(0deg); }
+      28%, 68% { transform: rotate(16deg) translateY(2px); }
+    }
+    @keyframes pet-paw-knead {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+    @keyframes pet-purr-squish {
+      0%, 100% { transform: scale(1, 1); }
+      35% { transform: scale(1.04, 0.95) translateY(2px); }
+      70% { transform: scale(0.97, 1.04) translateY(-3px); }
+    }
+    @keyframes blush-glow {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+    .pet-actor.state-petted .actor-rig { animation: pet-purr-squish 0.95s var(--ease-in-out) infinite; }
+    .pet-actor.state-petted .actor-head { animation: pet-nuzzle-head 1.25s var(--ease-in-out) infinite; }
+    .pet-actor.state-petted .actor-ear-l { animation: pet-ear-bliss-l 1.25s var(--ease-in-out) infinite; }
+    .pet-actor.state-petted .actor-ear-r { animation: pet-ear-bliss-r 1.25s var(--ease-in-out) infinite; }
+    .pet-actor.state-petted .actor-tail { animation: tail-happy-wag 0.32s var(--ease-in-out) infinite; }
+    .pet-actor.state-petted .actor-paw-l { animation: pet-paw-knead 0.56s var(--ease-in-out) infinite; }
+    .pet-actor.state-petted .actor-paw-r { animation: pet-paw-knead 0.56s var(--ease-in-out) infinite; animation-delay: 0.28s; }
+    .pet-actor.state-petted .actor-blush { animation: blush-glow 0.9s var(--ease-in-out) infinite; }
+    .pet-actor.state-petted .actor-fx { animation: float-spark 1.1s var(--ease-in-out) infinite; }
 
     /* 4. 厨房等加餐活宠物 + 随滑块动态缩放肉块食碗 */
     @keyframes tail-wag {
@@ -1901,7 +1996,7 @@
       .tool-chip { font-size: 12.5px; min-height: 34px; padding: 5px 11px; }
     }
 
-    /* 抽屉 */
+    /* 抽屉（窄屏支持顶部把手向上拖动/点击展开全屏、下拉关闭；宽屏自动满高侧滑，告别双滚动条） */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -1924,10 +2019,10 @@
     .drawer {
       width: 100%;
       max-width: 650px;
-      max-height: 88dvh;
+      max-height: 82dvh;
       background: var(--paper-warm);
       border-radius: 22px 22px 0 0;
-      padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+      padding: 4px 16px calc(18px + env(safe-area-inset-bottom));
       overflow-y: auto;
       overscroll-behavior: contain;
       display: flex;
@@ -1936,22 +2031,45 @@
       transform: translateY(100%);
       transition: transform var(--dur-drawer) var(--ease-drawer);
     }
+    .drawer.is-dragging { transition: none !important; }
+    .drawer.is-expanded {
+      max-height: 100dvh;
+      height: 100dvh;
+      border-radius: 0;
+    }
     .drawer-backdrop.is-open .drawer { transform: translateY(0); }
-    .drawer-handle { width: 38px; height: 4px; border-radius: 99px; background: var(--line-strong); margin: 0 auto 2px; flex-shrink: 0; }
+    .drawer-drag-zone {
+      width: 100%;
+      padding: 8px 0 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .drawer-drag-zone:active { cursor: grabbing; }
+    .drawer-handle { width: 42px; height: 4.5px; border-radius: 99px; background: var(--line-strong); }
+    .drawer-drag-hint { font-size: 10.5px; font-weight: 600; color: var(--ink-faint); line-height: 1; }
+    .drawer-head-actions { display: flex; align-items: center; gap: 6px; }
     @media (min-width: 680px) {
       .drawer-backdrop { align-items: stretch; justify-content: flex-end; }
       .drawer {
-        width: min(92vw, 430px);
-        max-height: 100%;
-        height: 100%;
+        width: min(92vw, 460px);
+        max-height: 100dvh;
+        height: 100dvh;
         border-radius: 20px 0 0 20px;
         padding: 18px 18px 20px;
         transform: translateX(100%);
       }
+      .drawer.is-expanded { width: min(96vw, 680px); border-radius: 20px 0 0 20px; }
       .drawer-backdrop.is-open .drawer { transform: translateX(0); }
-      .drawer-handle { display: none; }
+      .drawer-drag-zone { display: none; }
     }
-    .drawer-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 10px; flex-shrink: 0; }
     .drawer-head h2 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); }
 
     .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -2319,9 +2437,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       .spin, .sk-line, .hero-art-img, .sig-dot.RED, .pet-burst-dot, .hero-stage-btn.boop,
-      .pet-actor .actor-rig, .pet-actor .actor-head, .pet-actor .actor-ear-r,
+      .pet-actor .actor-rig, .pet-actor .actor-head, .pet-actor .actor-ear-l, .pet-actor .actor-ear-r,
       .pet-actor .actor-tail, .pet-actor .actor-bowl, .pet-actor .actor-fx,
       .pet-actor .actor-soul, .pet-actor .dizzy-eye,
+      .pet-actor .actor-paw-l, .pet-actor .actor-paw-r, .pet-actor .actor-blush, .pet-live-bubble,
       .kitchen-actor .tail-wag-part, .kitchen-actor.cheering .kitchen-rig,
       .voice-strip.is-playing .wave-bar,
       .pet-theater-btn.is-speaking .actor-head,
@@ -2410,6 +2529,7 @@
               <div id="heroQuip" class="hero-quip">点下面食物喂我：能吃蹦高高，有毒当场躺板板</div>
             </div>
             <button type="button" id="heroArtBtn" class="hero-stage-btn" onclick="onHeroStageTap()" aria-label="点击摸摸头互动或拍醒小宠">
+              <div id="petLiveBubble" class="pet-live-bubble hidden" aria-live="polite"></div>
               <div id="petBurstLayer" class="pet-burst-layer" aria-hidden="true"></div>
               <div id="heroTastingStage" style="width:100%;height:100%;display:grid;place-items:center;">
                 <img class="hero-art-img" src="/assets/hero-pets.webp" alt="可爱橘猫和小柯基趴在瓷碗边" width="578" height="460" />
@@ -2667,7 +2787,7 @@
           rows="1"
           name="message"
           autocomplete="off"
-          placeholder="问能不能吃、粘配料表，或拍图给 AI 查…"
+          placeholder="问能不能吃、粘配料表或拍图查…"
         ></textarea>
         <button type="button" id="sendBtn" class="send-btn" onclick="handleSend()" aria-label="发送给 AI 排查">
           <span>AI 排查</span>
@@ -2698,15 +2818,23 @@
     </footer>
   </div>
 
-  <!-- 统一底抽屉/侧抽屉 -->
+  <!-- 统一底抽屉/侧抽屉（支持向上拖动或点按钮展开全屏、下拉关闭） -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle">
-    <div class="drawer">
-      <div class="drawer-handle" aria-hidden="true"></div>
+    <div id="drawerSheet" class="drawer">
+      <div id="drawerDragZone" class="drawer-drag-zone" role="button" tabindex="0" aria-label="向上拖动或点击展开全屏" title="上拖全屏 / 下拉关闭">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <span id="drawerDragHint" class="drawer-drag-hint">上拖或点此展开全屏</span>
+      </div>
       <div class="drawer-head">
         <h2 id="drawerTitle">毛孩子档案</h2>
-        <button type="button" class="icon-btn" onclick="closeDrawer()" aria-label="关闭面板">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
+        <div class="drawer-head-actions">
+          <button type="button" id="drawerExpandBtn" class="icon-btn" onclick="toggleDrawerExpand()" aria-label="展开或还原面板大小" title="展开全屏">
+            <svg id="drawerExpandIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+          <button type="button" class="icon-btn" onclick="closeDrawer()" aria-label="关闭面板">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- 1. 档案面板（含游客/账号登录切换 + 拍照一键识别建档） -->
@@ -2870,51 +2998,55 @@
     </div>
   </div>
 
-  <!-- 首次进入建档引导弹窗（可一键跳过先体验） -->
+  <!-- 首次进入建档引导弹窗（对标成熟消费级 App：轻盈紧凑，一屏看完免滚，可一键跳过） -->
   <div id="onboardBackdrop" class="onboard-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="onboardTitle">
     <div class="onboard-modal">
       <div class="onboard-top">
-        <div class="onboard-hero-badge">
-          <img src="/assets/hero-pets.webp" alt="橘猫与小柯基" width="56" height="56" />
+        <div class="onboard-top-left">
+          <div class="onboard-hero-badge">
+            <img src="/assets/hero-pets.webp" alt="橘猫与小柯基" width="44" height="44" />
+          </div>
+          <div>
+            <h2 id="onboardTitle" style="margin:0;font-size:16px;font-weight:800;color:var(--ink);">认识一下你家毛孩子</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--ink-secondary);line-height:1.35;">3 秒建档，查食物时按它的体质二次排雷</p>
+          </div>
         </div>
-        <div>
-          <h2 id="onboardTitle" style="margin:0;font-size:17.5px;font-weight:800;color:var(--ink);">先认识一下你家毛孩子吧</h2>
-          <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-secondary);line-height:1.45;">3 秒建档后，查任何食物和配料都会按它的体质二次排雷</p>
-        </div>
+        <button type="button" class="icon-btn" onclick="dismissOnboarding(true)" aria-label="暂不建档先体验" title="先体验一下">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
       <div class="onboard-sp-grid" role="group" aria-label="选择猫咪或狗狗">
         <button type="button" id="obSpCat" class="onboard-sp-card selected" onclick="selectOnboardSpecies('cat')">
-          <img src="/assets/avatar-cat.webp" alt="" width="32" height="32" />
-          <span>我家是猫咪</span>
+          <img src="/assets/avatar-cat.webp" alt="" width="28" height="28" />
+          <span>猫咪</span>
         </button>
         <button type="button" id="obSpDog" class="onboard-sp-card" onclick="selectOnboardSpecies('dog')">
-          <img src="/assets/avatar-dog.webp" alt="" width="32" height="32" />
-          <span>我家是狗狗</span>
+          <img src="/assets/avatar-dog.webp" alt="" width="28" height="28" />
+          <span>狗狗</span>
         </button>
       </div>
 
       <div class="onboard-fields">
-        <input id="obBreedInput" class="onboard-input" type="text" autocomplete="off" placeholder="品种/昵称（选填，如：英短、柯基）" />
-        <input id="obWeightInput" class="onboard-input" type="number" step="0.1" min="0.5" max="80" placeholder="体重 kg（如 4.5）" />
+        <input id="obBreedInput" class="onboard-input" type="text" autocomplete="off" placeholder="品种/昵称（选填）" />
+        <input id="obWeightInput" class="onboard-input" type="number" step="0.1" min="0.5" max="80" placeholder="体重 kg" />
       </div>
 
-      <div>
-        <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);margin-bottom:6px;">有特殊体质可顺手点选（用于 AI 个体二次排查）：</div>
-        <div id="obTagRow" class="onboard-tags">
-          <button type="button" class="tag-btn" data-ob-tag="易软便" onclick="toggleOnboardTag(this)">易软便</button>
-          <button type="button" class="tag-btn" data-ob-tag="泌尿结石" onclick="toggleOnboardTag(this)">泌尿结石</button>
-          <button type="button" class="tag-btn" data-ob-tag="肾病" onclick="toggleOnboardTag(this)">肾病</button>
-          <button type="button" class="tag-btn" data-ob-tag="胰腺炎" onclick="toggleOnboardTag(this)">胰腺炎</button>
-          <button type="button" class="tag-btn" data-ob-tag="肥胖" onclick="toggleOnboardTag(this)">肥胖</button>
-        </div>
+      <div id="obTagRow" class="onboard-tags" aria-label="可选特殊体质标签">
+        <button type="button" class="tag-btn" data-ob-tag="易软便" onclick="toggleOnboardTag(this)">易软便</button>
+        <button type="button" class="tag-btn" data-ob-tag="泌尿结石" onclick="toggleOnboardTag(this)">泌尿结石</button>
+        <button type="button" class="tag-btn" data-ob-tag="肾病" onclick="toggleOnboardTag(this)">肾病</button>
+        <button type="button" class="tag-btn" data-ob-tag="胰腺炎" onclick="toggleOnboardTag(this)">胰腺炎</button>
+        <button type="button" class="tag-btn" data-ob-tag="肥胖" onclick="toggleOnboardTag(this)">肥胖</button>
       </div>
 
       <div class="onboard-actions">
-        <button type="button" id="obSaveBtn" class="onboard-primary-btn" onclick="submitOnboardingProfile()">建档并开始使用</button>
+        <div class="onboard-btn-row">
+          <button type="button" id="obSaveBtn" class="onboard-primary-btn" onclick="submitOnboardingProfile()">建档并开始</button>
+          <button type="button" id="obSkipBtn" class="onboard-skip-btn" onclick="dismissOnboarding(true)">先体验一下</button>
+        </div>
         <div class="onboard-sub-row">
           <button type="button" class="link-btn" onclick="launchPhotoOnboard()">📷 拍毛孩子照片一键识别建档</button>
-          <button type="button" id="obSkipBtn" class="btn sm ghost" onclick="dismissOnboarding(true)">先体验一下 ›</button>
         </div>
       </div>
     </div>
@@ -2976,21 +3108,35 @@
     };
 
     /**
-     * 双物种活态矢量演员生成器（猫 / 狗 × GREEN蹦高高 / YELLOW歪头推碗 / RED啪叽躺板板）
+     * 双物种活态矢量演员生成器（猫 / 狗 × GREEN蹦高高 / YELLOW歪头推碗 / RED啪叽躺板板 / PET真骨骼揉头蹭手）
      * 全部动画仅驱动 SVG 分层 <g> 的 transform 与 opacity，满足 120Hz 8ms 帧预算
      */
     function buildPetActorSvg(species = 'cat', level = 'GREEN') {
       const isDog = species === 'dog';
-      const stateClass = level === 'RED' ? 'state-lie-flat' : level === 'YELLOW' ? 'state-caution-tilt' : 'state-happy-jump';
+      const stateClass =
+        level === 'PET'
+          ? 'state-petted'
+          : level === 'RED'
+          ? 'state-lie-flat'
+          : level === 'YELLOW'
+          ? 'state-caution-tilt'
+          : 'state-happy-jump';
       const actorClass = isDog ? 'pet-actor-dog' : 'pet-actor-cat';
 
       const coat = isDog ? '#E99B42' : '#F3A75C';
       const earInner = isDog ? '#F5B8B0' : '#F7BDB6';
       const stripe = isDog ? '#D47E28' : '#C97532';
 
-      // 表情层：绿灯弯月牙笑眼 / 黄灯半眯怀疑眼 / 红灯卡通蚊香晕眼 + 吐小舌头
+      // 表情层：PET幸福眯眼蹭手 / 绿灯弯月牙笑眼 / 黄灯半眯怀疑眼 / 红灯卡通蚊香晕眼 + 吐小舌头
       let eyesAndMouth = '';
-      if (level === 'GREEN') {
+      if (level === 'PET') {
+        eyesAndMouth = `
+          <path d="M43 56 Q49 48 55 56" fill="none" stroke="#3A2B22" stroke-width="3"/>
+          <path d="M65 56 Q71 48 77 56" fill="none" stroke="#3A2B22" stroke-width="3"/>
+          <path d="M53 64 Q56.5 68 60 64 Q63.5 68 67 64" fill="none" stroke="#3A2B22" stroke-width="2.4"/>
+          ${isDog ? '<path d="M57.5 66 Q60 73 62.5 66 Z" fill="#F1807B" stroke="#3A2B22" stroke-width="1.6"/>' : ''}
+        `;
+      } else if (level === 'GREEN') {
         eyesAndMouth = `
           <path d="M44 55 Q49 49 54 55" fill="none" stroke="#3A2B22" stroke-width="2.8"/>
           <path d="M66 55 Q71 49 76 55" fill="none" stroke="#3A2B22" stroke-width="2.8"/>
@@ -3053,9 +3199,17 @@
           <path d="M57.5 60 L62.5 60 L60 62.6 Z" fill="#E67E73" stroke-width="1.5"/>
         `;
 
-      // 特效层：绿灯飘爱心闪星 / 黄灯问号 / 红灯躺板板飘小魂魄 + 感叹号
+      // 特效层：PET 飘呼噜音符 / 绿灯飘闪星 / 黄灯问号 / 红灯躺板板飘小魂魄 + 感叹号
       let fxLayer = '';
-      if (level === 'GREEN') {
+      if (level === 'PET') {
+        fxLayer = `
+          <g class="actor-fx" stroke="none">
+            <text x="93" y="34" font-size="16" font-weight="800" fill="#FB8500">♪</text>
+            <path d="M20 34 Q24 28 28 34" fill="none" stroke="#FB8500" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 41 Q23 36 28 41" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+        `;
+      } else if (level === 'GREEN') {
         fxLayer = `
           <g class="actor-fx" stroke="none">
             <path d="M22 28 c0-4 5-4 5 0 c0 3.5-5 6.5-5 6.5 s-5-3-5-6.5 c0-4 5-4 5 0z" fill="#E86A5D"/>
@@ -3081,8 +3235,8 @@
         `;
       }
 
-      // 瓷碗（绿灯盛肉块 / 黄灯被推开 / 红灯放旁边打叉）
-      const bowlLayer = level === 'RED'
+      // 瓷碗（试吃绿/黄灯盛肉块；红灯与摸摸头模式不摆碗，突出活宠动作）
+      const bowlLayer = level === 'RED' || level === 'PET'
         ? ''
         : `
           <g class="actor-bowl" stroke="#3A2B22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -3094,7 +3248,7 @@
           </g>
         `;
 
-      return `<svg class="pet-actor ${actorClass} ${stateClass}" viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isDog ? '狗狗' : '猫咪'}${level === 'RED' ? '躺板板警报动画' : level === 'YELLOW' ? '歪头犹豫动画' : '开心蹦跳动画'}">
+      return `<svg class="pet-actor ${actorClass} ${stateClass}" viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isDog ? '狗狗' : '猫咪'}${level === 'PET' ? '被摸头蹭手踩奶动画' : level === 'RED' ? '躺板板警报动画' : level === 'YELLOW' ? '歪头犹豫动画' : '开心蹦跳动画'}">
         ${fxLayer}
         <g class="actor-rig" stroke="#3A2B22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <g class="actor-tail">
@@ -3103,14 +3257,20 @@
           </g>
           <ellipse cx="60" cy="79" rx="23" ry="16" fill="${coat}"/>
           <ellipse cx="60" cy="81" rx="14" ry="11" fill="#FFFDF8" stroke="none"/>
-          <ellipse cx="44" cy="90" rx="7" ry="5.5" fill="#FFFDF8"/>
-          <ellipse cx="76" cy="90" rx="7" ry="5.5" fill="#FFFDF8"/>
-          <circle cx="44" cy="90.5" r="2.2" fill="#F29B98" stroke="none"/>
-          <circle cx="76" cy="90.5" r="2.2" fill="#F29B98" stroke="none"/>
+          <g class="actor-paw-l">
+            <ellipse cx="44" cy="90" rx="7" ry="5.5" fill="#FFFDF8"/>
+            <circle cx="44" cy="90.5" r="2.2" fill="#F29B98" stroke="none"/>
+          </g>
+          <g class="actor-paw-r">
+            <ellipse cx="76" cy="90" rx="7" ry="5.5" fill="#FFFDF8"/>
+            <circle cx="76" cy="90.5" r="2.2" fill="#F29B98" stroke="none"/>
+          </g>
           <g class="actor-head">
             ${earsAndMuzzle}
-            <ellipse cx="41" cy="61" rx="4.2" ry="2.5" fill="#F4A39D" stroke="none"/>
-            <ellipse cx="79" cy="61" rx="4.2" ry="2.5" fill="#F4A39D" stroke="none"/>
+            <g class="actor-blush" stroke="none">
+              <ellipse cx="41" cy="61" rx="${level === 'PET' ? '5.2' : '4.2'}" ry="${level === 'PET' ? '3.1' : '2.5'}" fill="#F48A84"/>
+              <ellipse cx="79" cy="61" rx="${level === 'PET' ? '5.2' : '4.2'}" ry="${level === 'PET' ? '3.1' : '2.5'}" fill="#F48A84"/>
+            </g>
             ${eyesAndMouth}
           </g>
         </g>
@@ -3789,6 +3949,19 @@
       }
     }
 
+    let petLiveBubbleTimer = null;
+    function showPetLiveBubble(msg, durationMs = 2600) {
+      const el = document.getElementById('petLiveBubble');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+      clearTimeout(petLiveBubbleTimer);
+      petLiveBubbleTimer = setTimeout(() => el.classList.add('hidden'), durationMs);
+    }
+
     function wakePet() {
       currentTasteFood = null;
       currentTasteKbItem = null;
@@ -3799,6 +3972,8 @@
         '<img class="hero-art-img" src="/assets/hero-pets.webp" alt="可爱橘猫和小柯基趴在瓷碗边" width="578" height="460" />';
       document.getElementById('heroStageHint').textContent = '摸摸头';
       document.getElementById('tasteResultBar').classList.add('hidden');
+      const bubble = document.getElementById('petLiveBubble');
+      if (bubble) bubble.classList.add('hidden');
       const quips = getCurrentSpecies() === 'dog' ? DOG_QUIPS : CAT_QUIPS;
       document.getElementById('heroQuip').textContent = quips[0];
     }
@@ -3839,6 +4014,8 @@
     function onHeroStageTap() {
       const btn = document.getElementById('heroArtBtn');
       const quipEl = document.getElementById('heroQuip');
+      const sp = getCurrentSpecies();
+      const isDog = sp === 'dog';
       btn.classList.remove('boop');
       void btn.offsetWidth;
       btn.classList.add('boop');
@@ -3849,8 +4026,7 @@
       }, 380);
 
       if (currentTasteKbItem) {
-        const sp = getCurrentSpecies();
-        const lv = sp === 'dog' ? (currentTasteKbItem.level_dog || currentTasteKbItem.level) : (currentTasteKbItem.level_cat || currentTasteKbItem.level);
+        const lv = isDog ? (currentTasteKbItem.level_dog || currentTasteKbItem.level) : (currentTasteKbItem.level_cat || currentTasteKbItem.level);
         if (lv === 'RED') {
           playReactionSfx('boop');
           spawnPetBurst('heart');
@@ -3859,11 +4035,12 @@
           return;
         }
         playKbItemOnStage(currentTasteKbItem);
+        showPetLiveBubble(lv === 'GREEN' ? '真香！再蹦一下～' : '有点犹豫…先问 AI 吧');
         return;
       }
 
       if (currentTasteFood) {
-        const info = TASTE_FOODS[currentTasteFood]?.[getCurrentSpecies()];
+        const info = TASTE_FOODS[currentTasteFood]?.[sp];
         if (info && info.level === 'RED') {
           playReactionSfx('boop');
           spawnPetBurst('heart');
@@ -3872,28 +4049,38 @@
           return;
         }
         playTasteDemo(currentTasteFood, null);
-        spawnPetBurst('heart');
+        showPetLiveBubble(info?.level === 'GREEN' ? '好吃到起飞～' : '先推开碗问问 AI～');
         return;
       }
 
+      // 摸摸头真骨骼演出：把静态合照切为活态骨骼小猫/小狗（仰头蹭手 + 耳朵微贴轻抖 + 交替踩奶 + 疯狂摇尾 + 头顶对话气泡！）
       petBoopCount += 1;
       quipIndex += 1;
+      const stage = document.getElementById('heroTastingStage');
+      stage.innerHTML = '';
+      void stage.offsetWidth;
+      stage.innerHTML = buildPetActorSvg(sp, petBoopCount % 4 === 0 ? 'GREEN' : 'PET');
       spawnPetBurst('heart');
       playReactionSfx(petBoopCount % 3 === 0 ? 'GREEN' : 'boop');
-      const isDog = getCurrentSpecies() === 'dog';
+
+      const bubbles = isDog
+        ? ['汪呜～ 好舒服！', '摇尾成风扇～', '蹭蹭你手心！', '开心蹦高高！']
+        : ['呼噜～ 踩奶中！', '揉耳朵好爽～', '蹭蹭你手心～', '喵呜～ 蹦高高！'];
+      showPetLiveBubble(bubbles[(petBoopCount - 1) % bubbles.length]);
+
       const petReactions = isDog
         ? [
-            `汪呜！摸头超舒服，尾巴摇成小风扇啦～（已撸 ${petBoopCount} 下）`,
-            `嘿嘿蹭蹭你手心～ 今天想给本汪试吃什么？（已撸 ${petBoopCount} 下）`,
-            `被夸奖啦！原地转圈圈，千万别喂我木糖醇哦～（已撸 ${petBoopCount} 下）`,
+            `汪呜！仰头蹭手+疯狂摇尾巴啦～（已撸 ${petBoopCount} 下）`,
+            `嘿嘿蹭蹭你手心～ 点下面食物让我演给你看（已撸 ${petBoopCount} 下）`,
+            `耳朵一抖一抖超开心，记住千万别喂我木糖醇哦～（已撸 ${petBoopCount} 下）`,
           ]
         : [
-            `呼噜呼噜～ 揉耳朵超舒服，开心踩奶中！（已撸 ${petBoopCount} 下）`,
-            `喵呜～ 被顺毛心情大好！点下面食物让我演给你看（已撸 ${petBoopCount} 下）`,
-            `呼噜噜～ 朕准你再摸两下，记得顺手帮我建个档案哦（已撸 ${petBoopCount} 下）`,
+            `呼噜呼噜～ 眯眼蹭手+开心踩奶中！（已撸 ${petBoopCount} 下）`,
+            `喵呜～ 揉耳朵心情大好！点下面食物喂我尝一口（已撸 ${petBoopCount} 下）`,
+            `呼噜噜～ 尾巴竖得高高的，今天也要吃健康饭哦（已撸 ${petBoopCount} 下）`,
           ];
-      quipEl.textContent = petReactions[petBoopCount % petReactions.length];
-      document.getElementById('heroStageHint').textContent = `好舒服 ♥ ${petBoopCount}`;
+      quipEl.textContent = petReactions[(petBoopCount - 1) % petReactions.length];
+      document.getElementById('heroStageHint').textContent = `再摸一下 ♥ ${petBoopCount}`;
     }
 
     /* ============ 首次进入建档引导弹窗（可一键保存建档，或点击「先体验一下」） ============ */
@@ -4820,10 +5007,83 @@
       }
     }
 
+    function setDrawerExpanded(expanded) {
+      const sheet = document.getElementById('drawerSheet');
+      const hint = document.getElementById('drawerDragHint');
+      const expBtn = document.getElementById('drawerExpandBtn');
+      if (!sheet) return;
+      sheet.classList.toggle('is-expanded', Boolean(expanded));
+      if (hint) hint.textContent = expanded ? '下拉还原或关闭' : '上拖或点此展开全屏';
+      if (expBtn) expBtn.title = expanded ? '还原默认大小' : '展开全屏';
+    }
+
+    function toggleDrawerExpand() {
+      const sheet = document.getElementById('drawerSheet');
+      if (!sheet) return;
+      setDrawerExpanded(!sheet.classList.contains('is-expanded'));
+    }
+
+    /* 顶部把手支持真手势上拖全屏 / 下拉还原或关闭 / 轻点切换 */
+    (function initDrawerDragGestures() {
+      const zone = document.getElementById('drawerDragZone');
+      const sheet = document.getElementById('drawerSheet');
+      if (!zone || !sheet) return;
+      let startY = 0;
+      let deltaY = 0;
+      let dragging = false;
+
+      zone.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth >= 680) return;
+        startY = e.clientY;
+        deltaY = 0;
+        dragging = true;
+        sheet.classList.add('is-dragging');
+        if (zone.setPointerCapture) zone.setPointerCapture(e.pointerId);
+      });
+
+      zone.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        deltaY = e.clientY - startY;
+        if (deltaY > 0) {
+          sheet.style.transform = `translateY(${Math.min(deltaY, 260)}px)`;
+        } else {
+          sheet.style.transform = `translateY(${Math.max(deltaY * 0.28, -28)}px)`;
+        }
+      });
+
+      function finishDrag() {
+        if (!dragging) return;
+        dragging = false;
+        sheet.classList.remove('is-dragging');
+        sheet.style.transform = '';
+        if (Math.abs(deltaY) < 8) {
+          toggleDrawerExpand();
+        } else if (deltaY < -36) {
+          setDrawerExpanded(true);
+        } else if (deltaY > 75) {
+          if (sheet.classList.contains('is-expanded')) {
+            setDrawerExpanded(false);
+          } else {
+            closeDrawer();
+          }
+        }
+      }
+
+      zone.addEventListener('pointerup', finishDrag);
+      zone.addEventListener('pointercancel', finishDrag);
+      zone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleDrawerExpand();
+        }
+      });
+    })();
+
     function closeDrawer() {
       const backdrop = document.getElementById('drawerBackdrop');
       backdrop.classList.remove('is-open');
       backdrop.setAttribute('aria-hidden', 'true');
+      setDrawerExpanded(false);
       resetDeleteConfirm();
     }
 
