@@ -6,6 +6,7 @@ const { StreamableHTTPServerTransport } = require('@modelcontextprotocol/sdk/ser
 const rules = require('../rules/toxic_rules.json');
 const store = require('../db/store');
 const { evaluateRules, DISCLAIMER } = require('../rules/ruleEngine');
+const { searchKnowledgeBase, getKnowledgeSummary } = require('../rules/knowledgeBase');
 const { lookupBarcode } = require('../services/offService');
 const { generateFoodVerdict, generateQuickRecipe, ALLOWED_HEALTH_TAGS } = require('../services/qwenService');
 const { calculateNutritionPlan } = require('../services/nutritionCalculator');
@@ -335,9 +336,9 @@ function createPetFoodMcpServer() {
   server.registerTool(
     'pet_emergency_triage_card',
     {
-      title: '支付宝可信闭环确认卡（24h 宠医急诊 / 档案同步 HITL）',
+      title: '可信闭环确认卡（24h 宠医急诊 / 档案同步 HITL）',
       description:
-        '生成强制 Human-in-the-Loop 用户本人确认的 24h 合作宠医急诊导诊单或支付宝小程序档案同步确认卡（全程公益免费，绝不自动扣款）。',
+        '生成强制 Human-in-the-Loop 用户本人确认的 24h 宠医急诊交接单或支付宝小程序档案同步确认卡（全程免费，绝不自动扣款）。',
       inputSchema: {
         card_kind: z.enum(['vet_emergency_triage', 'alipay_profile_sync']).default('vet_emergency_triage'),
         species: z.enum(['cat', 'dog']).default('dog'),
@@ -364,12 +365,62 @@ function createPetFoodMcpServer() {
       });
       const voice = clampSpeech(
         card.card_kind === 'vet_emergency_triage'
-          ? '已准备好24小时合作宠医急诊导诊单，公益免费不扣款，需您本人确认后生效，同时请切勿盲目自行催吐。'
+          ? '已准备好24小时宠物急诊交接单，免费生成不扣款，需您本人确认后生效，同时请切勿盲目自行催吐。'
           : '已准备好支付宝小程序宠物档案同步授权卡，仅在您本人点击确认后同步喂养档案。'
       );
       return {
         content: [{ type: 'text', text: voice }],
         structuredContent: { ...card, voice_summary_30s: voice },
+      };
+    }
+  );
+
+  // Tool 6: search_pet_knowledge_base (1,215-entry RAG knowledge base + individualized condition screening)
+  server.registerTool(
+    'search_pet_knowledge_base',
+    {
+      title: '猫狗大知识库检索与个体体质排查 (1,215+ 条)',
+      description:
+        '检索 1,215 条猫狗食材/人药/ASPCA 开源植物毒理大知识库，并结合宠物过敏原与健康体质（肾病/泌尿结石/胰腺炎/软便/肥胖）输出二次个体排查证据。',
+      inputSchema: {
+        query: z.string().min(1).max(120).describe('食物名称、中英文植物名、学名或添加剂关键词'),
+        species: z.enum(['cat', 'dog']).default('cat'),
+        allergens: z.array(z.string()).max(8).optional(),
+        health_tags: z.array(z.string()).max(8).optional(),
+        limit: z.number().int().min(1).max(20).default(6),
+      },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    async (args = {}) => {
+      const petProfile =
+        (args.allergens && args.allergens.length) || (args.health_tags && args.health_tags.length)
+          ? { allergens: args.allergens || [], health_tags: args.health_tags || [] }
+          : null;
+      const res = searchKnowledgeBase({
+        q: args.query,
+        species: args.species || 'cat',
+        limit: args.limit || 6,
+        petProfile,
+      });
+      const summary = getKnowledgeSummary();
+      const top = res.items[0];
+      const text = top
+        ? `大知识库（共 ${summary.total} 条）命中 ${res.total_matched} 项，首条「${top.name}」判定 ${top.level}：${top.reason}`
+        : `大知识库暂未直接命中「${args.query}」，建议结合实际配料与宠物档案进一步核验。`;
+      return {
+        content: [{ type: 'text', text: clampSpeech(text) }],
+        structuredContent: {
+          query: args.query,
+          species: args.species || 'cat',
+          kb_total: summary.total,
+          total_matched: res.total_matched,
+          items: res.items,
+        },
       };
     }
   );

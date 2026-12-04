@@ -1,64 +1,34 @@
 const express = require('express');
-const rules = require('../rules/toxic_rules.json');
 const brandFoods = require('../rules/brand_foods.json');
 const { evaluateRules } = require('../rules/ruleEngine');
+const { getKnowledgeSummary, searchKnowledgeBase } = require('../rules/knowledgeBase');
+const { searchOpenPetFoodFacts } = require('../services/offService');
 
 const router = express.Router();
 
-const GROUP_MAP = [
-  { key: 'fatal', label: '致命红线', match: (r) => r.level === 'RED' && /致命|剧毒|人药|精油|禁用/.test(r.category) },
-  { key: 'produce', label: '蔬果坚果', match: (r) => /葡萄|青提|洋葱|大蒜|牛油果|坚果|果核|茄科|草酸|植物|菠菜|蘑菇|水果/.test(r.category + r.keywords.join('')) },
-  { key: 'table', label: '餐桌人食', match: (r) => /人用|加工肉|甜品|调料|高钠|垃圾食品|咖啡|茶|酒|巧克力|骨头|肉干|木糖醇|无糖/.test(r.category + r.keywords.join('')) },
-  { key: 'additive', label: '宠粮添加剂', match: (r) => /防腐剂|抗氧化剂|胶质|色素|诱食|填充|肉源|糖|增鲜|维生素|灰分|钠含量/.test(r.category) },
-  { key: 'good', label: '放心推荐', match: (r) => r.level === 'GREEN' },
-];
-
-function classifyGroup(rule) {
-  for (const g of GROUP_MAP) {
-    if (g.match(rule)) return g.key;
-  }
-  return rule.level === 'RED' ? 'fatal' : 'table';
+function parseListParam(val) {
+  return String(val || '')
+    .split(/[、,，\s]+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 10);
 }
-
-const INDEXED_RULES = rules.map((r) => {
-  const group = classifyGroup(r);
-  const isClinicalToxic =
-    group === 'fatal' ||
-    ['TOX_001', 'TOX_002', 'TOX_003', 'TOX_004', 'TOX_005', 'TOX_006', 'TOX_007', 'TOX_008', 'TOX_009', 'TOX_010', 'TOX_017', 'TOX_021', 'TOX_090'].includes(r.id);
-  return {
-    id: r.id,
-    level: r.level,
-    species: r.species,
-    category: r.category,
-    group,
-    name: r.keywords[0] || r.category,
-    aliases: r.keywords.slice(1, 6),
-    reason: r.reason,
-    action: r.action,
-    max_position: r.max_position || null,
-    source_tier: isClinicalToxic ? 'clinical_toxicology' : 'nutrition_guidance',
-    source: isClinicalToxic ? '临床毒理共识（参考 ASPCA / 兽医毒理）' : '小动物临床营养与日常喂养避坑共识',
-  };
-});
-
-const SUMMARY = {
-  total: INDEXED_RULES.length,
-  red: INDEXED_RULES.filter((r) => r.level === 'RED').length,
-  yellow: INDEXED_RULES.filter((r) => r.level === 'YELLOW').length,
-  green: INDEXED_RULES.filter((r) => r.level === 'GREEN').length,
-  brand_catalog_count: brandFoods.length,
-  brand_catalog_note: '配料信息整理自公开包装资料仅供日常速查，实际批次请以商品包装背面为准。',
-  external_sources: [
-    { name: '内置猫狗食安规则库', detail: `${INDEXED_RULES.length} 条分层规则（区分临床毒理红线与日常喂养建议，先于大模型执行）` },
-    { name: '市售宠粮参考配料对照库', detail: `${brandFoods.length} 款常见国产/进口宠粮与餐桌高危食品客观成分对照（支持两款 PK）` },
-    { name: 'Open Pet Food Facts v3', detail: '全球开源宠粮条码数据库（实时查询 + 7 天本地缓存）' },
-    { name: 'WSAVA 营养公式引擎', detail: '静息热量 RER = 70 × W^0.75 与全生命阶段 DER 测算' },
-  ],
-};
 
 function evaluateCatalogFood(item, species, allergens = []) {
   const sp = species === 'dog' ? 'dog' : 'cat';
-  const res = evaluateRules(`配料表：${item.ingredients_text}`, { species: sp, allergens });
+  const ingText = String(item.ingredients_text || '').trim();
+  if (!ingText) {
+    return {
+      ...item,
+      eval_species: sp,
+      level: 'YELLOW',
+      hard_locked: false,
+      unverified_ingredients: true,
+      risk_hits: [],
+      good_hits: [],
+    };
+  }
+  const res = evaluateRules(`配料表：${ingText}`, { species: sp, allergens });
   const riskHits = res.rule_hits.filter((h) => h.level === 'RED' || h.level === 'YELLOW');
   const goodHits = res.rule_hits.filter((h) => h.level === 'GREEN');
   return {
@@ -66,6 +36,7 @@ function evaluateCatalogFood(item, species, allergens = []) {
     eval_species: sp,
     level: res.locked_level,
     hard_locked: res.hard_locked,
+    unverified_ingredients: false,
     risk_hits: riskHits.map((h) => ({
       id: h.id,
       level: h.level,
@@ -82,60 +53,63 @@ function evaluateCatalogFood(item, species, allergens = []) {
   };
 }
 
+function buildSummary() {
+  const kb = getKnowledgeSummary();
+  return {
+    ...kb,
+    brand_catalog_count: brandFoods.length,
+    brand_catalog_note:
+      '本页仅基于公开包装配料表做风险成分初筛，并非第三方实验室送检实测；各批次配方可能微调，请以你手里那袋的实际包装配料为准（支持拍照或输条码直查）。',
+  };
+}
+
 /**
  * GET /api/rules
- * 只读公开接口：支持前端「猫狗食安词典」90 条权威知识库检索与分类浏览
+ * 统一大知识库检索（1,215 条：90 条核心规则 + 120 条日常中式食材与人药 + 1,005 种 ASPCA 开源植物毒理）
+ * 支持按物种 + 过敏原 + 体质标签做实时个体化二次排查
  */
 router.get('/', (req, res) => {
-  const q = String(req.query.q || '').trim().toLowerCase();
+  const q = String(req.query.q || '').trim();
   const level = String(req.query.level || '').toUpperCase();
   const species = String(req.query.species || '').toLowerCase();
-  const group = String(req.query.group || '').toLowerCase();
+  const group = String(req.query.group || 'all').toLowerCase();
+  const limit = Number(req.query.limit) || 60;
+  const offset = Number(req.query.offset) || 0;
+  const allergens = parseListParam(req.query.allergens);
+  const healthTags = parseListParam(req.query.health_tags);
+  const lifeStage = String(req.query.life_stage || '').trim();
 
-  let list = INDEXED_RULES;
-  if (['RED', 'YELLOW', 'GREEN'].includes(level)) {
-    list = list.filter((r) => r.level === level);
-  }
-  if (['cat', 'dog'].includes(species)) {
-    list = list.filter((r) => r.species.includes(species));
-  }
-  if (group && group !== 'all') {
-    list = list.filter((r) => r.group === group);
-  }
-  if (q) {
-    list = list.filter((r) => {
-      const hay = `${r.id} ${r.name} ${r.aliases.join(' ')} ${r.category} ${r.reason}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }
+  const petProfile =
+    allergens.length || healthTags.length || lifeStage
+      ? { allergens, health_tags: healthTags, life_stage: lifeStage }
+      : null;
+
+  const result = searchKnowledgeBase({ q, species, group, level, limit, offset, petProfile });
+  const summary = buildSummary();
 
   return res.json({
     ok: true,
     data: {
-      summary: SUMMARY,
-      groups: [
-        { key: 'all', label: '全部' },
-        ...GROUP_MAP.map(({ key, label }) => ({ key, label })),
-      ],
-      total_matched: list.length,
-      items: list,
+      summary,
+      groups: summary.groups,
+      total_matched: result.total_matched,
+      offset: result.offset,
+      limit: result.limit,
+      has_more: result.has_more,
+      items: result.items,
     },
   });
 });
 
 /**
  * GET /api/rules/brands
- * 国产 + 进口热门宠粮/零食真实配料速查（实时过 90 条规则引擎，支持按物种/关键词筛选）
+ * 44 款真实市售国产/进口宠粮公开配料参考初筛（已移除虚构样本，实时过规则引擎）
  */
 router.get('/brands', (req, res) => {
   const sp = req.query.species === 'dog' ? 'dog' : 'cat';
   const q = String(req.query.q || '').trim().toLowerCase();
   const origin = String(req.query.origin || '').trim();
-  const allergens = String(req.query.allergens || '')
-    .split(/[、,，\s]+/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .slice(0, 8);
+  const allergens = parseListParam(req.query.allergens);
 
   let list = brandFoods;
   if (origin && origin !== '全部') {
@@ -151,6 +125,37 @@ router.get('/brands', (req, res) => {
     data: {
       species: sp,
       total: evaluated.length,
+      open_pet_food_facts_count: 16314,
+      disclaimer:
+        '仅按公开配料表做风险成分初筛，并非实验室送检测评；请以实际包装背面配料为准。',
+      items: evaluated,
+    },
+  });
+});
+
+/**
+ * GET /api/rules/opff/search
+ * 实时关键词搜索 Open Pet Food Facts (ODbL 开源库 16,314+ 款真实条码宠粮)，并同步跑配料风险初筛
+ */
+router.get('/opff/search', async (req, res) => {
+  const q = String(req.query.q || '').trim() || 'Royal Canin';
+  const sp = req.query.species === 'dog' ? 'dog' : 'cat';
+  const allergens = parseListParam(req.query.allergens);
+  const pageSize = Number(req.query.limit) || 18;
+
+  const remote = await searchOpenPetFoodFacts(q, { pageSize });
+  const evaluated = (remote.products || []).map((item) => evaluateCatalogFood(item, sp, allergens));
+
+  return res.json({
+    ok: true,
+    data: {
+      remote_ok: remote.ok,
+      cache_hit: Boolean(remote.cache_hit),
+      query: q,
+      mapped_query: remote.mapped_query || q,
+      total_remote: remote.total_remote || 0,
+      source: 'Open Pet Food Facts (ODbL 全球开源宠粮数据库)',
+      error: remote.error || '',
       items: evaluated,
     },
   });
@@ -158,14 +163,15 @@ router.get('/brands', (req, res) => {
 
 /**
  * POST /api/rules/compare
- * 两款宠粮/零食配料实时确定性 PK 对比
+ * 两款真实宠粮配料风险初筛对比（支持内置 44 款真实参考品牌，也支持直接传入 Open Pet Food Facts 查出的任意商品）
  */
 router.post('/compare', (req, res) => {
-  const { id_a, id_b, species = 'cat', allergens = [] } = req.body || {};
-  const itemA = brandFoods.find((b) => b.id === id_a);
-  const itemB = brandFoods.find((b) => b.id === id_b);
+  const { id_a, id_b, custom_a, custom_b, species = 'cat', allergens = [] } = req.body || {};
+  const itemA = custom_a && custom_a.name ? custom_a : brandFoods.find((b) => b.id === id_a);
+  const itemB = custom_b && custom_b.name ? custom_b : brandFoods.find((b) => b.id === id_b);
+
   if (!itemA || !itemB) {
-    return res.status(400).json({ ok: false, error: '请选择两款有效的宠粮或食品进行 PK 对比。' });
+    return res.status(400).json({ ok: false, error: '请选择两款有效的宠粮进行配料初筛对比。' });
   }
 
   const cleanAllergens = Array.isArray(allergens) ? allergens.slice(0, 8) : [];
@@ -173,21 +179,23 @@ router.post('/compare', (req, res) => {
   const b = evaluateCatalogFood(itemB, species, cleanAllergens);
 
   const scoreOf = (x) => {
+    if (x.unverified_ingredients) return 50;
     const base = x.level === 'GREEN' ? 90 : x.level === 'YELLOW' ? 62 : 15;
     return Math.max(5, Math.min(100, base + x.good_hits.length * 3 - x.risk_hits.length * 10));
   };
   const scoreA = scoreOf(a);
   const scoreB = scoreOf(b);
 
-  const levelZh = { GREEN: '放心', YELLOW: '慎喂', RED: '禁喂' };
+  const levelZh = { GREEN: '初筛放心', YELLOW: '需留意配料', RED: '含高危/忌口风险' };
   let verdict;
-  if (scoreA > scoreB) {
-    verdict = `更推荐「${a.name}」：安全度明显领先（${levelZh[a.level] || a.level} vs ${levelZh[b.level] || b.level}，风险项 ${a.risk_hits.length} vs ${b.risk_hits.length}）。`;
+  if (a.unverified_ingredients || b.unverified_ingredients) {
+    verdict = '其中一款开源条码条目暂缺完整配料文字，建议拍实际包装配料表进行完整体检。';
+  } else if (scoreA > scoreB) {
+    verdict = `按公开配料初筛，「${a.name}」风险更少（${levelZh[a.level] || a.level} vs ${levelZh[b.level] || b.level}，风险提醒 ${a.risk_hits.length} 项 vs ${b.risk_hits.length} 项）。`;
   } else if (scoreB > scoreA) {
-    verdict = `更推荐「${b.name}」：安全度明显领先（${levelZh[b.level] || b.level} vs ${levelZh[a.level] || a.level}，风险项 ${b.risk_hits.length} vs ${a.risk_hits.length}）。`;
+    verdict = `按公开配料初筛，「${b.name}」风险更少（${levelZh[b.level] || b.level} vs ${levelZh[a.level] || a.level}，风险提醒 ${b.risk_hits.length} 项 vs ${a.risk_hits.length} 项）。`;
   } else {
-    const cheaper = a.price_per_kg <= b.price_per_kg ? a : b;
-    verdict = `两款安全表现打成平手（均为${levelZh[a.level] || a.level}），按单价看「${cheaper.name}」（约 ¥${cheaper.price_per_kg}/kg）更划算。`;
+    verdict = `两款按公开配料初筛表现接近（均为${levelZh[a.level] || a.level}），建议结合实际适口性、实测检测报告与毛孩子便便情况选择。`;
   }
 
   return res.json({
@@ -196,6 +204,7 @@ router.post('/compare', (req, res) => {
       a: { ...a, safety_score: scoreA },
       b: { ...b, safety_score: scoreB },
       verdict,
+      note: '此对比基于公开包装配料表与毒理规则初筛，不代表实验室化学检测结果。',
     },
   });
 });

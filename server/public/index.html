@@ -2131,7 +2131,7 @@
         <div class="quick-kb" style="margin-top:0;">
           <div class="section-row-head">
             <span class="section-cue">点一种食物喂它尝一口</span>
-            <button type="button" class="section-more" onclick="openDrawer('rules')">全部 90 条 ›</button>
+            <button type="button" class="section-more" onclick="openDrawer('rules')">全部 1,215 条 ›</button>
           </div>
           <div class="food-rail" id="tasteFoodRail" aria-label="投喂试吃食物选择">
             <button type="button" class="food-chip" data-food="南瓜" onclick="playTasteDemo('南瓜', this)"><span class="sig-dot GREEN"></span>蒸南瓜</button>
@@ -2265,7 +2265,7 @@
             </div>
           </div>
 
-          <!-- 标签 3：宠粮 PK · 毒理词典 · 条码查配料（清爽白底工具列表） -->
+          <!-- 标签 3：宠粮 PK · 大知识库 · 条码查配料（清爽白底工具列表） -->
           <div id="wsPaneTools" class="ws-pane hidden" role="tabpanel">
             <div class="kb-shortcut-row" aria-label="宠食知识底座直达">
               <button type="button" id="openBrandPkBtn" class="kb-shortcut-btn tile-pk" onclick="openDrawer('pk')">
@@ -2273,8 +2273,8 @@
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 </span>
                 <span class="kb-tile-body">
-                  <strong>52 款热门猫狗粮 PK</strong>
-                  <span class="kb-tile-desc">国产与进口常见粮两两对比，直看配料风险与打分</span>
+                  <strong>宠粮配料初筛与对比（直连 16,314 款开源库）</strong>
+                  <span class="kb-tile-desc">实时搜索 Open Pet Food Facts 全球真条码宠粮 + 常见品牌公开配料初筛对比</span>
                 </span>
                 <span class="kb-tile-arrow" aria-hidden="true">›</span>
               </button>
@@ -2283,8 +2283,8 @@
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </span>
                 <span class="kb-tile-body">
-                  <strong>90 条猫狗毒理词典</strong>
-                  <span class="kb-tile-desc">按禁喂红灯 / 慎喂黄灯 / 放心绿灯快速检索</span>
+                  <strong>1,215 条猫狗食安与植物毒理大库</strong>
+                  <span class="kb-tile-desc">含 1,005 种 ASPCA 开源植物 + 210 条食材人药毒理，支持 AI 按个体体质再排查</span>
                 </span>
                 <span class="kb-tile-arrow" aria-hidden="true">›</span>
               </button>
@@ -2294,7 +2294,7 @@
                 </span>
                 <span class="kb-tile-body">
                   <strong>条码直查包装配料</strong>
-                  <span class="kb-tile-desc">试试查询皇家犬粮示例条码，直接出体检报告</span>
+                  <span class="kb-tile-desc">试试查询皇家犬粮示例条码，直接出配料风险报告</span>
                 </span>
                 <span class="kb-tile-arrow" aria-hidden="true">›</span>
               </button>
@@ -2302,8 +2302,8 @@
           </div>
 
           <div class="ws-trust-note">
-            <span>内置 90 条毒理词典 · 52 款热门宠粮 · 科学克重换算</span>
-            <button type="button" class="ws-trust-link" onclick="openDrawer('pk')">直接对比猫狗粮 ›</button>
+            <span>内置 1,215 条毒理与植物食材库 · 接入 16,314 款开源宠粮库 · AI 个体体质再排查</span>
+            <button type="button" class="ws-trust-link" onclick="openDrawer('rules')">搜索大知识库 ›</button>
           </div>
         </section>
       </main>
@@ -2462,46 +2462,51 @@
         </div>
       </div>
 
-      <!-- 2. 食安词典 & 热门宠粮配料 PK（非 AI 确定性数据底座） -->
+      <!-- 2. 大知识库（1,215 条）& 宠粮配料初筛对比（直连 16,314 款开源宠粮库） -->
       <div id="drawerRulesPane" class="hidden">
         <div class="kb-tabs" role="tablist" aria-label="切换知识库视图">
-          <button type="button" id="kbTabBrands" class="kb-tab-btn active" role="tab" aria-selected="true" onclick="switchKbTab('brands')">热门宠粮 &amp; 配料PK</button>
-          <button type="button" id="kbTabDict" class="kb-tab-btn" role="tab" aria-selected="false" onclick="switchKbTab('dict')">90 条毒理词典</button>
+          <button type="button" id="kbTabBrands" class="kb-tab-btn active" role="tab" aria-selected="true" onclick="switchKbTab('brands')">宠粮配料初筛 &amp; PK</button>
+          <button type="button" id="kbTabDict" class="kb-tab-btn" role="tab" aria-selected="false" onclick="switchKbTab('dict')">1,215 条大知识库</button>
         </div>
 
-        <!-- 子视图 A：国产/进口热门宠粮 & 两款对比 PK -->
+        <!-- 子视图 A：44 款常见品牌公开配料参考 + Open Pet Food Facts 16,314 款全球真条码宠粮实时检索 -->
         <div id="kbBrandsView">
           <div class="kb-sources-box" style="margin-top:10px;">
-            <strong>52 款市售宠粮参考配料对照库（实时过毒理与忌口库）</strong>
-            <span>任选两款点「选去 PK」比对安全分、风险项与单价。注：配方整理自公开资料，具体批次请以实物包装背面为准。</span>
+            <strong>宠粮配料风险初筛与对比（支持直搜 16,314 款开源宠粮库）</strong>
+            <span>声明：此处仅基于公开包装配料做风险成分初筛，<strong>并非第三方实验室送检实测</strong>；查你手里那袋建议直接拍照或输条码。</span>
             <div style="margin-top:4px;display:flex;gap:7px;flex-wrap:wrap;">
-              <button type="button" id="demoPkBtn" class="btn sm primary" onclick="runDemoBrandPk()">一键示例 PK（鲜朗 vs 平价商超粮）</button>
-              <button type="button" class="btn sm" onclick="closeDrawer();quickCheckSampleBarcode()">扫码查皇家条码库</button>
+              <button type="button" id="demoPkBtn" class="btn sm primary" onclick="runDemoBrandPk()">示例对比（鲜朗 vs 皇家）</button>
+              <button type="button" id="searchOpffBtn" class="btn sm" onclick="switchBrandOrigin('全球开源库')">搜 16,314 款全球开源粮</button>
               <button type="button" id="clearPkBtn" class="btn sm ghost hidden" onclick="clearPkSelection()">清空已选</button>
             </div>
           </div>
 
           <div id="pkResultPanel" class="pk-panel hidden" aria-live="polite"></div>
 
-          <input id="brandSearchInput" class="kb-search" type="search" autocomplete="off" placeholder="搜品牌或配料，如：鲜朗、渴望、蓝氏、三文鱼、卡拉胶…" style="margin-top:10px;" />
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input id="brandSearchInput" class="kb-search" type="search" autocomplete="off" placeholder="搜品牌/品名/配料（如：Royal Canin、渴望、鲜朗、Orijen）…" style="flex:1;" />
+            <button type="button" id="brandRemoteSearchBtn" class="btn sm primary hidden" onclick="searchRemoteOpff()">搜全球库</button>
+          </div>
           <div id="brandOriginFilters" class="kb-filter-row" style="margin-top:8px;"></div>
-          <div id="brandMetaCount" style="font-size:12px;color:var(--ink-secondary);margin:8px 2px 6px;font-variant-numeric:tabular-nums;">正在加载热门宠粮配料库…</div>
+          <div id="brandMetaCount" style="font-size:12px;color:var(--ink-secondary);margin:8px 2px 6px;font-variant-numeric:tabular-nums;">正在加载宠粮配料初筛库…</div>
           <div id="brandFoodList"></div>
         </div>
 
-        <!-- 子视图 B：90 条毒理词典 -->
+        <!-- 子视图 B：1,215 条大知识库（核心规则 + 日常中式食材人药 + 1,005 种 ASPCA 开源植物） -->
         <div id="kbDictView" class="hidden">
           <div class="kb-sources-box" style="margin-top:10px;">
-            <strong>四大非 AI 确定性数据底座（先锁底线，再润色）</strong>
-            <span>1. 内置 90 条猫狗毒理规则库（42 红灯 / 44 黄灯 / 4 绿灯）</span>
-            <span>2. 国产/进口热门宠粮与餐桌高危对照库（支持两款对比）</span>
-            <span>3. 外接 Open Pet Food Facts v3 全球宠粮条码库</span>
-            <span>4. WSAVA 国际兽医营养公式（按体重实时算克重）</span>
+            <strong>1,215 条开源融合大知识库 · 支持 AI 个体体质再排查</strong>
+            <span>· 90 条高精度配料与毒理规则 + 120 条日常中式食材/水果/人药/消毒剂</span>
+            <span>· 1,005 种 ASPCA 开源猫狗植物毒理（支持搜百合/绿萝/龟背竹或英文学名）</span>
+            <span>· 自动叠加当前毛孩子的过敏原、肾病/泌尿/胰腺炎/软便档案给出二次提醒</span>
           </div>
-          <input id="kbSearchInput" class="kb-search" type="search" autocomplete="off" placeholder="搜食材、添加剂或关键词，如：木糖醇、青提、卡拉胶…" style="margin-top:10px;" />
+          <input id="kbSearchInput" class="kb-search" type="search" autocomplete="off" placeholder="搜任何食物、花草、人药或英文学名（如：草莓、杨桃、绿萝、百合、布洛芬、木糖醇）…" style="margin-top:10px;" />
           <div id="kbGroupFilters" class="kb-filter-row" style="margin-top:8px;"></div>
-          <div id="kbMetaCount" style="font-size:12px;color:var(--ink-secondary);margin:8px 2px 6px;font-variant-numeric:tabular-nums;">正在加载食安规则库…</div>
+          <div id="kbMetaCount" style="font-size:12px;color:var(--ink-secondary);margin:8px 2px 6px;font-variant-numeric:tabular-nums;">正在加载 1,215 条食安大知识库…</div>
           <div id="kbRuleList"></div>
+          <div id="kbLoadMoreWrap" class="hidden" style="margin-top:10px;text-align:center;">
+            <button type="button" id="kbLoadMoreBtn" class="btn sm" onclick="loadMoreKbItems()">加载更多词条</button>
+          </div>
         </div>
       </div>
 
@@ -3580,25 +3585,58 @@
       showToast(successMsg);
     }
 
+    let kbSearchDebounceTimer = null;
+    let kbItemsLoaded = [];
+    let kbTotalMatched = 0;
+    let kbHasMore = false;
+    let kbSummaryCache = null;
+    let remoteOpffItems = [];
+    let remoteOpffTotal = 0;
+    let pkSelectedItemsMap = new Map();
+
     async function loadRulesKnowledgeBase(presetQuery = '') {
       const searchEl = document.getElementById('kbSearchInput');
-      if (typeof presetQuery === 'string') {
+      if (typeof presetQuery === 'string' && presetQuery !== '') {
         searchEl.value = presetQuery;
-        if (presetQuery) kbActiveGroup = 'all';
+        kbActiveGroup = 'all';
       }
-      if (!cachedRulesData) {
-        try {
-          const res = await fetch('/api/rules').then((r) => r.json());
-          cachedRulesData = res.data;
-          renderKbGroups();
-        } catch {
-          document.getElementById('kbMetaCount').textContent = '规则库加载失败，请稍后重试';
-          return;
-        }
-      } else {
+      await fetchKbPage(false);
+    }
+
+    async function fetchKbPage(append = false) {
+      const q = document.getElementById('kbSearchInput').value.trim();
+      const sp = getCurrentSpecies();
+      const offset = append ? kbItemsLoaded.length : 0;
+      const metaEl = document.getElementById('kbMetaCount');
+      if (!append) metaEl.textContent = '正在检索 1,215 条猫狗大知识库…';
+
+      try {
+        const qs = new URLSearchParams({
+          q,
+          species: sp,
+          group: kbActiveGroup,
+          limit: '40',
+          offset: String(offset),
+          allergens: (activePet?.allergens || []).join(','),
+          health_tags: (activePet?.health_tags || []).join(','),
+          life_stage: activePet?.life_stage || '',
+        });
+        const res = await fetch('/api/rules?' + qs.toString()).then((r) => r.json());
+        const data = res.data;
+        cachedRulesData = data;
+        kbSummaryCache = data.summary;
+        kbTotalMatched = data.total_matched;
+        kbHasMore = Boolean(data.has_more);
+        kbItemsLoaded = append ? [...kbItemsLoaded, ...(data.items || [])] : (data.items || []);
         renderKbGroups();
+        renderKbList();
+      } catch {
+        metaEl.textContent = '大知识库检索暂未响应，请稍后重试';
       }
-      renderKbList();
+    }
+
+    function loadMoreKbItems() {
+      if (kbHasMore) fetchKbPage(true);
     }
 
     function renderKbGroups() {
@@ -3612,62 +3650,86 @@
         btn.addEventListener('click', () => {
           kbActiveGroup = g.key;
           renderKbGroups();
-          renderKbList();
+          fetchKbPage(false);
         });
         wrap.appendChild(btn);
       });
     }
 
     function renderKbList() {
-      if (!cachedRulesData) return;
-      const q = document.getElementById('kbSearchInput').value.trim().toLowerCase();
-      let items = cachedRulesData.items || [];
-      if (kbActiveGroup !== 'all') items = items.filter((r) => r.group === kbActiveGroup);
-      if (q) {
-        items = items.filter((r) => `${r.id} ${r.name} ${(r.aliases || []).join(' ')} ${r.category} ${r.reason}`.toLowerCase().includes(q));
-      }
+      const q = document.getElementById('kbSearchInput').value.trim();
+      const spWord = getCurrentSpecies() === 'dog' ? '狗狗' : '猫咪';
+      const totalAll = kbSummaryCache?.total || 1215;
+      const hasProfile = Boolean((activePet?.allergens || []).length || (activePet?.health_tags || []).length);
+      document.getElementById('kbMetaCount').textContent =
+        `按当前${spWord}${hasProfile ? '（已叠加体质/忌口档案）' : ''}检索 · 命中 ${kbTotalMatched} / ${totalAll} 条`;
 
-      document.getElementById('kbMetaCount').textContent = `共命中 ${items.length} / ${cachedRulesData.summary.total} 条确定性规则（非 AI 生成）`;
+      const loadMoreWrap = document.getElementById('kbLoadMoreWrap');
+      loadMoreWrap.classList.toggle('hidden', !kbHasMore);
+
       const listEl = document.getElementById('kbRuleList');
-      if (!items.length) {
-        listEl.innerHTML = '<div class="empty-state">规则库里没搜到这个词，可以关闭面板直接拍配料表或发文字问我。</div>';
+      if (!kbItemsLoaded.length) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            大知识库未直接收录「${escapeHtml(q || '该词')}」，可立刻让 AI 结合我家${spWord}档案实时排查：
+            <div style="margin-top:10px;">
+              <button type="button" id="kbFallbackAiBtn" class="btn sm primary">让 AI 结合我家${spWord}档案排查「${escapeHtml(q || '这个食物')}」</button>
+            </div>
+          </div>
+        `;
+        const fbBtn = document.getElementById('kbFallbackAiBtn');
+        if (fbBtn) {
+          fbBtn.addEventListener('click', () => {
+            closeDrawer();
+            sendMessage(`请结合我家${spWord}当前档案状况，帮我仔细排查「${q || '这个食物'}」能不能吃、有什么需要注意的？`);
+          });
+        }
         return;
       }
 
       const levelStamp = { RED: '禁喂', YELLOW: '慎喂', GREEN: '放心' };
       listEl.innerHTML = '';
-      items.slice(0, 40).forEach((r) => {
+      kbItemsLoaded.forEach((r) => {
         const card = document.createElement('div');
         card.className = 'kb-rule-card ' + escapeHtml(r.level);
-        const spText = r.species.length === 2 ? '猫狗通用' : r.species[0] === 'dog' ? '仅限狗狗' : '仅限猫咪';
-        const aliasText = r.aliases?.length ? `（含：${r.aliases.slice(0, 4).join('、')}）` : '';
+        const sciText = r.scientific_name ? ` · ${r.scientific_name}` : '';
+        const aliasText = r.aliases?.length ? `（别名：${r.aliases.slice(0, 4).join('、')}）` : '';
+        const alertHtml = (r.personal_alerts && r.personal_alerts.length)
+          ? `<div style="margin:6px 0;padding:6px 9px;border-radius:9px;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red-ink);font-size:12px;font-weight:700;">个体二次排查提醒：${escapeHtml(r.personal_alerts.join('；'))}</div>`
+          : '';
+        const srcLink = r.source_url
+          ? `<a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--seal);text-decoration:underline;margin-left:6px;">ASPCA 原文</a>`
+          : '';
         card.innerHTML = `
           <div class="kb-rule-top">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="stamp ${escapeHtml(r.level)}">${levelStamp[r.level]}</span>
+              <span class="stamp ${escapeHtml(r.level)}">${levelStamp[r.level] || r.level}</span>
               <span class="kb-rule-name">${escapeHtml(r.name)}</span>
-              <span style="font-size:11.5px;color:var(--ink-secondary);">${escapeHtml(spText)}</span>
+              <span style="font-size:11.5px;color:var(--ink-secondary);">${escapeHtml(r.category)}${escapeHtml(sciText)}</span>
             </div>
             <span class="kb-rule-id">${escapeHtml(r.id)}</span>
           </div>
+          ${alertHtml}
           <div class="kb-rule-reason">${escapeHtml(r.reason)}${escapeHtml(aliasText)}</div>
           <div class="kb-rule-foot">
-            <span>${escapeHtml(r.source || r.category)}</span>
-            <button type="button" class="link-btn kb-ask-btn">结合我家档案细查</button>
+            <span>${escapeHtml(r.source || r.category)}${srcLink}</span>
+            <button type="button" class="link-btn kb-ask-btn">结合我家${spWord} AI 再排查</button>
           </div>
         `;
         card.querySelector('.kb-ask-btn').addEventListener('click', () => {
           closeDrawer();
-          const spWord = getCurrentSpecies() === 'dog' ? '狗' : '猫';
-          sendMessage(`我家${spWord}能吃${r.name}吗？`);
+          sendMessage(`知识库里查到「${r.name}」，请结合我家${spWord}当前的年龄、体重和体质状况做一次针对性排查：能不能吃、怎么吃更安全？`);
         });
         listEl.appendChild(card);
       });
     }
 
-    document.getElementById('kbSearchInput').addEventListener('input', renderKbList);
+    document.getElementById('kbSearchInput').addEventListener('input', () => {
+      clearTimeout(kbSearchDebounceTimer);
+      kbSearchDebounceTimer = setTimeout(() => fetchKbPage(false), 180);
+    });
 
-    /* ============ 热门宠粮 & 两款配料 PK 引擎 ============ */
+    /* ============ 宠粮配料初筛 & 两款对比（本地 44 款真实品牌 + Open Pet Food Facts 16,314 款全球库） ============ */
     function switchKbTab(tab) {
       kbActiveTab = tab === 'dict' ? 'dict' : 'brands';
       const isBrands = kbActiveTab === 'brands';
@@ -3684,97 +3746,158 @@
       }
     }
 
+    function switchBrandOrigin(orig) {
+      brandActiveOrigin = orig;
+      renderBrandOrigins();
+      const isRemote = orig === '全球开源库';
+      document.getElementById('brandRemoteSearchBtn').classList.toggle('hidden', !isRemote);
+      if (isRemote) {
+        searchRemoteOpff();
+      } else {
+        renderBrandList();
+      }
+    }
+
     async function loadBrandCatalog() {
       const sp = getCurrentSpecies();
       const allergens = (activePet?.allergens || []).join(',');
       const metaEl = document.getElementById('brandMetaCount');
-      metaEl.textContent = '正在实时核验国产/进口宠粮配料…';
+      metaEl.textContent = '正在实时筛查公开配料参考库…';
       try {
         const qs = new URLSearchParams({ species: sp, allergens });
         const res = await fetch('/api/rules/brands?' + qs.toString()).then((r) => r.json());
         cachedBrandFoods = res.data?.items || [];
         renderBrandOrigins();
+        if (brandActiveOrigin === '全球开源库') {
+          await searchRemoteOpff();
+        } else {
+          renderBrandList();
+        }
+      } catch {
+        metaEl.textContent = '宠粮参考库加载未成功，请稍后再试';
+      }
+    }
+
+    async function searchRemoteOpff() {
+      const q = document.getElementById('brandSearchInput').value.trim() || 'Royal Canin';
+      const sp = getCurrentSpecies();
+      const allergens = (activePet?.allergens || []).join(',');
+      const metaEl = document.getElementById('brandMetaCount');
+      const wrap = document.getElementById('brandFoodList');
+      metaEl.textContent = `正在实时检索 Open Pet Food Facts 全球 16,314 款开源宠粮（「${q}」）…`;
+      wrap.innerHTML = '<div class="empty-state">正在连接 Open Pet Food Facts (ODbL) 拉取真实条码商品…</div>';
+      try {
+        const qs = new URLSearchParams({ q, species: sp, allergens, limit: '18' });
+        const res = await fetch('/api/rules/opff/search?' + qs.toString()).then((r) => r.json());
+        remoteOpffItems = res.data?.items || [];
+        remoteOpffTotal = res.data?.total_remote || remoteOpffItems.length;
         renderBrandList();
       } catch {
-        metaEl.textContent = '宠粮对照库加载未成功，请稍后再试';
+        metaEl.textContent = '全球开源库连接稍慢，请换个英文品牌词（如 Orijen / Acana / Hills）再试';
+        wrap.innerHTML = '<div class="empty-state">暂未连上 Open Pet Food Facts，可先切回国产/进口库或直接拍配料表查。</div>';
       }
     }
 
     function renderBrandOrigins() {
-      const origins = ['全部', '国产', '进口', '餐桌人食'];
+      const origins = ['全部', '国产', '进口', '全球开源库'];
       const wrap = document.getElementById('brandOriginFilters');
       wrap.innerHTML = '';
       origins.forEach((orig) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tag-btn' + (brandActiveOrigin === orig ? ' selected' : '');
-        btn.textContent = orig;
-        btn.addEventListener('click', () => {
-          brandActiveOrigin = orig;
-          renderBrandOrigins();
-          renderBrandList();
-        });
+        btn.textContent = orig === '全球开源库' ? '全球开源库 (16,314)' : orig;
+        btn.addEventListener('click', () => switchBrandOrigin(orig));
         wrap.appendChild(btn);
       });
     }
 
     function renderBrandList() {
+      const isRemote = brandActiveOrigin === '全球开源库';
+      document.getElementById('brandRemoteSearchBtn').classList.toggle('hidden', !isRemote);
       const q = document.getElementById('brandSearchInput').value.trim().toLowerCase();
-      let items = cachedBrandFoods || [];
-      if (brandActiveOrigin !== '全部') {
+      let items = isRemote ? (remoteOpffItems || []) : (cachedBrandFoods || []);
+      if (!isRemote && brandActiveOrigin !== '全部') {
         items = items.filter((b) => b.origin === brandActiveOrigin);
       }
-      if (q) {
+      if (!isRemote && q) {
         items = items.filter((b) =>
-          `${b.name} ${b.brand} ${b.category} ${b.ingredients_text} ${b.highlights}`.toLowerCase().includes(q)
+          `${b.name} ${b.brand} ${b.category} ${b.ingredients_text} ${b.highlights || ''}`.toLowerCase().includes(q)
         );
       }
       const spName = getCurrentSpecies() === 'dog' ? '狗狗' : '猫咪';
-      document.getElementById('brandMetaCount').textContent =
-        `按当前${spName}标准实时判定 · 共 ${items.length} 款（已选 ${pkSelectedIds.length}/2 款去 PK）`;
+      document.getElementById('brandMetaCount').textContent = isRemote
+        ? `Open Pet Food Facts 实时匹配 ${remoteOpffTotal} 款 · 展示前 ${items.length} 款（已选 ${pkSelectedIds.length}/2 款对比）`
+        : `按当前${spName}标准配料初筛 · ${items.length} 款常见品牌公开配方参考（已选 ${pkSelectedIds.length}/2 款对比）`;
       document.getElementById('clearPkBtn').classList.toggle('hidden', pkSelectedIds.length === 0);
 
       const wrap = document.getElementById('brandFoodList');
       if (!items.length) {
-        wrap.innerHTML = '<div class="empty-state">没搜到这款宠粮，关掉面板直接拍包装背面配料表查更准。</div>';
+        wrap.innerHTML = `
+          <div class="empty-state">
+            本地参考库未找到「${escapeHtml(q)}」，可以：
+            <div style="margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn sm primary" onclick="switchBrandOrigin('全球开源库')">搜 16,314 款全球开源库</button>
+              <button type="button" class="btn sm" onclick="closeDrawer();document.getElementById('imgInput').click()">直接拍包装配料表</button>
+            </div>
+          </div>
+        `;
         return;
       }
-      const levelLabel = { RED: '禁喂', YELLOW: '慎喂', GREEN: '放心' };
+      const levelLabel = { RED: '高危', YELLOW: '慎喂', GREEN: '初筛放心' };
       wrap.innerHTML = '';
       items.forEach((b) => {
         const picked = pkSelectedIds.includes(b.id);
         const card = document.createElement('div');
         card.className = `brand-card ${escapeHtml(b.level)}${picked ? ' pk-picked' : ''}`;
-        const hitSummary = b.risk_hits?.length
-          ? `风险命中：${b.risk_hits.slice(0, 3).map((h) => h.keyword).join('、')}`
-          : '未命中高危红线，配方干净';
+        const hitSummary = b.unverified_ingredients
+          ? '开源条目暂缺完整配料文字，建议拍实际包装背面核验'
+          : b.risk_hits?.length
+          ? `风险提醒：${b.risk_hits.slice(0, 3).map((h) => h.keyword).join('、')}`
+          : '配料初筛未见高危红线';
+        const previewLine = b.highlights
+          ? `${b.highlights} · `
+          : (b.ingredients_text ? `${b.ingredients_text.slice(0, 68)}${b.ingredients_text.length > 68 ? '…' : ''} · ` : '');
+        const statsLine = b.barcode
+          ? `真实条码 ${b.barcode}${b.opff_url ? ' · Open Pet Food Facts' : ''}`
+          : `公开参考蛋白 ${b.protein_pct || '--'}% · 约 ¥${b.price_per_kg || '--'}/kg`;
         card.innerHTML = `
           <div class="kb-rule-top">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="stamp ${escapeHtml(b.level)}">${levelLabel[b.level] || b.level}</span>
+              <span class="stamp ${escapeHtml(b.level)}">${b.unverified_ingredients ? '待补配料' : (levelLabel[b.level] || b.level)}</span>
               <span class="kb-rule-name">${escapeHtml(b.name)}</span>
             </div>
             <span class="brand-origin-tag">${escapeHtml(b.origin)}</span>
           </div>
-          <div class="brand-ing-preview">${escapeHtml(b.highlights)} · <span style="color:var(--ink);font-weight:600;">${escapeHtml(hitSummary)}</span></div>
+          <div class="brand-ing-preview">${escapeHtml(previewLine)}<span style="color:var(--ink);font-weight:600;">${escapeHtml(hitSummary)}</span></div>
           <div class="brand-card-foot">
-            <span class="brand-stats">蛋白 ${escapeHtml(b.protein_pct)}% · 约 ¥${escapeHtml(b.price_per_kg)}/kg</span>
+            <span class="brand-stats">${escapeHtml(statsLine)}</span>
             <div style="display:flex;gap:6px;">
-              <button type="button" class="btn sm ${picked ? 'primary' : 'ghost'} pk-pick-btn">${picked ? '已选 PK ✓' : '选去 PK'}</button>
-              <button type="button" class="btn sm ghost pk-ask-btn">深度查</button>
+              <button type="button" class="btn sm ${picked ? 'primary' : 'ghost'} pk-pick-btn">${picked ? '已选对比 ✓' : '选去对比'}</button>
+              <button type="button" class="btn sm ghost pk-ask-btn">AI 深度查</button>
             </div>
           </div>
         `;
-        card.querySelector('.pk-pick-btn').addEventListener('click', () => togglePkPick(b.id));
+        card.querySelector('.pk-pick-btn').addEventListener('click', () => togglePkPick(b));
         card.querySelector('.pk-ask-btn').addEventListener('click', () => {
           closeDrawer();
-          sendMessage(`帮我仔细看看「${b.name}」的配料表：${b.ingredients_text}`);
+          if (b.ingredients_text) {
+            sendMessage(`请结合我家宠物档案，帮我仔细看看「${b.name}」的配料表：${b.ingredients_text}`);
+          } else if (b.barcode) {
+            pendingBarcode = b.barcode;
+            renderAttachBar();
+            sendMessage(`帮我按条码 ${b.barcode} 核验「${b.name}」安不安全`);
+          }
         });
         wrap.appendChild(card);
       });
     }
 
-    function togglePkPick(foodId) {
+    function togglePkPick(foodObj) {
+      const foodId = typeof foodObj === 'string' ? foodObj : foodObj.id;
+      if (typeof foodObj === 'object' && foodObj) {
+        pkSelectedItemsMap.set(foodId, foodObj);
+      }
       if (pkSelectedIds.includes(foodId)) {
         pkSelectedIds = pkSelectedIds.filter((id) => id !== foodId);
         document.getElementById('pkResultPanel').classList.add('hidden');
@@ -3787,19 +3910,20 @@
         compareFoods(pkSelectedIds[0], pkSelectedIds[1]);
       } else {
         playReactionSfx('boop');
-        showToast('已选第 1 款，再挑 1 款立即出对比 PK');
+        showToast('已选第 1 款，再挑 1 款立即出配料对比');
       }
     }
 
     function clearPkSelection() {
       pkSelectedIds = [];
+      pkSelectedItemsMap.clear();
       document.getElementById('pkResultPanel').classList.add('hidden');
       renderBrandList();
     }
 
     function runDemoBrandPk() {
       const sp = getCurrentSpecies();
-      const pair = sp === 'dog' ? ['FOOD_07', 'FOOD_08'] : ['FOOD_01', 'FOOD_09'];
+      const pair = sp === 'dog' ? ['FOOD_07', 'FOOD_08'] : ['FOOD_01', 'FOOD_36'];
       pkSelectedIds = [...pair];
       renderBrandList();
       compareFoods(pair[0], pair[1]);
@@ -3808,46 +3932,60 @@
     async function compareFoods(idA, idB) {
       const panel = document.getElementById('pkResultPanel');
       panel.classList.remove('hidden');
-      panel.innerHTML = '<div style="font-size:12.5px;color:var(--ink-secondary);">正在过 90 条毒理与位次规则库进行 PK…</div>';
+      panel.innerHTML = '<div style="font-size:12.5px;color:var(--ink-secondary);">正在逐项过毒理与位次规则库进行配料初筛对比…</div>';
       try {
-        const res = await api('/api/rules/compare', 'POST', {
+        const objA = pkSelectedItemsMap.get(idA);
+        const objB = pkSelectedItemsMap.get(idB);
+        const payload = {
           id_a: idA,
           id_b: idB,
+          ...(objA && String(idA).startsWith('OPFF_') ? { custom_a: objA } : {}),
+          ...(objB && String(idB).startsWith('OPFF_') ? { custom_b: objB } : {}),
           species: getCurrentSpecies(),
           allergens: activePet?.allergens || [],
-        });
-        const { a, b, verdict } = res.data;
-        const levelLabel = { RED: '禁喂', YELLOW: '慎喂', GREEN: '放心' };
+        };
+        const res = await api('/api/rules/compare', 'POST', payload);
+        const { a, b, verdict, note } = res.data;
+        const levelLabel = { RED: '高危', YELLOW: '慎喂', GREEN: '初筛放心' };
         const aWin = a.safety_score >= b.safety_score;
         const bWin = b.safety_score > a.safety_score;
         const renderCol = (item, isWinner) => `
           <div class="pk-col ${escapeHtml(item.level)}${isWinner ? ' winner' : ''}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-              <span class="stamp ${escapeHtml(item.level)}">${levelLabel[item.level]}</span>
-              ${isWinner ? '<span style="font-size:11px;font-weight:800;color:var(--seal);">更稳妥</span>' : ''}
+              <span class="stamp ${escapeHtml(item.level)}">${levelLabel[item.level] || item.level}</span>
+              ${isWinner ? '<span style="font-size:11px;font-weight:800;color:var(--seal);">配料更干净</span>' : ''}
             </div>
             <div class="pk-name">${escapeHtml(item.name)}</div>
-            <div class="pk-score-num">${item.safety_score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-secondary);"> 分</span></div>
+            <div class="pk-score-num">${item.safety_score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-secondary);"> 初筛分</span></div>
             <div class="pk-meter-track"><div class="pk-meter-fill" style="transform:scaleX(${Math.max(0.08, item.safety_score / 100).toFixed(2)});"></div></div>
-            <div class="pk-meta">¥${escapeHtml(item.price_per_kg)}/kg · 蛋白 ${escapeHtml(item.protein_pct)}%</div>
-            <div class="pk-meta" style="margin-top:3px;">${item.risk_hits.length ? '踩雷：' + escapeHtml(item.risk_hits.map((h) => h.keyword).join('、')) : '零风险命中'}</div>
+            <div class="pk-meta">${item.barcode ? '条码 ' + escapeHtml(item.barcode) : '约 ¥' + escapeHtml(item.price_per_kg || '--') + '/kg · 蛋白 ' + escapeHtml(item.protein_pct || '--') + '%'}</div>
+            <div class="pk-meta" style="margin-top:3px;">${item.risk_hits.length ? '留意：' + escapeHtml(item.risk_hits.map((h) => h.keyword).join('、')) : '未检出高危红线'}</div>
           </div>
         `;
         panel.innerHTML = `
           <div class="pk-panel-head">
-            <strong style="font-size:13.5px;color:var(--ink);">两款配料确定性 PK 结果</strong>
+            <strong style="font-size:13.5px;color:var(--ink);">两款配料初筛对比结果</strong>
             <button type="button" class="link-btn" onclick="clearPkSelection()">重选</button>
           </div>
           <div class="pk-grid">${renderCol(a, aWin)}${renderCol(b, bWin)}</div>
           <div class="pk-verdict">${escapeHtml(verdict)}</div>
+          <div style="margin-top:6px;font-size:11.5px;color:var(--ink-faint);">${escapeHtml(note || '仅按公开配料表初筛，非实验室实测。')}</div>
         `;
         playReactionSfx(a.level === 'RED' || b.level === 'RED' ? 'RED' : 'GREEN');
       } catch {
-        panel.innerHTML = '<div style="font-size:12.5px;color:var(--red-ink);">PK 对比未完成，请重新选择两款试一次。</div>';
+        panel.innerHTML = '<div style="font-size:12.5px;color:var(--red-ink);">配料对比未完成，请重新选择两款试一次。</div>';
       }
     }
 
-    document.getElementById('brandSearchInput').addEventListener('input', renderBrandList);
+    document.getElementById('brandSearchInput').addEventListener('input', () => {
+      if (brandActiveOrigin !== '全球开源库') renderBrandList();
+    });
+    document.getElementById('brandSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && brandActiveOrigin === '全球开源库') {
+        e.preventDefault();
+        searchRemoteOpff();
+      }
+    });
 
     function openDrawer(mode, presetQuery = '') {
       const backdrop = document.getElementById('drawerBackdrop');
@@ -4309,10 +4447,10 @@
       ctx.fillText('转发家庭群 · 喂毛孩子前先照一下', 78, H - 130);
       ctx.fillStyle = '#65554A';
       ctx.font = '600 19px "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText(String(opts.source || '依据：90 条猫狗毒理词典').slice(0, 32), 78, H - 96);
+      ctx.fillText(String(opts.source || '依据：1,215 条猫狗食安与植物毒理库').slice(0, 32), 78, H - 96);
       ctx.fillStyle = '#1F6E53';
       ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText('petfood.cc.cd · 免费公益工具', 78, H - 68);
+      ctx.fillText('petfood.cc.cd · 宠食照妖镜', 78, H - 68);
 
       // 装饰性识别码方阵（确定性像素格）
       const qx = W - 154;
@@ -4487,14 +4625,21 @@
         }).join('');
 
         const firstRuleId = card.rule_hits?.[0]?.id;
+        const firstKb = card.kb_evidence?.[0];
         const cleanNum = firstRuleId ? String(firstRuleId).replace(/^TOX_/, '#') : '';
         const sourceText = card.product_info?.found
-          ? `全球宠粮条码库 + 毒理词典 ${cleanNum || '核验'}`
+          ? `Open Pet Food Facts 开源条码库 + 大知识库 ${cleanNum || '核验'}`
+          : firstRuleId && firstRuleId.startsWith('PLT_')
+          ? `ASPCA 开源植物毒理库 ${firstRuleId}`
+          : firstRuleId && firstRuleId.startsWith('FDB_')
+          ? `猫狗食安大知识库 ${firstRuleId}（含个体体质排查）`
           : firstRuleId && firstRuleId.startsWith('TOX_')
           ? `猫狗毒理词典 ${cleanNum}（兽医毒理共识）`
           : firstRuleId === 'ALLERGEN_MATCH'
           ? '毛孩子专属忌口记忆（同源成分自动拦截）'
-          : '90 条猫狗毒理词典（未命中高危红线）';
+          : firstKb
+          ? `${firstKb.source}（${firstKb.id}）`
+          : '1,215 条猫狗食安与植物毒理大库（未命中高危红线）';
 
         const firstAllergenCandidate = level === 'YELLOW'
           ? topHits.find(
@@ -4847,7 +4992,7 @@
           <div class="seal-top">
             <div class="seal-left">
               <span class="stamp">${escapeHtml(card.badge || '需本人确认')}</span>
-              <span class="seal-meta">公益免费 · 不触发扣费</span>
+              <span class="seal-meta">免费生成 · 不触发扣费</span>
             </div>
           </div>
           <h3 class="seal-title">${escapeHtml(card.title)}</h3>
@@ -4906,7 +5051,7 @@
             ].join('\n');
             resultBox.innerHTML = `
               <div class="hitl-confirmed">
-                <strong>送医信息备忘单已备好</strong>（纯公益工具，不构成医疗诊断，无任何扣费）。请尽快联系附近 24 小时正规宠物医院，进门直接把下面信息与包装照片交给接诊执业兽医。
+                <strong>送医信息备忘单已备好</strong>（仅供送医信息整理，不构成医疗诊断，无任何扣费）。请尽快联系附近 24 小时正规宠物医院，进门直接把下面信息与包装照片交给接诊执业兽医。
                 <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="btn primary copy-triage-btn">复制备忘单给兽医</button>
                 </div>

@@ -4,7 +4,9 @@
     "name": "鲜朗低温烘焙鸡肉猫粮",
     "brand": "鲜朗",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "烘焙主粮",
     "price_per_kg": 59,
     "protein_pct": 42,
@@ -16,7 +18,9 @@
     "name": "渴望原味鸡肉成猫粮",
     "brand": "Orijen 渴望",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "高端膨化粮",
     "price_per_kg": 128,
     "protein_pct": 40,
@@ -28,7 +32,9 @@
     "name": "爱肯拿海洋盛宴猫粮",
     "brand": "Acana 爱肯拿",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "鱼肉主粮",
     "price_per_kg": 112,
     "protein_pct": 37,
@@ -40,7 +46,9 @@
     "name": "蓝氏猎鸟乳鸽烘焙猫粮",
     "brand": "蓝氏",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "烘焙主粮",
     "price_per_kg": 68,
     "protein_pct": 42,
@@ -52,7 +60,9 @@
     "name": "诚实一口 P40 全价猫粮",
     "brand": "诚实一口",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "性价比膨化粮",
     "price_per_kg": 49,
     "protein_pct": 40,
@@ -64,7 +74,10 @@
     "name": "网易严选宠物冻干小鱼干",
     "brand": "网易严选",
     "origin": "国产",
-    "species": ["cat", "dog"],
+    "species": [
+      "cat",
+      "dog"
+    ],
     "category": "纯肉零食",
     "price_per_kg": 145,
     "protein_pct": 68,
@@ -76,7 +89,9 @@
     "name": "鲜朗全价烘焙成犬粮",
     "brand": "鲜朗",
     "origin": "国产",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "烘焙犬粮",
     "price_per_kg": 62,
     "protein_pct": 33,
@@ -85,10 +100,12 @@
   },
   {
     "id": "FOOD_08",
-    "name": "皇家小型犬成犬粮（条码库样本）",
+    "name": "皇家小型犬成犬粮",
     "brand": "Royal Canin",
     "origin": "进口",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "经典犬粮",
     "barcode": "3182550702157",
     "price_per_kg": 78,
@@ -97,59 +114,13 @@
     "highlights": "支持 Open Pet Food Facts 条码直查，前两位含谷物需关注低碳需求"
   },
   {
-    "id": "FOOD_09",
-    "name": "某平价商超膨化猫粮（避坑对照）",
-    "brand": "商超平价样本",
-    "origin": "国产",
-    "species": ["cat"],
-    "category": "对照样本",
-    "price_per_kg": 18,
-    "protein_pct": 28,
-    "ingredients_text": "玉米、小麦、肉类及动物副产品、食盐、BHT、风味增强剂",
-    "highlights": "典型前三位谷物填充 + 模糊副产品 + BHT 争议抗氧化剂"
-  },
-  {
-    "id": "FOOD_10",
-    "name": "某网红零食汤罐（含胶对照）",
-    "brand": "零食罐样本",
-    "origin": "国产",
-    "species": ["cat"],
-    "category": "对照样本",
-    "price_per_kg": 65,
-    "protein_pct": 9,
-    "ingredients_text": "饮用水、鸡肉、卡拉胶、诱食风味剂、山梨酸钾",
-    "highlights": "含卡拉胶与山梨酸钾，玻璃胃/易软便猫需慎喂"
-  },
-  {
-    "id": "FOOD_11",
-    "name": "0 蔗糖代糖酸奶（餐桌高危对照）",
-    "brand": "人用商超食品",
-    "origin": "餐桌人食",
-    "species": ["dog", "cat"],
-    "category": "人食避雷",
-    "price_per_kg": 35,
-    "protein_pct": 3,
-    "ingredients_text": "生牛乳、木糖醇、乳清蛋白粉、果胶",
-    "highlights": "含木糖醇对狗狗致命，切勿因“0蔗糖”误以为健康"
-  },
-  {
-    "id": "FOOD_12",
-    "name": "外卖蒜香炸鸡排（餐桌高危对照）",
-    "brand": "人用外卖食品",
-    "origin": "餐桌人食",
-    "species": ["dog", "cat"],
-    "category": "人食避雷",
-    "price_per_kg": 55,
-    "protein_pct": 18,
-    "ingredients_text": "鸡排、洋葱粉、大蒜粉、葱油、食盐、香辛料",
-    "highlights": "隐形洋葱粉/大蒜粉可致猫狗溶血性贫血，高温烹煮依然有毒"
-  },
-  {
     "id": "FOOD_13",
     "name": "麦富迪霸弗丛林食谱烘焙猫粮",
     "brand": "麦富迪",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "烘焙主粮",
     "price_per_kg": 56,
     "protein_pct": 41,
@@ -161,7 +132,9 @@
     "name": "网易严选全价冻干双拼猫粮",
     "brand": "网易严选",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "冻干双拼",
     "price_per_kg": 44,
     "protein_pct": 41,
@@ -173,7 +146,9 @@
     "name": "素力高金素全价鸡肉猫粮",
     "brand": "Solid Gold 素力高",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "经典进口粮",
     "price_per_kg": 86,
     "protein_pct": 42,
@@ -185,7 +160,9 @@
     "name": "伯纳天纯生鲜冻干犬粮",
     "brand": "伯纳天纯",
     "origin": "国产",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "国产犬粮",
     "price_per_kg": 58,
     "protein_pct": 32,
@@ -197,7 +174,9 @@
     "name": "比瑞吉天然小型犬成犬粮",
     "brand": "比瑞吉",
     "origin": "国产",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "国产犬粮",
     "price_per_kg": 46,
     "protein_pct": 28,
@@ -205,23 +184,13 @@
     "highlights": "温和低脂国产犬粮、添加草本护肠胃"
   },
   {
-    "id": "FOOD_18",
-    "name": "黑巧克力布朗尼（餐桌高危对照）",
-    "brand": "人用烘焙甜点",
-    "origin": "餐桌人食",
-    "species": ["dog", "cat"],
-    "category": "人食避雷",
-    "price_per_kg": 98,
-    "protein_pct": 6,
-    "ingredients_text": "黑巧克力、可可粉、黄油、白砂糖、鸡蛋、小麦粉",
-    "highlights": "含高浓度可可碱与咖啡因，猫狗误食可致心律失常与抽搐"
-  },
-  {
     "id": "FOOD_19",
     "name": "卫仕仙气全价烘焙猫粮",
     "brand": "卫仕",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "烘焙主粮",
     "price_per_kg": 60,
     "protein_pct": 43,
@@ -233,7 +202,9 @@
     "name": "高爷家益生菌全价成猫粮",
     "brand": "高爷家",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "肠胃呵护粮",
     "price_per_kg": 52,
     "protein_pct": 41,
@@ -245,7 +216,9 @@
     "name": "阿飞和巴弟 E76 益生菌猫粮",
     "brand": "阿飞和巴弟",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "冻干双拼",
     "price_per_kg": 54,
     "protein_pct": 42,
@@ -257,7 +230,9 @@
     "name": "领先全价鲜肉烘焙猫粮",
     "brand": "领先",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "烘焙主粮",
     "price_per_kg": 55,
     "protein_pct": 42,
@@ -269,7 +244,9 @@
     "name": "江小傲低温烘焙鸡肉猫粮",
     "brand": "江小傲",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "烘焙主粮",
     "price_per_kg": 58,
     "protein_pct": 42,
@@ -281,7 +258,9 @@
     "name": "帕特生骨肉冻干双拼猫粮",
     "brand": "帕特",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "生骨肉双拼",
     "price_per_kg": 72,
     "protein_pct": 43,
@@ -293,7 +272,9 @@
     "name": "倍内菲全价冻干无谷猫粮",
     "brand": "倍内菲",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "冻干双拼",
     "price_per_kg": 64,
     "protein_pct": 40,
@@ -305,7 +286,9 @@
     "name": "喵梵思经典兔肉全价猫粮",
     "brand": "喵梵思",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "性价比膨化粮",
     "price_per_kg": 42,
     "protein_pct": 41,
@@ -317,7 +300,9 @@
     "name": "醇粹黑标全价鸡肉猫粮",
     "brand": "醇粹",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "冻干双拼",
     "price_per_kg": 45,
     "protein_pct": 40,
@@ -329,7 +314,9 @@
     "name": "里兜单一肉源烘焙猫粮",
     "brand": "里兜",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "烘焙主粮",
     "price_per_kg": 63,
     "protein_pct": 43,
@@ -341,7 +328,9 @@
     "name": "久生纯鸡肉低脂烘焙猫粮",
     "brand": "久生",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "烘焙主粮",
     "price_per_kg": 57,
     "protein_pct": 41,
@@ -353,7 +342,9 @@
     "name": "百利无谷高蛋白鸡肉猫粮",
     "brand": "Instinct 百利",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "高端进口粮",
     "price_per_kg": 118,
     "protein_pct": 47,
@@ -365,7 +356,9 @@
     "name": "法米娜 N&D 石榴鸡成猫粮",
     "brand": "Farmina 法米娜",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "高端进口粮",
     "price_per_kg": 122,
     "protein_pct": 44,
@@ -377,7 +370,9 @@
     "name": "纽翠斯黑钻鸡肉冻干猫粮",
     "brand": "Nutrience 纽翠斯",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "高端进口粮",
     "price_per_kg": 96,
     "protein_pct": 40,
@@ -389,7 +384,9 @@
     "name": "巅峰 Ziwi 风干牛肉猫粮",
     "brand": "Ziwi Peak 巅峰",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "风干主粮",
     "price_per_kg": 380,
     "protein_pct": 38,
@@ -401,7 +398,9 @@
     "name": "K9 Natural 鸡羊冻干主食猫粮",
     "brand": "K9 Natural",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "冻干主粮",
     "price_per_kg": 420,
     "protein_pct": 48,
@@ -413,7 +412,9 @@
     "name": "冠能优护室内成猫粮",
     "brand": "Pro Plan 冠能",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "经典膨化粮",
     "price_per_kg": 76,
     "protein_pct": 36,
@@ -425,7 +426,9 @@
     "name": "皇家室内成猫全价粮",
     "brand": "Royal Canin 皇家",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "经典膨化粮",
     "price_per_kg": 82,
     "protein_pct": 27,
@@ -437,7 +440,9 @@
     "name": "美士一分为二鸡肉主食罐",
     "brand": "Nutro 美士",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "主食湿粮",
     "price_per_kg": 135,
     "protein_pct": 11,
@@ -449,7 +454,9 @@
     "name": "鲜朗无胶兔肉主食猫罐头",
     "brand": "鲜朗",
     "origin": "国产",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "主食湿粮",
     "price_per_kg": 92,
     "protein_pct": 12,
@@ -461,7 +468,9 @@
     "name": "巅峰马鲛鱼羊肉主食猫罐",
     "brand": "Ziwi Peak 巅峰",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "主食湿粮",
     "price_per_kg": 168,
     "protein_pct": 12,
@@ -473,7 +482,10 @@
     "name": "朗诺冻干纯鸡肉粒零食",
     "brand": "朗诺",
     "origin": "国产",
-    "species": ["cat", "dog"],
+    "species": [
+      "cat",
+      "dog"
+    ],
     "category": "纯肉零食",
     "price_per_kg": 138,
     "protein_pct": 78,
@@ -485,7 +497,10 @@
     "name": "麦富迪纯牛肉冻干粒",
     "brand": "麦富迪",
     "origin": "国产",
-    "species": ["cat", "dog"],
+    "species": [
+      "cat",
+      "dog"
+    ],
     "category": "纯肉零食",
     "price_per_kg": 128,
     "protein_pct": 70,
@@ -494,10 +509,12 @@
   },
   {
     "id": "FOOD_42",
-    "name": "伊纳宝啾噜金枪鱼猫条（零食对照）",
+    "name": "伊纳宝啾噜金枪鱼猫条",
     "brand": "CIAO 伊纳宝",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "湿粮零食",
     "price_per_kg": 140,
     "protein_pct": 7,
@@ -509,7 +526,9 @@
     "name": "渴望六种鱼无谷全犬粮",
     "brand": "Orijen 渴望",
     "origin": "进口",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "高端犬粮",
     "price_per_kg": 126,
     "protein_pct": 38,
@@ -521,7 +540,9 @@
     "name": "爱肯拿草饲羊肉苹果犬粮",
     "brand": "Acana 爱肯拿",
     "origin": "进口",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "低敏犬粮",
     "price_per_kg": 108,
     "protein_pct": 31,
@@ -533,7 +554,9 @@
     "name": "海洋之星三文鱼美毛犬粮",
     "brand": "Fish4Dogs 海洋之星",
     "origin": "进口",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "美毛犬粮",
     "price_per_kg": 88,
     "protein_pct": 26,
@@ -545,7 +568,9 @@
     "name": "疯狂小狗拼肉全价成犬粮",
     "brand": "疯狂小狗",
     "origin": "国产",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "平价犬粮",
     "price_per_kg": 34,
     "protein_pct": 28,
@@ -557,7 +582,9 @@
     "name": "冠能小型犬优护成犬粮",
     "brand": "Pro Plan 冠能",
     "origin": "进口",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "经典犬粮",
     "price_per_kg": 74,
     "protein_pct": 29,
@@ -569,7 +596,9 @@
     "name": "凯锐思牛肉双拼全价犬粮",
     "brand": "凯锐思",
     "origin": "国产",
-    "species": ["dog"],
+    "species": [
+      "dog"
+    ],
     "category": "平价犬粮",
     "price_per_kg": 28,
     "protein_pct": 26,
@@ -577,47 +606,13 @@
     "highlights": "含前三位玉米小麦与食盐，选购时建议比对肉含量"
   },
   {
-    "id": "FOOD_49",
-    "name": "阳光玫瑰青提果盘（餐桌高危对照）",
-    "brand": "日常水果",
-    "origin": "餐桌人食",
-    "species": ["dog", "cat"],
-    "category": "人食避雷",
-    "price_per_kg": 38,
-    "protein_pct": 1,
-    "ingredients_text": "阳光玫瑰青提、葡萄、葡萄干",
-    "highlights": "含酒石酸可引发猫狗急性肾衰竭，一颗都别喂！"
-  },
-  {
-    "id": "FOOD_50",
-    "name": "红烧熟鸡骨头剩菜（餐桌高危对照）",
-    "brand": "家庭剩菜",
-    "origin": "餐桌人食",
-    "species": ["dog", "cat"],
-    "category": "人食避雷",
-    "price_per_kg": 26,
-    "protein_pct": 14,
-    "ingredients_text": "熟鸡骨头、酱油、葱油、大蒜、食盐",
-    "highlights": "熟禽骨碎裂如尖针划伤肠胃，叠加葱蒜高盐三重风险"
-  },
-  {
-    "id": "FOOD_51",
-    "name": "无糖木糖醇口香糖（餐桌高危对照）",
-    "brand": "商超零食",
-    "origin": "餐桌人食",
-    "species": ["dog", "cat"],
-    "category": "人食避雷",
-    "price_per_kg": 180,
-    "protein_pct": 0,
-    "ingredients_text": "木糖醇、胶基、食用香精、薄荷脑",
-    "highlights": "狗狗偷嚼一两粒即可诱发致命低血糖与急性肝坏死"
-  },
-  {
     "id": "FOOD_52",
     "name": "Lily's Kitchen 英国有机鸡肉猫罐",
     "brand": "Lily's Kitchen",
     "origin": "进口",
-    "species": ["cat"],
+    "species": [
+      "cat"
+    ],
     "category": "主食湿粮",
     "price_per_kg": 156,
     "protein_pct": 11,

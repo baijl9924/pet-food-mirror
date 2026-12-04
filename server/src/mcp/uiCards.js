@@ -177,7 +177,7 @@ function getVerdictCardHtml() {
     });
     document.getElementById('vetBtn').addEventListener('click', () => {
       document.getElementById('hitlStatus').textContent =
-        '已由你确认生成 24 小时宠物急诊交接单（公益免费，无扣费），请携带包装照片立刻联系附近宠物急诊。';
+        '已由你确认生成 24 小时宠物急诊交接单（免费生成，无扣费），请携带包装照片立刻联系附近宠物急诊。';
     });
     window.addEventListener('message', (event) => {
       const msg = event.data;

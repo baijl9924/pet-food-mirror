@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const config = require('../config/env');
 const store = require('../db/store');
 const { evaluateRules, detectEmergencyContext, DISCLAIMER } = require('../rules/ruleEngine');
+const { searchKnowledgeBase, findExtendedHitsInText } = require('../rules/knowledgeBase');
 const { lookupBarcode } = require('../services/offService');
 const {
   extractIngredientsFromImage,
@@ -25,15 +26,32 @@ const AGENT_TOOLS_SPEC = [
     function: {
       name: 'analyze_pet_food',
       description:
-        '对宠粮配料表、人类食物、进口粮条码或用户误食描述执行“90条确定性毒理规则硬锁 + 过敏原/医疗标签拦截 + 人话结论”解析。凡用户问能不能吃、发配料表、发条码或反馈误食症状必须优先调用。',
+        '对宠粮配料表、人类食物、居家植物、人用药品、进口粮条码或用户误食描述执行“1,215 条大知识库与毒理规则硬锁 + 过敏原/医疗体质二次排查 + 人话结论”解析。凡用户问能不能吃、发配料表、发条码或反馈误食症状必须优先调用。',
       parameters: {
         type: 'object',
         properties: {
-          text: { type: 'string', description: '食物名称、配料表或误食描述文本' },
+          text: { type: 'string', description: '食物名称、植物名、配料表或误食描述文本' },
           barcode: { type: 'string', description: '进口宠粮条码（可选）' },
           species: { type: 'string', enum: ['cat', 'dog'], description: '物种（可选，未传时读取档案）' },
         },
         required: ['text'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'search_knowledge_base',
+      description:
+        '按关键词检索 1,215 条猫狗大知识库（90 条核心毒理规则 + 120 条日常中式食物与人药 + 1,005 种 ASPCA 开源植物毒理），并结合当前宠物档案（过敏原、肾病/泌尿/胰腺炎/软便/肥胖）做个体化二次排查。',
+      parameters: {
+        type: 'object',
+        properties: {
+          query: { type: 'string', description: '待检索的食材、植物（支持中英文/学名）或添加剂关键词' },
+          species: { type: 'string', enum: ['cat', 'dog'], description: '物种（可选）' },
+          limit: { type: 'number', description: '返回条数上限（默认 5）' },
+        },
+        required: ['query'],
       },
     },
   },
@@ -380,10 +398,11 @@ async function executeTool(toolName, rawArgs, ctx) {
   const args = rawArgs && typeof rawArgs === 'object' ? rawArgs : {};
   const t0 = Date.now();
   const labelMap = {
-    analyze_pet_food: '核对 90 条猫狗毒理库与过敏原档案',
+    analyze_pet_food: '核对 1,215 条猫狗大知识库与体质档案',
+    search_knowledge_base: '检索 1,215 条猫狗大知识库与个体体质',
     generate_wsava_recipe: '逐项排查高危食材并按体重算克重',
     manage_pet_profile: '读取或更新毛孩子喂养档案',
-    lookup_barcode_product: '查询商品条码与配料信息',
+    lookup_barcode_product: '查询 Open Pet Food Facts 条码与配料',
     request_clarification: '整理待补充的关键信息',
     prepare_alipay_ecosystem_card: '整理需本人确认的服务单',
   };
@@ -400,7 +419,25 @@ async function executeTool(toolName, rawArgs, ctx) {
     let toolOutput;
     let summary = '完成';
 
-    if (toolName === 'lookup_barcode_product') {
+    if (toolName === 'search_knowledge_base') {
+      const q = String(args.query || ctx.message || '').trim();
+      const sp = args.species || ctx.petProfile?.species || 'cat';
+      const kbRes = searchKnowledgeBase({
+        q,
+        species: sp,
+        limit: Math.min(8, Math.max(1, Number(args.limit) || 5)),
+        petProfile: ctx.petProfile,
+      });
+      toolOutput = {
+        query: q,
+        species: sp,
+        total_matched: kbRes.total_matched,
+        items: kbRes.items,
+      };
+      summary = kbRes.total_matched > 0
+        ? `大知识库命中 ${kbRes.total_matched} 条（首条：${kbRes.items[0].name} · ${kbRes.items[0].level}）`
+        : `大知识库暂未直接收录「${q}」，将结合临床营养原则排查`;
+    } else if (toolName === 'lookup_barcode_product') {
       const code = String(args.barcode || ctx.barcode || '').trim();
       const offRes = await lookupBarcode(code);
       toolOutput = offRes;
@@ -457,12 +494,51 @@ async function executeTool(toolName, rawArgs, ctx) {
         ? resolveActivePet(ctx.userId, ctx.petProfile?.pet_id, args.species)
         : ctx.petProfile;
 
-      // 不可降级的确定性毒理规则硬拦截
+      // 1. 不可降级的 90 条核心毒理规则硬拦截
       const ruleResult = evaluateRules(combinedText, activePet);
+      // 2. 融合 1,125 条扩展大知识库（日常中式食物 + 人药 + 1,005 种 ASPCA 植物）+ 个体体质二次排查
+      const kbHits = findExtendedHitsInText(combinedText, {
+        species: ruleResult.species,
+        petProfile: activePet,
+      });
+      const existingKeywords = new Set(
+        ruleResult.rule_hits.flatMap((h) => h.matched_keywords || []).map((k) => String(k).toLowerCase())
+      );
+      const levelWeight = { GREEN: 0, YELLOW: 1, RED: 2 };
+      for (const kh of kbHits) {
+        const termLow = String(kh.matched_term || kh.name || '').toLowerCase();
+        if (existingKeywords.has(termLow)) continue;
+        // 仅当扩展库命中红/黄灯或触发个体体质二次预警时，并入 rule_hits 并升级判定
+        if (kh.level === 'RED' || kh.level === 'YELLOW' || (kh.personal_alerts && kh.personal_alerts.length > 0)) {
+          ruleResult.rule_hits.push({
+            id: kh.id,
+            level: kh.level,
+            category: kh.category,
+            matched_keywords: [kh.matched_term || kh.zh_name || kh.name],
+            ingredient_position: null,
+            reason: (kh.personal_alerts && kh.personal_alerts[0]) || kh.reason,
+            action: kh.action,
+            source: kh.source,
+            source_url: kh.source_url || '',
+          });
+          if (levelWeight[kh.level] > levelWeight[ruleResult.locked_level]) {
+            ruleResult.locked_level = kh.level;
+          }
+          if (kh.level === 'RED') {
+            ruleResult.hard_locked = true;
+            if (!ruleResult.emergency_tip && ruleResult.is_emergency_ingestion) {
+              ruleResult.emergency_tip =
+                '切勿盲目自行催吐，请立即记录误食时间、估算分量并保留包装/植物照片，尽快联系附近 24 小时宠物医院。';
+            }
+          }
+        }
+      }
+
       const verdict = await generateFoodVerdict({
         foodText: combinedText,
         petProfile: activePet,
         ruleResult,
+        kbEvidence: kbHits,
       });
 
       if (verdict.memory_update) {
@@ -487,6 +563,7 @@ async function executeTool(toolName, rawArgs, ctx) {
         hard_locked: ruleResult.hard_locked,
         is_emergency_ingestion: ruleResult.is_emergency_ingestion,
         rule_hits: ruleResult.rule_hits,
+        kb_evidence: kbHits.slice(0, 3),
         negated_mentions: ruleResult.negated_mentions,
         source_channel: sourceChannel,
         product_info: productInfo,
@@ -517,7 +594,7 @@ async function executeTool(toolName, rawArgs, ctx) {
       });
 
       toolOutput = cardData;
-      summary = `${cardData.level === 'RED' ? '红灯硬拦截' : cardData.level === 'YELLOW' ? '黄灯警惕' : '绿灯通过'} · ${cardData.headline}（命中 ${ruleResult.rule_hits.length} 条规则）`;
+      summary = `${cardData.level === 'RED' ? '红灯硬拦截' : cardData.level === 'YELLOW' ? '黄灯警惕' : '绿灯通过'} · ${cardData.headline}（命中 ${ruleResult.rule_hits.length} 条规则 / 知识库 ${kbHits.length} 条）`;
     } else if (toolName === 'generate_wsava_recipe') {
       const list = Array.isArray(args.ingredients)
         ? args.ingredients.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 15)
@@ -735,13 +812,15 @@ async function runOfflineIntentPlanner(ctx) {
 
   // 3. 冰箱食谱意图
   const wantsRecipe = /冰箱|食谱|自制|水煮|清蒸|煮一顿|煮顿|做饭|猫饭|狗饭|加餐/.test(msg);
-  // 4. 食品/配料/误食分析意图（纯冰箱做饭请求由食谱引擎内部逐项排雷，避免重复叠卡片）
-  const explicitAnalyzeCue = /能吃吗|能不能吃|配料|成分|猫粮|狗粮|罐头|零食/.test(msg);
+  // 4. 食品/配料/居家植物/误食分析意图（纯冰箱做饭请求由食谱引擎内部逐项排雷，避免重复叠卡片）
+  const explicitAnalyzeCue = /能吃吗|能不能吃|配料|成分|猫粮|狗粮|罐头|零食|有毒|啃了|排查/.test(msg);
+  const hasExtendedKbMention = !wantsRecipe && findExtendedHitsInText(msg, { species: inferredSpecies || ctx.petProfile?.species || 'cat' }).length > 0;
   const wantsAnalyze =
     Boolean(ctx.ocrText) ||
     Boolean(inferredBarcode) ||
     emCtx.isEmergency ||
     explicitAnalyzeCue ||
+    hasExtendedKbMention ||
     (!wantsRecipe && /酸奶|巧克力|木糖醇|葡萄|青提|洋葱|大蒜|骨头|药片|卡拉胶|牛油果|冻干|三文鱼|鸡肉/.test(msg));
 
   // 纯模糊提问且缺少宠物物种/具体食物 → 主动追问
@@ -965,10 +1044,10 @@ async function runPetAgentChat({
     try {
       const systemMsg = {
         role: 'system',
-        content: `你是支付宝智能体“宠食照妖镜”，面向猫狗宠物主提供食品安全解析、毒理禁忌硬拦截与极简冰箱自制食谱。
+        content: `你是猫狗食品安全与饮食排查助手“宠食照妖镜”，挂载了 1,215 条猫狗毒理/食材/ASPCA 植物大知识库与 Open Pet Food Facts 开源条码库。
 当前宠物档案摘要：${petProfile.memory_summary || `${petProfile.species === 'dog' ? '狗狗' : '猫咪'}（未完整建档，体重=${petProfile.weight_kg || '未知'}）`}。
 核心工作守则：
-1. 你必须通过调用工具完成客观毒理判定、条码查询、食谱排雷和档案写入，绝不可凭空编造配料结论或营养克重。
+1. 你必须先调用 analyze_pet_food 或 search_knowledge_base 检索 1,215 条大知识库拿到客观依据，再**结合当前宠物档案（年龄、体重、过敏原与肾病/泌尿结石/胰腺炎/软便/肥胖体质）做二次个体化排查**，绝不可凭空编造配料结论或营养克重。
 2. 安全红线：若 analyze_pet_food 返回 hard_locked=true 或 level=RED，最终答复必须明确禁止喂食且绝不可弱化风险；遇到误食毒物/异常症状必须置顶“切勿盲目自行催吐，记录误食时间与分量并立即联系附近24小时宠物医院”，并调用 prepare_alipay_ecosystem_card(card_kind="vet_emergency_triage")。
 3. 缺参主动追问：若关键信息缺失（如物种/体重/误食时间），可调用 request_clarification 提供快捷选项（紧急误食必须先给红灯急救，再追问）。
 4. 涉及支付宝生态卡片严禁自主扣款或模拟支付，必须走 Human-in-the-Loop 确认卡。

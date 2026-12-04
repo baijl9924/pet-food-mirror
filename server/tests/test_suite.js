@@ -286,9 +286,22 @@ async function run() {
     assert.strictEqual(mcpInit.json.result.serverInfo.name, 'pet-food-mirror-mcp-server');
 
     const mcpTools = await mcpPost({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
-    assert.strictEqual(mcpTools.json.result.tools.length, 5);
+    assert.strictEqual(mcpTools.json.result.tools.length, 6);
     const analyzeTool = mcpTools.json.result.tools.find((t) => t.name === 'pet_analyze_food');
     assert.strictEqual(analyzeTool._meta?.ui?.resourceUri, 'ui://pet-food-mirror/verdict-card.html');
+    assert.ok(mcpTools.json.result.tools.some((t) => t.name === 'search_pet_knowledge_base'));
+
+    const mcpKbCall = await mcpPost({
+      jsonrpc: '2.0',
+      id: 21,
+      method: 'tools/call',
+      params: {
+        name: 'search_pet_knowledge_base',
+        arguments: { query: '绿萝', species: 'cat' },
+      },
+    });
+    assert.ok(mcpKbCall.json.result.structuredContent.kb_total >= 1200);
+    assert.ok(mcpKbCall.json.result.structuredContent.items.some((x) => x.level === 'RED'));
 
     const mcpCall = await mcpPost({
       jsonrpc: '2.0',
@@ -319,7 +332,7 @@ async function run() {
     });
     assert.ok(mcpPrompt.json.result.messages[0].content.text.includes('pet_analyze_food'));
     passed += 1;
-    console.log('  ✓ 标准 Streamable HTTP MCP Server（5 工具 + 2 张 ui:// MCP Apps + Prompts）全链路通过');
+    console.log('  ✓ 标准 Streamable HTTP MCP Server（6 工具含大知识库检索 + 2 张 ui:// MCP Apps + Prompts）全链路通过');
 
     // 3.5 skill/SKILL.md 与 12 条意图自测集完整性校验
     const skillPath = path.resolve(__dirname, '../../skill/SKILL.md');
@@ -331,32 +344,67 @@ async function run() {
     passed += 1;
     console.log(`  ✓ skill/SKILL.md 与 ${evalsJson.evals.length} 条意图自测集（含正反例）校验通过`);
 
-    // 3.6 90 条毒理词典 + 52 款国产/进口热门宠粮库 + 两款配料确定性 PK 接口校验
+    // 3.6 1,215 条毒理与植物大知识库 + 44 款真实品牌公开配料初筛 + 两款配料对比校验
     const rulesRes = await reqJson(baseUrl, '/api/rules?q=' + encodeURIComponent('木糖醇'));
     assert.strictEqual(rulesRes.status, 200);
-    assert.strictEqual(rulesRes.data.data.summary.total, 90);
+    assert.ok(rulesRes.data.data.summary.total >= 1200, `Expected >=1200 KB entries, got ${rulesRes.data.data.summary.total}`);
     assert.ok(rulesRes.data.data.items.some((r) => r.id === 'TOX_001'));
+
+    // 中文植物检索（ASPCA 开源植物库） + 个体体质二次排查校验
+    const plantRes = await reqJson(baseUrl, '/api/rules?q=' + encodeURIComponent('龟背竹') + '&species=cat');
+    assert.strictEqual(plantRes.status, 200);
+    assert.ok(plantRes.data.data.items.some((r) => r.id.startsWith('PLT_') && r.level === 'RED'));
+
+    const condRes = await reqJson(
+      baseUrl,
+      '/api/rules?q=' + encodeURIComponent('香蕉') + '&species=cat&health_tags=' + encodeURIComponent('肾病')
+    );
+    assert.strictEqual(condRes.status, 200);
+    const bananaItem = condRes.data.data.items.find((r) => r.name === '香蕉');
+    assert.ok(bananaItem && bananaItem.personal_alerts.length > 0, 'Kidney disease secondary screening should flag banana');
     passed += 1;
-    console.log('  ✓ GET /api/rules（90 条确定性毒理词典与关键词检索）通过');
+    console.log(`  ✓ GET /api/rules（${rulesRes.data.data.summary.total} 条中英双语大知识库 + ASPCA 植物 + 个体体质二次排查）通过`);
 
     const brandsRes = await reqJson(baseUrl, '/api/rules/brands?species=cat&allergens=' + encodeURIComponent('三文鱼'));
     assert.strictEqual(brandsRes.status, 200);
-    assert.ok(brandsRes.data.data.total >= 50, `Expected >=50 brand foods, got ${brandsRes.data.data.total}`);
+    assert.ok(brandsRes.data.data.total >= 40, `Expected >=40 cleaned real brand foods, got ${brandsRes.data.data.total}`);
+    assert.ok(!brandsRes.data.data.items.some((b) => /对照样本|平价样本/.test(b.name + b.brand)), 'Synthetic mock items should be removed');
     const acana = brandsRes.data.data.items.find((b) => b.id === 'FOOD_03');
     assert.strictEqual(acana.level, 'RED', 'Salmon allergen should upgrade salmon cat food to RED');
     passed += 1;
-    console.log(`  ✓ GET /api/rules/brands（${brandsRes.data.data.total} 款国产/进口宠粮实时判定 + 忌口联动红灯）通过`);
+    console.log(`  ✓ GET /api/rules/brands（${brandsRes.data.data.total} 款真实品牌配料初筛 + 无虚构样本 + 忌口联动红灯）通过`);
 
     const pkRes = await reqJson(baseUrl, '/api/rules/compare', {
       method: 'POST',
-      body: { id_a: 'FOOD_01', id_b: 'FOOD_09', species: 'cat' },
+      body: { id_a: 'FOOD_01', id_b: 'FOOD_36', species: 'cat' },
     });
     assert.strictEqual(pkRes.status, 200);
     assert.strictEqual(pkRes.data.data.a.level, 'GREEN');
     assert.ok(pkRes.data.data.a.safety_score > pkRes.data.data.b.safety_score);
     assert.ok(pkRes.data.data.verdict.includes('鲜朗'));
     passed += 1;
-    console.log('  ✓ POST /api/rules/compare（两款宠粮确定性配料评分 PK）通过');
+    console.log('  ✓ POST /api/rules/compare（鲜朗 vs 皇家真实品牌配料初筛对比）通过');
+
+    // 3.6b AI 挂载大知识库 RAG 联动校验（猫啃龟背竹 -> ASPCA 红灯拦截；肾病猫吃杨桃 -> 红灯拦截）
+    const plantAgentRes = await reqJson(baseUrl, '/api/agent/chat', {
+      method: 'POST',
+      token: token1,
+      body: { message: '我家猫刚啃了一口龟背竹，有毒吗？', species: 'cat', force_offline: true },
+    });
+    assert.strictEqual(plantAgentRes.status, 200);
+    const plantCard = plantAgentRes.data.data.cards.find((c) => c.type === 'verdict_card');
+    assert.ok(plantCard && plantCard.level === 'RED', 'Monstera plant should trigger RED lock from extended KB');
+    assert.ok(Array.isArray(plantCard.kb_evidence) && plantCard.kb_evidence.length >= 1, 'Verdict should carry KB RAG evidence');
+    passed += 1;
+    console.log('  ✓ AI 挂载 1,215 条大知识库（猫啃龟背竹 ASPCA 红灯拦截 + kb_evidence 溯源）通过');
+
+    // 3.6c 全站零「公益」字样残留校验
+    const idxHtml = fs.readFileSync(path.resolve(__dirname, '../public/index.html'), 'utf8');
+    const mcpSrc = fs.readFileSync(path.resolve(__dirname, '../src/mcp/mcpServer.js'), 'utf8');
+    const uiCardSrc = fs.readFileSync(path.resolve(__dirname, '../src/mcp/uiCards.js'), 'utf8');
+    assert.ok(!idxHtml.includes('公益') && !mcpSrc.includes('公益') && !uiCardSrc.includes('公益'), 'Public-welfare wording should be completely removed');
+    passed += 1;
+    console.log('  ✓ 全站清理「公益工具」字样校验通过');
 
     // 3.7 游客转正注册账号 + 档案/头像无缝迁移 + 登录鉴权 + 分层出处校验
     const gSess = await reqJson(baseUrl, '/api/auth/guest', { method: 'POST' });
