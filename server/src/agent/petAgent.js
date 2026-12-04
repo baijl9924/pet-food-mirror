@@ -221,20 +221,20 @@ function extractBreedFromText(text = '') {
 function extractIngredientsFromRecipeText(text = '') {
   let cleaned = String(text || '')
     .replace(/冰箱里?(?:只有|有|剩下|还剩|剩了|剩)?/g, ' ')
-    .replace(/(?:还有|还剩|外加|加上|顺便|以及)/g, ' ')
+    .replace(/(?:还有|还剩|外加|加上|顺便|以及|想给|家里|小猫|小狗|怎么配|配什么|做顿|煮顿|自制餐)/g, ' ')
     .replace(/(?:半个|一个|两个|几个|一点|一些|少许|几块|两块|一块|几根|几颗)/g, ' ')
     .replace(/(?:请|帮我|给我|帮|给|为)\s*\d*(?:\.\d+)?\s*(?:kg|公斤|斤)?\s*(?:易软便|玻璃胃|肥胖|成年|幼年|老年|绝育)?(?:的)?(?:英短蓝猫|英短|美短|布偶猫?|银渐层|金渐层|橘猫|蓝猫|柯基|泰迪|柴犬|金毛|边牧|比熊|法斗|拉布拉多|猫咪?|狗狗?)?/g, ' ')
     .replace(/(?:英短蓝猫|英短|美短|布偶猫?|银渐层|金渐层|橘猫|蓝猫|柯基|泰迪|柴犬|金毛|边牧|比熊|法斗|拉布拉多|中华田园猫|中华田园犬)/g, ' ')
     .replace(/(?:易软便|玻璃胃|泌尿结石|胰腺炎|糖尿病|已绝育)/g, ' ')
     .replace(/\d+(?:\.\d+)?\s*(?:kg|公斤|斤)/gi, ' ')
-    .replace(/(?:做|煮|蒸|炖|搭配|生成|来一份|做一顿|煮一顿|煮顿|做顿|自制|懒人|极简)?(?:食谱|加餐|饭|一顿|顿|做法|猫饭|狗饭|水煮)/g, ' ')
-    .replace(/(?:顺便|然后|并且|另外|怎么|可以|吗|呢|吧|呀|哦|谢谢|请问|帮我|给我|猫咪?|狗狗?)/g, ' ')
+    .replace(/(?:做|煮|蒸|炖|搭配|生成|来一份|做一顿|煮一顿|煮顿|做顿|自制|懒人|极简)?(?:食谱|加餐|饭|一顿|顿|做法|猫饭|狗饭|水煮|餐)/g, ' ')
+    .replace(/(?:顺便|然后|并且|另外|怎么|可以|吗|呢|吧|呀|哦|谢谢|请问|帮我|给我|猫咪?|狗狗?|配|[？?！!。])/g, ' ')
     .trim();
 
   const items = cleaned
-    .split(/[、,，+＋和跟与及\s]+/)
-    .map((s) => s.replace(/^[有是给用放加点些个只块根颗剩]+/, '').trim())
-    .filter((s) => s.length >= 1 && s.length <= 16 && !/^(我|家|它|吃|能|想|要|这|那|一顿|什么|帮我|给我|猫|狗|的|肉|菜|点肉|剩肉|剩菜)$/.test(s));
+    .split(/[:：、,，+＋和跟与及\s]+/)
+    .map((s) => s.replace(/^[有是给用放加点些个只块根颗剩想]+/, '').trim())
+    .filter((s) => s.length >= 1 && s.length <= 16 && !/^(我|家|里|小|它|吃|能|想|要|这|那|一顿|什么|帮我|给我|猫|狗|的|肉|菜|点肉|剩肉|剩菜|自制|明天|带|去|露营|烧烤|顺便|份|便携|过年|火锅|摆了|无盐)$/.test(s));
 
   return Array.from(new Set(items)).slice(0, 15);
 }
@@ -249,7 +249,7 @@ function resolveActivePet(userId, petId, explicitSpecies, explicitBreed = null) 
   }
   if (!pet) {
     const list = store.listPets(userId);
-    pet = list[0] || null;
+    pet = (explicitSpecies && list.find((p) => p.species === explicitSpecies)) || list[0] || null;
   }
   if (!pet) {
     return {
@@ -280,23 +280,28 @@ async function persistMemoryUpdate(userId, petProfile, mem) {
   const addAllergens = Array.isArray(mem.add_allergens) ? mem.add_allergens : [];
   const addHealthTags = Array.isArray(mem.add_health_tags) ? mem.add_health_tags : [];
   const prefNote = mem.preference_note || null;
-  if (!addAllergens.length && !addHealthTags.length && !prefNote && !mem.weight_kg && !mem.species && !mem.breed) {
+  const addIncident = mem.add_incident && mem.add_incident.hazard ? mem.add_incident : null;
+  if (!addAllergens.length && !addHealthTags.length && !prefNote && !addIncident && !mem.weight_kg && !mem.species && !mem.breed) {
     return { updated: false, pet: petProfile };
   }
 
   return store.withWriteLock((db) => {
+    const desiredSpecies = mem.species && ['cat', 'dog'].includes(mem.species) ? mem.species : null;
     let target = petProfile?.pet_id ? db.pets[petProfile.pet_id] : null;
     if (target && (target.user_id || 'default_user') !== userId) {
       return { updated: false, pet: petProfile };
     }
+    if (target && desiredSpecies && target.species !== desiredSpecies) {
+      target = Object.values(db.pets).find((p) => (p.user_id || 'default_user') === userId && p.species === desiredSpecies) || null;
+    }
     if (!target) {
-      const sp = mem.species === 'dog' || petProfile?.species === 'dog' ? 'dog' : 'cat';
+      const sp = desiredSpecies || (petProfile?.species === 'dog' ? 'dog' : 'cat');
       target = {
         pet_id: `pet_${crypto.randomBytes(4).toString('hex')}`,
         user_id: userId,
         name: sp === 'dog' ? '毛孩子(汪)' : '毛孩子(喵)',
         species: sp,
-        breed: mem.breed || (sp === 'dog' ? '中华田园犬' : '中华田园猫'),
+        breed: mem.breed || (sp === 'dog' ? '狗狗' : '猫咪'),
         life_stage: mem.life_stage || 'adult',
         body_condition: '标准',
         source: 'agent_memory',
@@ -344,6 +349,17 @@ async function persistMemoryUpdate(userId, petProfile, mem) {
     if (prefNote && target.preference_note !== prefNote) {
       target.preference_note = String(prefNote).slice(0, 30);
       changed = true;
+    }
+    if (addIncident) {
+      const cleanHazard = String(addIncident.hazard).trim().slice(0, 20);
+      const prevInc = Array.isArray(target.recent_incidents) ? target.recent_incidents : [];
+      if (cleanHazard && !prevInc.some((x) => x.hazard === cleanHazard)) {
+        target.recent_incidents = [
+          { hazard: cleanHazard, at: addIncident.at || new Date().toISOString().slice(0, 10) },
+          ...prevInc,
+        ].slice(0, 5);
+        changed = true;
+      }
     }
 
     if (changed) {
@@ -568,6 +584,23 @@ async function executeTool(toolName, rawArgs, ctx) {
         }
       }
 
+      // 跨场景涌现记忆：红灯紧急误食事件自动落库至宠物档案 recent_incidents，后续冰箱配餐与买粮 PK 自动前置联动提醒
+      let recordedIncidentHazard = null;
+      if (verdict.level === 'RED' && ruleResult.is_emergency_ingestion) {
+        const hazardKw = ruleResult.rule_hits?.[0]?.matched_keywords?.[0] || null;
+        if (hazardKw && hazardKw.length <= 16) {
+          const incSaved = await persistMemoryUpdate(ctx.userId, ctx.petProfile || activePet, {
+            species: ruleResult.species,
+            add_incident: { hazard: hazardKw, at: new Date().toISOString().slice(0, 10) },
+          });
+          if (incSaved.pet) {
+            ctx.petProfile = incSaved.pet;
+            recordedIncidentHazard = hazardKw;
+            if (incSaved.updated) ctx.emit({ type: 'memory_update', pet: incSaved.pet });
+          }
+        }
+      }
+
       const voiceSummary30s = buildFoodVoiceSummary(verdict, ruleResult, activePet);
       const cardData = {
         type: 'verdict_card',
@@ -589,6 +622,7 @@ async function executeTool(toolName, rawArgs, ctx) {
           pet_id: ctx.petProfile?.pet_id || null,
           species: ruleResult.species,
           memory_updated: ctx.memoryUpdated,
+          incident_recorded: recordedIncidentHazard,
         },
         generation_mode: verdict.generation_mode,
         voice_summary_30s: voiceSummary30s,
@@ -680,6 +714,17 @@ async function executeTool(toolName, rawArgs, ctx) {
           cautionIngredients,
           blockedHits,
         });
+        const recentIncList = Array.isArray(recipePet.recent_incidents) ? recipePet.recent_incidents : [];
+        const guardParts = [];
+        if (recentIncList.length > 0) {
+          guardParts.push(`曾误食「${recentIncList.slice(0, 2).map((x) => x.hazard).join('、')}」`);
+        }
+        if ((recipePet.allergens || []).length > 0) {
+          guardParts.push(`忌口「${recipePet.allergens.slice(0, 3).join('、')}」`);
+        }
+        const crossScenarioGuard = guardParts.length > 0
+          ? `已联动跨场景记忆（${guardParts.join(' · ')}）：前置排雷并按温和清淡克重配比`
+          : null;
         cardData = {
           type: 'recipe_card',
           safe_check: blockedIngredients.length > 0 ? 'PARTIAL_BLOCKED' : 'SAFE',
@@ -687,6 +732,7 @@ async function executeTool(toolName, rawArgs, ctx) {
           safe_ingredients: safeIngredients,
           caution_ingredients: cautionIngredients,
           blocked_ingredients: blockedIngredients,
+          cross_scenario_guard: crossScenarioGuard,
           steps: recipe.steps,
           portion_guide: recipe.portion_guide,
           nutrition_plan: recipe.nutrition_plan,
@@ -886,13 +932,45 @@ async function runOfflineIntentPlanner(ctx) {
   // 3. 冰箱食谱意图
   const wantsRecipe = /冰箱|食谱|自制|水煮|清蒸|煮一顿|煮顿|做饭|猫饭|狗饭|加餐/.test(msg);
   // 4. 食品/配料/居家植物/误食分析意图（纯冰箱做饭请求由食谱引擎内部逐项排雷，避免重复叠卡片）
+  // 防止“帮我查查这款猫粮安不安全”等无配料表/无条码/无品牌泛问产生假绿灯：缺信息时必须先主动追问
+  const hasIngredientDetail = /[：:、,，]/.test(msg) || brandFoods.some((b) => msg.includes(b.brand));
+  const isVagueFoodQuery =
+    !ctx.ocrText &&
+    !inferredBarcode &&
+    !emCtx.isEmergency &&
+    !hasIngredientDetail &&
+    /(?:这款|这袋|这个|某款|一款|一袋).*(?:猫粮|狗粮|罐头|零食|主食)/.test(msg) &&
+    !/鲜|鸡|鸭|牛|鱼|肉|米|麦|豆|胶|盐|糖|油|粉|奶|蛋/.test(msg);
+
+  if (isVagueFoodQuery) {
+    await executeTool(
+      'request_clarification',
+      {
+        question: '还没看到这款宠粮的具体配料表或条码哦！请直接粘贴配料文字、点左下角拍包装背面，或输条码我立刻帮你逐项排雷：',
+        missing_slots: ['ingredients_or_barcode'],
+        quick_options: [
+          { label: '试查经典成猫粮配料', reply_text: '帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉' },
+          { label: '按条码查皇家进口粮', reply_text: '帮我按条码 3182550702157 查这款宠粮配料表安不安全' },
+        ],
+      },
+      ctx
+    );
+    return '请把包装背面的配料表文字贴给我，或者点下方拍照/输条码，绝不凭空给安全结论。';
+  }
+
   const explicitAnalyzeCue = /能吃吗|能不能吃|配料|成分|猫粮|狗粮|罐头|零食|有毒|啃了|排查/.test(msg);
-  const hasExtendedKbMention = !wantsRecipe && findExtendedHitsInText(msg, { species: inferredSpecies || ctx.petProfile?.species || 'cat' }).length > 0;
+  // 开放域复合生活场景自主规划（如「带狗露营烧烤 + 做便携加餐」「过年吃火锅有年宵百合 + 煮无盐加餐」同轮串联风险拦截 + WSAVA 配餐）
+  const isOpenDomainCompound =
+    wantsRecipe &&
+    /露营|烧烤|火锅|过年|聚餐|野餐|春节|团圆饭|年宵/.test(msg) &&
+    /百合|葡萄|青提|洋葱|大蒜|巧克力|木糖醇|骨头|烤串|酒精/.test(msg);
+  const hasExtendedKbMention = (!wantsRecipe || isOpenDomainCompound) && findExtendedHitsInText(msg, { species: inferredSpecies || ctx.petProfile?.species || 'cat' }).length > 0;
   const wantsAnalyze =
     Boolean(ctx.ocrText) ||
     Boolean(inferredBarcode) ||
     emCtx.isEmergency ||
     explicitAnalyzeCue ||
+    isOpenDomainCompound ||
     hasExtendedKbMention ||
     (!wantsRecipe && /酸奶|巧克力|木糖醇|葡萄|青提|洋葱|大蒜|骨头|药片|卡拉胶|牛油果|冻干|三文鱼|鸡肉/.test(msg));
 
