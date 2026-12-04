@@ -3587,344 +3587,173 @@
       }
     }
 
-    /* ============ 桌面端默认双栏展示台：左侧沉静暗调官网 + 右侧真机交互手机壳 ============ */
+    /* ============ 桌面端默认双栏：主角居中偏右宽敞主应用（560–600px）+ 左侧极简静默暗调扫码栏（248px） ============ */
     @media (min-width: 1024px) {
       body:not(.wide-mode) {
-        background-color: #14110F;
+        background-color: #151210;
         background-image:
-          radial-gradient(640px 460px at 14% 16%, rgba(251, 133, 0, 0.13), transparent 68%),
-          radial-gradient(560px 440px at 84% 86%, rgba(5, 150, 105, 0.11), transparent 70%),
-          linear-gradient(155deg, #171311 0%, #120F0D 52%, #191411 100%);
+          radial-gradient(620px 540px at 68% 46%, rgba(251, 133, 0, 0.09), transparent 68%),
+          radial-gradient(480px 420px at 20% 82%, rgba(5, 150, 105, 0.05), transparent 72%),
+          linear-gradient(155deg, #181412 0%, #120F0D 56%, #171310 100%);
         padding: 0;
         overflow: hidden;
       }
       body:not(.wide-mode) .pc-stage {
-        max-width: 1240px;
+        max-width: 1080px;
         width: 100%;
         height: 100dvh;
         margin: 0 auto;
-        padding: 18px clamp(24px, 3.8vw, 52px);
+        padding: 16px clamp(20px, 3.6vw, 44px);
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 416px;
-        gap: clamp(28px, 4.2vw, 64px);
+        grid-template-columns: 248px minmax(480px, 600px);
+        justify-content: center;
+        gap: clamp(28px, 4.6vw, 60px);
         align-items: center;
       }
 
-      /* 左侧沉静暗调官网品牌区 */
+      /* 左侧极简静默陪伴栏：无大标题抢戏、无重复宠物大图、无厚重卡片，视线 100% 让位给右侧主应用 */
       body:not(.wide-mode) .pc-landing {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 18px;
+        align-items: flex-start;
+        gap: 20px;
         min-width: 0;
-        max-width: 640px;
-        color: #F6F1EA;
+        color: #CFC6BC;
+      }
+      .pc-brand-block {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
       .pc-brand-row {
         display: flex;
         align-items: center;
-        gap: 11px;
-        flex-wrap: wrap;
+        gap: 9px;
       }
       .pc-brand-logo {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: linear-gradient(145deg, #FFA229 0%, #EA580C 100%);
-        color: #FFFFFF;
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        background: rgba(251, 133, 0, 0.16);
+        border: 1px solid rgba(251, 146, 60, 0.28);
+        color: #FB923C;
         display: grid;
         place-items: center;
-        box-shadow: 0 8px 20px rgba(234, 88, 12, 0.32);
         flex-shrink: 0;
       }
       .pc-brand-name {
         font-size: 17px;
-        font-weight: 800;
+        font-weight: 700;
         letter-spacing: -0.02em;
-        color: #FAF6F0;
+        color: #E2D9CF;
       }
-      .pc-brand-pill {
-        padding: 4px 10px;
-        border-radius: var(--r-pill);
-        border: 1px solid rgba(255, 240, 224, 0.14);
-        background: rgba(255, 245, 232, 0.06);
-        color: #D5C9BC;
-        font-size: 11.5px;
-        font-weight: 600;
-      }
-      .pc-headline {
+      .pc-brand-name .brand-dot { color: #EA7A1E; }
+      .pc-quiet-desc {
         margin: 0;
-        font-size: clamp(30px, 3.1vw, 42px);
-        font-weight: 800;
-        line-height: 1.18;
-        letter-spacing: -0.03em;
-        color: #FAF6F0;
+        font-size: 13px;
+        line-height: 1.65;
+        color: #8A8076;
       }
-      .pc-headline-accent {
-        color: #FB923C;
-      }
-      .pc-subtitle {
-        margin: -6px 0 0;
-        font-size: 14.5px;
-        line-height: 1.6;
-        color: #B4A89D;
-        max-width: 540px;
+      .pc-quiet-divider {
+        width: 28px;
+        height: 1px;
+        background: rgba(255, 240, 224, 0.12);
       }
 
-      /* 暗调宠物氛围特征卡 */
-      .pc-pet-banner {
-        display: grid;
-        grid-template-columns: 126px minmax(0, 1fr);
-        gap: 16px;
-        align-items: center;
-        padding: 13px 15px;
-        border-radius: 20px;
-        background: linear-gradient(145deg, #211B18 0%, #1B1613 100%);
-        border: 1px solid rgba(255, 238, 218, 0.09);
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-      }
-      .pc-pet-art {
-        position: relative;
-        width: 126px;
-        height: 102px;
-        border-radius: 15px;
-        background: radial-gradient(circle at 50% 45%, #33271F 0%, #1C1613 100%);
-        border: 1px solid rgba(255, 236, 214, 0.1);
-        display: grid;
-        place-items: center;
-        padding: 5px;
-        overflow: hidden;
-      }
-      .pc-pet-art::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 15px;
-        box-shadow: inset 0 0 18px 6px rgba(24, 18, 15, 0.72);
-        pointer-events: none;
-      }
-      .pc-pet-art img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 11px;
-        filter: brightness(0.76) contrast(1.06) sepia(0.16);
-        display: block;
-      }
-      .pc-feature-list {
+      /* 柔和降眩光扫码区：米白底不刺眼，手机一扫直开 */
+      .pc-qr-quiet {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        min-width: 0;
-      }
-      .pc-feature-item {
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-        font-size: 12.8px;
-        line-height: 1.42;
-        color: #D9CEC3;
-      }
-      .pc-feature-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        flex-shrink: 0;
-        transform: translateY(-1px);
-      }
-      .pc-feature-dot.orange { background: #FB923C; }
-      .pc-feature-dot.green { background: #34D399; }
-      .pc-feature-dot.blue { background: #60A5FA; }
-      .pc-feature-item strong {
-        color: #FAF6F0;
-        font-weight: 700;
-      }
-
-      /* 底部双操作卡：左真扫码 + 右直接驱动手机体验 */
-      .pc-action-grid {
-        display: grid;
-        grid-template-columns: 1fr 1.12fr;
-        gap: 13px;
-        align-items: stretch;
-      }
-      .pc-qr-card,
-      .pc-demo-card {
-        border-radius: 20px;
-        background: #1D1815;
-        border: 1px solid rgba(255, 238, 218, 0.09);
-        padding: 14px;
-      }
-      .pc-qr-card {
-        display: flex;
-        align-items: center;
-        gap: 13px;
+        align-items: flex-start;
+        gap: 10px;
       }
       .pc-qr-frame {
-        width: 104px;
-        height: 104px;
-        padding: 6px;
+        width: 108px;
+        height: 108px;
+        padding: 7px;
         border-radius: 14px;
-        background: #FFFFFF;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        flex-shrink: 0;
+        background: #F4EEE5;
+        border: 1px solid rgba(255, 242, 226, 0.16);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       }
       .pc-qr-frame img {
         width: 100%;
         height: 100%;
         display: block;
-        border-radius: 6px;
+        border-radius: 5px;
       }
       .pc-qr-copy {
-        min-width: 0;
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 3px;
       }
       .pc-qr-title {
-        font-size: 14.5px;
-        font-weight: 800;
-        color: #FAF6F0;
-        line-height: 1.3;
+        font-size: 13px;
+        font-weight: 700;
+        color: #CFC6BC;
       }
       .pc-qr-sub {
-        font-size: 12px;
+        font-size: 11.5px;
         line-height: 1.5;
-        color: #A69A8F;
-      }
-      .pc-qr-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        align-self: flex-start;
-        margin-top: 2px;
-        padding: 2px 8px;
-        border-radius: var(--r-pill);
-        background: rgba(5, 150, 105, 0.16);
-        color: #6EE7B7;
-        font-size: 11px;
-        font-weight: 700;
+        color: #786F66;
       }
 
-      .pc-demo-card {
+      .pc-quiet-foot {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-      }
-      .pc-demo-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .pc-demo-title {
-        font-size: 13.5px;
-        font-weight: 800;
-        color: #FAF6F0;
-      }
-      .pc-demo-hint {
-        font-size: 11px;
-        font-weight: 700;
-        color: #FB923C;
-      }
-      .pc-demo-list {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .pc-demo-btn {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 8px 11px;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 240, 224, 0.1);
-        background: rgba(255, 245, 234, 0.04);
-        color: #EFE8E0;
-        font-size: 12.3px;
-        font-weight: 600;
-        text-align: left;
-        cursor: pointer;
-        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
-      }
-      .pc-demo-btn:hover {
-        background: rgba(251, 133, 0, 0.14);
-        border-color: rgba(251, 146, 60, 0.45);
-        transform: translateX(2px);
-      }
-      .pc-demo-btn:active { transform: scale(0.98); }
-      .pc-demo-arrow {
-        color: #FB923C;
-        font-weight: 800;
-        flex-shrink: 0;
-      }
-
-      .pc-foot-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        align-items: flex-start;
         gap: 12px;
         padding-top: 2px;
-        font-size: 11.5px;
-        color: #877B70;
       }
       .pc-wide-toggle {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 5px 11px;
+        padding: 6px 12px;
         border-radius: var(--r-pill);
-        border: 1px solid rgba(255, 240, 224, 0.15);
-        background: rgba(255, 245, 234, 0.05);
-        color: #D8CCC0;
-        font-size: 11.5px;
-        font-weight: 700;
+        border: 1px solid rgba(255, 240, 224, 0.13);
+        background: rgba(255, 245, 234, 0.03);
+        color: #A69B90;
+        font-size: 12px;
+        font-weight: 600;
         cursor: pointer;
         white-space: nowrap;
-        flex-shrink: 0;
         transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
       }
       .pc-wide-toggle:hover {
-        background: rgba(255, 245, 234, 0.11);
-        border-color: rgba(255, 240, 224, 0.28);
-        color: #FAF6F0;
+        background: rgba(255, 245, 234, 0.09);
+        border-color: rgba(255, 240, 224, 0.24);
+        color: #EAE2D8;
       }
       .pc-wide-toggle:active { transform: scale(0.96); }
+      .pc-quiet-note {
+        font-size: 11px;
+        line-height: 1.5;
+        color: #5C544C;
+      }
 
-      /* 右侧真机手机框架：直接运行完整实时前端，零 iframe */
+      /* 右侧绝对主角：560–600px 舒展悬浮主应用窗口（无厚重假手机壳挤压） */
       body:not(.wide-mode) .phone-frame {
         position: relative;
-        width: 416px;
-        height: min(820px, calc(100dvh - 34px));
-        padding: 10px;
-        border-radius: 40px;
-        background: linear-gradient(155deg, #352E2A 0%, #1E1917 52%, #2B2420 100%);
+        width: 100%;
+        height: min(868px, calc(100dvh - 32px));
+        padding: 0;
+        border-radius: 26px;
+        background: transparent;
         box-shadow:
-          0 28px 72px rgba(0, 0, 0, 0.56),
-          0 0 0 1px rgba(255, 240, 224, 0.13),
-          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+          0 28px 72px rgba(0, 0, 0, 0.5),
+          0 0 0 1px rgba(255, 240, 224, 0.13);
         display: flex;
         flex-direction: column;
       }
-      body:not(.wide-mode) .phone-frame::before {
-        content: "";
-        position: absolute;
-        top: 4px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 64px;
-        height: 4px;
-        border-radius: 99px;
-        background: rgba(255, 245, 234, 0.18);
-        pointer-events: none;
-      }
+      body:not(.wide-mode) .phone-frame::before { display: none; }
       body:not(.wide-mode) .phone-frame > .shell {
         width: 100%;
         height: 100%;
         max-width: none;
         margin: 0;
-        border-radius: 30px;
+        border-radius: 26px;
         border: none;
         box-shadow: none;
         background: var(--ground);
@@ -3932,106 +3761,89 @@
         position: relative;
       }
 
-      /* 手机壳内（约 396px 净宽）精确还原原生移动端排版比例 */
+      /* 560–600px 主应用内部舒展排版：一屏容纳全部核心入口且不拥挤、不截断 */
       body:not(.wide-mode) .phone-frame .topbar {
-        padding: 8px 11px;
-        min-height: 52px;
-        gap: 5px;
+        padding: 10px 18px;
+        min-height: 58px;
+        gap: 10px;
       }
-      body:not(.wide-mode) .phone-frame .brand { gap: 6px; }
-      body:not(.wide-mode) .phone-frame .brand-mark { width: 30px; height: 30px; border-radius: 10px; }
-      body:not(.wide-mode) .phone-frame .brand-title { font-size: 14.5px; }
-      body:not(.wide-mode) .phone-frame .brand-sub { font-size: 10px; }
-      body:not(.wide-mode) .phone-frame .top-actions { gap: 4px; }
+      body:not(.wide-mode) .phone-frame .brand { gap: 9px; }
+      body:not(.wide-mode) .phone-frame .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
+      body:not(.wide-mode) .phone-frame .brand-title { font-size: 17px; }
+      body:not(.wide-mode) .phone-frame .brand-sub { font-size: 11px; }
+      body:not(.wide-mode) .phone-frame .top-actions { gap: 7px; }
       body:not(.wide-mode) .phone-frame .pet-capsule {
-        padding: 2px 8px 2px 3px;
-        font-size: 11px;
-        min-height: 31px;
-        max-width: 120px;
+        padding: 3px 12px 3px 4px;
+        font-size: 12px;
+        min-height: 36px;
+        max-width: 186px;
       }
-      body:not(.wide-mode) .phone-frame .pet-avatar { width: 23px; height: 23px; }
-      body:not(.wide-mode) .phone-frame .icon-btn { width: 31px; height: 31px; }
+      body:not(.wide-mode) .phone-frame .pet-avatar { width: 26px; height: 26px; }
+      body:not(.wide-mode) .phone-frame .icon-btn { width: 35px; height: 35px; }
 
       body:not(.wide-mode) .phone-frame .main-split {
-        padding: 8px 11px 14px;
-        gap: 8px;
+        padding: 12px 18px 20px;
+        gap: 12px;
         background: var(--ground);
       }
       body:not(.wide-mode) .phone-frame .hero-rail {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 10px;
       }
       body:not(.wide-mode) .phone-frame .pet-hero {
-        padding: 9px 11px;
-        border-radius: 18px;
+        padding: 13px 16px;
+        border-radius: 22px;
       }
-      body:not(.wide-mode) .phone-frame .hero-bar { margin-bottom: 4px; }
-      body:not(.wide-mode) .phone-frame .pet-hero h2 { font-size: 15.5px; margin: 3px 0 4px; }
-      body:not(.wide-mode) .phone-frame .hero-quip { padding: 5px 8px; font-size: 11px; line-height: 1.35; }
-      body:not(.wide-mode) .phone-frame .hero-stage-btn { width: 84px; height: 80px; border-radius: 15px; padding: 4px; }
-      body:not(.wide-mode) .phone-frame .boop-hint { right: 4px; bottom: 4px; font-size: 9.5px; padding: 2px 6px; }
-      body:not(.wide-mode) .phone-frame .quick-kb { margin-top: 1px; }
-      body:not(.wide-mode) .phone-frame .section-row-head { margin-bottom: 4px; }
-      body:not(.wide-mode) .phone-frame .home-search-wrap { margin-bottom: 5px; }
-      body:not(.wide-mode) .phone-frame .home-search-box { min-height: 34px; }
+      body:not(.wide-mode) .phone-frame .hero-bar { margin-bottom: 6px; }
+      body:not(.wide-mode) .phone-frame .pet-hero h2 { font-size: 18px; margin: 4px 0 5px; }
+      body:not(.wide-mode) .phone-frame .hero-quip { padding: 7px 11px; font-size: 12.5px; line-height: 1.42; }
+      body:not(.wide-mode) .phone-frame .hero-stage-btn { width: 112px; height: 104px; border-radius: 18px; padding: 5px; }
+      body:not(.wide-mode) .phone-frame .boop-hint { right: 6px; bottom: 6px; font-size: 10.5px; padding: 2px 8px; }
+      body:not(.wide-mode) .phone-frame .quick-kb { margin-top: 0; }
+      body:not(.wide-mode) .phone-frame .section-row-head { margin-bottom: 6px; }
+      body:not(.wide-mode) .phone-frame .home-search-wrap { margin-bottom: 8px; }
+      body:not(.wide-mode) .phone-frame .home-search-box { min-height: 40px; }
       body:not(.wide-mode) .phone-frame .food-rail {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 4px;
+        gap: 7px;
       }
       body:not(.wide-mode) .phone-frame .food-chip {
-        min-height: 27px;
-        padding: 2px 4px;
-        gap: 4px;
-        font-size: 11px;
+        min-height: 33px;
+        padding: 4px 6px;
+        gap: 6px;
+        font-size: 12px;
         justify-content: center;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      body:not(.wide-mode) .phone-frame .ws-header { padding: 0 2px 4px; gap: 2px; }
-      body:not(.wide-mode) .phone-frame .ws-title { font-size: 16.5px; }
-      body:not(.wide-mode) .phone-frame .ws-sub { font-size: 11px; }
-      body:not(.wide-mode) .phone-frame .ws-tabs { margin-bottom: 6px; padding: 3px; }
-      body:not(.wide-mode) .phone-frame .ws-tab-btn { min-height: 32px; font-size: 12px; padding: 4px 6px; }
+      body:not(.wide-mode) .phone-frame .ws-header { padding: 2px 2px 6px; gap: 3px; }
+      body:not(.wide-mode) .phone-frame .ws-title { font-size: 19px; }
+      body:not(.wide-mode) .phone-frame .ws-sub { font-size: 12.5px; }
+      body:not(.wide-mode) .phone-frame .ws-tabs { margin-bottom: 10px; }
+      body:not(.wide-mode) .phone-frame .ws-tab-btn { min-height: 36px; font-size: 13px; padding: 6px 8px; }
       body:not(.wide-mode) .phone-frame .scenario-sheet {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 5px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
       }
-      body:not(.wide-mode) .phone-frame .scenario-row { padding: 8px 10px; border-radius: 14px; }
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(1),
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(2) { grid-column: 1 / -1; }
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3),
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) {
-        padding: 8px 9px;
-        gap: 6px;
-        align-items: flex-start;
-      }
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3) .scenario-icon,
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) .scenario-icon {
-        width: 26px;
-        height: 26px;
-        border-radius: 8px;
-      }
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3) .scenario-title,
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) .scenario-title { font-size: 12px; }
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3) .scenario-sub,
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) .scenario-sub { font-size: 10.5px; line-height: 1.25; }
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3) .scenario-arrow,
-      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) .scenario-arrow { display: none; }
-      body:not(.wide-mode) .phone-frame .sender-wrap { padding: 8px 11px 10px; }
-      body:not(.wide-mode) .phone-frame .sender-note { display: none; }
-      body:not(.wide-mode) .phone-frame .tool-chip { font-size: 11.5px; min-height: 30px; padding: 4px 8px; }
+      body:not(.wide-mode) .phone-frame .scenario-row { padding: 12px 13px; border-radius: 16px; }
+      body:not(.wide-mode) .phone-frame .scenario-icon { width: 34px; height: 34px; border-radius: 11px; }
+      body:not(.wide-mode) .phone-frame .scenario-title { font-size: 13.5px; }
+      body:not(.wide-mode) .phone-frame .scenario-sub { font-size: 11.5px; line-height: 1.38; }
+      body:not(.wide-mode) .phone-frame .sender-wrap { padding: 10px 18px 13px; }
+      body:not(.wide-mode) .phone-frame .sender-note { display: inline; }
+      body:not(.wide-mode) .phone-frame .tool-chip { font-size: 12px; min-height: 32px; padding: 4px 10px; }
 
-      /* 所有抽屉、海报、建档弹窗与 Toast 严格限定在右侧手机屏内弹出 */
+      /* 所有抽屉、海报、建档弹窗与 Toast 严格限定在主应用窗口内弹出 */
       body:not(.wide-mode) .phone-frame .drawer-backdrop,
       body:not(.wide-mode) .phone-frame .poster-backdrop,
       body:not(.wide-mode) .phone-frame .onboard-backdrop {
         position: absolute;
         inset: 0;
-        border-radius: 30px;
+        border-radius: 26px;
       }
       body:not(.wide-mode) .phone-frame .drawer-backdrop {
         align-items: flex-end;
@@ -4043,7 +3855,7 @@
         height: auto;
         max-height: 88%;
         border-radius: 22px 22px 0 0;
-        padding: 4px 14px 18px;
+        padding: 4px 18px 20px;
         transform: translateY(100%);
       }
       body:not(.wide-mode) .phone-frame .drawer.is-expanded {
@@ -4060,19 +3872,19 @@
         display: flex;
       }
       body:not(.wide-mode) .phone-frame .poster-modal {
-        width: calc(100% - 20px);
-        max-width: 372px;
-        max-height: calc(100% - 22px);
+        width: calc(100% - 28px);
+        max-width: 400px;
+        max-height: calc(100% - 24px);
       }
       body:not(.wide-mode) .phone-frame .onboard-modal {
-        width: calc(100% - 22px);
-        max-width: 364px;
-        max-height: calc(100% - 22px);
+        width: calc(100% - 28px);
+        max-width: 390px;
+        max-height: calc(100% - 24px);
       }
       body:not(.wide-mode) .phone-frame .toast {
         position: absolute;
-        top: 10px;
-        max-width: calc(100% - 24px);
+        top: 12px;
+        max-width: calc(100% - 32px);
       }
 
       /* 宽屏视图下轻微收紧内边距 */
@@ -4082,11 +3894,9 @@
     }
 
     @media (min-width: 1024px) and (max-height: 760px) {
-      body:not(.wide-mode) .pc-landing { gap: 13px; }
-      body:not(.wide-mode) .pc-headline { font-size: clamp(26px, 2.7vw, 34px); }
-      body:not(.wide-mode) .pc-pet-banner { padding: 10px 13px; }
-      body:not(.wide-mode) .pc-pet-art { width: 108px; height: 88px; }
-      body:not(.wide-mode) .pc-qr-frame { width: 88px; height: 88px; }
+      body:not(.wide-mode) .phone-frame .pet-hero { padding: 10px 14px; }
+      body:not(.wide-mode) .phone-frame .hero-stage-btn { width: 96px; height: 90px; }
+      body:not(.wide-mode) .phone-frame .scenario-row { padding: 10px 12px; }
     }
   </style>
 </head>
@@ -4094,88 +3904,45 @@
   <a class="skip-link" href="#chatMain">跳转到对话主区域</a>
 
   <div class="pc-stage">
-    <!-- 桌面端左侧：沉静暗调官网展示区（移动端 < 1024px 自动隐藏，绝不干扰全屏体验） -->
-    <section class="pc-landing" aria-label="宠食照妖镜产品介绍与扫码入口">
-      <div class="pc-brand-row">
-        <div class="pc-brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="8" cy="8.5" r="2.1"/>
-            <circle cx="16" cy="8.5" r="2.1"/>
-            <circle cx="5.2" cy="13.2" r="1.8"/>
-            <circle cx="18.8" cy="13.2" r="1.8"/>
-            <path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/>
-          </svg>
+    <!-- 桌面端左侧：极简静默暗调陪伴栏（仅保留轻品牌、手机扫码与宽屏切换，完全让位给右侧主应用） -->
+    <aside class="pc-landing" aria-label="手机扫码入口与视图切换">
+      <div class="pc-brand-block">
+        <div class="pc-brand-row">
+          <div class="pc-brand-logo" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8.5" r="2.1"/>
+              <circle cx="16" cy="8.5" r="2.1"/>
+              <circle cx="5.2" cy="13.2" r="1.8"/>
+              <circle cx="18.8" cy="13.2" r="1.8"/>
+              <path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/>
+            </svg>
+          </div>
+          <span class="pc-brand-name">宠食照妖镜<span class="brand-dot">.</span></span>
         </div>
-        <span class="pc-brand-name">宠食照妖镜<span class="brand-dot">.</span></span>
-        <span class="pc-brand-pill">猫狗饮食安全 AI 助手</span>
+        <p class="pc-quiet-desc">
+          猫狗饮食安全与 24h 急诊助手<br />拍配料 · 查毒理 · 按体质排雷
+        </p>
       </div>
 
-      <h1 class="pc-headline">喂毛孩子之前，<br /><span class="pc-headline-accent">3 秒</span>照出真安全</h1>
-      <p class="pc-subtitle">
-        搜食物、拍背面配料表，或直接在右侧手机点一口试吃。按你家猫狗的体重、过敏原与体质实时排雷，误食直连附近 24 小时宠物医院。
-      </p>
+      <div class="pc-quiet-divider" aria-hidden="true"></div>
 
-      <div class="pc-pet-banner">
-        <div class="pc-pet-art">
-          <img src="/assets/hero-pets.webp" alt="安静守护猫狗饮食安全" width="578" height="460" />
+      <div class="pc-qr-quiet">
+        <div class="pc-qr-frame">
+          <img id="pcQrImg" src="/assets/qr-petfood.png" alt="手机扫码直接使用宠食照妖镜" width="240" height="240" />
         </div>
-        <div class="pc-feature-list">
-          <div class="pc-feature-item">
-            <span class="pc-feature-dot orange" aria-hidden="true"></span>
-            <span><strong>1,215 条猫狗毒理与植物词典</strong> — 木糖醇、葡萄、百合花红灯硬拦截</span>
-          </div>
-          <div class="pc-feature-item">
-            <span class="pc-feature-dot green" aria-hidden="true"></span>
-            <span><strong>238 款精选配方 + 16,314 条码</strong> — 拍配料表个体排雷与 WSAVA 算克重</span>
-          </div>
-          <div class="pc-feature-item">
-            <span class="pc-feature-dot blue" aria-hidden="true"></span>
-            <span><strong>附近 24h 宠物医院实景导航</strong> — 误食立出一键拨号、路线导航与交接要点</span>
-          </div>
+        <div class="pc-qr-copy">
+          <div class="pc-qr-title">手机扫码直用</div>
+          <div class="pc-qr-sub">微信或浏览器扫一扫，免下载即开</div>
         </div>
       </div>
 
-      <div class="pc-action-grid">
-        <div class="pc-qr-card">
-          <div class="pc-qr-frame">
-            <img id="pcQrImg" src="/assets/qr-petfood.png" alt="手机扫码直接使用宠食照妖镜" width="240" height="240" />
-          </div>
-          <div class="pc-qr-copy">
-            <div class="pc-qr-title">手机扫码直接用</div>
-            <div class="pc-qr-sub">微信或手机浏览器扫一扫，免下载即开，带去超市查配料、在家防误食。</div>
-            <span class="pc-qr-tag">手机原生全屏体验</span>
-          </div>
-        </div>
-
-        <div class="pc-demo-card">
-          <div class="pc-demo-head">
-            <span class="pc-demo-title">右侧手机直接体验</span>
-            <span class="pc-demo-hint">实时运行 →</span>
-          </div>
-          <div class="pc-demo-list">
-            <button type="button" class="pc-demo-btn" onclick="runShowcaseDemo('emergency')">
-              <span>误食木糖醇 · 测附近 24h 医院</span>
-              <span class="pc-demo-arrow" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="pc-demo-btn" onclick="runShowcaseDemo('catfood')">
-              <span>查猫粮配料安不安全与体质排雷</span>
-              <span class="pc-demo-arrow" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="pc-demo-btn" onclick="runShowcaseDemo('fridge')">
-              <span>冰箱剩菜 · 按体重算加餐克重</span>
-              <span class="pc-demo-arrow" aria-hidden="true">→</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="pc-foot-bar">
-        <span>依据猫狗毒理词典与 WSAVA 标准，仅供参考不替代执业兽医诊断</span>
+      <div class="pc-quiet-foot">
         <button type="button" id="pcWideModeBtn" class="pc-wide-toggle" onclick="toggleWideMode(true)">
-          切换宽屏视图
+          展开宽屏视图 ↗
         </button>
+        <div class="pc-quiet-note">毒理词典与 WSAVA 标准参考<br />不替代执业兽医临床诊断</div>
       </div>
-    </section>
+    </aside>
 
     <!-- 桌面端右侧真机交互壳（移动端自动全屏无边框） -->
     <div class="phone-frame">
@@ -4192,7 +3959,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h2 class="brand-title">宠食照妖镜<span class="brand-dot">.</span></h2>
+          <h1 class="brand-title">宠食照妖镜<span class="brand-dot">.</span></h1>
           <div class="brand-sub">猫狗饮食安全助手</div>
         </div>
       </div>
