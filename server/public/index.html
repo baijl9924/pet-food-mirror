@@ -629,7 +629,256 @@
     .mood-YELLOW .hero-stage-btn { background: #FEF9E7; }
     .mood-RED .hero-stage-btn { background: #FFF5F5; }
     .hero-stage-btn:active { transform: scale(0.94); }
-    .hero-stage-btn.boop { transform: translateY(-7px) scale(1.06); }
+    .hero-stage-btn.boop { animation: pet-wiggle 380ms var(--ease-pop) 1; }
+    @keyframes pet-wiggle {
+      0% { transform: scale(1) rotate(0deg); }
+      28% { transform: translateY(-6px) scale(1.06, 0.95) rotate(-4deg); }
+      58% { transform: translateY(-2px) scale(0.97, 1.05) rotate(4deg); }
+      82% { transform: translateY(-3px) scale(1.02, 0.99) rotate(-1.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .pet-burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 4;
+    }
+    .pet-burst-dot {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: pet-burst-up 820ms var(--ease-out) forwards;
+    }
+    @keyframes pet-burst-up {
+      0% { transform: translate(var(--bx0, 0px), var(--by0, 0px)) scale(0.55); opacity: 0; }
+      18% { opacity: 1; }
+      75% { opacity: 0.95; }
+      100% { transform: translate(var(--bx1, 0px), var(--by1, -68px)) scale(1.18) rotate(var(--brot, 12deg)); opacity: 0; }
+    }
+
+    /* 主页左侧内嵌：1,215 条大知识库搜食直喂框 */
+    .home-search-wrap {
+      position: relative;
+      margin-bottom: 9px;
+    }
+    .home-search-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--paper);
+      border: 1.5px solid #E5D9C6;
+      border-radius: 14px;
+      padding: 4px 10px;
+      transition: border-color var(--dur-press) ease;
+    }
+    .home-search-box:focus-within { border-color: var(--orange); }
+    .home-search-box svg { color: var(--orange-press); flex-shrink: 0; }
+    .home-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      padding: 5px 0;
+      outline: none;
+    }
+    .home-search-input::placeholder { color: var(--ink-faint); }
+    .home-search-clear {
+      border: none;
+      background: #F1ECE3;
+      color: var(--ink-secondary);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .home-search-results {
+      margin-top: 6px;
+      background: var(--paper);
+      border: 1.5px solid #E6D9C5;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .home-search-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-press) ease;
+    }
+    .home-search-row:hover { background: var(--orange-soft); }
+    .home-search-row-main { min-width: 0; flex: 1; }
+    .home-search-row-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .home-search-row-sub {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* 冰箱自定义输入扩展行 */
+    .fridge-custom-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .fridge-custom-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 12px;
+      border: 1.5px solid #E6D9C5;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .fridge-custom-input:focus { border-color: var(--orange); }
+    .fridge-custom-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* 首次进入建档引导弹窗（可一键跳过先体验） */
+    .onboard-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.46);
+      z-index: 210;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), visibility 0s linear 220ms;
+    }
+    .onboard-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 220ms var(--ease-out), visibility 0s linear 0s;
+    }
+    .onboard-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 26px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 240ms var(--ease-out);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+    .onboard-backdrop.is-open .onboard-modal { transform: translateY(0) scale(1); }
+    .onboard-top { display: flex; align-items: center; gap: 12px; }
+    .onboard-hero-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: #FCEFD1;
+      border: 2px solid var(--orange-line);
+      padding: 3px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .onboard-hero-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .onboard-sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .onboard-sp-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--line);
+      background: var(--ground);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-press) ease, background-color var(--dur-press) ease;
+    }
+    .onboard-sp-card:active { transform: scale(0.97); }
+    .onboard-sp-card.selected {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      color: var(--orange-press);
+    }
+    .onboard-sp-card img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+    .onboard-fields { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+    .onboard-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .onboard-input:focus { border-color: var(--orange); outline: none; }
+    .onboard-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .onboard-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+    .onboard-primary-btn {
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FFA229 0%, #FB8500 100%);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(251, 133, 0, 0.28);
+      transition: transform var(--dur-press) var(--ease-out);
+    }
+    .onboard-primary-btn:active { transform: scale(0.98); }
+    .onboard-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .hero-art-img {
       width: 100%;
       height: 100%;
@@ -1489,12 +1738,38 @@
       transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s linear 0s;
     }
 
-    /* 底部多模态输入区 */
+    /* 核心卖点：高质感 AI 饮食排查 & 拍图问询主输入框 */
     .sender-wrap {
       flex-shrink: 0;
-      background: var(--paper-warm);
-      border-top: 1px solid var(--line);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF7EA 100%);
+      border-top: 1.5px solid #F3E5CF;
+      padding: 10px 14px calc(11px + env(safe-area-inset-bottom));
+    }
+    .sender-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      padding: 0 2px;
+    }
+    .sender-eyebrow-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--orange-press);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sender-eyebrow-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .barcode-tray {
       margin-bottom: 8px;
@@ -1549,65 +1824,82 @@
       display: flex;
       align-items: flex-end;
       gap: 8px;
-      border: 2px solid #F1F5F9;
-      border-radius: 22px;
-      background: #F8FAFC;
-      padding: 6px 7px 6px 16px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+      border: 2px solid #FDBA74;
+      border-radius: 20px;
+      background: var(--paper);
+      padding: 7px 7px 7px 14px;
+      box-shadow: 0 8px 22px rgba(251, 133, 0, 0.12);
       transition: border-color var(--dur-press) ease, background-color var(--dur-press) ease;
     }
-    .sender-box:focus-within { border-color: var(--orange-line); background: var(--paper); }
+    .sender-box:focus-within { border-color: var(--orange); background: var(--paper); }
     .sender-box textarea {
       flex: 1;
       border: none;
       background: transparent;
       resize: none;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--ink);
       padding: 7px 0;
-      min-height: 36px;
+      min-height: 38px;
       max-height: 112px;
       line-height: 1.48;
       outline: none;
     }
-    .sender-box textarea::placeholder { color: var(--ink-faint); }
+    .sender-box textarea::placeholder { color: #8B7E72; }
     .send-btn {
-      width: 42px;
+      min-width: 84px;
       height: 42px;
-      border-radius: 15px;
+      padding: 0 14px;
+      border-radius: 14px;
       border: none;
-      background: var(--ink);
+      background: linear-gradient(135deg, #FFA229 0%, #FB8500 100%);
       color: #FFFFFF;
-      display: inline-grid;
-      place-items: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
-      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, opacity var(--dur-press) ease;
+      box-shadow: 0 6px 16px rgba(251, 133, 0, 0.3);
+      transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-press) ease;
     }
-    .send-btn:active:not(:disabled) { transform: scale(0.95); }
-    .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .send-btn:active:not(:disabled) { transform: scale(0.96); }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .sender-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
-    .tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sender-tools { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 7px; }
+    .tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .tool-group::-webkit-scrollbar { display: none; }
     .tool-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      min-height: 34px;
-      padding: 5px 10px;
+      gap: 4px;
+      min-height: 32px;
+      padding: 4px 10px;
       border-radius: var(--r-sm);
-      border: 1px solid var(--line);
+      border: 1.5px solid #EAE0CF;
       background: var(--paper);
       color: var(--ink-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
     }
+    .tool-chip.featured {
+      background: var(--orange-soft);
+      border-color: var(--orange-line);
+      color: var(--orange-press);
+    }
     .tool-chip:active { transform: scale(0.97); }
     .tool-chip.active { background: var(--butter); border-color: var(--honey); color: var(--amber-ink); }
-    .sender-note { font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
+    .sender-note { font-size: 11px; color: var(--ink-faint); white-space: nowrap; display: none; }
+    @media (min-width: 520px) {
+      .sender-note { display: inline; }
+      .tool-chip { font-size: 12.5px; min-height: 34px; padding: 5px 11px; }
+    }
 
     /* 抽屉 */
     .drawer-backdrop {
@@ -1975,7 +2267,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 124px;
+      bottom: 164px;
       z-index: 200;
       max-width: min(90vw, 400px);
       padding: 8px 15px;
@@ -2026,7 +2318,7 @@
     .spin { animation: spin 0.9s linear infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .spin, .sk-line, .hero-art-img, .sig-dot.RED,
+      .spin, .sk-line, .hero-art-img, .sig-dot.RED, .pet-burst-dot, .hero-stage-btn.boop,
       .pet-actor .actor-rig, .pet-actor .actor-head, .pet-actor .actor-ear-r,
       .pet-actor .actor-tail, .pet-actor .actor-bowl, .pet-actor .actor-fx,
       .pet-actor .actor-soul, .pet-actor .dizzy-eye,
@@ -2117,7 +2409,8 @@
               <h2>喂一口演给你看</h2>
               <div id="heroQuip" class="hero-quip">点下面食物喂我：能吃蹦高高，有毒当场躺板板</div>
             </div>
-            <button type="button" id="heroArtBtn" class="hero-stage-btn" onclick="onHeroStageTap()" aria-label="点击互动或拍醒小宠">
+            <button type="button" id="heroArtBtn" class="hero-stage-btn" onclick="onHeroStageTap()" aria-label="点击摸摸头互动或拍醒小宠">
+              <div id="petBurstLayer" class="pet-burst-layer" aria-hidden="true"></div>
               <div id="heroTastingStage" style="width:100%;height:100%;display:grid;place-items:center;">
                 <img class="hero-art-img" src="/assets/hero-pets.webp" alt="可爱橘猫和小柯基趴在瓷碗边" width="578" height="460" />
               </div>
@@ -2130,8 +2423,17 @@
 
         <div class="quick-kb" style="margin-top:0;">
           <div class="section-row-head">
-            <span class="section-cue">点一种食物喂它尝一口</span>
-            <button type="button" class="section-more" onclick="openDrawer('rules')">全部 1,215 条 ›</button>
+            <span class="section-cue">搜 1,215 种食物/花草喂它试吃</span>
+            <button type="button" class="section-more" onclick="openDrawer('rules')">翻全部 1,215 条 ›</button>
+          </div>
+          <!-- 主页直达：1,215 条大知识库搜食喂宠框 -->
+          <div class="home-search-wrap">
+            <div class="home-search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="homeFoodSearch" class="home-search-input" type="search" autocomplete="off" placeholder="搜草莓、龟背竹、百合、布洛芬…点一下演给你看" aria-label="在主页直接搜索 1,215 种食物或植物喂宠试吃" />
+              <button type="button" id="homeFoodClearBtn" class="home-search-clear hidden" onclick="clearHomeFoodSearch()" aria-label="清空搜索">×</button>
+            </div>
+            <div id="homeFoodResults" class="home-search-results hidden" role="listbox" aria-label="大知识库搜食结果"></div>
           </div>
           <div class="food-rail" id="tasteFoodRail" aria-label="投喂试吃食物选择">
             <button type="button" class="food-chip" data-food="南瓜" onclick="playTasteDemo('南瓜', this)"><span class="sig-dot GREEN"></span>蒸南瓜</button>
@@ -2211,15 +2513,18 @@
             </div>
           </div>
 
-          <!-- 标签 2：冰箱剩料配餐（专属面板，完整展示不截断） -->
+          <!-- 标签 2：冰箱剩料 AI 配餐（12 种高频食材 + 自定义添加任意食材 + 拍冰箱 AI 分析） -->
           <div id="wsPaneFridge" class="ws-pane hidden" role="tabpanel">
             <div id="fridgePicker" class="fridge-picker">
               <div class="fridge-head">
                 <div>
-                  <div class="fridge-title">点选冰箱里现有的食材</div>
-                  <div class="fridge-sub">选 2–3 样，自动排雷有毒食材并按体重算出克重</div>
+                  <div class="fridge-title">选冰箱食材，AI 排雷并定制鲜食做法</div>
+                  <div class="fridge-sub">点选、手输任意食材，或直接拍冰箱照片让 AI 识别配餐</div>
                 </div>
-                <button type="button" class="btn sm ghost" onclick="clearFridgeSelection()">清空</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" id="fridgePhotoBtn" class="btn sm primary" onclick="triggerFridgePhotoAnalyze()">拍冰箱让 AI 分析</button>
+                  <button type="button" class="btn sm ghost" onclick="clearFridgeSelection()">清空</button>
+                </div>
               </div>
               <div id="fridgeChipGrid" class="fridge-grid" role="group" aria-label="选择冰箱现有食材">
                 <button type="button" class="fridge-chip" data-ing="鸭胸肉" onclick="pickFridgeIng('鸭胸肉', this)">
@@ -2233,6 +2538,18 @@
                 <button type="button" class="fridge-chip" data-ing="三文鱼" onclick="pickFridgeIng('三文鱼', this)">
                   <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2"><path d="M2 12s4-6 11-6c4 0 7 3 9 6-2 3-5 6-9 6-7 0-11-6-11-6Z"/><circle cx="16" cy="11" r="1" fill="#2563EB"/></svg></span>
                   <span>三文鱼</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="牛肉" onclick="pickFridgeIng('牛肉', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2.2"><rect x="4" y="6" width="16" height="12" rx="5"/><path d="M9 10h6M9 14h4"/></svg></span>
+                  <span>瘦牛肉</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="鳕鱼" onclick="pickFridgeIng('鳕鱼', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2"><path d="M3 12c3-4 8-5 13-3l5-3v12l-5-3c-5 2-10 1-13-3Z"/><circle cx="8" cy="11" r="1" fill="#0284C7"/></svg></span>
+                  <span>鳕鱼</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="熟虾仁" onclick="pickFridgeIng('熟虾仁', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2"><path d="M16 6a6 6 0 1 0-6 12h4a3 3 0 0 0 0-6h-2"/></svg></span>
+                  <span>熟虾仁</span>
                 </button>
                 <button type="button" class="fridge-chip" data-ing="南瓜" onclick="pickFridgeIng('南瓜', this)">
                   <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FB8500" stroke-width="2.2"><ellipse cx="12" cy="13" rx="8" ry="6.5"/><path d="M12 6.5c0-2 1.5-3.5 3-3.5"/><path d="M12 6.5v13"/></svg></span>
@@ -2250,15 +2567,24 @@
                   <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2"><path d="M18 6 7 19l-2-2L16 4l2 2Z"/><path d="M15 3c1 0 3 1 3 3"/><path d="M18 6c2 0 3 1 3 3"/></svg></span>
                   <span>胡萝卜</span>
                 </button>
+                <button type="button" class="fridge-chip" data-ing="大白菜" onclick="pickFridgeIng('大白菜', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2"><path d="M12 20c5 0 8-4 8-9 0-4-3-7-8-7s-8 3-8 7c0 5 3 9 8 9Z"/><path d="M12 4v16"/></svg></span>
+                  <span>大白菜</span>
+                </button>
                 <button type="button" class="fridge-chip is-hazard" data-ing="洋葱" onclick="pickFridgeIng('洋葱', this)">
                   <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
                   <span>洋葱(测)</span>
                 </button>
               </div>
+              <div class="fridge-custom-row">
+                <input id="customFridgeInput" class="fridge-custom-input" type="text" autocomplete="off" placeholder="冰箱还有别的？输入任意食材（如：兔肉、鸡心、西葫芦、苹果）回车添加…" />
+                <button type="button" class="btn sm" onclick="addCustomFridgeIng()">+ 添加</button>
+              </div>
+              <div id="customFridgePills" class="fridge-custom-pills hidden"></div>
               <div id="fridgeActionBar" class="fridge-action-bar hidden">
                 <span id="fridgePickedText" class="fridge-picked-summary"></span>
                 <div style="display:flex;gap:6px;">
-                  <button type="button" id="fridgeSubmitBtn" class="btn sm primary" onclick="submitFridgeSelection()">排雷并算克重</button>
+                  <button type="button" id="fridgeSubmitBtn" class="btn sm primary" onclick="submitFridgeSelection()">AI 排雷并算克重</button>
                   <button type="button" class="btn sm ghost" onclick="clearFridgeSelection()">清空</button>
                 </div>
               </div>
@@ -2312,6 +2638,14 @@
     <button type="button" id="scrollJumpBtn" class="scroll-jump" onclick="scrollToBottom(true)">回到最新结果</button>
 
     <footer class="sender-wrap">
+      <div class="sender-eyebrow">
+        <span class="sender-eyebrow-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          AI 饮食排雷问询
+        </span>
+        <span class="sender-eyebrow-meta">1,215 本地词库底线 + 拍图识配料/食物 + AI 按体质再排查</span>
+      </div>
+
       <div id="barcodeTray" class="barcode-tray" aria-label="输入商品条码">
         <div class="barcode-row">
           <input id="barcodeInput" type="text" inputmode="numeric" autocomplete="off" placeholder="输入 8–14 位宠粮条码，如 3182550702157" />
@@ -2333,10 +2667,11 @@
           rows="1"
           name="message"
           autocomplete="off"
-          placeholder="问能不能吃、粘配料表，或报冰箱剩的食材…"
+          placeholder="问能不能吃、粘配料表，或拍图给 AI 查…"
         ></textarea>
-        <button type="button" id="sendBtn" class="send-btn" onclick="handleSend()" aria-label="发送核验">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="sendBtn" class="send-btn" onclick="handleSend()" aria-label="发送给 AI 排查">
+          <span>AI 排查</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
           </svg>
         </button>
@@ -2345,9 +2680,9 @@
       <div class="sender-tools">
         <div class="tool-group">
           <input type="file" id="imgInput" accept="image/*" class="hidden" />
-          <button type="button" class="tool-chip" onclick="document.getElementById('imgInput').click()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-            拍配料表
+          <button type="button" id="photoAskBtn" class="tool-chip featured" onclick="document.getElementById('imgInput').click()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            拍食物 / 配料表
           </button>
           <button type="button" id="barcodeToggleBtn" class="tool-chip" onclick="toggleBarcodeTray()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>
@@ -2358,7 +2693,7 @@
             <span id="voiceInputLabel">语音问</span>
           </button>
         </div>
-        <span class="sender-note">随时免费查</span>
+        <span class="sender-note">词库 + AI 实时核验</span>
       </div>
     </footer>
   </div>
@@ -2531,6 +2866,56 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a id="posterDownloadLink" class="btn primary" style="flex:1;text-decoration:none;" download="宠食照妖镜-安检签.png" href="#">保存图片发家庭群</a>
         <button type="button" id="posterCopyFallbackBtn" class="btn" onclick="copyCurrentPosterText()">复制文字版</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 首次进入建档引导弹窗（可一键跳过先体验） -->
+  <div id="onboardBackdrop" class="onboard-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="onboardTitle">
+    <div class="onboard-modal">
+      <div class="onboard-top">
+        <div class="onboard-hero-badge">
+          <img src="/assets/hero-pets.webp" alt="橘猫与小柯基" width="56" height="56" />
+        </div>
+        <div>
+          <h2 id="onboardTitle" style="margin:0;font-size:17.5px;font-weight:800;color:var(--ink);">先认识一下你家毛孩子吧</h2>
+          <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-secondary);line-height:1.45;">3 秒建档后，查任何食物和配料都会按它的体质二次排雷</p>
+        </div>
+      </div>
+
+      <div class="onboard-sp-grid" role="group" aria-label="选择猫咪或狗狗">
+        <button type="button" id="obSpCat" class="onboard-sp-card selected" onclick="selectOnboardSpecies('cat')">
+          <img src="/assets/avatar-cat.webp" alt="" width="32" height="32" />
+          <span>我家是猫咪</span>
+        </button>
+        <button type="button" id="obSpDog" class="onboard-sp-card" onclick="selectOnboardSpecies('dog')">
+          <img src="/assets/avatar-dog.webp" alt="" width="32" height="32" />
+          <span>我家是狗狗</span>
+        </button>
+      </div>
+
+      <div class="onboard-fields">
+        <input id="obBreedInput" class="onboard-input" type="text" autocomplete="off" placeholder="品种/昵称（选填，如：英短、柯基）" />
+        <input id="obWeightInput" class="onboard-input" type="number" step="0.1" min="0.5" max="80" placeholder="体重 kg（如 4.5）" />
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);margin-bottom:6px;">有特殊体质可顺手点选（用于 AI 个体二次排查）：</div>
+        <div id="obTagRow" class="onboard-tags">
+          <button type="button" class="tag-btn" data-ob-tag="易软便" onclick="toggleOnboardTag(this)">易软便</button>
+          <button type="button" class="tag-btn" data-ob-tag="泌尿结石" onclick="toggleOnboardTag(this)">泌尿结石</button>
+          <button type="button" class="tag-btn" data-ob-tag="肾病" onclick="toggleOnboardTag(this)">肾病</button>
+          <button type="button" class="tag-btn" data-ob-tag="胰腺炎" onclick="toggleOnboardTag(this)">胰腺炎</button>
+          <button type="button" class="tag-btn" data-ob-tag="肥胖" onclick="toggleOnboardTag(this)">肥胖</button>
+        </div>
+      </div>
+
+      <div class="onboard-actions">
+        <button type="button" id="obSaveBtn" class="onboard-primary-btn" onclick="submitOnboardingProfile()">建档并开始使用</button>
+        <div class="onboard-sub-row">
+          <button type="button" class="link-btn" onclick="launchPhotoOnboard()">📷 拍毛孩子照片一键识别建档</button>
+          <button type="button" id="obSkipBtn" class="btn sm ghost" onclick="dismissOnboarding(true)">先体验一下 ›</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2930,11 +3315,15 @@
       }
     }
 
+    function hasChatMessages() {
+      return document.querySelectorAll('#chatMain .msg-row').length > 0;
+    }
+
     function updateNearBottom() {
       const box = getScrollBox();
       const gap = box.scrollHeight - box.scrollTop - box.clientHeight;
       userNearBottom = gap <= 80;
-      if (userNearBottom) scrollJumpBtn.classList.remove('is-visible');
+      if (userNearBottom || !hasChatMessages()) scrollJumpBtn.classList.remove('is-visible');
     }
     streamEl.addEventListener('scroll', updateNearBottom, { passive: true });
     mainSplitEl.addEventListener('scroll', updateNearBottom, { passive: true });
@@ -2945,7 +3334,7 @@
         box.scrollTop = box.scrollHeight;
         scrollJumpBtn.classList.remove('is-visible');
         userNearBottom = true;
-      } else {
+      } else if (hasChatMessages()) {
         scrollJumpBtn.classList.add('is-visible');
       }
     }
@@ -2966,14 +3355,16 @@
       });
     }
 
-    /* ============ 冰箱剩料一键点选（零打字直通排雷+称重） ============ */
+    /* ============ 冰箱剩料一键点选 + 自定义食材 + 拍冰箱 AI 分析 ============ */
+    let customFridgeItems = [];
+
     function pickFridgeIng(ing, btnEl) {
       if (pickedFridgeSet.has(ing)) {
         pickedFridgeSet.delete(ing);
         if (btnEl) btnEl.classList.remove('selected');
       } else {
-        if (pickedFridgeSet.size >= 6) {
-          showToast('一次最多点选 6 样冰箱食材');
+        if (pickedFridgeSet.size >= 8) {
+          showToast('一次最多点选 8 样冰箱食材');
           return;
         }
         pickedFridgeSet.add(ing);
@@ -2982,6 +3373,76 @@
       playReactionSfx(ing === '洋葱' ? 'YELLOW' : 'boop');
       renderFridgeBar();
     }
+
+    function addCustomFridgeIng() {
+      const inp = document.getElementById('customFridgeInput');
+      const raw = (inp.value || '').trim();
+      if (!raw) return;
+      const parts = raw.split(/[、,，\s+]+/).map((s) => s.trim()).filter(Boolean);
+      let added = 0;
+      for (const p of parts) {
+        if (pickedFridgeSet.size >= 8) {
+          showToast('一次最多添加 8 样冰箱食材');
+          break;
+        }
+        if (!pickedFridgeSet.has(p)) {
+          pickedFridgeSet.add(p);
+          const presetBtn = document.querySelector(`#fridgeChipGrid .fridge-chip[data-ing="${CSS.escape(p)}"]`);
+          if (presetBtn) {
+            presetBtn.classList.add('selected');
+          } else if (!customFridgeItems.includes(p)) {
+            customFridgeItems.push(p);
+          }
+          added += 1;
+        }
+      }
+      inp.value = '';
+      if (added > 0) playReactionSfx('boop');
+      renderCustomFridgePills();
+      renderFridgeBar();
+    }
+
+    function removeCustomFridgeIng(ing) {
+      pickedFridgeSet.delete(ing);
+      customFridgeItems = customFridgeItems.filter((x) => x !== ing);
+      renderCustomFridgePills();
+      renderFridgeBar();
+    }
+
+    function renderCustomFridgePills() {
+      const wrap = document.getElementById('customFridgePills');
+      if (!customFridgeItems.length) {
+        wrap.classList.add('hidden');
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = '';
+      customFridgeItems.forEach((ing) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'tag-btn selected';
+        pill.textContent = `${ing} ×`;
+        pill.addEventListener('click', () => removeCustomFridgeIng(ing));
+        wrap.appendChild(pill);
+      });
+    }
+
+    function triggerFridgePhotoAnalyze() {
+      const spWord = getCurrentSpecies() === 'dog' ? '狗狗' : '猫咪';
+      const wStr = activePet?.weight_kg ? `${activePet.weight_kg}kg ` : '';
+      chatInputEl.value = `这是我家冰箱里现有的食材照片，请帮我识别食材、逐项排雷，并给 ${wStr}${activePet?.breed || spWord}算好加餐克重和做法`;
+      autoGrowInput();
+      document.getElementById('imgInput').click();
+      showToast('拍下或选一张冰箱/食材照，立刻交由 AI 识别排雷并配餐');
+    }
+
+    document.getElementById('customFridgeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCustomFridgeIng();
+      }
+    });
 
     function renderFridgeBar() {
       const bar = document.getElementById('fridgeActionBar');
@@ -2997,7 +3458,11 @@
 
     function clearFridgeSelection() {
       pickedFridgeSet.clear();
+      customFridgeItems = [];
       document.querySelectorAll('#fridgeChipGrid .fridge-chip').forEach((c) => c.classList.remove('selected'));
+      const inp = document.getElementById('customFridgeInput');
+      if (inp) inp.value = '';
+      renderCustomFridgePills();
       renderFridgeBar();
     }
 
@@ -3034,13 +3499,19 @@
       return activePet?.species || preferredSpecies || 'cat';
     }
 
+    let currentTasteKbItem = null;
+    let homeSearchDebounceTimer = null;
+    let petBoopCount = 0;
+
     function syncSpeciesUI() {
       const sp = getCurrentSpecies();
       document.getElementById('spCatBtn').classList.toggle('active', sp === 'cat');
       document.getElementById('spDogBtn').classList.toggle('active', sp === 'dog');
       document.getElementById('petAvatarImg').src =
         activePet?.avatar_data_url || (sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
-      if (currentTasteFood) {
+      if (currentTasteKbItem) {
+        playKbItemOnStage(currentTasteKbItem);
+      } else if (currentTasteFood) {
         playTasteDemo(currentTasteFood, null);
       } else {
         const quips = sp === 'dog' ? DOG_QUIPS : CAT_QUIPS;
@@ -3059,6 +3530,173 @@
       showToast(sp === 'dog' ? '已切到狗狗试吃标准' : '已切到猫咪试吃标准');
     }
 
+    /* ============ 主页左侧直接搜索 1,215 条大知识库并喂宠现场演出 ============ */
+    function clearHomeFoodSearch() {
+      const inp = document.getElementById('homeFoodSearch');
+      if (inp) inp.value = '';
+      document.getElementById('homeFoodClearBtn').classList.add('hidden');
+      const box = document.getElementById('homeFoodResults');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+    }
+
+    async function runHomeFoodSearch() {
+      const inp = document.getElementById('homeFoodSearch');
+      const q = (inp.value || '').trim();
+      document.getElementById('homeFoodClearBtn').classList.toggle('hidden', !q);
+      const box = document.getElementById('homeFoodResults');
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      try {
+        const sp = getCurrentSpecies();
+        const qs = new URLSearchParams({
+          q,
+          species: sp,
+          limit: '6',
+          allergens: (activePet?.allergens || []).join(','),
+          health_tags: (activePet?.health_tags || []).join(','),
+          life_stage: activePet?.life_stage || '',
+        });
+        const res = await fetch('/api/rules?' + qs.toString()).then((r) => r.json());
+        const items = res.data?.items || [];
+        box.classList.remove('hidden');
+        box.innerHTML = '';
+        const spWord = sp === 'dog' ? '狗狗' : '猫咪';
+        const lvMap = { RED: '禁喂', YELLOW: '慎喂', GREEN: '放心' };
+
+        if (!items.length) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'home-search-row';
+          btn.innerHTML = `
+            <div class="home-search-row-main">
+              <div class="home-search-row-title">未直接收录「${escapeHtml(q)}」→ 交给 AI 排查</div>
+              <div class="home-search-row-sub">结合我家${spWord}档案实时查能不能吃、要注意什么</div>
+            </div>
+            <span style="color:var(--orange-press);font-size:12px;font-weight:800;flex-shrink:0;">问 AI ›</span>
+          `;
+          btn.addEventListener('click', () => {
+            clearHomeFoodSearch();
+            sendMessage(`请结合我家${spWord}档案状况，排查「${q}」能不能吃？`);
+          });
+          box.appendChild(btn);
+          return;
+        }
+
+        items.forEach((item) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'home-search-row';
+          const alertFlag = item.personal_alerts && item.personal_alerts.length ? ' · 体质提醒' : '';
+          row.innerHTML = `
+            <div class="home-search-row-main">
+              <div class="home-search-row-title">
+                <span class="sig-dot ${escapeHtml(item.level)}"></span>
+                <span>${escapeHtml(item.name)}</span>
+                <span style="font-size:11px;font-weight:700;color:var(--ink-faint);">${escapeHtml(lvMap[item.level] || item.level)}${escapeHtml(alertFlag)}</span>
+              </div>
+              <div class="home-search-row-sub">${escapeHtml(item.reason)}</div>
+            </div>
+            <span style="color:var(--orange-press);font-size:11.5px;font-weight:800;flex-shrink:0;">喂一口 ›</span>
+          `;
+          row.addEventListener('click', () => {
+            playKbItemOnStage(item);
+            box.classList.add('hidden');
+          });
+          box.appendChild(row);
+        });
+      } catch {
+        box.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('homeFoodSearch').addEventListener('input', () => {
+      clearTimeout(homeSearchDebounceTimer);
+      homeSearchDebounceTimer = setTimeout(runHomeFoodSearch, 160);
+    });
+
+    function playKbItemOnStage(item) {
+      currentTasteKbItem = item;
+      currentTasteFood = null;
+      document.querySelectorAll('#tasteFoodRail .food-chip').forEach((btn) => btn.classList.remove('active-taste'));
+
+      const sp = getCurrentSpecies();
+      const spWord = sp === 'dog' ? '狗狗' : '猫咪';
+      const lv = sp === 'dog' ? (item.level_dog || item.level) : (item.level_cat || item.level);
+      const effectiveLevel = item.personal_alerts && item.personal_alerts.length
+        ? (item.level === 'RED' ? 'RED' : (lv === 'GREEN' ? 'YELLOW' : lv))
+        : lv;
+
+      const heroCard = document.getElementById('petHeroCard');
+      heroCard.classList.remove('mood-GREEN', 'mood-YELLOW', 'mood-RED');
+      heroCard.classList.add('mood-' + effectiveLevel);
+
+      const stage = document.getElementById('heroTastingStage');
+      stage.innerHTML = '';
+      void stage.offsetWidth;
+      stage.innerHTML = buildPetActorSvg(sp, effectiveLevel);
+      playReactionSfx(effectiveLevel);
+      spawnPetBurst(effectiveLevel === 'RED' ? 'warn' : effectiveLevel === 'GREEN' ? 'heart' : 'spark');
+
+      const line = effectiveLevel === 'RED'
+        ? `碰到「${item.zh_name || item.name}」…啪叽！躺板板警告，绝对不能碰！`
+        : effectiveLevel === 'YELLOW'
+        ? `闻了闻「${item.zh_name || item.name}」…歪头推开，需控量或结合体质慎喂`
+        : `尝了一口「${item.zh_name || item.name}」…开心原地蹦高高！`;
+      const quipEl = document.getElementById('heroQuip');
+      quipEl.textContent = line;
+      quipEl.classList.add('pop');
+      setTimeout(() => quipEl.classList.remove('pop'), 220);
+
+      document.getElementById('heroStageHint').textContent =
+        effectiveLevel === 'RED' ? '点我拍醒' : effectiveLevel === 'YELLOW' ? '再演一遍' : '再蹦一下';
+
+      const stampLabel = effectiveLevel === 'RED' ? '禁喂 · 躺板板' : effectiveLevel === 'YELLOW' ? '慎喂 · 歪头看' : '放心 · 开心蹦';
+      const personalHtml = item.personal_alerts && item.personal_alerts.length
+        ? `<div style="padding:5px 8px;border-radius:8px;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red-ink);font-size:12px;font-weight:700;">${escapeHtml(item.personal_alerts.join('；'))}</div>`
+        : '';
+      const bar = document.getElementById('tasteResultBar');
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <div class="taste-result-top">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <span class="stamp ${escapeHtml(effectiveLevel)}">${stampLabel}</span>
+            <strong style="font-size:13.5px;color:var(--ink);">${escapeHtml(item.name)}</strong>
+          </div>
+          <span class="kb-rule-id">${escapeHtml(item.id)}</span>
+        </div>
+        ${personalHtml}
+        <div class="taste-result-desc">${escapeHtml(item.reason)}</div>
+        <div class="taste-result-actions">
+          <button type="button" class="btn sm ${effectiveLevel === 'RED' ? 'danger' : 'primary'}" id="kbStageAskBtn">
+            ${effectiveLevel === 'RED' ? 'AI 出急救指南与备忘单' : `结合我家${spWord} AI 再排查`}
+          </button>
+          <button type="button" class="btn sm" id="kbStagePosterBtn">生成试吃海报</button>
+          <button type="button" class="btn sm ghost" onclick="wakePet()">恢复合照</button>
+        </div>
+      `;
+      bar.querySelector('#kbStageAskBtn').addEventListener('click', () => {
+        const qText = effectiveLevel === 'RED'
+          ? `我家${spWord}刚接触/啃了一口「${item.zh_name || item.name}」，结合档案看看现在怎么办？`
+          : `知识库查到「${item.zh_name || item.name}」，请结合我家${spWord}当前的年龄、体重和体质做一次针对性排查，能不能吃？`;
+        sendMessage(qText);
+      });
+      bar.querySelector('#kbStagePosterBtn').addEventListener('click', () => {
+        exportVerdictPoster({
+          level: effectiveLevel,
+          species: sp,
+          headline: `${item.zh_name || item.name} · ${effectiveLevel === 'RED' ? '绝对禁喂' : effectiveLevel === 'YELLOW' ? '谨慎控制' : '少量可喂'}`,
+          points: [line, item.reason],
+          tip: item.action || '如不确定或已误食，请保留实物照片并联系执业兽医。',
+          source: `依据：${item.source || '1,215 条猫狗食安大知识库'}（${item.id}）`,
+          shareText: `【宠食照妖镜 · ${item.name}】\n${item.reason}\n建议：${item.action || ''}`,
+        });
+      });
+    }
+
     /* 首屏「活宠物试吃小剧场」：点一下食物，现场演出蹦高高 / 歪头推碗 / 啪叽躺板板 */
     function playTasteDemo(foodKey, chipEl) {
       const entry = TASTE_FOODS[foodKey];
@@ -3066,6 +3704,7 @@
         openDrawer('rules', foodKey);
         return;
       }
+      currentTasteKbItem = null;
       currentTasteFood = foodKey;
       const sp = getCurrentSpecies();
       const info = entry[sp] || entry.cat;
@@ -3152,6 +3791,7 @@
 
     function wakePet() {
       currentTasteFood = null;
+      currentTasteKbItem = null;
       document.querySelectorAll('#tasteFoodRail .food-chip').forEach((b) => b.classList.remove('active-taste'));
       const heroCard = document.getElementById('petHeroCard');
       heroCard.classList.remove('mood-GREEN', 'mood-YELLOW', 'mood-RED');
@@ -3163,33 +3803,194 @@
       document.getElementById('heroQuip').textContent = quips[0];
     }
 
+    /* 摸摸头粒子飘浮特效（纯 transform + opacity 合成层动画，自动回收 DOM） */
+    function spawnPetBurst(kind = 'heart') {
+      const layer = document.getElementById('petBurstLayer');
+      if (!layer) return;
+      const palette =
+        kind === 'warn'
+          ? [{ ch: '!', c: '#DC2626' }, { ch: '✦', c: '#F97316' }, { ch: '!', c: '#EF4444' }, { ch: '✦', c: '#F59E0B' }]
+          : kind === 'spark'
+          ? [{ ch: '✦', c: '#F59E0B' }, { ch: '?', c: '#D97706' }, { ch: '✧', c: '#FB8500' }, { ch: '✦', c: '#EA580C' }]
+          : [{ ch: '♥', c: '#FB7185' }, { ch: '✦', c: '#FB8500' }, { ch: '♥', c: '#F43F5E' }, { ch: '✧', c: '#F59E0B' }, { ch: '♥', c: '#EC4899' }];
+      const spreads = [
+        { x0: -18, y0: -4, x1: -54, y1: -66, rot: -18 },
+        { x0: 16, y0: -6, x1: 52, y1: -62, rot: 22 },
+        { x0: -4, y0: -12, x1: -12, y1: -78, rot: -8 },
+        { x0: 8, y0: -8, x1: 28, y1: -74, rot: 14 },
+        { x0: -12, y0: 0, x1: -34, y1: -50, rot: -24 },
+      ];
+      palette.forEach((p, idx) => {
+        const sp = spreads[idx % spreads.length];
+        const dot = document.createElement('span');
+        dot.className = 'pet-burst-dot';
+        dot.textContent = p.ch;
+        dot.style.color = p.c;
+        dot.style.setProperty('--bx0', sp.x0 + 'px');
+        dot.style.setProperty('--by0', sp.y0 + 'px');
+        dot.style.setProperty('--bx1', sp.x1 + 'px');
+        dot.style.setProperty('--by1', sp.y1 + 'px');
+        dot.style.setProperty('--brot', sp.rot + 'deg');
+        layer.appendChild(dot);
+        setTimeout(() => dot.remove(), 860);
+      });
+    }
+
     function onHeroStageTap() {
       const btn = document.getElementById('heroArtBtn');
       const quipEl = document.getElementById('heroQuip');
+      btn.classList.remove('boop');
+      void btn.offsetWidth;
       btn.classList.add('boop');
       quipEl.classList.add('pop');
       setTimeout(() => {
         btn.classList.remove('boop');
         quipEl.classList.remove('pop');
-      }, 260);
+      }, 380);
+
+      if (currentTasteKbItem) {
+        const sp = getCurrentSpecies();
+        const lv = sp === 'dog' ? (currentTasteKbItem.level_dog || currentTasteKbItem.level) : (currentTasteKbItem.level_cat || currentTasteKbItem.level);
+        if (lv === 'RED') {
+          playReactionSfx('boop');
+          spawnPetBurst('heart');
+          showToast('已拍醒！记住千万别碰 ' + (currentTasteKbItem.zh_name || currentTasteKbItem.name));
+          wakePet();
+          return;
+        }
+        playKbItemOnStage(currentTasteKbItem);
+        return;
+      }
 
       if (currentTasteFood) {
         const info = TASTE_FOODS[currentTasteFood]?.[getCurrentSpecies()];
         if (info && info.level === 'RED') {
           playReactionSfx('boop');
+          spawnPetBurst('heart');
           showToast('已拍醒！记住千万别喂 ' + currentTasteFood);
           wakePet();
           return;
         }
         playTasteDemo(currentTasteFood, null);
+        spawnPetBurst('heart');
         return;
       }
 
-      playReactionSfx('boop');
+      petBoopCount += 1;
       quipIndex += 1;
-      const quips = getCurrentSpecies() === 'dog' ? DOG_QUIPS : CAT_QUIPS;
-      quipEl.textContent = quips[quipIndex % quips.length];
+      spawnPetBurst('heart');
+      playReactionSfx(petBoopCount % 3 === 0 ? 'GREEN' : 'boop');
+      const isDog = getCurrentSpecies() === 'dog';
+      const petReactions = isDog
+        ? [
+            `汪呜！摸头超舒服，尾巴摇成小风扇啦～（已撸 ${petBoopCount} 下）`,
+            `嘿嘿蹭蹭你手心～ 今天想给本汪试吃什么？（已撸 ${petBoopCount} 下）`,
+            `被夸奖啦！原地转圈圈，千万别喂我木糖醇哦～（已撸 ${petBoopCount} 下）`,
+          ]
+        : [
+            `呼噜呼噜～ 揉耳朵超舒服，开心踩奶中！（已撸 ${petBoopCount} 下）`,
+            `喵呜～ 被顺毛心情大好！点下面食物让我演给你看（已撸 ${petBoopCount} 下）`,
+            `呼噜噜～ 朕准你再摸两下，记得顺手帮我建个档案哦（已撸 ${petBoopCount} 下）`,
+          ];
+      quipEl.textContent = petReactions[petBoopCount % petReactions.length];
+      document.getElementById('heroStageHint').textContent = `好舒服 ♥ ${petBoopCount}`;
     }
+
+    /* ============ 首次进入建档引导弹窗（可一键保存建档，或点击「先体验一下」） ============ */
+    let onboardSpecies = 'cat';
+    let onboardTags = new Set();
+    let onboardCheckedOnce = false;
+
+    function selectOnboardSpecies(sp) {
+      onboardSpecies = sp === 'dog' ? 'dog' : 'cat';
+      document.getElementById('obSpCat').classList.toggle('selected', onboardSpecies === 'cat');
+      document.getElementById('obSpDog').classList.toggle('selected', onboardSpecies === 'dog');
+      quickSwitchSpecies(onboardSpecies);
+    }
+
+    function toggleOnboardTag(btn) {
+      const tag = btn.getAttribute('data-ob-tag');
+      if (!tag) return;
+      if (onboardTags.has(tag)) {
+        onboardTags.delete(tag);
+        btn.classList.remove('selected');
+      } else {
+        onboardTags.add(tag);
+        btn.classList.add('selected');
+      }
+    }
+
+    function openOnboardingModal() {
+      const el = document.getElementById('onboardBackdrop');
+      if (!el) return;
+      el.classList.add('is-open');
+      el.setAttribute('aria-hidden', 'false');
+    }
+
+    function dismissOnboarding(showNotice = false) {
+      localStorage.setItem('pfm_onboarded', '1');
+      const el = document.getElementById('onboardBackdrop');
+      if (el) {
+        el.classList.remove('is-open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+      if (showNotice) showToast('先随便逛逛！随时点右上角就能建档');
+    }
+
+    function launchPhotoOnboard() {
+      dismissOnboarding(false);
+      openDrawer('profile');
+      setTimeout(() => {
+        const inp = document.getElementById('petPhotoInput');
+        if (inp) inp.click();
+      }, 220);
+    }
+
+    async function submitOnboardingProfile() {
+      const btn = document.getElementById('obSaveBtn');
+      btn.disabled = true;
+      btn.textContent = '正在建档…';
+      try {
+        if (!token) await ensureAuth();
+        const breed = (document.getElementById('obBreedInput').value || '').trim() || (onboardSpecies === 'dog' ? '我的狗狗' : '我的猫咪');
+        const weightVal = parseFloat(document.getElementById('obWeightInput').value);
+        const payload = {
+          species: onboardSpecies,
+          breed,
+          life_stage: 'adult',
+          body_condition: '标准',
+          weight_kg: Number.isFinite(weightVal) && weightVal > 0 ? weightVal : (onboardSpecies === 'dog' ? 8.0 : 4.2),
+          health_tags: Array.from(onboardTags),
+          allergens: [],
+        };
+        const res = await api('/api/pet/profile', 'POST', payload);
+        activePet = res.data;
+        preferredSpecies = onboardSpecies;
+        localStorage.setItem('pfm_onboarded', '1');
+        dismissOnboarding(false);
+        await loadPets();
+        playReactionSfx('GREEN');
+        spawnPetBurst('heart');
+        showToast(`建档成功！已按「${breed}」定制食安排查标准`);
+      } catch {
+        showToast('建档没连上，可先点「先体验一下」稍后在右上角建档');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '建档并开始使用';
+      }
+    }
+
+    function maybeOpenOnboarding() {
+      if (onboardCheckedOnce) return;
+      onboardCheckedOnce = true;
+      const skipParam = new URLSearchParams(window.location.search).get('skip_onboard') === '1';
+      if (skipParam || localStorage.getItem('pfm_onboarded') === '1' || pets.length > 0) return;
+      setTimeout(openOnboardingModal, 320);
+    }
+
+    document.getElementById('onboardBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'onboardBackdrop') dismissOnboarding(false);
+    });
 
     function replayTheater(containerEl, species, level) {
       const svgWrap = containerEl.querySelector('.theater-svg-slot');
@@ -3396,6 +4197,7 @@
       renderPetCapsule();
       syncSpeciesUI();
       renderDrawerPets();
+      maybeOpenOnboarding();
     }
 
     function renderPetCapsule() {
@@ -4030,6 +4832,7 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        dismissOnboarding(false);
         closeDrawer();
         closePosterModal();
         toggleBarcodeTray(false);
