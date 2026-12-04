@@ -153,44 +153,44 @@
       }
     }
 
-    /* 桌面端宽屏活力双栏工作台（左栏常驻鲜橘活宠大舞台，右栏专注互动卡片与冰箱点选） */
+    /* 桌面端宽屏活力双栏工作台（左栏常驻鲜橘活宠舞台，右栏安静聚焦 3 标签工作区） */
     @media (min-width: 1024px) {
       body { padding: 14px 20px; }
       .shell {
-        max-width: 1320px;
+        max-width: 1260px;
         height: calc(100dvh - 28px);
         display: grid;
-        grid-template-columns: 416px 1fr;
+        grid-template-columns: 376px 1fr;
         grid-template-rows: auto 1fr auto;
       }
-      .topbar { grid-column: 1 / -1; grid-row: 1; padding: 12px 24px; min-height: 68px; }
+      .topbar { grid-column: 1 / -1; grid-row: 1; padding: 11px 24px; min-height: 64px; }
       .main-split { display: contents; }
       .hero-rail {
         grid-column: 1;
         grid-row: 2 / 4;
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 20px 20px 24px;
+        padding: 18px 20px 20px;
         background: #FFFDF8;
         border-right: 1px solid var(--line);
-        gap: 16px;
+        gap: 14px;
       }
       .stream {
         grid-column: 2;
         grid-row: 2;
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 20px 28px 24px;
+        padding: 24px 32px 20px;
         background: var(--paper);
       }
       .sender-wrap {
         grid-column: 2;
         grid-row: 3;
-        padding: 12px 28px 16px;
+        padding: 12px 32px 16px;
         background: var(--paper);
       }
       .scroll-jump {
-        left: calc(416px + (100% - 416px) / 2);
+        left: calc(376px + (100% - 376px) / 2);
       }
     }
 
@@ -206,11 +206,11 @@
       background: var(--paper);
       border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 13px;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
       background: linear-gradient(145deg, #FFA229 0%, #FB8500 100%);
       color: #FFFFFF;
       box-shadow: 0 6px 14px rgba(251, 133, 0, 0.28);
@@ -218,10 +218,10 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .brand-text { min-width: 0; }
+    .brand-text { min-width: 0; overflow: hidden; }
     .brand-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.025em;
@@ -231,7 +231,7 @@
     .brand-dot { color: var(--orange); }
     .brand-sub {
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--ink-faint);
       white-space: nowrap;
       overflow: hidden;
@@ -239,13 +239,13 @@
       line-height: 1.3;
     }
 
-    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 1; min-width: 0; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .pet-capsule {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-height: 34px;
-      padding: 3px 10px 3px 4px;
+      padding: 3px 9px 3px 4px;
       border-radius: var(--r-pill);
       border: 1.5px solid var(--orange-line);
       background: var(--orange-soft);
@@ -253,8 +253,9 @@
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
-      max-width: 116px;
+      max-width: 124px;
       min-width: 0;
+      flex-shrink: 0;
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
     }
     .pet-capsule:active { transform: scale(0.97); }
@@ -292,69 +293,94 @@
       .icon-btn { width: 38px; height: 38px; }
     }
 
-    /* 桌面与移动端右侧：核心价值宣言区 */
-    .welcome-headline-box {
-      text-align: center;
-      padding: 6px 4px 10px;
+    /* 右侧主工作区：一眼看懂的平实标题 + 3 标签清晰分区 */
+    .ws-header {
+      padding: 2px 2px 12px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 9px;
+      gap: 4px;
     }
-    .welcome-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
-      border-radius: var(--r-pill);
-      background: var(--orange-soft);
-      border: 1px solid var(--orange-line);
-      color: var(--orange-press);
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .welcome-title {
+    .ws-title {
       margin: 0;
       font-size: 20px;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.3;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
-    .welcome-highlight {
-      color: var(--orange);
-      text-decoration: underline;
-      text-decoration-color: #FED7AA;
-      text-decoration-thickness: 4px;
-      text-underline-offset: 5px;
-    }
-    .welcome-stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-    }
-    .stat-pill {
-      padding: 4px 10px;
-      border-radius: var(--r-pill);
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      font-size: 11.5px;
-      font-weight: 700;
+    .ws-sub {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
       color: var(--ink-secondary);
+      line-height: 1.5;
     }
     @media (min-width: 1024px) {
-      .welcome-headline-box { padding: 8px 12px 14px; gap: 11px; }
-      .welcome-title { font-size: 28px; }
+      .ws-header { padding: 4px 2px 16px; gap: 6px; }
+      .ws-title { font-size: 25px; }
+      .ws-sub { font-size: 14px; }
     }
 
-    /* 冰箱剩料图标网格区（暖蜜桃立体托盘） */
-    .fridge-picker {
+    /* 3 标签工作模式切换（问答 / 冰箱配餐 / 宠粮PK与词典） */
+    .ws-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 15px;
+      background: #F4EFE6;
+      border: 1px solid #EAE1D2;
+      margin-bottom: 14px;
+    }
+    .ws-tab-btn {
+      min-height: 38px;
+      padding: 7px 8px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease;
+    }
+    .ws-tab-btn:active { transform: scale(0.98); }
+    .ws-tab-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .ws-pane { display: block; }
+    .ws-trust-note {
       margin-top: 14px;
-      background: var(--orange-soft);
-      border: 1.5px solid var(--orange-line);
-      border-radius: 28px;
-      padding: 16px 15px;
+      padding: 0 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-faint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ws-trust-link {
+      border: none;
+      background: transparent;
+      color: var(--orange-press);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    /* 冰箱剩料图标网格区（专属「冰箱配餐」标签内，干净不遮挡） */
+    .fridge-picker {
+      background: #FFF9F0;
+      border: 1.5px solid #F2E3CC;
+      border-radius: 20px;
+      padding: 15px;
     }
     .fridge-head {
       display: flex;
@@ -364,15 +390,12 @@
       flex-wrap: wrap;
       margin-bottom: 12px;
     }
-    .fridge-title { font-size: 15.5px; font-weight: 800; color: var(--ink); }
-    .fridge-sub { font-size: 12px; font-weight: 600; color: var(--ink-secondary); margin-top: 1px; }
+    .fridge-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .fridge-sub { font-size: 12.5px; font-weight: 500; color: var(--ink-secondary); margin-top: 2px; }
     .fridge-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 9px;
-    }
-    @media (min-width: 720px) {
-      .fridge-grid { grid-template-columns: repeat(8, 1fr); gap: 10px; }
     }
     .fridge-chip {
       display: flex;
@@ -381,28 +404,27 @@
       justify-content: center;
       gap: 6px;
       padding: 10px 4px;
-      border-radius: 18px;
-      border: 1.5px solid #F1E8D8;
+      border-radius: 16px;
+      border: 1.5px solid #EDE4D6;
       background: var(--paper);
       color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
     }
     .fridge-chip:active { transform: scale(0.95); }
     .fridge-icon {
       width: 34px;
       height: 34px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: #FFF7ED;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
     .fridge-chip.is-hazard {
-      background: #FEF2F2;
+      background: #FFF5F5;
       border-color: #FECACA;
       color: var(--red);
     }
@@ -411,7 +433,7 @@
       background: var(--orange);
       border-color: var(--orange);
       color: #FFFFFF;
-      box-shadow: 0 6px 14px rgba(251, 133, 0, 0.28);
+      box-shadow: 0 6px 14px rgba(251, 133, 0, 0.24);
     }
     .fridge-chip.selected .fridge-icon { background: rgba(255, 255, 255, 0.22); }
     .fridge-chip.selected svg { stroke: #FFFFFF; }
@@ -420,7 +442,7 @@
       background: var(--red);
       border-color: var(--red);
       color: #FFFFFF;
-      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.24);
     }
     .fridge-chip.selected .sig-dot { background: #FFFFFF; }
 
@@ -436,64 +458,42 @@
     }
     .fridge-picked-summary { font-size: 12.5px; color: var(--ink); font-weight: 700; }
 
-    /* 左侧三大高质感彩色知识功能卡 */
+    /* 「宠粮 PK · 词典」标签内的清爽白底工具列表（告别刺眼霓虹大色块） */
     .kb-shortcut-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .kb-shortcut-btn {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      padding: 12px 11px;
-      border-radius: 20px;
-      border: none;
-      color: #FFFFFF;
+      gap: 10px;
+    }
+    .kb-shortcut-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
       text-align: left;
       cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-press) ease;
+      transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-press) ease, background-color var(--dur-press) ease;
     }
-    .kb-shortcut-btn.tile-pk {
-      background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
-    }
-    .kb-shortcut-btn.tile-dict {
-      background: linear-gradient(135deg, #14B8A6 0%, #0F766E 100%);
-      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.24);
-    }
-    .kb-shortcut-btn.tile-scan {
-      background: linear-gradient(135deg, #334155 0%, #0F172A 100%);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
-    }
-    .kb-shortcut-btn:active { transform: scale(0.97); }
+    .kb-shortcut-btn:active { transform: scale(0.985); }
     .kb-tile-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.2);
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
-      margin-bottom: 2px;
+      flex-shrink: 0;
     }
-    .kb-shortcut-btn strong { font-size: 13px; font-weight: 800; color: #FFFFFF; line-height: 1.25; }
-    .kb-shortcut-btn span { font-size: 11px; color: rgba(255, 255, 255, 0.84); line-height: 1.3; }
-    @media (min-width: 1024px) {
-      .kb-shortcut-row { grid-template-columns: 1fr; gap: 10px; }
-      .kb-shortcut-btn {
-        flex-direction: row;
-        align-items: center;
-        gap: 12px;
-        padding: 15px 16px;
-        border-radius: 24px;
-      }
-      .kb-tile-icon { width: 42px; height: 42px; border-radius: 14px; margin-bottom: 0; }
-      .kb-shortcut-btn strong { font-size: 15.5px; }
-      .kb-shortcut-btn span { font-size: 12px; }
-    }
+    .kb-shortcut-btn.tile-pk .kb-tile-icon { background: #EFF6FF; color: #2563EB; }
+    .kb-shortcut-btn.tile-dict .kb-tile-icon { background: #ECFDF5; color: #059669; }
+    .kb-shortcut-btn.tile-scan .kb-tile-icon { background: #FFF7ED; color: #EA580C; }
+    .kb-tile-body { flex: 1; min-width: 0; }
+    .kb-shortcut-btn strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .kb-shortcut-btn span.kb-tile-desc { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.4; }
+    .kb-tile-arrow { color: var(--ink-faint); flex-shrink: 0; font-size: 18px; font-weight: 600; }
 
     /* ============ 首屏「活力鲜橘 · 活宠物试吃大舞台」 ============ */
     .pet-hero {
@@ -540,13 +540,30 @@
       gap: 10px;
     }
     .hero-copy { flex: 1; min-width: 0; }
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-stage-tag {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
     .species-toggle {
       display: inline-flex;
       padding: 3px;
       border-radius: var(--r-pill);
       background: rgba(255, 255, 255, 0.94);
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
-      margin-bottom: 10px;
+      flex-shrink: 0;
     }
     .species-pill {
       display: inline-flex;
@@ -560,6 +577,7 @@
       color: var(--ink-secondary);
       font-size: 12px;
       font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease;
     }
@@ -567,28 +585,27 @@
     .species-pill.active { background: var(--orange); color: #FFFFFF; box-shadow: 0 3px 10px rgba(251, 133, 0, 0.3); }
 
     .pet-hero h2 {
-      margin: 0 0 8px;
-      font-size: 21px;
+      margin: 0 0 6px;
+      font-size: 18px;
       font-weight: 800;
       color: #FFFFFF;
       letter-spacing: -0.02em;
-      line-height: 1.24;
-      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      line-height: 1.28;
     }
     .hero-quip {
-      display: inline-block;
+      display: block;
       margin: 2px 0 0;
-      padding: 7px 11px;
+      padding: 8px 11px;
       border-radius: 14px 14px 14px 4px;
       background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--ink);
-      line-height: 1.4;
+      line-height: 1.45;
       transition: transform 200ms var(--ease-pop), opacity 160ms ease;
     }
-    .hero-quip.pop { transform: scale(1.04); }
+    .hero-quip.pop { transform: scale(1.03); }
 
     /* 活宠物舞台容器（高对比暖奶油舞台窗，插画与红灯躺板板矢量演员均清晰爆棚） */
     .hero-stage-btn {
@@ -598,16 +615,16 @@
       padding: 6px;
       cursor: pointer;
       position: relative;
-      width: 156px;
-      height: 142px;
-      border-radius: 24px;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+      width: 136px;
+      height: 126px;
+      border-radius: 22px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
       display: grid;
       place-items: center;
       overflow: hidden;
       transition: transform 220ms var(--ease-pop), background-color 220ms ease;
     }
-    #heroTastingStage .pet-actor { width: 100%; height: 100%; max-width: 168px; max-height: 168px; }
+    #heroTastingStage .pet-actor { width: 100%; height: 100%; max-width: 164px; max-height: 164px; }
     .mood-GREEN .hero-stage-btn { background: #ECFDF5; }
     .mood-YELLOW .hero-stage-btn { background: #FEF9E7; }
     .mood-RED .hero-stage-btn { background: #FFF5F5; }
@@ -618,7 +635,7 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      border-radius: 18px;
+      border-radius: 16px;
       animation: gentle-bob 3.6s var(--ease-in-out) infinite;
     }
     .boop-hint {
@@ -635,10 +652,10 @@
     }
 
     @media (min-width: 1024px) {
-      .hero-top { flex-direction: column; align-items: stretch; gap: 11px; }
-      .hero-stage-btn { width: 100%; height: 196px; border-radius: 24px; }
-      .pet-hero h2 { font-size: 21px; }
-      .pet-hero h2 br { display: none; }
+      .hero-top { flex-direction: column; align-items: stretch; gap: 10px; }
+      .hero-stage-btn { width: 100%; height: 186px; border-radius: 22px; }
+      .hero-stage-tag { display: inline-flex; }
+      .pet-hero h2 { display: none; }
     }
 
     /* 首屏试吃即时结果条（点食物芯片后直接在主舞台下方弹出） */
@@ -851,7 +868,7 @@
       cursor: pointer;
       padding: 2px 4px;
     }
-    /* 彩色 2 列「投喂试吃台」食物芯片网格 */
+    /* 清爽白底 2 列「投喂试吃」芯片网格（红/黄/绿仅以干净圆点标示，告别花哨撞色） */
     .food-rail {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -861,77 +878,71 @@
     .food-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-height: 40px;
+      gap: 8px;
+      min-height: 38px;
       padding: 7px 12px;
-      border-radius: 15px;
-      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      border: 1.5px solid #ECE4D6;
       background: var(--paper);
       color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
     }
-    .food-chip.tone-GREEN { background: #ECFDF5; border-color: #BBF7D0; color: #065F46; }
-    .food-chip.tone-YELLOW { background: #FEFCE8; border-color: #FEF08A; color: #854D0E; }
-    .food-chip.tone-RED { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
     .food-chip:active { transform: scale(0.95); }
     .food-chip.active-taste {
       background: var(--ink);
       border-color: var(--ink);
       color: #FFFFFF;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
     }
     @keyframes dot-pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
+      50% { transform: scale(1.32); opacity: 0.65; }
     }
     .sig-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .sig-dot.RED { background: var(--red); animation: dot-pulse 1.6s var(--ease-in-out) infinite; }
     .sig-dot.YELLOW { background: var(--honey); }
     .sig-dot.GREEN { background: var(--green); }
 
-    /* 2x2 高质感彩色场景操作卡（手机 1 列，桌面 2x2 网格） */
-    .scenario-section { margin-top: 8px; }
+    /* 克制清爽的 2x2 快捷提问卡（纯白底 + 柔和图标 + 一眼看懂，无满屏大红大绿实心按钮） */
+    .scenario-section { margin-top: 0; }
     .scenario-sheet {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 11px;
+      gap: 10px;
     }
     @media (min-width: 720px) {
-      .scenario-sheet { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .scenario-sheet { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     }
     .scenario-row {
       width: 100%;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      padding: 16px;
-      border: 1.5px solid #F1F5F9;
-      border-radius: 26px;
+      padding: 15px 15px;
+      border: 1.5px solid #EDE4D6;
+      border-radius: 18px;
       background: var(--paper);
       color: var(--ink);
       text-align: left;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045);
       transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-press) ease, background-color var(--dur-press) ease;
     }
     .scenario-row:active { transform: scale(0.985); }
-    .scenario-head { display: flex; align-items: center; gap: 10px; }
     .scenario-icon {
       width: 38px;
       height: 38px;
-      border-radius: 13px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    .scenario-icon.red { background: #FEE2E2; color: #DC2626; }
-    .scenario-icon.blue { background: #DBEAFE; color: #2563EB; }
-    .scenario-icon.green { background: #D1FAE5; color: #059669; }
-    .scenario-icon.orange { background: #FFEDD5; color: #EA580C; }
+    .scenario-icon.red { background: #FEF2F2; color: #DC2626; }
+    .scenario-icon.blue { background: #EFF6FF; color: #2563EB; }
+    .scenario-icon.green { background: #ECFDF5; color: #059669; }
+    .scenario-icon.orange { background: #FFF7ED; color: #EA580C; }
     .scenario-main { min-width: 0; flex: 1; }
     .scenario-title {
       display: block;
@@ -940,24 +951,13 @@
       color: var(--ink);
       line-height: 1.35;
     }
-    .scenario-sub { margin-top: 5px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.48; display: block; }
-    .scenario-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #FFFFFF;
+    .scenario-sub { margin-top: 3px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.45; display: block; }
+    .scenario-arrow {
+      color: var(--ink-faint);
+      font-size: 18px;
+      font-weight: 600;
+      flex-shrink: 0;
     }
-    .scenario-cta.red { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); box-shadow: 0 6px 14px rgba(220, 38, 38, 0.22); }
-    .scenario-cta.dark { background: #0F172A; }
-    .scenario-cta.green { background: linear-gradient(135deg, #10B981 0%, #059669 100%); box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22); }
-    .scenario-cta.orange { background: linear-gradient(135deg, #FB8500 0%, #EA580C 100%); box-shadow: 0 6px 14px rgba(234, 88, 12, 0.22); }
 
     /* 对话消息流 */
     .msg-row { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
@@ -2006,8 +2006,8 @@
       .icon-btn:hover { background: var(--orange-soft); border-color: var(--orange-line); color: var(--orange-press); }
       .hero-stage-btn:hover { transform: translateY(-3px) scale(1.03); }
       .pet-theater-btn:hover { transform: scale(1.03); }
-      .food-chip:hover:not(.active-taste) { transform: translateY(-2px); }
-      .scenario-row:hover { transform: translateY(-3px); border-color: var(--orange-line); }
+      .food-chip:hover:not(.active-taste) { transform: translateY(-1px); border-color: var(--orange-line); background: #FFFBF5; }
+      .scenario-row:hover { transform: translateY(-2px); border-color: var(--orange-line); background: #FFFDF9; }
       .btn:hover:not(:disabled) { background: var(--ground); border-color: var(--ink-secondary); }
       .btn.primary:hover:not(:disabled) { background: var(--seal-press); border-color: var(--seal-press); color: #fff; }
       .btn.danger:hover:not(:disabled) { background: #B91C1C; border-color: #B91C1C; color: #fff; }
@@ -2017,7 +2017,8 @@
       .history-item:hover { background: var(--ground); }
       .mini-chip:hover:not(.selected) { background: var(--ground); border-color: var(--ink-secondary); }
       .fridge-chip:hover:not(.selected) { transform: translateY(-2px); border-color: var(--orange-line); }
-      .kb-shortcut-btn:hover { transform: translateY(-2px) scale(1.01); }
+      .kb-shortcut-btn:hover { transform: translateY(-1px); border-color: var(--orange-line); background: #FFFDF9; }
+      .ws-tab-btn:hover:not(.active) { color: var(--ink); }
       .kb-tab-btn:hover:not(.active) { color: var(--ink); }
     }
 
@@ -2067,7 +2068,7 @@
         </div>
         <div class="brand-text">
           <h1 class="brand-title">宠食照妖镜<span class="brand-dot">.</span></h1>
-          <div class="brand-sub">猫狗食安试吃台</div>
+          <div class="brand-sub">猫狗饮食安全助手</div>
         </div>
       </div>
 
@@ -2101,18 +2102,20 @@
     </header>
 
     <div id="mainSplit" class="main-split">
-      <!-- 左栏（桌面端常驻）/ 首屏顶部（移动端自然滚动）：活宠物试吃小剧场 + 知识库入口 -->
-      <aside class="hero-rail" aria-label="宠食照妖镜试吃小剧场">
-        <!-- 阳光奶油「活宠物试吃小剧场」主舞台 -->
+      <!-- 左栏（唯一视觉焦点）：阳光鲜橘活宠试吃舞台 + 8 项清爽投喂筹码 -->
+      <aside class="hero-rail" aria-label="毛孩子试吃小剧场">
         <div id="petHeroCard" class="pet-hero">
           <div class="hero-top">
             <div class="hero-copy">
-              <div class="species-toggle" role="group" aria-label="切换猫咪或狗狗试吃演员">
-                <button type="button" id="spCatBtn" class="species-pill active" onclick="quickSwitchSpecies('cat')">猫咪</button>
-                <button type="button" id="spDogBtn" class="species-pill" onclick="quickSwitchSpecies('dog')">狗狗</button>
+              <div class="hero-bar">
+                <div class="species-toggle" role="group" aria-label="切换猫咪或狗狗试吃演员">
+                  <button type="button" id="spCatBtn" class="species-pill active" onclick="quickSwitchSpecies('cat')">猫咪</button>
+                  <button type="button" id="spDogBtn" class="species-pill" onclick="quickSwitchSpecies('dog')">狗狗</button>
+                </div>
+                <span class="hero-stage-tag">互动试吃台</span>
               </div>
-              <h2>能不能吃<br/><span style="white-space:nowrap;">喂一口演给你看</span></h2>
-              <div id="heroQuip" class="hero-quip">点下面食物试试：能吃蹦高高，不能吃当场躺板板</div>
+              <h2>喂一口演给你看</h2>
+              <div id="heroQuip" class="hero-quip">点下面食物喂我：能吃蹦高高，有毒当场躺板板</div>
             </div>
             <button type="button" id="heroArtBtn" class="hero-stage-btn" onclick="onHeroStageTap()" aria-label="点击互动或拍醒小宠">
               <div id="heroTastingStage" style="width:100%;height:100%;display:grid;place-items:center;">
@@ -2125,183 +2128,182 @@
           <div id="tasteResultBar" class="taste-result-bar hidden"></div>
         </div>
 
-        <!-- 首屏「投喂试吃一下」彩色双列食物芯片（点一下小宠立刻蹦跳 / 歪头 / 躺板板！） -->
         <div class="quick-kb" style="margin-top:0;">
           <div class="section-row-head">
-            <span class="section-cue">点一种食物投喂试吃</span>
+            <span class="section-cue">点一种食物喂它尝一口</span>
             <button type="button" class="section-more" onclick="openDrawer('rules')">全部 90 条 ›</button>
           </div>
           <div class="food-rail" id="tasteFoodRail" aria-label="投喂试吃食物选择">
-            <button type="button" class="food-chip tone-GREEN" data-food="南瓜" onclick="playTasteDemo('南瓜', this)"><span class="sig-dot GREEN"></span>蒸南瓜</button>
-            <button type="button" class="food-chip tone-GREEN" data-food="鸡胸肉" onclick="playTasteDemo('鸡胸肉', this)"><span class="sig-dot GREEN"></span>水煮鸡胸</button>
-            <button type="button" class="food-chip tone-YELLOW" data-food="牛油果" onclick="playTasteDemo('牛油果', this)"><span class="sig-dot YELLOW"></span>牛油果</button>
-            <button type="button" class="food-chip tone-YELLOW" data-food="卡拉胶" onclick="playTasteDemo('卡拉胶', this)"><span class="sig-dot YELLOW"></span>卡拉胶</button>
-            <button type="button" class="food-chip tone-RED" data-food="木糖醇" onclick="playTasteDemo('木糖醇', this)"><span class="sig-dot RED"></span>木糖醇</button>
-            <button type="button" class="food-chip tone-RED" data-food="洋葱" onclick="playTasteDemo('洋葱', this)"><span class="sig-dot RED"></span>洋葱大蒜</button>
-            <button type="button" class="food-chip tone-RED" data-food="青提" onclick="playTasteDemo('青提', this)"><span class="sig-dot RED"></span>阳光青提</button>
-            <button type="button" class="food-chip tone-RED" data-food="鸡骨头" onclick="playTasteDemo('鸡骨头', this)"><span class="sig-dot RED"></span>熟鸡骨头</button>
+            <button type="button" class="food-chip" data-food="南瓜" onclick="playTasteDemo('南瓜', this)"><span class="sig-dot GREEN"></span>蒸南瓜</button>
+            <button type="button" class="food-chip" data-food="鸡胸肉" onclick="playTasteDemo('鸡胸肉', this)"><span class="sig-dot GREEN"></span>水煮鸡胸</button>
+            <button type="button" class="food-chip" data-food="牛油果" onclick="playTasteDemo('牛油果', this)"><span class="sig-dot YELLOW"></span>牛油果</button>
+            <button type="button" class="food-chip" data-food="卡拉胶" onclick="playTasteDemo('卡拉胶', this)"><span class="sig-dot YELLOW"></span>卡拉胶</button>
+            <button type="button" class="food-chip" data-food="木糖醇" onclick="playTasteDemo('木糖醇', this)"><span class="sig-dot RED"></span>木糖醇</button>
+            <button type="button" class="food-chip" data-food="洋葱" onclick="playTasteDemo('洋葱', this)"><span class="sig-dot RED"></span>洋葱大蒜</button>
+            <button type="button" class="food-chip" data-food="青提" onclick="playTasteDemo('青提', this)"><span class="sig-dot RED"></span>阳光青提</button>
+            <button type="button" class="food-chip" data-food="鸡骨头" onclick="playTasteDemo('鸡骨头', this)"><span class="sig-dot RED"></span>熟鸡骨头</button>
           </div>
-        </div>
-
-        <!-- 三大高质感彩色知识功能卡 -->
-        <div class="kb-shortcut-row" aria-label="宠食知识底座直达">
-          <button type="button" id="openBrandPkBtn" class="kb-shortcut-btn tile-pk" onclick="openDrawer('pk')">
-            <span class="kb-tile-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </span>
-            <span>
-              <strong style="display:block;">热门粮 PK 平台</strong>
-              <span>52 款国产/进口对照</span>
-            </span>
-          </button>
-          <button type="button" class="kb-shortcut-btn tile-dict" onclick="openDrawer('rules')">
-            <span class="kb-tile-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </span>
-            <span>
-              <strong style="display:block;">毒理硬核词典</strong>
-              <span>90 条猫狗生命底线</span>
-            </span>
-          </button>
-          <button type="button" id="quickBarcodeKbBtn" class="kb-shortcut-btn tile-scan" onclick="quickCheckSampleBarcode()">
-            <span class="kb-tile-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-            </span>
-            <span>
-              <strong style="display:block;">扫码查配料</strong>
-              <span>全球条码库直连</span>
-            </span>
-          </button>
         </div>
       </aside>
 
-      <!-- 右栏（桌面端主舞台）/ 下半流（移动端）：宣言 + 2x2 场景操作卡 + 蜜桃图标冰箱快选 + 对话卡片 -->
+      <!-- 右栏（安静、清晰、一屏看完的 3 标签主工作区 + 对话区） -->
       <main id="chatMain" class="stream" aria-live="polite">
-        <section id="welcomeCard" aria-label="真实养宠场景与冰箱剩料快选">
-          <!-- 顶部价值宣言与确定性底座徽章 -->
-          <div class="welcome-headline-box">
-            <span class="welcome-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14-3.5-3.5 1.41-1.41L11 13.17l4.59-4.59L17 10l-6 6z"/></svg>
-              安全底线锁死 · 科学喂养闭环
-            </span>
-            <h2 class="welcome-title">先用非 AI 硬数据锁死安全底线<br/>再由宠物<span class="welcome-highlight">演给你看</span></h2>
-            <div class="welcome-stats">
-              <span class="stat-pill">90 条毒理红线</span>
-              <span class="stat-pill">52 款宠粮 PK</span>
-              <span class="stat-pill">全球条码库直连</span>
-              <span class="stat-pill">按体重动态算克重</span>
-            </div>
+        <section id="welcomeCard" aria-label="宠食照妖镜主功能区">
+          <div class="ws-header">
+            <h2 class="ws-title">查猫狗能不能吃，或给宠粮排雷</h2>
+            <p class="ws-sub">直接打字问、拍配料表，或点下面常用功能开始</p>
           </div>
 
-          <!-- 2x2 高质感彩色养宠场景操作卡 -->
-          <div class="scenario-section">
-            <div class="scenario-sheet">
-              <button type="button" class="scenario-row" onclick="triggerTangbanbanHook();sendPreset('我家柯基刚偷舔了两口0蔗糖酸奶，配料表写着木糖醇，现在怎么办？')">
-                <div class="scenario-head">
+          <div class="ws-tabs" role="tablist" aria-label="功能分区切换">
+            <button type="button" id="wsTabAsk" class="ws-tab-btn active" role="tab" aria-selected="true" onclick="switchWorkspaceTab('ask')">快捷提问</button>
+            <button type="button" id="wsTabFridge" class="ws-tab-btn" role="tab" aria-selected="false" onclick="switchWorkspaceTab('fridge')">冰箱配餐</button>
+            <button type="button" id="wsTabTools" class="ws-tab-btn" role="tab" aria-selected="false" onclick="switchWorkspaceTab('tools')">宠粮 PK · 词典</button>
+          </div>
+
+          <!-- 标签 1：快捷提问（4 个最常用养宠场景，白底清爽，一眼看懂） -->
+          <div id="wsPaneAsk" class="ws-pane" role="tabpanel">
+            <div class="scenario-section">
+              <div class="scenario-sheet">
+                <button type="button" id="desktopHookBtn" class="scenario-row" onclick="triggerTangbanbanHook();sendPreset('我家柯基刚偷舔了两口0蔗糖酸奶，配料表写着木糖醇，现在怎么办？')">
                   <span class="scenario-icon red" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                   </span>
                   <span class="scenario-main">
-                    <span class="scenario-title">柯基偷舔 0 蔗糖酸奶（含木糖醇）</span>
-                    <span class="scenario-sub">触发躺板板警报、止损清单与送医信息备忘单</span>
+                    <span class="scenario-title">狗狗误食木糖醇怎么办</span>
+                    <span class="scenario-sub">看躺板板警报与送医备忘单</span>
                   </span>
-                </div>
-                <span id="desktopHookBtn" class="scenario-cta red">喂柯基木糖醇看躺板板</span>
-              </button>
+                  <span class="scenario-arrow" aria-hidden="true">›</span>
+                </button>
 
-              <button type="button" class="scenario-row" onclick="sendPreset('帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉')">
-                <div class="scenario-head">
+                <button type="button" class="scenario-row" onclick="sendPreset('帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉')">
                   <span class="scenario-icon blue" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                   </span>
                   <span class="scenario-main">
-                    <span class="scenario-title">成猫粮背面配料深度体检</span>
-                    <span class="scenario-sub">逐项过 90 条毒理词典与营养白名单，精准排雷</span>
+                    <span class="scenario-title">查一款猫粮配料安不安全</span>
+                    <span class="scenario-sub">逐项排查风险成分并打分</span>
                   </span>
-                </div>
-                <span class="scenario-cta dark">查看配料体检报告</span>
-              </button>
+                  <span class="scenario-arrow" aria-hidden="true">›</span>
+                </button>
 
-              <button type="button" class="scenario-row" onclick="sendPreset('冰箱里剩鸭胸肉、南瓜、蛋黄，还有半个洋葱，给 4.2kg 易软便英短煮顿加餐')">
-                <div class="scenario-head">
+                <button type="button" class="scenario-row" onclick="sendPreset('冰箱里剩鸭胸肉、南瓜、蛋黄，还有半个洋葱，给 4.2kg 易软便英短煮顿加餐')">
                   <span class="scenario-icon green" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M3 14h4l-2 4-2-4Z"/><path d="M17 14h4l-2 4-2-4Z"/></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M3 14h4l-2 4-2-4Z"/><path d="M17 14h4l-2 4-2-4Z"/></svg>
                   </span>
                   <span class="scenario-main">
-                    <span class="scenario-title">冰箱剩菜煮加餐 · 体重动态称重</span>
-                    <span class="scenario-sub">自动踢出洋葱，拖体重滑块看食碗肉块实时堆高</span>
+                    <span class="scenario-title">冰箱剩菜给猫咪煮顿加餐</span>
+                    <span class="scenario-sub">自动踢出洋葱，按体重算克重</span>
                   </span>
-                </div>
-                <span class="scenario-cta green">开始排雷并算克重</span>
-              </button>
+                  <span class="scenario-arrow" aria-hidden="true">›</span>
+                </button>
 
-              <button type="button" class="scenario-row" onclick="sendPreset('记住我家布偶吃三文鱼就拉软便，顺便帮我看看这款含鲜三文鱼的猫罐头能吃吗，并准备同步到支付宝小程序')">
-                <div class="scenario-head">
+                <button type="button" class="scenario-row" onclick="sendPreset('记住我家布偶吃三文鱼就拉软便，顺便帮我看看这款含鲜三文鱼的猫罐头能吃吗，并准备同步到支付宝小程序')">
                   <span class="scenario-icon orange" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                   </span>
                   <span class="scenario-main">
-                    <span class="scenario-title">记住布偶吃三文鱼软便 · 跨轮拦截</span>
-                    <span class="scenario-sub">写入个人忌口档案立刻红灯拦截，支持同步支付宝</span>
+                    <span class="scenario-title">记下布偶对三文鱼敏感</span>
+                    <span class="scenario-sub">写入忌口档案，下次自动拦截</span>
                   </span>
-                </div>
-                <span class="scenario-cta orange">记入忌口并查罐头</span>
-              </button>
+                  <span class="scenario-arrow" aria-hidden="true">›</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- 冰箱剩料图标网格一键点选（暖蜜桃色托盘 + 定制食材图标） -->
-          <div id="fridgePicker" class="fridge-picker">
-            <div class="fridge-head">
-              <div>
-                <div class="fridge-title">冰箱剩料一键点选</div>
-                <div class="fridge-sub">点 2–3 样看看现成的能不能直接煮给毛孩子</div>
-              </div>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn sm ghost" onclick="clearFridgeSelection()">清空冰箱</button>
-              </div>
-            </div>
-            <div id="fridgeChipGrid" class="fridge-grid" role="group" aria-label="选择冰箱现有食材">
-              <button type="button" class="fridge-chip" data-ing="鸭胸肉" onclick="pickFridgeIng('鸭胸肉', this)">
-                <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.2"><path d="M19 5c-4 0-7 2-9 5l-5 5a3 3 0 0 0 4 4l5-5c3-2 5-5 5-9Z"/><circle cx="15" cy="9" r="1.5" fill="#EA580C"/></svg></span>
-                <span>鸭胸肉</span>
-              </button>
-              <button type="button" class="fridge-chip" data-ing="鸡胸肉" onclick="pickFridgeIng('鸡胸肉', this)">
-                <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2"><path d="M15 4c-4 0-8 4-8 8 0 3 2 5 5 5 4 0 8-4 8-8 0-3-2-5-5-5Z"/><path d="M7 17 4 20"/></svg></span>
-                <span>鸡胸肉</span>
-              </button>
-              <button type="button" class="fridge-chip" data-ing="三文鱼" onclick="pickFridgeIng('三文鱼', this)">
-                <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2"><path d="M2 12s4-6 11-6c4 0 7 3 9 6-2 3-5 6-9 6-7 0-11-6-11-6Z"/><circle cx="16" cy="11" r="1" fill="#2563EB"/></svg></span>
-                <span>三文鱼</span>
-              </button>
-              <button type="button" class="fridge-chip" data-ing="南瓜" onclick="pickFridgeIng('南瓜', this)">
-                <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FB8500" stroke-width="2.2"><ellipse cx="12" cy="13" rx="8" ry="6.5"/><path d="M12 6.5c0-2 1.5-3.5 3-3.5"/><path d="M12 6.5v13"/></svg></span>
-                <span>蒸南瓜</span>
-              </button>
-              <button type="button" class="fridge-chip" data-ing="蛋黄" onclick="pickFridgeIng('蛋黄', this)">
-                <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" fill="#FACC15"/></svg></span>
-                <span>熟蛋黄</span>
-              </button>
-              <button type="button" class="fridge-chip" data-ing="西兰花" onclick="pickFridgeIng('西兰花', this)">
-                <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M12 20v-7"/><circle cx="9" cy="9" r="3.5"/><circle cx="15" cy="9" r="3.5"/><circle cx="12" cy="6.5" r="3.2"/></svg></span>
-                <span>西兰花</span>
-              </button>
-              <button type="button" class="fridge-chip" data-ing="胡萝卜" onclick="pickFridgeIng('胡萝卜', this)">
-                <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2"><path d="M18 6 7 19l-2-2L16 4l2 2Z"/><path d="M15 3c1 0 3 1 3 3"/><path d="M18 6c2 0 3 1 3 3"/></svg></span>
-                <span>胡萝卜</span>
-              </button>
-              <button type="button" class="fridge-chip is-hazard" data-ing="洋葱" onclick="pickFridgeIng('洋葱', this)">
-                <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
-                <span>洋葱(测)</span>
-              </button>
-            </div>
-            <div id="fridgeActionBar" class="fridge-action-bar hidden">
-              <span id="fridgePickedText" class="fridge-picked-summary"></span>
-              <div style="display:flex;gap:6px;">
-                <button type="button" id="fridgeSubmitBtn" class="btn sm primary" onclick="submitFridgeSelection()">排雷并算克重</button>
+          <!-- 标签 2：冰箱剩料配餐（专属面板，完整展示不截断） -->
+          <div id="wsPaneFridge" class="ws-pane hidden" role="tabpanel">
+            <div id="fridgePicker" class="fridge-picker">
+              <div class="fridge-head">
+                <div>
+                  <div class="fridge-title">点选冰箱里现有的食材</div>
+                  <div class="fridge-sub">选 2–3 样，自动排雷有毒食材并按体重算出克重</div>
+                </div>
                 <button type="button" class="btn sm ghost" onclick="clearFridgeSelection()">清空</button>
               </div>
+              <div id="fridgeChipGrid" class="fridge-grid" role="group" aria-label="选择冰箱现有食材">
+                <button type="button" class="fridge-chip" data-ing="鸭胸肉" onclick="pickFridgeIng('鸭胸肉', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.2"><path d="M19 5c-4 0-7 2-9 5l-5 5a3 3 0 0 0 4 4l5-5c3-2 5-5 5-9Z"/><circle cx="15" cy="9" r="1.5" fill="#EA580C"/></svg></span>
+                  <span>鸭胸肉</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="鸡胸肉" onclick="pickFridgeIng('鸡胸肉', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2"><path d="M15 4c-4 0-8 4-8 8 0 3 2 5 5 5 4 0 8-4 8-8 0-3-2-5-5-5Z"/><path d="M7 17 4 20"/></svg></span>
+                  <span>鸡胸肉</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="三文鱼" onclick="pickFridgeIng('三文鱼', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2"><path d="M2 12s4-6 11-6c4 0 7 3 9 6-2 3-5 6-9 6-7 0-11-6-11-6Z"/><circle cx="16" cy="11" r="1" fill="#2563EB"/></svg></span>
+                  <span>三文鱼</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="南瓜" onclick="pickFridgeIng('南瓜', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FB8500" stroke-width="2.2"><ellipse cx="12" cy="13" rx="8" ry="6.5"/><path d="M12 6.5c0-2 1.5-3.5 3-3.5"/><path d="M12 6.5v13"/></svg></span>
+                  <span>蒸南瓜</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="蛋黄" onclick="pickFridgeIng('蛋黄', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" fill="#FACC15"/></svg></span>
+                  <span>熟蛋黄</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="西兰花" onclick="pickFridgeIng('西兰花', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M12 20v-7"/><circle cx="9" cy="9" r="3.5"/><circle cx="15" cy="9" r="3.5"/><circle cx="12" cy="6.5" r="3.2"/></svg></span>
+                  <span>西兰花</span>
+                </button>
+                <button type="button" class="fridge-chip" data-ing="胡萝卜" onclick="pickFridgeIng('胡萝卜', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2"><path d="M18 6 7 19l-2-2L16 4l2 2Z"/><path d="M15 3c1 0 3 1 3 3"/><path d="M18 6c2 0 3 1 3 3"/></svg></span>
+                  <span>胡萝卜</span>
+                </button>
+                <button type="button" class="fridge-chip is-hazard" data-ing="洋葱" onclick="pickFridgeIng('洋葱', this)">
+                  <span class="fridge-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
+                  <span>洋葱(测)</span>
+                </button>
+              </div>
+              <div id="fridgeActionBar" class="fridge-action-bar hidden">
+                <span id="fridgePickedText" class="fridge-picked-summary"></span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" id="fridgeSubmitBtn" class="btn sm primary" onclick="submitFridgeSelection()">排雷并算克重</button>
+                  <button type="button" class="btn sm ghost" onclick="clearFridgeSelection()">清空</button>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <!-- 标签 3：宠粮 PK · 毒理词典 · 条码查配料（清爽白底工具列表） -->
+          <div id="wsPaneTools" class="ws-pane hidden" role="tabpanel">
+            <div class="kb-shortcut-row" aria-label="宠食知识底座直达">
+              <button type="button" id="openBrandPkBtn" class="kb-shortcut-btn tile-pk" onclick="openDrawer('pk')">
+                <span class="kb-tile-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span class="kb-tile-body">
+                  <strong>52 款热门猫狗粮 PK</strong>
+                  <span class="kb-tile-desc">国产与进口常见粮两两对比，直看配料风险与打分</span>
+                </span>
+                <span class="kb-tile-arrow" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="kb-shortcut-btn tile-dict" onclick="openDrawer('rules')">
+                <span class="kb-tile-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span class="kb-tile-body">
+                  <strong>90 条猫狗毒理词典</strong>
+                  <span class="kb-tile-desc">按禁喂红灯 / 慎喂黄灯 / 放心绿灯快速检索</span>
+                </span>
+                <span class="kb-tile-arrow" aria-hidden="true">›</span>
+              </button>
+              <button type="button" id="quickBarcodeKbBtn" class="kb-shortcut-btn tile-scan" onclick="quickCheckSampleBarcode()">
+                <span class="kb-tile-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+                </span>
+                <span class="kb-tile-body">
+                  <strong>条码直查包装配料</strong>
+                  <span class="kb-tile-desc">试试查询皇家犬粮示例条码，直接出体检报告</span>
+                </span>
+                <span class="kb-tile-arrow" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ws-trust-note">
+            <span>内置 90 条毒理词典 · 52 款热门宠粮 · 科学克重换算</span>
+            <button type="button" class="ws-trust-link" onclick="openDrawer('pk')">直接对比猫狗粮 ›</button>
           </div>
         </section>
       </main>
@@ -2941,6 +2943,22 @@
       } else {
         scrollJumpBtn.classList.add('is-visible');
       }
+    }
+
+    /* ============ 右栏 3 标签功能切换（快捷提问 / 冰箱配餐 / 宠粮 PK 与词典） ============ */
+    function switchWorkspaceTab(tab) {
+      const panes = { ask: 'wsPaneAsk', fridge: 'wsPaneFridge', tools: 'wsPaneTools' };
+      const tabs = { ask: 'wsTabAsk', fridge: 'wsTabFridge', tools: 'wsTabTools' };
+      Object.keys(panes).forEach((k) => {
+        const p = document.getElementById(panes[k]);
+        const b = document.getElementById(tabs[k]);
+        const active = k === tab;
+        if (p) p.classList.toggle('hidden', !active);
+        if (b) {
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      });
     }
 
     /* ============ 冰箱剩料一键点选（零打字直通排雷+称重） ============ */
