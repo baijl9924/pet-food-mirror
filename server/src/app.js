@@ -11,6 +11,7 @@ const recipeRoutes = require('./routes/recipe');
 const agentRoutes = require('./routes/agent');
 const rulesRoutes = require('./routes/rules');
 const ttsRoutes = require('./routes/tts');
+const vetRoutes = require('./routes/vet');
 const { createMcpRouter } = require('./mcp/mcpServer');
 const alipayOAuth = require('./services/alipayOAuth');
 
@@ -248,6 +249,7 @@ app.post('/api/auth/alipay-login', rateLimiter({ max: 15 }), async (req, res, ne
 
 app.use('/api/rules', rateLimiter({ max: 60 }), rulesRoutes);
 app.use('/api/tts', rateLimiter({ max: 40 }), ttsRoutes);
+app.use('/api/vet', rateLimiter({ max: 40 }), vetRoutes);
 app.get('/api/family/:code', rateLimiter({ max: 60 }), (req, res) => {
   const live = store.getFamilyShareLive(req.params.code);
   if (!live) {

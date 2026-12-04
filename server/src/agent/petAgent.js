@@ -365,9 +365,9 @@ function buildAlipayEcosystemCard({ cardKind, petProfile, hazardSummary, ingesti
       card_kind: 'vet_emergency_triage',
       requires_user_confirmation: true,
       free_service: true,
-      title: '24小时宠物急诊交接单',
-      badge: '本人确认后生成',
-      summary: `已按${sp}当前情况整理好送医交接要点。点击确认后，会生成可直接发给值班兽医的完整说明；全程免费，不触发任何扣费。`,
+      title: '附近 24h 宠物医院导航与送医速览',
+      badge: '急诊导航',
+      summary: `已按${sp}当前情况整理好送医关键信息，可直接查询附近 24 小时宠物医院一键导航/拨号，或直接复制发给接诊兽医。`,
       checklist: [
         '先收走剩余食物与包装，防止二次舔食',
         '拍下配料表或呕吐物，留给接诊医生判断剂量',
@@ -381,8 +381,8 @@ function buildAlipayEcosystemCard({ cardKind, petProfile, hazardSummary, ingesti
         ingestion_time: ingestionTime || '待补充',
         first_aid_redline: '切勿盲目自行催吐，保留包装与呕吐物照片',
       },
-      confirm_label: '确认生成急诊交接单',
-      cancel_label: '暂不生成',
+      confirm_label: '复制送医速览发给兽医',
+      cancel_label: '收起',
     };
   }
 

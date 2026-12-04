@@ -39,8 +39,11 @@ const config = {
   },
   alipay: {
     env: process.env.AP_CURRENT_ENV || 'sandbox',
-    appId: process.env.AP_APP_ID || '',
+    appId: process.env.AP_APP_ID || '2021007131641235',
     appKey: process.env.AP_APP_KEY || '',
+  },
+  amap: {
+    apiKey: process.env.AMAP_API_KEY || '',
   },
 };
 

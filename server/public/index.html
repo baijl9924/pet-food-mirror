@@ -153,43 +153,57 @@
       }
     }
 
-    /* 桌面端宽屏活力双栏工作台（左栏常驻鲜橘活宠舞台，右栏安静聚焦 3 标签工作区） */
+    /* 桌面端宽屏方案 B：顶部横幅试吃台（左活宠舞台 + 右搜食与 4×2 试吃网格等高对齐）+ 下方全宽工作区，彻底消除左下留白 */
     @media (min-width: 1024px) {
       body { padding: 14px 20px; }
       .shell {
-        max-width: 1260px;
+        max-width: 1040px;
         height: calc(100dvh - 28px);
-        display: grid;
-        grid-template-columns: 376px 1fr;
-        grid-template-rows: auto 1fr auto;
+        display: flex;
+        flex-direction: column;
       }
-      .topbar { grid-column: 1 / -1; grid-row: 1; padding: 11px 24px; min-height: 64px; }
-      .main-split { display: contents; }
-      .hero-rail {
-        grid-column: 1;
-        grid-row: 2 / 4;
+      .topbar { padding: 11px 24px; min-height: 62px; }
+      .main-split {
+        flex: 1;
+        min-height: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 18px 20px 20px;
-        background: #FFFDF8;
-        border-right: 1px solid var(--line);
-        gap: 14px;
-      }
-      .stream {
-        grid-column: 2;
-        grid-row: 2;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        padding: 24px 32px 30px;
+        padding: 18px 26px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
         background: var(--paper);
       }
+      .hero-rail {
+        display: grid;
+        grid-template-columns: 1.06fr 1fr;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .hero-rail > .pet-hero {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .hero-rail > .quick-kb {
+        background: #FFFDF8;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .stream {
+        padding: 0;
+        background: transparent;
+      }
       .sender-wrap {
-        grid-column: 2;
-        grid-row: 3;
-        padding: 12px 32px 16px;
+        padding: 12px 26px 16px;
       }
       .scroll-jump {
-        left: calc(376px + (100% - 376px) / 2);
+        left: 50%;
       }
     }
 
@@ -325,9 +339,9 @@
       line-height: 1.5;
     }
     @media (min-width: 1024px) {
-      .ws-header { padding: 4px 2px 16px; gap: 6px; }
-      .ws-title { font-size: 25px; }
-      .ws-sub { font-size: 14px; }
+      .ws-header { padding: 2px 2px 12px; gap: 4px; }
+      .ws-title { font-size: 22px; }
+      .ws-sub { font-size: 13.5px; }
     }
 
     /* 3 标签工作模式切换（问答 / 冰箱配餐 / 宠粮PK与词典） */
@@ -1032,10 +1046,16 @@
       .food-chip { padding: 5px 9px; font-size: 12px; }
     }
     @media (min-width: 1024px) {
-      .hero-top { flex-direction: column; align-items: stretch; gap: 10px; }
-      .hero-stage-btn { width: 100%; height: 186px; border-radius: 22px; }
+      .hero-top { flex-direction: row; align-items: center; gap: 14px; }
+      .hero-stage-btn { width: 152px; height: 142px; border-radius: 22px; }
       .hero-stage-tag { display: inline-flex; }
-      .pet-hero h2 { display: none; }
+      .pet-hero h2 { display: block; font-size: 19px; }
+      .food-rail {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .food-chip { justify-content: center; padding: 6px 4px; font-size: 12px; }
     }
 
     /* 首屏试吃即时结果条（点食物芯片后直接在主舞台下方弹出） */
@@ -1688,41 +1708,168 @@
       list-style: none;
     }
     .dev-eco-details summary::-webkit-details-marker { display: none; }
-    .desktop-cap-grid { display: none; }
-    @media (min-width: 1024px) {
-      .desktop-cap-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 14px;
-      }
-      .desktop-cap-card {
-        text-align: left;
-        padding: 12px 13px;
-        border-radius: 16px;
-        background: var(--paper);
-        border: 1px solid var(--line);
-        cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        transition: border-color var(--dur-press) ease, transform var(--dur-press) var(--ease-out);
-      }
-      .desktop-cap-card:hover { border-color: var(--orange-line); transform: translateY(-2px); }
-      .desktop-cap-tag {
-        display: inline-flex;
-        align-self: flex-start;
-        padding: 2px 7px;
-        border-radius: var(--r-pill);
-        font-size: 10.5px;
-        font-weight: 800;
-        background: #EEF7F2;
-        color: var(--seal);
-      }
-      .desktop-cap-tag.orange { background: var(--orange-soft); color: var(--orange-press); }
-      .desktop-cap-title { font-size: 13px; font-weight: 800; color: var(--ink); }
-      .desktop-cap-desc { font-size: 11.5px; color: var(--ink-secondary); line-height: 1.45; }
+    /* 附近 24h 宠物医院实时导航列表 + 家庭协作分区样式 */
+    .vet-finder-box {
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: #FFFDF9;
+      border: 1px solid #F0C9C5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
+    .vet-finder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vet-finder-loc {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .vet-search-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .vet-area-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 32px;
+      padding: 4px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      outline: none;
+    }
+    .vet-area-input:focus { border-color: var(--red); }
+    .vet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .vet-item {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .vet-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .vet-item-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .vet-tag-24h {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #FEE2E2;
+      color: #991B1B;
+      font-size: 10px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .vet-item-dist {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--seal);
+      background: #ECF8F1;
+      padding: 2px 7px;
+      border-radius: var(--r-pill);
+      font-variant-numeric: tabular-nums;
+    }
+    .vet-item-addr {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+    .vet-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .vet-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .vet-call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: #FFF2F0;
+      border: 1px solid #E7B2AD;
+      color: #8F1B16;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .family-tools-card {
+      margin: 2px 0 12px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: #FFFBF3;
+      border: 1px solid #ECE2D2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .family-tools-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .family-tools-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .family-tools-sub {
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+    .family-tools-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pet-add-chip {
+      border-style: dashed !important;
+      border-color: var(--line-strong) !important;
+      background: transparent !important;
+      color: var(--ink-secondary) !important;
+    }
+    .desktop-cap-grid { display: none; }
     .tag-btn.is-sample-pet {
       border-style: dashed;
       border-color: #E3A03B;
@@ -3385,6 +3532,27 @@
         transition-duration: 150ms !important;
       }
     }
+
+    @media (min-width: 1024px) {
+      .hero-rail > .pet-hero { padding: 14px 16px; }
+      .hero-rail > .quick-kb { padding: 13px 15px; }
+      .hero-stage-btn { width: 132px; height: 122px; border-radius: 20px; }
+      .food-rail {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .food-chip {
+        min-height: 34px;
+        padding: 4px 4px;
+        font-size: 12px;
+        justify-content: center;
+      }
+      .main-split { gap: 14px; padding: 14px 26px 20px; }
+      .ws-header { padding: 0 2px 10px; }
+      .ws-tabs { margin-bottom: 12px; }
+      .scenario-row { padding: 12px 14px; }
+    }
   </style>
 </head>
 <body>
@@ -3475,7 +3643,7 @@
           <div id="homeSearchWrap" class="home-search-wrap">
             <div class="home-search-box">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="homeFoodSearch" class="home-search-input" type="text" inputmode="search" autocomplete="off" placeholder="搜食物、花草或人药…回车直测" aria-label="在主页直接搜索 1,215 种食物或植物喂宠试吃" />
+              <input id="homeFoodSearch" class="home-search-input" type="text" inputmode="search" autocomplete="off" placeholder="搜食物、花草或人药（如：葡萄、百合）" aria-label="在主页直接搜索 1,215 种食物或植物喂宠试吃" />
               <button type="button" id="homeFoodClearBtn" class="home-search-clear hidden" onclick="clearHomeFoodSearch()" aria-label="清空搜索">×</button>
               <button type="button" id="homeFoodGoBtn" class="home-search-go" onclick="submitHomeFoodSearch()">搜一下</button>
             </div>
@@ -3671,26 +3839,8 @@
           </div>
 
           <div class="ws-trust-note">
-            <span>内置 1,215 条毒理与植物食材库 · 238 款主流国产/进口配方 + 16,314+ 开源条码 · AI 按体质排查</span>
+            <span>内置 1,215 条猫狗毒理与植物食材库 · 238 款主流宠粮配方 + 16,314+ 开源条码 · AI 按体质排查</span>
             <button type="button" class="ws-trust-link" onclick="openDrawer('rules')">搜索大知识库 ›</button>
-          </div>
-
-          <div class="desktop-cap-grid" aria-label="核心能力与安全壁垒概览">
-            <button type="button" class="desktop-cap-card" onclick="openDrawer('pk')">
-              <span class="desktop-cap-tag">三级食安底座</span>
-              <span class="desktop-cap-title">1,215 毒理硬锁 + 238 主流配方</span>
-              <span class="desktop-cap-desc">覆盖 238 款热门国产/进口配方与 16,314+ 开源条码，未命中可拍包装 OCR 识配料共建。</span>
-            </button>
-            <button type="button" class="desktop-cap-card" onclick="sendPreset('记住我家 4.2kg 布偶猫吃三文鱼就拉软便，帮我看看这款含鲜三文鱼的猫罐头能吃吗，并给它推荐无三文鱼替代粮')">
-              <span class="desktop-cap-tag orange">主动多工具编排</span>
-              <span class="desktop-cap-title">写忌口 → 拦截 → 筛替代粮</span>
-              <span class="desktop-cap-desc">同轮自动联动档案记忆、红灯硬锁、WSAVA 每日克重与 10 天换粮便便自适应打卡。</span>
-            </button>
-            <button type="button" class="desktop-cap-card" onclick="openDrawer('profile')">
-              <span class="desktop-cap-tag">家庭协作 &amp; MCP</span>
-              <span class="desktop-cap-title">家人实时共享 + 开放协议</span>
-              <span class="desktop-cap-desc">免登录分享家人防乱喂链接、导出换粮/复购 .ics 日历，已开放 Streamable HTTP MCP。</span>
-            </button>
           </div>
         </section>
       </main>
@@ -3844,18 +3994,23 @@
         <div id="profileTransitionSlot" class="hidden" style="margin-bottom:12px;"></div>
 
         <div class="field-group">
-          <label>家里毛孩子（支持多宠切换）</label>
+          <label>家里毛孩子（点击切换）</label>
           <div id="petChipList" class="chip-row"></div>
         </div>
         <div id="samplePetWarnBanner" class="sample-warn-strip hidden">
           🧪 当前正在体验「示例档案」（虚线标注），修改下方真实信息并点保存即转为你的正式档案。
         </div>
-        <div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
-          <button type="button" class="btn sm" onclick="resetPetForm()">新增毛孩子</button>
-          <button type="button" id="shareFamilyLinkBtn" class="btn sm primary" onclick="generateFamilyShareLink()">家人实时共享链接</button>
-          <button type="button" id="exportFridgeCardBtn" class="btn sm ai-soft" onclick="exportFamilyFridgeCard()">忌口冰箱贴</button>
+        <div class="family-tools-card" aria-label="家庭防乱喂协作">
+          <div class="family-tools-head">
+            <span class="family-tools-title">家庭防乱喂协作</span>
+            <span class="family-tools-sub">发给家人，避免误喂忌口</span>
+          </div>
+          <div class="family-tools-btns">
+            <button type="button" id="shareFamilyLinkBtn" class="btn sm" onclick="generateFamilyShareLink()">生成家人共享链接</button>
+            <button type="button" id="exportFridgeCardBtn" class="btn sm ai-soft" onclick="exportFamilyFridgeCard()">导出忌口冰箱贴</button>
+          </div>
+          <div id="familyShareBox" class="family-share-box hidden" style="margin-top:2px;"></div>
         </div>
-        <div id="familyShareBox" class="family-share-box hidden"></div>
 
         <input type="hidden" id="petId" />
         <input type="hidden" id="petAvatarData" />
@@ -3899,20 +4054,6 @@
           <button type="button" id="saveProfileBtn" class="btn primary" style="flex:1;min-height:42px;" onclick="saveProfile()">保存档案</button>
           <button type="button" id="deletePetBtn" class="btn danger hidden" style="min-height:42px;" onclick="deleteCurrentPet()">删除档案</button>
         </div>
-
-        <details id="profileDevEcoDetails" class="dev-eco-details">
-          <summary><span>开放生态与开发者接入（MCP / 小程序进展）</span><span>展开 ▾</span></summary>
-          <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
-            <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45;">
-              已开放标准 Streamable HTTP MCP（6 工具 + 2 张 MCP Apps，可直接接入百炼/Cursor）；支付宝小程序原生端同步正在开发中。
-            </div>
-            <div style="display:flex;gap:7px;flex-wrap:wrap;">
-              <button type="button" id="profileMcpTestBtn" class="btn sm primary" onclick="testLiveMcpConnection('profileMcpStatus')">测 MCP 实时连通</button>
-              <button type="button" class="btn sm ghost" onclick="notifyAlipaySyncDev()">支付宝小程序（开发中）</button>
-            </div>
-            <div id="profileMcpStatus" class="mcp-live-status hidden"></div>
-          </div>
-        </details>
       </div>
 
       <!-- 2. 大知识库（1,215 条）& 宠粮配料初筛对比（直连 16,314 款开源宠粮库） -->
@@ -5888,6 +6029,12 @@
           btn.addEventListener('click', () => selectPet(p));
           wrap.appendChild(btn);
         });
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'tag-btn pet-add-chip';
+        addBtn.textContent = '+ 新增毛孩子';
+        addBtn.addEventListener('click', () => resetPetForm());
+        wrap.appendChild(addBtn);
       }
       const sampleBanner = document.getElementById('samplePetWarnBanner');
       if (sampleBanner) {
@@ -7668,7 +7815,8 @@
 
         ctx.fillStyle = theme.accentInk;
         ctx.font = 'bold 23px "PingFang SC", "Microsoft YaHei", sans-serif';
-        drawPosterWrappedText(ctx, (level === 'RED' ? '急救底线：' : '喂养建议：') + opts.tip, 84, curY + 42, W - 168, 34, 3);
+        const tipPrefix = opts.tipLabel || (level === 'RED' ? '安全提醒：' : '喂养建议：');
+        drawPosterWrappedText(ctx, tipPrefix + opts.tip, 84, curY + 42, W - 168, 34, 3);
       }
 
       // 底部依据条 + 本地二维码方阵
@@ -7684,7 +7832,7 @@
       ctx.fillText(String(opts.source || '依据：1,215 条猫狗食安与植物毒理库').slice(0, 32), 78, H - 96);
       ctx.fillStyle = '#1F6E53';
       ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText('petfood.cc.cd · 宠食照妖镜', 78, H - 68);
+      ctx.fillText('宠食照妖镜 · 猫狗饮食安全助手', 78, H - 68);
 
       // 装饰性识别码方阵（确定性像素格）
       const qx = W - 154;
@@ -8067,7 +8215,7 @@
             <div class="emergency-strip">
               <div>急救底线：${escapeHtml(card.emergency_tip)}</div>
               <div class="em-action-row" style="align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:6px;">
-                <a class="em-quick-btn primary" style="padding:4px 10px;font-size:11px;white-space:nowrap;" href="https://uri.amap.com/search?keyword=24%E5%B0%8F%E6%97%B6%E5%AE%A0%E7%89%A9%E5%8C%BB%E9%99%A2" target="_blank" rel="noopener noreferrer">📍 高德查附近 24h 宠物医院</a>
+                <a class="em-quick-btn primary em-jump-vet-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap;" href="https://uri.amap.com/search?keyword=24%E5%B0%8F%E6%97%B6%E5%AE%A0%E7%89%A9%E5%8C%BB%E9%99%A2&callnative=1" target="_blank" rel="noopener noreferrer">📍 附近 24h 宠物医院导航</a>
                 ${savedVetPhone
                   ? `<a class="link-btn em-vet-dial-link" style="color:#8F1B16;font-size:11px;white-space:nowrap;" href="tel:${escapeHtml(savedVetPhone)}">拨打 ${escapeHtml(savedVetPhone)} ›</a>`
                   : `<button type="button" class="link-btn em-vet-save-toggle" style="color:#8F1B16;font-size:11px;white-space:nowrap;">预存宠医号 ›</button>`}
@@ -8148,6 +8296,15 @@
 
         el.querySelectorAll('.check-item input[type="checkbox"]').forEach((cb) => {
           cb.addEventListener('change', () => cb.closest('.check-item').classList.toggle('checked', cb.checked));
+        });
+
+        // 点击红灯卡的「附近 24h 宠物医院导航」优先平滑滚动到下方实时高德医院列表卡
+        el.querySelector('.em-jump-vet-btn')?.addEventListener('click', (ev) => {
+          const nearbyCard = el.parentElement?.querySelector('.seal-card.hitl.urgent .vet-finder-box');
+          if (nearbyCard) {
+            ev.preventDefault();
+            nearbyCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         });
 
         // 绑定常去宠医急诊电话预存直拨（仅存本机，绝不编造虚假医院号码）
@@ -8288,6 +8445,7 @@
             headline: card.headline,
             points: card.reasons || [],
             tip: card.emergency_tip || card.feeding_tip || '',
+            tipLabel: card.emergency_tip ? '急救底线：' : level === 'RED' ? '安全提醒：' : '喂养建议：',
             source: `依据：${sourceText}`,
             shareText: buildShareText(),
           });
@@ -8549,16 +8707,43 @@
           }).join('');
 
         const isComingSoon = !isUrgent && (card.coming_soon || card.card_kind === 'alipay_profile_sync');
+        const buildUrgentHandoffText = () => [
+          `【宠物急诊送医速览（非医疗诊断）】`,
+          `宠物：${statePayload.species} / ${statePayload.breed}`,
+          `体重：${statePayload.weight_kg}`,
+          `疑似误食：${statePayload.hazard}`,
+          `误食时间：${statePayload.ingestion_time}`,
+          ...(statePayload.estimated_dose ? [`毒理剂量估算：${statePayload.estimated_dose}`] : []),
+          `现场提醒：未自行催吐，已留存包装与呕吐物照片`,
+        ].join('\n');
+
         el.innerHTML = `
           <div class="seal-top">
             <div class="seal-left">
-              <span class="stamp">${escapeHtml(card.badge || (isComingSoon ? '开发中 · 预览' : '需本人确认'))}</span>
-              <span class="seal-meta">${isComingSoon ? '路线图预览 · 暂未实连支付宝' : '免费生成 · 不触发扣费'}</span>
+              <span class="stamp">${escapeHtml(isUrgent ? '急诊导航 · 送医卡' : (card.badge || '开发中 · 预览'))}</span>
+              <span class="seal-meta">${isUrgent ? '附近 24h 宠医一键导航 + 给兽医看' : '路线图预览 · 暂未实连支付宝'}</span>
             </div>
           </div>
-          <h3 class="seal-title">${escapeHtml(card.title)}</h3>
-          <div style="font-size:13px;color:var(--ink-secondary);">${escapeHtml(card.summary)}</div>
+          <h3 class="seal-title">${escapeHtml(isUrgent ? '附近 24h 宠物医院导航与送医速览' : card.title)}</h3>
+          <div style="font-size:12.5px;color:var(--ink-secondary);line-height:1.45;">${escapeHtml(
+            isUrgent
+              ? '已按当前情况整理好送医关键信息；先查附近 24 小时宠物医院直接导航或致电，进门把下方速览出示给值班兽医。'
+              : card.summary
+          )}</div>
           ${isUrgent ? `
+            <div class="vet-finder-box">
+              <div class="vet-finder-head">
+                <span class="vet-finder-loc" data-role="vet-loc-label">📍 正在查询附近 24 小时宠物医院…</span>
+                <button type="button" class="link-btn vet-gps-btn" style="font-size:11.5px;color:var(--red-ink);">重新定位</button>
+              </div>
+              <div class="vet-search-row">
+                <input type="text" class="vet-area-input" placeholder="输入所在区县或街道（如：杭州西湖、北京朝阳）" aria-label="输入所在区域查询附近宠物医院" />
+                <button type="button" class="btn sm danger vet-area-btn">查医院</button>
+              </div>
+              <div class="vet-list" data-role="vet-list">
+                <div style="font-size:12px;color:var(--ink-secondary);padding:4px 2px;">正在连接高德地图实时检索附近 24h 宠物医院…</div>
+              </div>
+            </div>
             <div class="hitl-quick-row" data-field="ingestion_time">
               <span class="hitl-quick-label">误食时间：</span>
               <button type="button" class="mini-chip" data-val="10 分钟内">10 分钟内</button>
@@ -8577,8 +8762,11 @@
             ${isComingSoon ? `
               <button type="button" class="btn ghost" disabled>${escapeHtml(card.confirm_label || '支付宝小程序接入中 · 敬请期待')}</button>
               <button type="button" class="btn primary hitl-cloud-sync-btn">${escapeHtml(card.cancel_label || '先用账号云端保存 ›')}</button>
+            ` : isUrgent ? `
+              <button type="button" class="btn danger copy-triage-btn">📋 一键复制送医速览发给兽医</button>
+              <a class="btn ghost vet-amap-fallback-link" href="https://uri.amap.com/search?keyword=24%E5%B0%8F%E6%97%B6%E5%AE%A0%E7%89%A9%E5%8C%BB%E9%99%A2&callnative=1" target="_blank" rel="noopener noreferrer">打开高德地图查看更多 ›</a>
             ` : `
-              <button type="button" class="btn ${isUrgent ? 'danger' : 'primary'} hitl-confirm-btn">${escapeHtml(card.confirm_label || '确认执行')}</button>
+              <button type="button" class="btn primary hitl-confirm-btn">${escapeHtml(card.confirm_label || '确认执行')}</button>
               <button type="button" class="btn ghost hitl-cancel-btn">${escapeHtml(card.cancel_label || '暂不执行')}</button>
             `}
           </div>
@@ -8587,6 +8775,123 @@
 
         const kvBox = el.querySelector('.hitl-kv');
         if (isUrgent) {
+          const vetListEl = el.querySelector('[data-role="vet-list"]');
+          const vetLocEl = el.querySelector('[data-role="vet-loc-label"]');
+          const vetAreaInput = el.querySelector('.vet-area-input');
+          const vetAreaBtn = el.querySelector('.vet-area-btn');
+          const vetGpsBtn = el.querySelector('.vet-gps-btn');
+          const vetFallbackLink = el.querySelector('.vet-amap-fallback-link');
+
+          const renderVetResults = (data) => {
+            if (!vetListEl) return;
+            const list = Array.isArray(data?.hospitals) ? data.hospitals : [];
+            if (vetLocEl) {
+              vetLocEl.textContent = data?.location_label ? `📍 ${data.location_label}` : '📍 附近 24 小时宠物医院';
+            }
+            if (vetFallbackLink && data?.fallback_search_url) {
+              vetFallbackLink.href = data.fallback_search_url;
+            }
+            if (!list.length) {
+              const url = data?.fallback_search_url || 'https://uri.amap.com/search?keyword=24%E5%B0%8F%E6%97%B6%E5%AE%A0%E7%89%A9%E5%8C%BB%E9%99%A2&callnative=1';
+              vetListEl.innerHTML = `
+                <div style="font-size:12px;color:var(--ink-secondary);line-height:1.5;">
+                  暂未直接匹配到医院，可在上方输入区县名（如「杭州西湖」）或
+                  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--red-ink);font-weight:700;">直接打开高德地图搜索 24h 宠物医院 ›</a>
+                </div>
+              `;
+              return;
+            }
+            vetListEl.innerHTML = list
+              .slice(0, 4)
+              .map(
+                (h) => `
+                <div class="vet-item">
+                  <div class="vet-item-top">
+                    <div class="vet-item-name">${escapeHtml(h.name)}${h.is_24h ? '<span class="vet-tag-24h">24h</span>' : ''}</div>
+                    ${h.distance_text ? `<span class="vet-item-dist">${escapeHtml(h.distance_text)}</span>` : ''}
+                  </div>
+                  ${h.address ? `<div class="vet-item-addr">${escapeHtml(h.address)}</div>` : ''}
+                  <div class="vet-item-actions">
+                    <a class="vet-nav-btn" href="${escapeHtml(h.amap_nav_url)}" target="_blank" rel="noopener noreferrer">🧭 一键高德导航</a>
+                    ${h.tel ? `<a class="vet-call-btn" href="tel:${escapeHtml(h.tel)}">📞 拨打 ${escapeHtml(h.tel)}</a>` : ''}
+                  </div>
+                </div>
+              `
+              )
+              .join('');
+          };
+
+          const fetchNearbyVets = async ({ lat, lng, q } = {}) => {
+            if (vetListEl) vetListEl.innerHTML = '<div style="font-size:12px;color:var(--ink-secondary);padding:4px 2px;">正在通过高德地图查询附近 24h 宠物医院…</div>';
+            try {
+              const qs = new URLSearchParams();
+              if (q) qs.set('q', q);
+              else if (Number.isFinite(lat) && Number.isFinite(lng)) {
+                qs.set('lat', String(lat));
+                qs.set('lng', String(lng));
+              }
+              const res = await fetch('/api/vet/nearby' + (qs.toString() ? `?${qs.toString()}` : '')).then((r) => r.json());
+              renderVetResults(res.data || {});
+            } catch {
+              renderVetResults({ hospitals: [] });
+            }
+          };
+
+          const requestGpsAndFetch = (explicitUserClick = false) => {
+            if (!navigator.geolocation) {
+              fetchNearbyVets();
+              return;
+            }
+            let settled = false;
+            const fallbackTimer = setTimeout(() => {
+              if (!settled) {
+                settled = true;
+                fetchNearbyVets();
+              }
+            }, explicitUserClick ? 4000 : 2200);
+            navigator.geolocation.getCurrentPosition(
+              (pos) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(fallbackTimer);
+                fetchNearbyVets({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+              },
+              () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(fallbackTimer);
+                if (explicitUserClick) showToast('未获取定位权限，已按网络位置查医院或可手输区县');
+                fetchNearbyVets();
+              },
+              { enableHighAccuracy: false, timeout: explicitUserClick ? 3800 : 2000, maximumAge: 60000 }
+            );
+          };
+
+          // 立即加载附近医院（先轻探定位，无权限自动降级按 IP 所在城市查高德真实医院）
+          requestGpsAndFetch(false);
+
+          vetGpsBtn?.addEventListener('click', () => requestGpsAndFetch(true));
+          const doAreaSearch = () => {
+            const q = (vetAreaInput?.value || '').trim();
+            if (!q) {
+              vetAreaInput?.focus();
+              showToast('请输入所在城市或区县（如：杭州西湖）');
+              return;
+            }
+            fetchNearbyVets({ q });
+          };
+          vetAreaBtn?.addEventListener('click', doAreaSearch);
+          vetAreaInput?.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              doAreaSearch();
+            }
+          });
+
+          el.querySelector('.copy-triage-btn')?.addEventListener('click', () => {
+            copyText(buildUrgentHandoffText(), '已复制送医速览，可直接发给急诊兽医或医院客服');
+          });
+
           document.addEventListener('pfm:dose-updated', (ev) => {
             if (!el.isConnected) return;
             statePayload.estimated_dose = ev.detail?.summary || '';
@@ -8625,7 +8930,7 @@
           cloudSyncBtn.addEventListener('click', () => {
             openDrawer('profile');
             if (currentUser?.is_guest) toggleAuthPanel(true);
-            showToast('在这里注册/登录账号，即可免费永久云端保存并跨设备同步');
+            showToast('在这里注册/登录账号，即可永久云端保存并跨设备同步');
           });
         }
 
@@ -8633,34 +8938,14 @@
           confirmBtn.addEventListener('click', () => {
             actionsBar.classList.add('hidden');
             resultBox.classList.remove('hidden');
-            if (isUrgent) {
-              const handoffText = [
-                `【宠物送医信息备忘单（非医疗诊断）】`,
-                `宠物：${statePayload.species} / ${statePayload.breed}`,
-                `体重：${statePayload.weight_kg}`,
-                `疑似误食：${statePayload.hazard}`,
-                `误食时间：${statePayload.ingestion_time}`,
-                ...(statePayload.estimated_dose ? [`毒理剂量估算：${statePayload.estimated_dose}`] : []),
-                `现场提醒：未自行催吐，已留存包装照片`,
-              ].join('\n');
-              resultBox.innerHTML = `
-                <div class="hitl-confirmed">
-                  <strong>送医信息备忘单已备好</strong>（仅供送医信息整理，不构成医疗诊断，无任何扣费）。请尽快联系附近 24 小时正规宠物医院，进门直接把下面信息与包装照片交给接诊执业兽医。
-                  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="btn primary copy-triage-btn">复制备忘单给兽医</button>
-                  </div>
-                </div>
-              `;
-              resultBox.querySelector('.copy-triage-btn').addEventListener('click', () => copyText(handoffText, '已复制送医备忘单'));
-              showToast('送医备忘单已备好，请尽快联系正规宠物医院');
-            }
+            resultBox.innerHTML = '<div class="hitl-confirmed"><strong>操作已确认</strong></div>';
           });
         }
 
         if (cancelBtn) {
           cancelBtn.addEventListener('click', () => {
             resultBox.classList.remove('hidden');
-            resultBox.innerHTML = '<div style="margin-top:8px;font-size:12.5px;color:var(--ink-secondary);">已取消，未发送或同步任何信息。</div>';
+            resultBox.innerHTML = '<div style="margin-top:8px;font-size:12.5px;color:var(--ink-secondary);">已取消操作。</div>';
             showToast('已取消该操作');
           });
         }
@@ -8710,7 +8995,6 @@
             <button type="button" class="btn primary proactive-share-btn">生成家人共享链接</button>
             <button type="button" class="btn ai-soft proactive-fridge-btn">家庭忌口冰箱贴</button>
             <button type="button" class="btn ghost proactive-cloud-btn">云端账号保存</button>
-            <button type="button" class="btn ghost proactive-mcp-btn">测 MCP 连通</button>
           </div>
           <div class="proactive-extra-slot hidden" style="margin-top:8px;"></div>
         `;
@@ -8727,12 +9011,6 @@
           openDrawer('profile');
           if (currentUser?.is_guest) toggleAuthPanel(true);
           showToast('注册/登录账号即可云端永久保存当前忌口与换粮计划');
-        });
-        el.querySelector('.proactive-mcp-btn')?.addEventListener('click', () => {
-          const id = 'proMcp_' + Math.random().toString(36).slice(2, 7);
-          extraSlot.id = id;
-          extraSlot.className = 'mcp-live-status';
-          testLiveMcpConnection(id);
         });
       }
 

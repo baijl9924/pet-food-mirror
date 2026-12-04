@@ -1,6 +1,7 @@
 {
   "name": "宠食照妖镜",
   "slug": "pet-food-mirror",
+  "alipay_app_id": "2021007131641235",
   "version": "6.0.0",
   "platform": "alipay-tbox",
   "distribution_channels": [

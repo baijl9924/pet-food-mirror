@@ -1,5 +1,6 @@
 App({
   globalData: {
+    appId: '2021007131641235',
     apiBase: 'https://petfood.cc.cd',
     userId: 'alipay_demo_user',
     activePet: null,
