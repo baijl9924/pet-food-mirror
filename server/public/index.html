@@ -5214,11 +5214,17 @@
       return mainSplitEl;
     }
 
+    let userReturnedToLanding = false;
+    const _initParams = new URLSearchParams(window.location.search);
+    const FORCE_LANDING = _initParams.get('landing') === '1';
+    const FORCE_APP = _initParams.get('app') === '1';
+
     function isDesktopLandingMode() {
       return window.innerWidth >= 1024 && !document.body.classList.contains('app-active');
     }
 
     function enterAppExperience() {
+      userReturnedToLanding = false;
       closeQrModal();
       document.body.classList.add('app-active');
       playReactionSfx('boop');
@@ -5226,6 +5232,7 @@
     }
 
     function exitAppExperience() {
+      userReturnedToLanding = true;
       clearTimeout(onboardTimer);
       closeDrawer();
       closePosterModal();
@@ -5259,7 +5266,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeQrModal();
     });
-    if (new URLSearchParams(window.location.search).get('app') === '1') {
+    if (FORCE_APP || (!FORCE_LANDING && localStorage.getItem('pfm_has_pet') === '1')) {
       document.body.classList.add('app-active');
     }
 
@@ -6341,8 +6348,13 @@
         const matched = activePet ? pets.find((p) => p.pet_id === activePet.pet_id) : null;
         activePet = matched || pets[0];
         preferredSpecies = activePet.species || 'cat';
+        try { localStorage.setItem('pfm_has_pet', '1'); } catch {}
+        if (!FORCE_LANDING && !userReturnedToLanding && !document.body.classList.contains('app-active')) {
+          document.body.classList.add('app-active');
+        }
       } else {
         activePet = null;
+        try { localStorage.removeItem('pfm_has_pet'); } catch {}
       }
       renderPetCapsule();
       syncSpeciesUI();
