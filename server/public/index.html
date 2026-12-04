@@ -153,56 +153,109 @@
       }
     }
 
-    /* 桌面端宽屏方案 B：顶部横幅试吃台（左活宠舞台 + 右搜食与 4×2 试吃网格等高对齐）+ 下方全宽工作区，彻底消除左下留白 */
+    /* 桌面端展示模式基础骨架（移动端 < 1024px 默认完全隐身，零负担） */
+    .pc-stage {
+      width: 100%;
+      height: 100%;
+    }
+    .pc-landing { display: none; }
+    .phone-frame {
+      width: 100%;
+      height: 100%;
+    }
+    .wide-exit-btn { display: none; }
+
+    /* 桌面端宽屏视图（由左侧展示区「切换宽屏视图」触发）：顶部横幅试吃台 + 下方全宽工作区 */
     @media (min-width: 1024px) {
-      body { padding: 14px 20px; }
-      .shell {
+      body.wide-mode {
+        background: var(--ground-outer);
+        padding: 14px 20px;
+      }
+      body.wide-mode .pc-stage {
+        max-width: 1040px;
+        margin: 0 auto;
+        height: 100%;
+        display: block;
+        padding: 0;
+      }
+      body.wide-mode .pc-landing { display: none; }
+      body.wide-mode .phone-frame {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+      }
+      body.wide-mode .phone-frame::before { display: none; }
+      body.wide-mode .shell {
         max-width: 1040px;
         height: calc(100dvh - 28px);
+        border-radius: 24px;
+        border: 1px solid var(--line-strong);
+        box-shadow: 0 14px 40px rgba(46, 35, 28, 0.08);
         display: flex;
         flex-direction: column;
       }
-      .topbar { padding: 11px 24px; min-height: 62px; }
-      .main-split {
+      body.wide-mode .wide-exit-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 36px;
+        padding: 5px 11px;
+        border-radius: var(--r-pill);
+        border: 1px solid var(--line-strong);
+        background: var(--ground);
+        color: var(--ink-secondary);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease;
+      }
+      body.wide-mode .wide-exit-btn:active { transform: scale(0.96); }
+      body.wide-mode .topbar { padding: 11px 24px; min-height: 62px; }
+      body.wide-mode .main-split {
         flex: 1;
         min-height: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 18px 26px 26px;
+        padding: 16px 26px 24px;
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 16px;
         background: var(--paper);
       }
-      .hero-rail {
+      body.wide-mode .hero-rail {
         display: grid;
         grid-template-columns: 1.06fr 1fr;
         gap: 16px;
         align-items: stretch;
       }
-      .hero-rail > .pet-hero {
+      body.wide-mode .hero-rail > .pet-hero {
         height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .hero-rail > .quick-kb {
-        background: #FFFDF8;
-        border: 1px solid var(--line);
-        border-radius: 22px;
         padding: 14px 16px;
         display: flex;
         flex-direction: column;
         justify-content: center;
       }
-      .stream {
+      body.wide-mode .hero-rail > .quick-kb {
+        background: #FFFDF8;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 13px 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      body.wide-mode .stream {
         padding: 0;
         background: transparent;
       }
-      .sender-wrap {
+      body.wide-mode .sender-wrap {
         padding: 12px 26px 16px;
       }
-      .scroll-jump {
+      body.wide-mode .scroll-jump {
         left: 50%;
       }
     }
@@ -339,9 +392,9 @@
       line-height: 1.5;
     }
     @media (min-width: 1024px) {
-      .ws-header { padding: 2px 2px 12px; gap: 4px; }
-      .ws-title { font-size: 22px; }
-      .ws-sub { font-size: 13.5px; }
+      body.wide-mode .ws-header { padding: 2px 2px 12px; gap: 4px; }
+      body.wide-mode .ws-title { font-size: 22px; }
+      body.wide-mode .ws-sub { font-size: 13.5px; }
     }
 
     /* 3 标签工作模式切换（问答 / 冰箱配餐 / 宠粮PK与词典） */
@@ -1046,16 +1099,16 @@
       .food-chip { padding: 5px 9px; font-size: 12px; }
     }
     @media (min-width: 1024px) {
-      .hero-top { flex-direction: row; align-items: center; gap: 14px; }
-      .hero-stage-btn { width: 152px; height: 142px; border-radius: 22px; }
-      .hero-stage-tag { display: inline-flex; }
-      .pet-hero h2 { display: block; font-size: 19px; }
-      .food-rail {
+      body.wide-mode .hero-top { flex-direction: row; align-items: center; gap: 14px; }
+      body.wide-mode .hero-stage-btn { width: 132px; height: 122px; border-radius: 20px; }
+      body.wide-mode .hero-stage-tag { display: inline-flex; }
+      body.wide-mode .pet-hero h2 { display: block; font-size: 19px; }
+      body.wide-mode .food-rail {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 7px;
+        gap: 6px;
       }
-      .food-chip { justify-content: center; padding: 6px 4px; font-size: 12px; }
+      body.wide-mode .food-chip { justify-content: center; min-height: 34px; padding: 4px 4px; font-size: 12px; }
     }
 
     /* 首屏试吃即时结果条（点食物芯片后直接在主舞台下方弹出） */
@@ -3524,7 +3577,8 @@
       .pet-capsule:active, .icon-btn:active, .hero-stage-btn:active,
       .hero-stage-btn.boop, .scenario-row:active, .btn:active,
       .chip-btn:active, .food-chip:active, .fridge-chip:active, .kb-shortcut-btn:active,
-      .tool-chip:active, .send-btn:active {
+      .tool-chip:active, .send-btn:active,
+      .pc-demo-btn:hover, .pc-demo-btn:active, .pc-wide-toggle:active, .wide-exit-btn:active {
         transform: none !important;
       }
       .drawer, .drawer-backdrop, .card-enter, .toast, .scroll-jump {
@@ -3533,32 +3587,599 @@
       }
     }
 
+    /* ============ 桌面端默认双栏展示台：左侧沉静暗调官网 + 右侧真机交互手机壳 ============ */
     @media (min-width: 1024px) {
-      .hero-rail > .pet-hero { padding: 14px 16px; }
-      .hero-rail > .quick-kb { padding: 13px 15px; }
-      .hero-stage-btn { width: 132px; height: 122px; border-radius: 20px; }
-      .food-rail {
+      body:not(.wide-mode) {
+        background-color: #14110F;
+        background-image:
+          radial-gradient(640px 460px at 14% 16%, rgba(251, 133, 0, 0.13), transparent 68%),
+          radial-gradient(560px 440px at 84% 86%, rgba(5, 150, 105, 0.11), transparent 70%),
+          linear-gradient(155deg, #171311 0%, #120F0D 52%, #191411 100%);
+        padding: 0;
+        overflow: hidden;
+      }
+      body:not(.wide-mode) .pc-stage {
+        max-width: 1240px;
+        width: 100%;
+        height: 100dvh;
+        margin: 0 auto;
+        padding: 18px clamp(24px, 3.8vw, 52px);
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr) 416px;
+        gap: clamp(28px, 4.2vw, 64px);
+        align-items: center;
+      }
+
+      /* 左侧沉静暗调官网品牌区 */
+      body:not(.wide-mode) .pc-landing {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        min-width: 0;
+        max-width: 640px;
+        color: #F6F1EA;
+      }
+      .pc-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        flex-wrap: wrap;
+      }
+      .pc-brand-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #FFA229 0%, #EA580C 100%);
+        color: #FFFFFF;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 8px 20px rgba(234, 88, 12, 0.32);
+        flex-shrink: 0;
+      }
+      .pc-brand-name {
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #FAF6F0;
+      }
+      .pc-brand-pill {
+        padding: 4px 10px;
+        border-radius: var(--r-pill);
+        border: 1px solid rgba(255, 240, 224, 0.14);
+        background: rgba(255, 245, 232, 0.06);
+        color: #D5C9BC;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+      .pc-headline {
+        margin: 0;
+        font-size: clamp(30px, 3.1vw, 42px);
+        font-weight: 800;
+        line-height: 1.18;
+        letter-spacing: -0.03em;
+        color: #FAF6F0;
+      }
+      .pc-headline-accent {
+        color: #FB923C;
+      }
+      .pc-subtitle {
+        margin: -6px 0 0;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: #B4A89D;
+        max-width: 540px;
+      }
+
+      /* 暗调宠物氛围特征卡 */
+      .pc-pet-banner {
+        display: grid;
+        grid-template-columns: 126px minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+        padding: 13px 15px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #211B18 0%, #1B1613 100%);
+        border: 1px solid rgba(255, 238, 218, 0.09);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      }
+      .pc-pet-art {
+        position: relative;
+        width: 126px;
+        height: 102px;
+        border-radius: 15px;
+        background: radial-gradient(circle at 50% 45%, #33271F 0%, #1C1613 100%);
+        border: 1px solid rgba(255, 236, 214, 0.1);
+        display: grid;
+        place-items: center;
+        padding: 5px;
+        overflow: hidden;
+      }
+      .pc-pet-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 15px;
+        box-shadow: inset 0 0 18px 6px rgba(24, 18, 15, 0.72);
+        pointer-events: none;
+      }
+      .pc-pet-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 11px;
+        filter: brightness(0.76) contrast(1.06) sepia(0.16);
+        display: block;
+      }
+      .pc-feature-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+      }
+      .pc-feature-item {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 12.8px;
+        line-height: 1.42;
+        color: #D9CEC3;
+      }
+      .pc-feature-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        transform: translateY(-1px);
+      }
+      .pc-feature-dot.orange { background: #FB923C; }
+      .pc-feature-dot.green { background: #34D399; }
+      .pc-feature-dot.blue { background: #60A5FA; }
+      .pc-feature-item strong {
+        color: #FAF6F0;
+        font-weight: 700;
+      }
+
+      /* 底部双操作卡：左真扫码 + 右直接驱动手机体验 */
+      .pc-action-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.12fr;
+        gap: 13px;
+        align-items: stretch;
+      }
+      .pc-qr-card,
+      .pc-demo-card {
+        border-radius: 20px;
+        background: #1D1815;
+        border: 1px solid rgba(255, 238, 218, 0.09);
+        padding: 14px;
+      }
+      .pc-qr-card {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .pc-qr-frame {
+        width: 104px;
+        height: 104px;
+        padding: 6px;
+        border-radius: 14px;
+        background: #FFFFFF;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        flex-shrink: 0;
+      }
+      .pc-qr-frame img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border-radius: 6px;
+      }
+      .pc-qr-copy {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .pc-qr-title {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #FAF6F0;
+        line-height: 1.3;
+      }
+      .pc-qr-sub {
+        font-size: 12px;
+        line-height: 1.5;
+        color: #A69A8F;
+      }
+      .pc-qr-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        align-self: flex-start;
+        margin-top: 2px;
+        padding: 2px 8px;
+        border-radius: var(--r-pill);
+        background: rgba(5, 150, 105, 0.16);
+        color: #6EE7B7;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .pc-demo-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pc-demo-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .pc-demo-title {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #FAF6F0;
+      }
+      .pc-demo-hint {
+        font-size: 11px;
+        font-weight: 700;
+        color: #FB923C;
+      }
+      .pc-demo-list {
+        display: flex;
+        flex-direction: column;
         gap: 6px;
       }
-      .food-chip {
-        min-height: 34px;
-        padding: 4px 4px;
-        font-size: 12px;
+      .pc-demo-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 11px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 240, 224, 0.1);
+        background: rgba(255, 245, 234, 0.04);
+        color: #EFE8E0;
+        font-size: 12.3px;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
+      }
+      .pc-demo-btn:hover {
+        background: rgba(251, 133, 0, 0.14);
+        border-color: rgba(251, 146, 60, 0.45);
+        transform: translateX(2px);
+      }
+      .pc-demo-btn:active { transform: scale(0.98); }
+      .pc-demo-arrow {
+        color: #FB923C;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .pc-foot-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 2px;
+        font-size: 11.5px;
+        color: #877B70;
+      }
+      .pc-wide-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: var(--r-pill);
+        border: 1px solid rgba(255, 240, 224, 0.15);
+        background: rgba(255, 245, 234, 0.05);
+        color: #D8CCC0;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
+      }
+      .pc-wide-toggle:hover {
+        background: rgba(255, 245, 234, 0.11);
+        border-color: rgba(255, 240, 224, 0.28);
+        color: #FAF6F0;
+      }
+      .pc-wide-toggle:active { transform: scale(0.96); }
+
+      /* 右侧真机手机框架：直接运行完整实时前端，零 iframe */
+      body:not(.wide-mode) .phone-frame {
+        position: relative;
+        width: 416px;
+        height: min(820px, calc(100dvh - 34px));
+        padding: 10px;
+        border-radius: 40px;
+        background: linear-gradient(155deg, #352E2A 0%, #1E1917 52%, #2B2420 100%);
+        box-shadow:
+          0 28px 72px rgba(0, 0, 0, 0.56),
+          0 0 0 1px rgba(255, 240, 224, 0.13),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        display: flex;
+        flex-direction: column;
+      }
+      body:not(.wide-mode) .phone-frame::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 64px;
+        height: 4px;
+        border-radius: 99px;
+        background: rgba(255, 245, 234, 0.18);
+        pointer-events: none;
+      }
+      body:not(.wide-mode) .phone-frame > .shell {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        margin: 0;
+        border-radius: 30px;
+        border: none;
+        box-shadow: none;
+        background: var(--ground);
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* 手机壳内（约 396px 净宽）精确还原原生移动端排版比例 */
+      body:not(.wide-mode) .phone-frame .topbar {
+        padding: 8px 11px;
+        min-height: 52px;
+        gap: 5px;
+      }
+      body:not(.wide-mode) .phone-frame .brand { gap: 6px; }
+      body:not(.wide-mode) .phone-frame .brand-mark { width: 30px; height: 30px; border-radius: 10px; }
+      body:not(.wide-mode) .phone-frame .brand-title { font-size: 14.5px; }
+      body:not(.wide-mode) .phone-frame .brand-sub { font-size: 10px; }
+      body:not(.wide-mode) .phone-frame .top-actions { gap: 4px; }
+      body:not(.wide-mode) .phone-frame .pet-capsule {
+        padding: 2px 8px 2px 3px;
+        font-size: 11px;
+        min-height: 31px;
+        max-width: 120px;
+      }
+      body:not(.wide-mode) .phone-frame .pet-avatar { width: 23px; height: 23px; }
+      body:not(.wide-mode) .phone-frame .icon-btn { width: 31px; height: 31px; }
+
+      body:not(.wide-mode) .phone-frame .main-split {
+        padding: 8px 11px 14px;
+        gap: 8px;
+        background: var(--ground);
+      }
+      body:not(.wide-mode) .phone-frame .hero-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      body:not(.wide-mode) .phone-frame .pet-hero {
+        padding: 9px 11px;
+        border-radius: 18px;
+      }
+      body:not(.wide-mode) .phone-frame .hero-bar { margin-bottom: 4px; }
+      body:not(.wide-mode) .phone-frame .pet-hero h2 { font-size: 15.5px; margin: 3px 0 4px; }
+      body:not(.wide-mode) .phone-frame .hero-quip { padding: 5px 8px; font-size: 11px; line-height: 1.35; }
+      body:not(.wide-mode) .phone-frame .hero-stage-btn { width: 84px; height: 80px; border-radius: 15px; padding: 4px; }
+      body:not(.wide-mode) .phone-frame .boop-hint { right: 4px; bottom: 4px; font-size: 9.5px; padding: 2px 6px; }
+      body:not(.wide-mode) .phone-frame .quick-kb { margin-top: 1px; }
+      body:not(.wide-mode) .phone-frame .section-row-head { margin-bottom: 4px; }
+      body:not(.wide-mode) .phone-frame .home-search-wrap { margin-bottom: 5px; }
+      body:not(.wide-mode) .phone-frame .home-search-box { min-height: 34px; }
+      body:not(.wide-mode) .phone-frame .food-rail {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+      body:not(.wide-mode) .phone-frame .food-chip {
+        min-height: 27px;
+        padding: 2px 4px;
+        gap: 4px;
+        font-size: 11px;
+        justify-content: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body:not(.wide-mode) .phone-frame .ws-header { padding: 0 2px 4px; gap: 2px; }
+      body:not(.wide-mode) .phone-frame .ws-title { font-size: 16.5px; }
+      body:not(.wide-mode) .phone-frame .ws-sub { font-size: 11px; }
+      body:not(.wide-mode) .phone-frame .ws-tabs { margin-bottom: 6px; padding: 3px; }
+      body:not(.wide-mode) .phone-frame .ws-tab-btn { min-height: 32px; font-size: 12px; padding: 4px 6px; }
+      body:not(.wide-mode) .phone-frame .scenario-sheet {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+      body:not(.wide-mode) .phone-frame .scenario-row { padding: 8px 10px; border-radius: 14px; }
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(1),
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(2) { grid-column: 1 / -1; }
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3),
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) {
+        padding: 8px 9px;
+        gap: 6px;
+        align-items: flex-start;
+      }
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3) .scenario-icon,
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) .scenario-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+      }
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3) .scenario-title,
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) .scenario-title { font-size: 12px; }
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3) .scenario-sub,
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) .scenario-sub { font-size: 10.5px; line-height: 1.25; }
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(3) .scenario-arrow,
+      body:not(.wide-mode) .phone-frame .scenario-row:nth-child(4) .scenario-arrow { display: none; }
+      body:not(.wide-mode) .phone-frame .sender-wrap { padding: 8px 11px 10px; }
+      body:not(.wide-mode) .phone-frame .sender-note { display: none; }
+      body:not(.wide-mode) .phone-frame .tool-chip { font-size: 11.5px; min-height: 30px; padding: 4px 8px; }
+
+      /* 所有抽屉、海报、建档弹窗与 Toast 严格限定在右侧手机屏内弹出 */
+      body:not(.wide-mode) .phone-frame .drawer-backdrop,
+      body:not(.wide-mode) .phone-frame .poster-backdrop,
+      body:not(.wide-mode) .phone-frame .onboard-backdrop {
+        position: absolute;
+        inset: 0;
+        border-radius: 30px;
+      }
+      body:not(.wide-mode) .phone-frame .drawer-backdrop {
+        align-items: flex-end;
         justify-content: center;
       }
-      .main-split { gap: 14px; padding: 14px 26px 20px; }
-      .ws-header { padding: 0 2px 10px; }
-      .ws-tabs { margin-bottom: 12px; }
-      .scenario-row { padding: 12px 14px; }
+      body:not(.wide-mode) .phone-frame .drawer {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: 88%;
+        border-radius: 22px 22px 0 0;
+        padding: 4px 14px 18px;
+        transform: translateY(100%);
+      }
+      body:not(.wide-mode) .phone-frame .drawer.is-expanded {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+      }
+      body:not(.wide-mode) .phone-frame .drawer-backdrop.is-open .drawer {
+        transform: translateY(0);
+      }
+      body:not(.wide-mode) .phone-frame .drawer-drag-zone {
+        display: flex;
+      }
+      body:not(.wide-mode) .phone-frame .poster-modal {
+        width: calc(100% - 20px);
+        max-width: 372px;
+        max-height: calc(100% - 22px);
+      }
+      body:not(.wide-mode) .phone-frame .onboard-modal {
+        width: calc(100% - 22px);
+        max-width: 364px;
+        max-height: calc(100% - 22px);
+      }
+      body:not(.wide-mode) .phone-frame .toast {
+        position: absolute;
+        top: 10px;
+        max-width: calc(100% - 24px);
+      }
+
+      /* 宽屏视图下轻微收紧内边距 */
+      body.wide-mode .ws-header { padding: 0 2px 10px; }
+      body.wide-mode .ws-tabs { margin-bottom: 12px; }
+      body.wide-mode .scenario-row { padding: 12px 14px; }
+    }
+
+    @media (min-width: 1024px) and (max-height: 760px) {
+      body:not(.wide-mode) .pc-landing { gap: 13px; }
+      body:not(.wide-mode) .pc-headline { font-size: clamp(26px, 2.7vw, 34px); }
+      body:not(.wide-mode) .pc-pet-banner { padding: 10px 13px; }
+      body:not(.wide-mode) .pc-pet-art { width: 108px; height: 88px; }
+      body:not(.wide-mode) .pc-qr-frame { width: 88px; height: 88px; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#chatMain">跳转到对话主区域</a>
 
-  <div class="shell">
+  <div class="pc-stage">
+    <!-- 桌面端左侧：沉静暗调官网展示区（移动端 < 1024px 自动隐藏，绝不干扰全屏体验） -->
+    <section class="pc-landing" aria-label="宠食照妖镜产品介绍与扫码入口">
+      <div class="pc-brand-row">
+        <div class="pc-brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="8.5" r="2.1"/>
+            <circle cx="16" cy="8.5" r="2.1"/>
+            <circle cx="5.2" cy="13.2" r="1.8"/>
+            <circle cx="18.8" cy="13.2" r="1.8"/>
+            <path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/>
+          </svg>
+        </div>
+        <span class="pc-brand-name">宠食照妖镜<span class="brand-dot">.</span></span>
+        <span class="pc-brand-pill">猫狗饮食安全 AI 助手</span>
+      </div>
+
+      <h1 class="pc-headline">喂毛孩子之前，<br /><span class="pc-headline-accent">3 秒</span>照出真安全</h1>
+      <p class="pc-subtitle">
+        搜食物、拍背面配料表，或直接在右侧手机点一口试吃。按你家猫狗的体重、过敏原与体质实时排雷，误食直连附近 24 小时宠物医院。
+      </p>
+
+      <div class="pc-pet-banner">
+        <div class="pc-pet-art">
+          <img src="/assets/hero-pets.webp" alt="安静守护猫狗饮食安全" width="578" height="460" />
+        </div>
+        <div class="pc-feature-list">
+          <div class="pc-feature-item">
+            <span class="pc-feature-dot orange" aria-hidden="true"></span>
+            <span><strong>1,215 条猫狗毒理与植物词典</strong> — 木糖醇、葡萄、百合花红灯硬拦截</span>
+          </div>
+          <div class="pc-feature-item">
+            <span class="pc-feature-dot green" aria-hidden="true"></span>
+            <span><strong>238 款精选配方 + 16,314 条码</strong> — 拍配料表个体排雷与 WSAVA 算克重</span>
+          </div>
+          <div class="pc-feature-item">
+            <span class="pc-feature-dot blue" aria-hidden="true"></span>
+            <span><strong>附近 24h 宠物医院实景导航</strong> — 误食立出一键拨号、路线导航与交接要点</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc-action-grid">
+        <div class="pc-qr-card">
+          <div class="pc-qr-frame">
+            <img id="pcQrImg" src="/assets/qr-petfood.png" alt="手机扫码直接使用宠食照妖镜" width="240" height="240" />
+          </div>
+          <div class="pc-qr-copy">
+            <div class="pc-qr-title">手机扫码直接用</div>
+            <div class="pc-qr-sub">微信或手机浏览器扫一扫，免下载即开，带去超市查配料、在家防误食。</div>
+            <span class="pc-qr-tag">手机原生全屏体验</span>
+          </div>
+        </div>
+
+        <div class="pc-demo-card">
+          <div class="pc-demo-head">
+            <span class="pc-demo-title">右侧手机直接体验</span>
+            <span class="pc-demo-hint">实时运行 →</span>
+          </div>
+          <div class="pc-demo-list">
+            <button type="button" class="pc-demo-btn" onclick="runShowcaseDemo('emergency')">
+              <span>误食木糖醇 · 测附近 24h 医院</span>
+              <span class="pc-demo-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="pc-demo-btn" onclick="runShowcaseDemo('catfood')">
+              <span>查猫粮配料安不安全与体质排雷</span>
+              <span class="pc-demo-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="pc-demo-btn" onclick="runShowcaseDemo('fridge')">
+              <span>冰箱剩菜 · 按体重算加餐克重</span>
+              <span class="pc-demo-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc-foot-bar">
+        <span>依据猫狗毒理词典与 WSAVA 标准，仅供参考不替代执业兽医诊断</span>
+        <button type="button" id="pcWideModeBtn" class="pc-wide-toggle" onclick="toggleWideMode(true)">
+          切换宽屏视图
+        </button>
+      </div>
+    </section>
+
+    <!-- 桌面端右侧真机交互壳（移动端自动全屏无边框） -->
+    <div class="phone-frame">
+      <div class="shell">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -3571,12 +4192,13 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 class="brand-title">宠食照妖镜<span class="brand-dot">.</span></h1>
+          <h2 class="brand-title">宠食照妖镜<span class="brand-dot">.</span></h2>
           <div class="brand-sub">猫狗饮食安全助手</div>
         </div>
       </div>
 
       <div class="top-actions">
+        <button type="button" id="wideModeExitBtn" class="wide-exit-btn" onclick="toggleWideMode(false)" aria-label="返回手机展示视图" title="返回暗调官网 + 手机预览">返回展示页</button>
         <button type="button" id="petCapsuleBtn" class="pet-capsule" onclick="openDrawer('profile')" aria-label="切换或编辑毛孩子档案">
           <img id="petAvatarImg" class="pet-avatar" src="/assets/avatar-cat.webp" alt="" width="26" height="26" />
           <span id="petCapsuleLabel" class="pet-capsule-text">猫咪 · 建档</span>
@@ -3907,9 +4529,8 @@
         <span class="sender-note">词库 + AI 实时核验</span>
       </div>
     </footer>
-  </div>
 
-  <!-- 统一底抽屉/侧抽屉（支持向上拖动或点按钮展开全屏、下拉关闭） -->
+  <!-- 统一底抽屉/侧抽屉（置于 .shell 内部，桌面手机预览模式时自动贴合在右侧手机屏内弹出） -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle">
     <div id="drawerSheet" class="drawer">
       <div id="drawerDragZone" class="drawer-drag-zone" role="button" tabindex="0" aria-label="向上拖动或点击展开全屏" title="上拖全屏 / 下拉关闭">
@@ -4237,6 +4858,9 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </div><!-- /.shell -->
+    </div><!-- /.phone-frame -->
+  </div><!-- /.pc-stage -->
 
   <script>
     const CORE_HEALTH_TAGS = ['易软便', '玻璃胃', '泌尿结石', '肾病', '胰腺炎', '肥胖', '已绝育', '挑食'];
@@ -4679,7 +5303,38 @@
     const scrollJumpBtn = document.getElementById('scrollJumpBtn');
 
     function getScrollBox() {
-      return window.innerWidth >= 1024 ? streamEl : mainSplitEl;
+      return mainSplitEl;
+    }
+
+    function isDesktopPhoneShowcase() {
+      return window.innerWidth >= 1024 && !document.body.classList.contains('wide-mode');
+    }
+
+    function toggleWideMode(forceWide) {
+      const next = typeof forceWide === 'boolean' ? forceWide : !document.body.classList.contains('wide-mode');
+      closeDrawer();
+      document.body.classList.toggle('wide-mode', next);
+      try { sessionStorage.setItem('pfm_wide_mode', next ? '1' : '0'); } catch {}
+      showToast(next ? '已切换至宽屏视图' : '已返回官网 + 手机预览');
+    }
+
+    function runShowcaseDemo(kind) {
+      dismissOnboarding(false);
+      closeDrawer();
+      if (kind === 'emergency') {
+        quickSwitchSpecies('dog');
+        playTasteDemo('木糖醇', null);
+        setTimeout(() => {
+          jumpToChatMessage('我家狗刚才不小心舔了半勺无糖酸奶，配料有木糖醇，现在怎么办？');
+        }, 260);
+      } else if (kind === 'catfood') {
+        quickSwitchSpecies('cat');
+        jumpToChatMessage('帮我查下这款猫粮安全吗：鲜鸡肉、三文鱼粉、马铃薯、卡拉胶、迷迭香提取物');
+      } else if (kind === 'fridge') {
+        quickSwitchSpecies('cat');
+        switchWorkspaceTab('fridge');
+        jumpToChatMessage('冰箱剩鸡胸肉、南瓜和一点洋葱，按我家猫咪体重算下加餐克重怎么煮？');
+      }
     }
 
     function escapeHtml(str) {
@@ -4734,13 +5389,35 @@
 
     function scrollToBottom(force = false) {
       const box = getScrollBox();
+      if (!box) return;
       if (force || userNearBottom) {
         box.scrollTop = box.scrollHeight;
+        if (force) {
+          requestAnimationFrame(() => {
+            box.scrollTop = box.scrollHeight;
+          });
+        }
         scrollJumpBtn.classList.remove('is-visible');
         userNearBottom = true;
       } else if (hasChatMessages()) {
         scrollJumpBtn.classList.add('is-visible');
       }
+    }
+
+    function jumpToChatMessage(text) {
+      const bar = document.getElementById('tasteResultBar');
+      if (bar) bar.classList.add('hidden');
+      const homeRes = document.getElementById('homeFoodResults');
+      if (homeRes) homeRes.classList.add('hidden');
+      sendMessage(text);
+      requestAnimationFrame(() => {
+        const rows = streamEl.querySelectorAll('.msg-row');
+        const last = rows[rows.length - 1];
+        if (last && typeof last.scrollIntoView === 'function') {
+          last.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }
+        scrollToBottom(true);
+      });
     }
 
     /* ============ 右栏 3 标签功能切换（快捷提问 / 冰箱配餐 / 宠粮 PK 与词典） ============ */
@@ -5179,7 +5856,7 @@
         const qText = effectiveLevel === 'RED'
           ? `我家${spWord}刚接触/啃了一口「${item.zh_name || item.name}」，结合档案看看现在怎么办？`
           : `知识库查到「${item.zh_name || item.name}」，请结合我家${spWord}当前的年龄、体重和体质做一次针对性排查，能不能吃？`;
-        sendMessage(qText);
+        jumpToChatMessage(qText);
       });
       bar.querySelector('#kbStagePosterBtn').addEventListener('click', () => {
         exportVerdictPoster({
@@ -5281,9 +5958,9 @@
       const spWord = getCurrentSpecies() === 'dog' ? '狗' : '猫';
       const entry = TASTE_FOODS[foodKey]?.[getCurrentSpecies()];
       if (entry && entry.level === 'RED') {
-        sendMessage(`我家${spWord}刚才不小心舔了一点${foodKey}，现在怎么办？`);
+        jumpToChatMessage(`我家${spWord}刚才不小心舔了一点${foodKey}，现在怎么办？`);
       } else {
-        sendMessage(`我家${spWord}能吃${foodKey}吗？`);
+        jumpToChatMessage(`我家${spWord}能吃${foodKey}吗？`);
       }
     }
 
@@ -5520,7 +6197,7 @@
       if (onboardCheckedOnce) return;
       onboardCheckedOnce = true;
       const skipParam = new URLSearchParams(window.location.search).get('skip_onboard') === '1';
-      if (skipParam || localStorage.getItem('pfm_onboarded') === '1' || pets.length > 0) return;
+      if (skipParam || localStorage.getItem('pfm_onboarded') === '1' || pets.length > 0 || isDesktopPhoneShowcase()) return;
       setTimeout(openOnboardingModal, 320);
     }
 
@@ -7258,7 +7935,7 @@
       let dragging = false;
 
       zone.addEventListener('pointerdown', (e) => {
-        if (window.innerWidth >= 680) return;
+        if (window.innerWidth >= 680 && !isDesktopPhoneShowcase()) return;
         startY = e.clientY;
         deltaY = 0;
         dragging = true;
@@ -7837,26 +8514,34 @@
       // 装饰性识别码方阵（确定性像素格）
       const qx = W - 154;
       const qy = H - 164;
+      // 绘制真实可扫二维码（/assets/qr-petfood.png），若尚未就绪则以简洁像素块兜底
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(qx - 6, qy - 6, 88, 88);
-      ctx.fillStyle = '#2E231C';
-      const pattern = [
-        '1111101011',
-        '1000100101',
-        '1010101110',
-        '1000100011',
-        '1111101001',
-        '0000000110',
-        '1011011011',
-        '0100101100',
-        '1101010111',
-        '1011101001',
-      ];
-      pattern.forEach((row, r) => {
-        for (let c = 0; c < row.length; c++) {
-          if (row[c] === '1') ctx.fillRect(qx + c * 7.6, qy + r * 7.6, 6.4, 6.4);
-        }
-      });
+      const pcQrEl = document.getElementById('pcQrImg');
+      if (pcQrEl && pcQrEl.complete && pcQrEl.naturalWidth > 0) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(pcQrEl, qx - 3, qy - 3, 82, 82);
+        ctx.imageSmoothingEnabled = true;
+      } else {
+        ctx.fillStyle = '#2E231C';
+        const pattern = [
+          '1111101011',
+          '1000100101',
+          '1010101110',
+          '1000100011',
+          '1111101001',
+          '0000000110',
+          '1011011011',
+          '0100101100',
+          '1101010111',
+          '1011101001',
+        ];
+        pattern.forEach((row, r) => {
+          for (let c = 0; c < row.length; c++) {
+            if (row[c] === '1') ctx.fillRect(qx + c * 7.6, qy + r * 7.6, 6.4, 6.4);
+          }
+        });
+      }
 
       const dataUrl = canvas.toDataURL('image/png');
       document.getElementById('posterPreviewImg').src = dataUrl;

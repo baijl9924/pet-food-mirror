@@ -886,7 +886,7 @@ async function runOfflineIntentPlanner(ctx) {
   // 3. 冰箱食谱意图
   const wantsRecipe = /冰箱|食谱|自制|水煮|清蒸|煮一顿|煮顿|做饭|猫饭|狗饭|加餐/.test(msg);
   // 4. 食品/配料/居家植物/误食分析意图（纯冰箱做饭请求由食谱引擎内部逐项排雷，避免重复叠卡片）
-  const explicitAnalyzeCue = /能吃吗|能不能吃|配料|成分|猫粮|狗粮|罐头|零食|有毒|啃了|排查/.test(msg);
+  const explicitAnalyzeCue = /能吃|能不能吃|可以吃|配料|成分|猫粮|狗粮|罐头|零食|有毒|啃了|舔了|排查/.test(msg);
   const hasExtendedKbMention = !wantsRecipe && findExtendedHitsInText(msg, { species: inferredSpecies || ctx.petProfile?.species || 'cat' }).length > 0;
   const wantsAnalyze =
     Boolean(ctx.ocrText) ||
@@ -894,7 +894,7 @@ async function runOfflineIntentPlanner(ctx) {
     emCtx.isEmergency ||
     explicitAnalyzeCue ||
     hasExtendedKbMention ||
-    (!wantsRecipe && /酸奶|巧克力|木糖醇|葡萄|青提|洋葱|大蒜|骨头|药片|卡拉胶|牛油果|冻干|三文鱼|鸡肉/.test(msg));
+    (!wantsRecipe && /酸奶|巧克力|木糖醇|葡萄|青提|洋葱|大蒜|骨头|药片|卡拉胶|牛油果|冻干|三文鱼|鸡肉|鸡胸|南瓜|肝脏|柑橘|橘子|百合/.test(msg));
 
   // 纯模糊提问且缺少宠物物种/具体食物 → 主动追问
   if (!wantsAnalyze && !wantsRecipe && !wantsProfileUpdate && !wantsAlipaySync) {

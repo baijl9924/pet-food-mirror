@@ -464,7 +464,7 @@ async function generateFoodVerdict({ foodText, petProfile, ruleResult, kbEvidenc
     headline: '放心，未见常见毒理雷区',
     reasons:
       greenHits.length > 0
-        ? [`包含优质成分「${greenHits.map((g) => g.matched_keywords[0]).slice(0, 3).join('、')}」`, '未命中猫狗毒理禁忌及已记录过敏原']
+        ? [`包含优质成分「${[...new Set(greenHits.map((g) => g.matched_keywords[0]).filter(Boolean))].slice(0, 3).join('、')}」`, '未命中猫狗毒理禁忌及已记录过敏原']
         : ['未命中猫狗毒理禁忌与常见争议添加剂', '建议一并核对包装粗蛋白与钙磷比'],
     feeding_tip:
       petProfile?.species === 'cat'
