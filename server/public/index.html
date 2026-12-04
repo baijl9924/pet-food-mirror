@@ -180,14 +180,13 @@
         grid-row: 2;
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 24px 32px 20px;
+        padding: 24px 32px 30px;
         background: var(--paper);
       }
       .sender-wrap {
         grid-column: 2;
         grid-row: 3;
         padding: 12px 32px 16px;
-        background: var(--paper);
       }
       .scroll-jump {
         left: calc(376px + (100% - 376px) / 2);
@@ -1975,12 +1974,25 @@
       transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s linear 0s;
     }
 
-    /* 核心卖点：高质感 AI 饮食排查 & 拍图问询主输入框 */
+    /* 核心卖点：高质感 AI 饮食排查 & 拍图问询主输入框（带柔和向上渐隐过渡边界） */
     .sender-wrap {
+      position: relative;
+      z-index: 6;
       flex-shrink: 0;
-      background: linear-gradient(180deg, #FFFDF8 0%, #FFF7EA 100%);
-      border-top: 1.5px solid #F3E5CF;
+      background: linear-gradient(180deg, #FFF7E9 0%, #FFF2DC 100%);
+      border-top: 1px solid rgba(235, 182, 118, 0.52);
+      box-shadow: 0 -10px 24px -12px rgba(154, 74, 5, 0.14);
       padding: 10px 14px calc(11px + env(safe-area-inset-bottom));
+    }
+    .sender-wrap::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -26px;
+      height: 26px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0) 0%, rgba(255, 249, 238, 0.68) 62%, rgba(255, 247, 233, 0.96) 100%);
     }
     .sender-eyebrow {
       display: flex;
