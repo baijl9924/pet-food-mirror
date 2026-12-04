@@ -468,6 +468,34 @@ async function run() {
     passed += 1;
     console.log('  ✓ POST /api/pet/identify（拍照一键识别建档）与 90 条规则分层出处校验通过');
 
+    // 3.9 宠粮个体化体质初筛（肾病/易软便）与 POST /api/rules/ai-analyze 个体 AI 分析校验
+    const kidneyBrands = await reqJson(baseUrl, '/api/rules/brands?species=cat&health_tags=肾病');
+    assert.strictEqual(kidneyBrands.status, 200);
+    const highProteinCat = kidneyBrands.data.data.items.find((x) => x.id === 'FOOD_01');
+    assert.ok(highProteinCat && Array.isArray(highProteinCat.personal_alerts) && highProteinCat.personal_alerts.some((a) => a.includes('肾病')));
+
+    const aiAnalyzeRes = await reqJson(baseUrl, '/api/rules/ai-analyze', {
+      method: 'POST',
+      body: {
+        mode: 'compare',
+        id_a: 'FOOD_01',
+        id_b: 'FOOD_36',
+        pet_profile: {
+          species: 'cat',
+          breed: '缅因猫',
+          weight_kg: 5.5,
+          life_stage: 'adult',
+          health_tags: ['易软便'],
+          allergens: [],
+        },
+      },
+    });
+    assert.strictEqual(aiAnalyzeRes.status, 200);
+    assert.ok(aiAnalyzeRes.data.data.analysis.summary.length > 5);
+    assert.ok(aiAnalyzeRes.data.data.analysis.feeding_plan.includes('g/日') || aiAnalyzeRes.data.data.analysis.feeding_plan.includes('克'));
+    passed += 1;
+    console.log('  ✓ 宠粮个体化健康体质初筛 + POST /api/rules/ai-analyze（按档案与体重 WSAVA 个体分析）通过');
+
     console.log(`\n✅ Pet-Food-Mirror v6.0 test suite passed (${passed}/${passed} checks)!`);
   } finally {
     server.close();
