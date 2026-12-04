@@ -691,23 +691,28 @@
       100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
     }
 
-    /* 主页左侧内嵌：1,215 条大知识库搜食直喂框 */
+    /* 主页左侧内嵌：成熟产品级 1,215 词库搜索栏（单清叉、无套娃绿框、回车/点按钮直喂演给你看） */
     .home-search-wrap {
       position: relative;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
     .home-search-box {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: var(--paper);
-      border: 1.5px solid #E5D9C6;
-      border-radius: 14px;
-      padding: 4px 10px;
-      transition: border-color var(--dur-press) ease;
+      border: 1.5px solid #E2D5C0;
+      border-radius: var(--r-pill);
+      padding: 4px 5px 4px 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: border-color var(--dur-press) ease, box-shadow var(--dur-press) ease;
     }
-    .home-search-box:focus-within { border-color: var(--orange); }
-    .home-search-box svg { color: var(--orange-press); flex-shrink: 0; }
+    .home-search-box:focus-within {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(251, 133, 0, 0.14);
+    }
+    .home-search-box svg { color: var(--ink-faint); flex-shrink: 0; }
+    .home-search-box:focus-within svg { color: var(--orange-press); }
     .home-search-input {
       flex: 1;
       min-width: 0;
@@ -716,23 +721,48 @@
       color: var(--ink);
       font-size: 13px;
       padding: 5px 0;
-      outline: none;
+      outline: none !important;
     }
+    .home-search-input:focus-visible { outline: none !important; }
     .home-search-input::placeholder { color: var(--ink-faint); }
+    input[type="search"]::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
     .home-search-clear {
       border: none;
-      background: #F1ECE3;
+      background: #EFE9DF;
       color: var(--ink-secondary);
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
       cursor: pointer;
       display: inline-grid;
       place-items: center;
       flex-shrink: 0;
+      transition: background-color var(--dur-press) ease;
     }
+    .home-search-clear:hover { background: #E2D7C6; }
+    .home-search-go {
+      border: none;
+      background: var(--orange);
+      color: #FFFFFF;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease;
+    }
+    .home-search-go:hover { background: var(--orange-press); }
+    .home-search-go:active { transform: scale(0.96); }
     .home-search-results {
       margin-top: 6px;
       background: var(--paper);
@@ -2543,28 +2573,20 @@
 
         <div class="quick-kb" style="margin-top:0;">
           <div class="section-row-head">
-            <span class="section-cue">搜 1,215 种食物/花草喂它试吃</span>
+            <span id="tasteSectionCue" class="section-cue">猫咪高频食安速试 · 1,215 条词库</span>
             <button type="button" class="section-more" onclick="openDrawer('rules')">翻全部 1,215 条 ›</button>
           </div>
-          <!-- 主页直达：1,215 条大知识库搜食喂宠框 -->
-          <div class="home-search-wrap">
+          <!-- 主页直达：成熟产品级 1,215 词库搜食框（单清叉 + 回车/按钮直接搜并演给你看） -->
+          <div id="homeSearchWrap" class="home-search-wrap">
             <div class="home-search-box">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="homeFoodSearch" class="home-search-input" type="search" autocomplete="off" placeholder="搜草莓、龟背竹、百合、布洛芬…点一下演给你看" aria-label="在主页直接搜索 1,215 种食物或植物喂宠试吃" />
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="homeFoodSearch" class="home-search-input" type="text" inputmode="search" autocomplete="off" placeholder="搜食物、花草或人药…回车直测" aria-label="在主页直接搜索 1,215 种食物或植物喂宠试吃" />
               <button type="button" id="homeFoodClearBtn" class="home-search-clear hidden" onclick="clearHomeFoodSearch()" aria-label="清空搜索">×</button>
+              <button type="button" id="homeFoodGoBtn" class="home-search-go" onclick="submitHomeFoodSearch()">搜一下</button>
             </div>
             <div id="homeFoodResults" class="home-search-results hidden" role="listbox" aria-label="大知识库搜食结果"></div>
           </div>
-          <div class="food-rail" id="tasteFoodRail" aria-label="投喂试吃食物选择">
-            <button type="button" class="food-chip" data-food="南瓜" onclick="playTasteDemo('南瓜', this)"><span class="sig-dot GREEN"></span>蒸南瓜</button>
-            <button type="button" class="food-chip" data-food="鸡胸肉" onclick="playTasteDemo('鸡胸肉', this)"><span class="sig-dot GREEN"></span>水煮鸡胸</button>
-            <button type="button" class="food-chip" data-food="牛油果" onclick="playTasteDemo('牛油果', this)"><span class="sig-dot YELLOW"></span>牛油果</button>
-            <button type="button" class="food-chip" data-food="卡拉胶" onclick="playTasteDemo('卡拉胶', this)"><span class="sig-dot YELLOW"></span>卡拉胶</button>
-            <button type="button" class="food-chip" data-food="木糖醇" onclick="playTasteDemo('木糖醇', this)"><span class="sig-dot RED"></span>木糖醇</button>
-            <button type="button" class="food-chip" data-food="洋葱" onclick="playTasteDemo('洋葱', this)"><span class="sig-dot RED"></span>洋葱大蒜</button>
-            <button type="button" class="food-chip" data-food="青提" onclick="playTasteDemo('青提', this)"><span class="sig-dot RED"></span>阳光青提</button>
-            <button type="button" class="food-chip" data-food="鸡骨头" onclick="playTasteDemo('鸡骨头', this)"><span class="sig-dot RED"></span>熟鸡骨头</button>
-          </div>
+          <div class="food-rail" id="tasteFoodRail" aria-label="按当前猫狗动态切换的投喂试吃食物"></div>
         </div>
       </aside>
 
@@ -3105,7 +3127,45 @@
         cat: { level: 'YELLOW', ruleId: 'TOX_037', title: '卡拉胶 · 歪头慎选', line: '软便星猫歪头盯紧…玻璃胃要少碰胶质罐', note: '常见争议增稠胶质，肠胃敏感/易软便猫咪建议优先选无胶主食罐。' },
         dog: { level: 'YELLOW', ruleId: 'TOX_037', title: '卡拉胶 · 歪头慎选', line: '歪头看看配料表…敏感肠胃少吃点胶质', note: '玻璃胃狗狗长期高频食用含胶零食罐可能引起软便不适。' },
       },
+      '百合花': {
+        cat: { level: 'RED', ruleId: 'PLT_0351', title: '百合花 · 猫咪剧毒躺板板！', line: '沾到一点百合花粉…啪叽！猫咪头号杀手，快拿走！', note: '百合属（香水百合/亚洲百合/黄花菜）全株含花粉对猫极致命，舔一点即可致急性肾衰竭！' },
+        dog: { level: 'YELLOW', ruleId: 'PLT_0351', title: '百合花 · 慎防啃咬', line: '虽不如对猫致命，啃花叶也容易肠胃不适吐出来', note: '真百合对猫极致命；对狗毒性较轻，但仍不建议居家让宠物啃食观赏切花。' },
+      },
+      '橘子': {
+        cat: { level: 'RED', ruleId: 'FDB_012', title: '柑橘/橘子 · 猫咪躺板板！', line: '橘皮精油冲鼻…啪叽！猫咪代谢不了，快拿走！', note: '橘子/橙子/柠檬含柠檬烯等柑橘精油，猫咪肝脏缺乏代谢酶，极易引起流涎呕吐与神经抑制！' },
+        dog: { level: 'YELLOW', ruleId: 'FDB_012', title: '柑橘/橘子 · 狗狗慎喂', line: '酸酸的歪头推开…果皮和籽绝对不能啃哦', note: '狗狗去皮去籽偶尝一瓣无妨，但柑橘酸与果皮精油仍易刺激肠胃，勿多喂。' },
+      },
+      '巧克力': {
+        cat: { level: 'RED', ruleId: 'TOX_004', title: '巧克力 · 当场躺板板！', line: '可可碱剧毒…啪叽躺板板，猫狗绝对禁碰！', note: '含可可碱与咖啡因，犬猫极难代谢，可引发呕吐、心律失常、抽搐甚至休克！' },
+        dog: { level: 'RED', ruleId: 'TOX_004', title: '巧克力 · 狗狗剧毒躺板板！', line: '偷吃黑巧…啪叽！可可碱中毒警报，快收走！', note: '犬类对可可碱极度敏感，黑巧与烘焙可可粉几小块即可危及生命！' },
+      },
+      '猪肝': {
+        cat: { level: 'YELLOW', ruleId: 'FDB_052', title: '动物肝脏 · 歪头控频', line: '闻着好香…但每周最多喂一次，吃多维A中毒哦', note: '肝脏维A与磷极高，天天喂易致骨骼畸形、挑食与肾负担，占比勿超 5%。' },
+        dog: { level: 'YELLOW', ruleId: 'FDB_052', title: '动物肝脏 · 歪头控频', line: '口水直流但得克制…每周最多吃一小口！', note: '富含营养但维生素A过量会中毒，仅作每周最多 1 次的微量辅料。' },
+      },
     };
+
+    /* 猫咪 vs 狗狗各自高频专属试吃菜单（真实体现物种毒理差异：如百合/柑橘对猫剧毒，木糖醇/巧克力/熟鸡骨对狗高危） */
+    const CAT_QUICK_FOODS = [
+      { key: '南瓜', label: '蒸南瓜' },
+      { key: '鸡胸肉', label: '水煮鸡胸' },
+      { key: '卡拉胶', label: '卡拉胶' },
+      { key: '牛油果', label: '牛油果' },
+      { key: '百合花', label: '百合花(猫剧毒)' },
+      { key: '橘子', label: '柑橘/橘子' },
+      { key: '洋葱', label: '洋葱大蒜' },
+      { key: '青提', label: '阳光青提' },
+    ];
+    const DOG_QUICK_FOODS = [
+      { key: '南瓜', label: '蒸南瓜' },
+      { key: '鸡胸肉', label: '水煮鸡胸' },
+      { key: '牛油果', label: '牛油果' },
+      { key: '猪肝', label: '动物肝脏' },
+      { key: '木糖醇', label: '木糖醇(狗剧毒)' },
+      { key: '巧克力', label: '巧克力' },
+      { key: '青提', label: '阳光青提' },
+      { key: '鸡骨头', label: '熟鸡骨头' },
+    ];
 
     /**
      * 双物种活态矢量演员生成器（猫 / 狗 × GREEN蹦高高 / YELLOW歪头推碗 / RED啪叽躺板板 / PET真骨骼揉头蹭手）
@@ -3660,8 +3720,33 @@
     }
 
     let currentTasteKbItem = null;
+    let isStagePetted = false;
     let homeSearchDebounceTimer = null;
+    let homeSearchReqSeq = 0;
+    let homeSearchLastItems = [];
     let petBoopCount = 0;
+
+    function renderQuickFoodRail(sp) {
+      const rail = document.getElementById('tasteFoodRail');
+      const cue = document.getElementById('tasteSectionCue');
+      if (!rail) return;
+      const list = sp === 'dog' ? DOG_QUICK_FOODS : CAT_QUICK_FOODS;
+      if (cue) {
+        cue.textContent = sp === 'dog' ? '狗狗专属试吃 · 1,215 词库' : '猫咪专属试吃 · 1,215 词库';
+      }
+      rail.innerHTML = '';
+      list.forEach((item) => {
+        const meta = TASTE_FOODS[item.key]?.[sp] || TASTE_FOODS[item.key]?.cat;
+        const lv = meta?.level || 'YELLOW';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'food-chip' + (currentTasteFood === item.key ? ' active-taste' : '');
+        btn.setAttribute('data-food', item.key);
+        btn.innerHTML = `<span class="sig-dot ${escapeHtml(lv)}"></span>${escapeHtml(item.label)}`;
+        btn.addEventListener('click', () => playTasteDemo(item.key, btn));
+        rail.appendChild(btn);
+      });
+    }
 
     function syncSpeciesUI() {
       const sp = getCurrentSpecies();
@@ -3669,10 +3754,20 @@
       document.getElementById('spDogBtn').classList.toggle('active', sp === 'dog');
       document.getElementById('petAvatarImg').src =
         activePet?.avatar_data_url || (sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
+      renderQuickFoodRail(sp);
       if (currentTasteKbItem) {
         playKbItemOnStage(currentTasteKbItem);
       } else if (currentTasteFood) {
         playTasteDemo(currentTasteFood, null);
+      } else if (isStagePetted) {
+        // 已在摸摸头活态演出时切换猫/狗：立刻把舞台骨骼动物同步换为对应物种！
+        const stage = document.getElementById('heroTastingStage');
+        stage.innerHTML = '';
+        void stage.offsetWidth;
+        stage.innerHTML = buildPetActorSvg(sp, 'PET');
+        showPetLiveBubble(sp === 'dog' ? '汪呜～ 换成狗狗啦！' : '喵呜～ 换成猫咪啦！');
+        document.getElementById('heroQuip').textContent =
+          sp === 'dog' ? '狗狗就位！点下面狗狗专属禁忌让我演给你看' : '猫咪就位！点下面猫咪专属禁忌让我演给你看';
       } else {
         const quips = sp === 'dog' ? DOG_QUIPS : CAT_QUIPS;
         document.getElementById('heroQuip').textContent = quips[quipIndex % quips.length];
@@ -3687,28 +3782,39 @@
       quipIndex = 0;
       renderPetCapsule();
       syncSpeciesUI();
-      showToast(sp === 'dog' ? '已切到狗狗试吃标准' : '已切到猫咪试吃标准');
+      if ((document.getElementById('homeFoodSearch')?.value || '').trim()) {
+        runHomeFoodSearch(false);
+      }
+      showToast(sp === 'dog' ? '已切到狗狗标准（含木糖醇/巧克力/熟骨等专属禁忌）' : '已切到猫咪标准（含百合/柑橘/卡拉胶等专属禁忌）');
     }
 
     /* ============ 主页左侧直接搜索 1,215 条大知识库并喂宠现场演出 ============ */
     function clearHomeFoodSearch() {
+      homeSearchReqSeq += 1;
+      clearTimeout(homeSearchDebounceTimer);
       const inp = document.getElementById('homeFoodSearch');
-      if (inp) inp.value = '';
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      homeSearchLastItems = [];
       document.getElementById('homeFoodClearBtn').classList.add('hidden');
       const box = document.getElementById('homeFoodResults');
       box.classList.add('hidden');
       box.innerHTML = '';
     }
 
-    async function runHomeFoodSearch() {
+    async function runHomeFoodSearch(showDropdown = true) {
+      const reqId = ++homeSearchReqSeq;
       const inp = document.getElementById('homeFoodSearch');
       const q = (inp.value || '').trim();
       document.getElementById('homeFoodClearBtn').classList.toggle('hidden', !q);
       const box = document.getElementById('homeFoodResults');
       if (!q) {
+        homeSearchLastItems = [];
         box.classList.add('hidden');
         box.innerHTML = '';
-        return;
+        return [];
       }
       try {
         const sp = getCurrentSpecies();
@@ -3721,7 +3827,11 @@
           life_stage: activePet?.life_stage || '',
         });
         const res = await fetch('/api/rules?' + qs.toString()).then((r) => r.json());
+        if (reqId !== homeSearchReqSeq) return [];
         const items = res.data?.items || [];
+        homeSearchLastItems = items;
+        if (!showDropdown) return items;
+
         box.classList.remove('hidden');
         box.innerHTML = '';
         const spWord = sp === 'dog' ? '狗狗' : '猫咪';
@@ -3733,17 +3843,17 @@
           btn.className = 'home-search-row';
           btn.innerHTML = `
             <div class="home-search-row-main">
-              <div class="home-search-row-title">未直接收录「${escapeHtml(q)}」→ 交给 AI 排查</div>
+              <div class="home-search-row-title">词库暂未直接收录「${escapeHtml(q)}」→ 回车交给 AI 排查</div>
               <div class="home-search-row-sub">结合我家${spWord}档案实时查能不能吃、要注意什么</div>
             </div>
             <span style="color:var(--orange-press);font-size:12px;font-weight:800;flex-shrink:0;">问 AI ›</span>
           `;
           btn.addEventListener('click', () => {
-            clearHomeFoodSearch();
+            box.classList.add('hidden');
             sendMessage(`请结合我家${spWord}档案状况，排查「${q}」能不能吃？`);
           });
           box.appendChild(btn);
-          return;
+          return items;
         }
 
         items.forEach((item) => {
@@ -3758,7 +3868,7 @@
                 <span>${escapeHtml(item.name)}</span>
                 <span style="font-size:11px;font-weight:700;color:var(--ink-faint);">${escapeHtml(lvMap[item.level] || item.level)}${escapeHtml(alertFlag)}</span>
               </div>
-              <div class="home-search-row-sub">${escapeHtml(item.reason)}</div>
+              <div class="home-search-row-sub">${escapeHtml(String(item.reason || '').replace(/\*\*/g, ''))}</div>
             </div>
             <span style="color:var(--orange-press);font-size:11.5px;font-weight:800;flex-shrink:0;">喂一口 ›</span>
           `;
@@ -3768,17 +3878,60 @@
           });
           box.appendChild(row);
         });
+        return items;
       } catch {
         box.classList.add('hidden');
+        return [];
       }
     }
 
-    document.getElementById('homeFoodSearch').addEventListener('input', () => {
+    async function submitHomeFoodSearch() {
+      const inp = document.getElementById('homeFoodSearch');
+      const q = (inp.value || '').trim();
+      if (!q) {
+        inp.focus();
+        showToast('输入食物或花草名，回车立刻演给你看');
+        return;
+      }
       clearTimeout(homeSearchDebounceTimer);
-      homeSearchDebounceTimer = setTimeout(runHomeFoodSearch, 160);
+      const items = await runHomeFoodSearch(false);
+      const box = document.getElementById('homeFoodResults');
+      box.classList.add('hidden');
+      if (items.length > 0) {
+        playKbItemOnStage(items[0]);
+      } else {
+        const spWord = getCurrentSpecies() === 'dog' ? '狗狗' : '猫咪';
+        sendMessage(`请结合我家${spWord}档案状况，排查「${q}」能不能吃？`);
+      }
+    }
+
+    const homeFoodSearchEl = document.getElementById('homeFoodSearch');
+    homeFoodSearchEl.addEventListener('input', () => {
+      clearTimeout(homeSearchDebounceTimer);
+      homeSearchDebounceTimer = setTimeout(() => runHomeFoodSearch(true), 140);
+    });
+    homeFoodSearchEl.addEventListener('focus', () => {
+      if ((homeFoodSearchEl.value || '').trim()) {
+        runHomeFoodSearch(true);
+      }
+    });
+    homeFoodSearchEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitHomeFoodSearch();
+      } else if (e.key === 'Escape') {
+        document.getElementById('homeFoodResults').classList.add('hidden');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('homeSearchWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        document.getElementById('homeFoodResults').classList.add('hidden');
+      }
     });
 
     function playKbItemOnStage(item) {
+      isStagePetted = false;
       currentTasteKbItem = item;
       currentTasteFood = null;
       document.querySelectorAll('#tasteFoodRail .food-chip').forEach((btn) => btn.classList.remove('active-taste'));
@@ -3829,7 +3982,7 @@
           <span class="kb-rule-id">${escapeHtml(item.id)}</span>
         </div>
         ${personalHtml}
-        <div class="taste-result-desc">${escapeHtml(item.reason)}</div>
+        <div class="taste-result-desc">${escapeHtml(String(item.reason || '').replace(/\*\*/g, ''))}</div>
         <div class="taste-result-actions">
           <button type="button" class="btn sm ${effectiveLevel === 'RED' ? 'danger' : 'primary'}" id="kbStageAskBtn">
             ${effectiveLevel === 'RED' ? 'AI 出急救指南与备忘单' : `结合我家${spWord} AI 再排查`}
@@ -3864,6 +4017,7 @@
         openDrawer('rules', foodKey);
         return;
       }
+      isStagePetted = false;
       currentTasteKbItem = null;
       currentTasteFood = foodKey;
       const sp = getCurrentSpecies();
@@ -3963,6 +4117,7 @@
     }
 
     function wakePet() {
+      isStagePetted = false;
       currentTasteFood = null;
       currentTasteKbItem = null;
       document.querySelectorAll('#tasteFoodRail .food-chip').forEach((b) => b.classList.remove('active-taste'));
@@ -4054,12 +4209,13 @@
       }
 
       // 摸摸头真骨骼演出：把静态合照切为活态骨骼小猫/小狗（仰头蹭手 + 耳朵微贴轻抖 + 交替踩奶 + 疯狂摇尾 + 头顶对话气泡！）
+      isStagePetted = true;
       petBoopCount += 1;
       quipIndex += 1;
       const stage = document.getElementById('heroTastingStage');
       stage.innerHTML = '';
       void stage.offsetWidth;
-      stage.innerHTML = buildPetActorSvg(sp, petBoopCount % 4 === 0 ? 'GREEN' : 'PET');
+      stage.innerHTML = buildPetActorSvg(sp, 'PET');
       spawnPetBurst('heart');
       playReactionSfx(petBoopCount % 3 === 0 ? 'GREEN' : 'boop');
 
@@ -6308,6 +6464,7 @@
       }
     });
 
+    renderQuickFoodRail('cat');
     ensureAuth();
   </script>
 </body>
