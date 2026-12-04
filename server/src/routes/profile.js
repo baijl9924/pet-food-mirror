@@ -81,6 +81,15 @@ router.post('/profile', async (req, res, next) => {
           )
         : existing?.health_tags || [];
 
+      const cleanAvatar =
+        typeof body.avatar_data_url === 'string' &&
+        body.avatar_data_url.length <= 70000 &&
+        /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(body.avatar_data_url)
+          ? body.avatar_data_url
+          : body.avatar_data_url === null
+          ? null
+          : existing?.avatar_data_url || null;
+
       const pet = {
         pet_id: existing ? existing.pet_id : `pet_${crypto.randomBytes(4).toString('hex')}`,
         user_id: userId,
@@ -97,6 +106,7 @@ router.post('/profile', async (req, res, next) => {
         weight_kg: weightKg,
         allergens: cleanAllergens,
         health_tags: cleanHealthTags,
+        avatar_data_url: cleanAvatar,
         preference_note: body.preference_note !== undefined ? String(body.preference_note || '').replace(/[\r\n<>]/g, ' ').trim().slice(0, 30) || null : existing?.preference_note || null,
         updated_at: new Date().toISOString(),
       };

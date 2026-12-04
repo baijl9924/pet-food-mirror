@@ -3,7 +3,8 @@ const path = require('path');
 const crypto = require('crypto');
 const cors = require('cors');
 const config = require('./config/env');
-const { authMiddleware, signToken } = require('./middleware/auth');
+const store = require('./db/store');
+const { authMiddleware, signToken, verifyToken } = require('./middleware/auth');
 const profileRoutes = require('./routes/profile');
 const analyzeRoutes = require('./routes/analyze');
 const recipeRoutes = require('./routes/recipe');
@@ -89,23 +90,133 @@ app.get('/health', (_req, res) => {
     service: 'pet-food-mirror',
     version: '6.0.0',
     qwen_configured: Boolean(config.dashscope.apiKey),
+    ai_provider: config.ai.provider,
+    text_model: config.ai.textModel,
+    vl_model: config.ai.vlModel,
     mcp_endpoint: '/api/mcp',
     agent_endpoint: '/api/agent/chat',
   });
 });
 
+function extractVerifiedGuestId(req) {
+  const authHeader = req.headers.authorization || '';
+  if (!authHeader.startsWith('Bearer ')) return null;
+  const verified = verifyToken(authHeader.slice(7).trim());
+  if (verified && verified.userId && String(verified.userId).startsWith('guest_')) {
+    return verified.userId;
+  }
+  return null;
+}
+
 // 游客会话：生产环境可按需禁用，开发/公开演示环境允许直接体验
-app.post('/api/auth/guest', rateLimiter({ max: 10 }), (_req, res) => {
+app.post('/api/auth/guest', rateLimiter({ max: 15 }), (_req, res) => {
   if (config.nodeEnv === 'production') {
     return res.status(403).json({
       ok: false,
       code: 'GUEST_DISABLED_IN_PROD',
-      error: '生产环境已关闭游客会话，请通过支付宝小程序授权登录。',
+      error: '生产环境已关闭游客会话，请注册/登录账号或通过支付宝小程序授权登录。',
     });
   }
   const userId = `guest_${crypto.randomBytes(6).toString('hex')}`;
   const token = signToken({ userId, provider: 'guest' });
-  return res.json({ ok: true, data: { user_id: userId, token } });
+  return res.json({ ok: true, data: { user_id: userId, provider: 'guest', is_guest: true, token } });
+});
+
+// 网页端账号注册（支持自动将当前游客模式的宠物档案与核验历史无缝转正绑定）
+app.post('/api/auth/register', rateLimiter({ max: 12 }), async (req, res, next) => {
+  try {
+    const { account, password, nickname } = req.body || {};
+    const cleanAcc = String(account || '').trim();
+    const cleanPwd = String(password || '');
+    if (cleanAcc.length < 3 || cleanAcc.length > 24 || !/^[\u4e00-\u9fa5a-zA-Z0-9_.-]+$/.test(cleanAcc)) {
+      return res.status(400).json({ ok: false, error: '账号请使用 3–24 位手机号、字母、数字或中文，不含空格与特殊符号。' });
+    }
+    if (cleanPwd.length < 6 || cleanPwd.length > 64) {
+      return res.status(400).json({ ok: false, error: '密码长度需在 6–64 位之间。' });
+    }
+    const guestUserId = extractVerifiedGuestId(req);
+    const result = await store.registerUser({ account: cleanAcc, password: cleanPwd, nickname, guestUserId });
+    if (!result.ok) {
+      return res.status(result.status || 400).json({ ok: false, code: result.code, error: result.error });
+    }
+    const token = signToken(
+      { userId: result.user.user_id, provider: 'account', account: result.user.account, nickname: result.user.nickname },
+      30 * 86400
+    );
+    return res.status(201).json({
+      ok: true,
+      data: {
+        user_id: result.user.user_id,
+        account: result.user.account,
+        nickname: result.user.nickname,
+        provider: 'account',
+        is_guest: false,
+        migrated_pets: result.migrated_pets,
+        migrated_history: result.migrated_history,
+        token,
+      },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 网页端账号登录（可选合并当前游客模式新建的宠物档案）
+app.post('/api/auth/login', rateLimiter({ max: 20 }), async (req, res, next) => {
+  try {
+    const { account, password, merge_guest = true } = req.body || {};
+    const cleanAcc = String(account || '').trim();
+    const cleanPwd = String(password || '');
+    if (!cleanAcc || !cleanPwd) {
+      return res.status(400).json({ ok: false, error: '请输入账号和密码。' });
+    }
+    const guestUserId = extractVerifiedGuestId(req);
+    const result = await store.loginUser({
+      account: cleanAcc,
+      password: cleanPwd,
+      guestUserId,
+      mergeGuest: merge_guest !== false,
+    });
+    if (!result.ok) {
+      return res.status(result.status || 401).json({ ok: false, code: result.code, error: result.error });
+    }
+    const token = signToken(
+      { userId: result.user.user_id, provider: 'account', account: result.user.account, nickname: result.user.nickname },
+      30 * 86400
+    );
+    return res.json({
+      ok: true,
+      data: {
+        user_id: result.user.user_id,
+        account: result.user.account,
+        nickname: result.user.nickname,
+        provider: 'account',
+        is_guest: false,
+        migrated_pets: result.migrated_pets,
+        migrated_history: result.migrated_history,
+        token,
+      },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 查询当前会话身份（游客模式 vs 正式注册账号）
+app.get('/api/auth/me', authMiddleware, (req, res) => {
+  const uid = req.user.userId;
+  const isGuest = req.user.provider === 'guest' || String(uid).startsWith('guest_');
+  const accountUser = !isGuest ? store.getUserById(uid) : null;
+  return res.json({
+    ok: true,
+    data: {
+      user_id: uid,
+      provider: req.user.provider || (isGuest ? 'guest' : 'account'),
+      is_guest: isGuest,
+      account: accountUser?.account || null,
+      nickname: accountUser?.nickname || null,
+    },
+  });
 });
 
 // 支付宝小程序登录：生产环境必须已配置支付宝应用凭据并走官方 OAuth 校验，禁止任意字符串哈希伪造身份

@@ -1534,6 +1534,104 @@
     .tag-btn:active { transform: scale(0.96); }
     .tag-btn.selected { background: var(--seal); color: #FFFFFF; border-color: var(--seal); }
 
+    /* 账号模式（游客 / 注册登录云端保存）与拍照一键建档卡片 */
+    .account-card {
+      padding: 11px 12px;
+      border-radius: var(--r-md);
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      margin-bottom: 12px;
+    }
+    .account-card.is-member { background: var(--green-bg); border-color: var(--green-line); }
+    .account-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .account-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .account-sub { font-size: 11.5px; color: var(--ink-secondary); margin-top: 3px; line-height: 1.45; }
+    .auth-panel {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--ground);
+      border: 1px solid var(--line);
+    }
+    .auth-mode-btn {
+      min-height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-mode-btn.active { background: var(--seal); color: #FFFFFF; }
+    .auth-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--paper-warm);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .photo-id-box {
+      padding: 11px 12px;
+      border-radius: var(--r-md);
+      background: var(--butter);
+      border: 1.5px dashed var(--butter-line);
+      margin-bottom: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .photo-id-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .photo-id-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid #FFFFFF;
+      background: var(--paper);
+      flex-shrink: 0;
+    }
+    .photo-id-hint {
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--amber-line);
+      font-size: 11.5px;
+      color: var(--amber-ink);
+      line-height: 1.45;
+    }
+
     /* 知识库 & 热门宠粮 PK 抽屉 */
     .kb-tabs {
       display: grid;
@@ -2060,8 +2158,45 @@
         </button>
       </div>
 
-      <!-- 1. 档案面板 -->
+      <!-- 1. 档案面板（含游客/账号登录切换 + 拍照一键识别建档） -->
       <div id="drawerProfilePane">
+        <!-- 账号保存模式卡：零门槛游客模式 vs 注册登录永久云端保存 -->
+        <div id="accountStatusCard" class="account-card">
+          <div class="account-head">
+            <span id="accountBadgeText" class="account-badge">游客模式 · 本机暂存</span>
+            <button type="button" id="accountToggleBtn" class="btn sm primary" onclick="toggleAuthPanel()">注册/登录永久保存</button>
+          </div>
+          <div id="accountSubText" class="account-sub">免注册直接体验；清缓存或换手机会丢失档案，注册账号可一键转正当前数据并跨设备保存。</div>
+
+          <div id="authInlinePanel" class="auth-panel hidden">
+            <div class="auth-mode-tabs" role="tablist" aria-label="选择注册或登录">
+              <button type="button" id="authTabRegister" class="auth-mode-btn active" onclick="switchAuthMode('register')">注册并转正档案</button>
+              <button type="button" id="authTabLogin" class="auth-mode-btn" onclick="switchAuthMode('login')">登录已有账号</button>
+            </div>
+            <input id="authAccountInput" class="auth-input" type="text" autocomplete="username" placeholder="账号名或手机号（3–24 位）" />
+            <input id="authPasswordInput" class="auth-input" type="password" autocomplete="current-password" placeholder="密码（至少 6 位）" />
+            <input id="authNicknameInput" class="auth-input" type="text" autocomplete="nickname" placeholder="昵称（选填，例如：橘座铲屎官）" />
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="authSubmitBtn" class="btn primary" style="flex:1;" onclick="submitAccountAuth()">注册并绑定当前档案</button>
+              <button type="button" class="btn ghost" onclick="toggleAuthPanel(false)">先做游客</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 拍照一键识别建档（调用后端 POST /api/pet/identify） -->
+        <div class="photo-id-box">
+          <input type="file" id="petPhotoInput" accept="image/*" class="hidden" />
+          <div class="photo-id-top">
+            <img id="petFormAvatarPreview" class="photo-id-thumb" src="/assets/avatar-cat.webp" alt="毛孩子头像预览" width="48" height="48" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--ink);">拍照一键建档（AI 识品种 + 设真照头像）</div>
+              <div style="font-size:11.5px;color:var(--ink-secondary);margin-top:2px;">传一张毛孩子正脸/全身照，自动预填下方表单</div>
+            </div>
+            <button type="button" id="photoIdentifyBtn" class="btn sm primary" onclick="document.getElementById('petPhotoInput').click()">拍照识别</button>
+          </div>
+          <div id="photoIdHint" class="photo-id-hint hidden"></div>
+        </div>
+
         <div class="field-group">
           <label>家里毛孩子（支持多宠切换）</label>
           <div id="petChipList" class="chip-row"></div>
@@ -2072,6 +2207,7 @@
         </div>
 
         <input type="hidden" id="petId" />
+        <input type="hidden" id="petAvatarData" />
         <div class="field-grid">
           <div class="field-group">
             <label for="petSpecies">物种</label>
@@ -2120,8 +2256,8 @@
         <!-- 子视图 A：国产/进口热门宠粮 & 两款对比 PK -->
         <div id="kbBrandsView">
           <div class="kb-sources-box" style="margin-top:10px;">
-            <strong>国产 + 进口市售宠粮真实配料速查（实时过毒理与忌口库）</strong>
-            <span>任选两款点「选去 PK」，同屏比对安全分、风险项与单价；也可一键试用推荐对比。</span>
+            <strong>52 款市售宠粮参考配料对照库（实时过毒理与忌口库）</strong>
+            <span>任选两款点「选去 PK」比对安全分、风险项与单价。注：配方整理自公开资料，具体批次请以实物包装背面为准。</span>
             <div style="margin-top:4px;display:flex;gap:7px;flex-wrap:wrap;">
               <button type="button" id="demoPkBtn" class="btn sm primary" onclick="runDemoBrandPk()">一键示例 PK（鲜朗 vs 平价商超粮）</button>
               <button type="button" class="btn sm" onclick="closeDrawer();quickCheckSampleBarcode()">扫码查皇家条码库</button>
@@ -2197,22 +2333,22 @@
       '摸摸狗头，今天也做健健康康的干饭汪',
     ];
 
-    /* 首屏试吃小剧场的确定性规则速查表（与 toxic_rules.json 规则号一一对应） */
+    /* 首屏试吃小剧场的确定性规则速查表（已 100% 对齐 toxic_rules.json 真实规则编号） */
     const TASTE_FOODS = {
       '南瓜': {
-        cat: { level: 'GREEN', ruleId: 'TOX_062', title: '蒸南瓜 · 放心干饭！', line: '啊呜！甜甜的蒸南瓜，开心原地蹦高高！', note: '去皮去籽蒸熟泥，富含膳食纤维，帮猫咪温和调理肠胃。' },
-        dog: { level: 'GREEN', ruleId: 'TOX_062', title: '蒸南瓜 · 放心干饭！', line: '汪呜！南瓜泥太香啦，尾巴摇成小风扇！', note: '无油无盐蒸熟后少量拌粮，帮助狗狗肠胃蠕动。' },
+        cat: { level: 'GREEN', ruleId: 'TOX_063', title: '蒸南瓜 · 放心干饭！', line: '啊呜！甜甜的蒸南瓜，开心原地蹦高高！', note: '去皮去籽蒸熟泥，富含膳食纤维，帮猫咪温和调理肠胃。' },
+        dog: { level: 'GREEN', ruleId: 'TOX_063', title: '蒸南瓜 · 放心干饭！', line: '汪呜！南瓜泥太香啦，尾巴摇成小风扇！', note: '无油无盐蒸熟后少量拌粮，帮助狗狗肠胃蠕动。' },
       },
       '鸡胸肉': {
-        cat: { level: 'GREEN', ruleId: 'TOX_061', title: '水煮鸡胸 · 放心干饭！', line: '真香！纯肉块吃一口直接蹦起来！', note: '优质低脂高蛋白，清水煮熟撕碎即可作每周 1–2 次加餐。' },
-        dog: { level: 'GREEN', ruleId: 'TOX_061', title: '水煮鸡胸 · 放心干饭！', line: '干饭啦！水煮鸡胸肉好吃到起飞！', note: '去皮去骨水煮无调味，安全又省心的训练与加餐肉源。' },
+        cat: { level: 'GREEN', ruleId: 'TOX_062', title: '水煮鸡胸 · 放心干饭！', line: '真香！纯肉块吃一口直接蹦起来！', note: '优质低脂高蛋白，清水煮熟撕碎即可作每周 1–2 次加餐。' },
+        dog: { level: 'GREEN', ruleId: 'TOX_062', title: '水煮鸡胸 · 放心干饭！', line: '干饭啦！水煮鸡胸肉好吃到起飞！', note: '去皮去骨水煮无调味，安全又省心的训练与加餐肉源。' },
       },
       '牛油果': {
         cat: { level: 'YELLOW', ruleId: 'TOX_010', title: '牛油果 · 歪头慎喂', line: '闻起来油油的…先用爪子把碗推远半寸', note: '果皮果核含 Persin 毒素且果肉高脂易诱发胰腺炎，不建议喂食。' },
         dog: { level: 'YELLOW', ruleId: 'TOX_010', title: '牛油果 · 歪头慎喂', line: '歪头犹豫中…油太大了还是别吃吧', note: '高脂且果核易致肠道梗阻，建议避开人类餐桌牛油果。' },
       },
       '木糖醇': {
-        cat: { level: 'YELLOW', ruleId: 'TOX_079', title: '木糖醇 · 歪头劝阻', line: '代糖怪怪的，歪头推开不给碰！', note: '虽不如犬类低血糖剧烈，仍不建议猫咪接触含木糖醇人类无糖食品。' },
+        cat: { level: 'YELLOW', ruleId: 'TOX_086', title: '木糖醇 · 歪头劝阻', line: '代糖怪怪的，歪头推开不给碰！', note: '虽不如犬类低血糖剧烈，仍不建议猫咪接触含木糖醇人类无糖食品。' },
         dog: { level: 'RED', ruleId: 'TOX_001', title: '木糖醇 · 当场躺板板！', line: '舔了一口无糖酸奶…啪叽！躺板板警告，快拿走！', note: '极微量即可引发犬类胰岛素骤升、致命低血糖与急性肝衰竭！切勿喂食。' },
       },
       '青提': {
@@ -2224,12 +2360,12 @@
         dog: { level: 'RED', ruleId: 'TOX_002', title: '洋葱大蒜 · 当场躺板板！', line: '沾到蒜泥葱油…啪叽！躺板板，绝对不能喂！', note: '葱蒜韭菜煮熟或脱水成粉依然有毒，可致犬类溶血性贫血。' },
       },
       '鸡骨头': {
-        cat: { level: 'RED', ruleId: 'TOX_008', title: '熟鸡骨头 · 当场躺板板！', line: '熟骨头会裂成尖刺…啪叽躺板板，千万别给！', note: '煮熟禽骨咬碎后呈尖锐针片，极易划破食道与肠胃引起内出血。' },
-        dog: { level: 'RED', ruleId: 'TOX_008', title: '熟鸡骨头 · 当场躺板板！', line: '熟鸡骨太危险啦…啪叽躺板板警告！', note: '熟鸡鸭鹅骨易碎裂划伤消化道或引发肠梗阻，严禁投喂剩菜骨头。' },
+        cat: { level: 'RED', ruleId: 'TOX_017', title: '熟鸡骨头 · 当场躺板板！', line: '熟骨头会裂成尖刺…啪叽躺板板，千万别给！', note: '煮熟禽骨咬碎后呈尖锐针片，极易划破食道与肠胃引起内出血。' },
+        dog: { level: 'RED', ruleId: 'TOX_017', title: '熟鸡骨头 · 当场躺板板！', line: '熟鸡骨太危险啦…啪叽躺板板警告！', note: '熟鸡鸭鹅骨易碎裂划伤消化道或引发肠梗阻，严禁投喂剩菜骨头。' },
       },
       '卡拉胶': {
-        cat: { level: 'YELLOW', ruleId: 'TOX_030', title: '卡拉胶 · 歪头慎选', line: '软便星猫歪头盯紧…玻璃胃要少碰胶质罐', note: '常见争议增稠胶质，肠胃敏感/易软便猫咪建议优先选无胶主食罐。' },
-        dog: { level: 'YELLOW', ruleId: 'TOX_030', title: '卡拉胶 · 歪头慎选', line: '歪头看看配料表…敏感肠胃少吃点胶质', note: '玻璃胃狗狗长期高频食用含胶零食罐可能引起软便不适。' },
+        cat: { level: 'YELLOW', ruleId: 'TOX_037', title: '卡拉胶 · 歪头慎选', line: '软便星猫歪头盯紧…玻璃胃要少碰胶质罐', note: '常见争议增稠胶质，肠胃敏感/易软便猫咪建议优先选无胶主食罐。' },
+        dog: { level: 'YELLOW', ruleId: 'TOX_037', title: '卡拉胶 · 歪头慎选', line: '歪头看看配料表…敏感肠胃少吃点胶质', note: '玻璃胃狗狗长期高频食用含胶零食罐可能引起软便不适。' },
       },
     };
 
@@ -2497,6 +2633,8 @@
     }
 
     let token = localStorage.getItem('pfm_token') || '';
+    let currentUser = { is_guest: true, provider: 'guest', account: null, nickname: null };
+    let authPanelMode = 'register';
     let pets = [];
     let activePet = null;
     let preferredSpecies = 'cat';
@@ -2663,7 +2801,8 @@
       const sp = getCurrentSpecies();
       document.getElementById('spCatBtn').classList.toggle('active', sp === 'cat');
       document.getElementById('spDogBtn').classList.toggle('active', sp === 'dog');
-      document.getElementById('petAvatarImg').src = sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp';
+      document.getElementById('petAvatarImg').src =
+        activePet?.avatar_data_url || (sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
       if (currentTasteFood) {
         playTasteDemo(currentTasteFood, null);
       } else {
@@ -2841,6 +2980,7 @@
           token = res.data.token;
           localStorage.setItem('pfm_token', token);
         }
+        await loadCurrentAccount();
         await loadPets();
       } catch (e) {
         if (e && e.status === 401) {
@@ -2849,10 +2989,162 @@
           const res = await api('/api/auth/guest', 'POST');
           token = res.data.token;
           localStorage.setItem('pfm_token', token);
+          await loadCurrentAccount();
           await loadPets();
         }
       }
     }
+
+    async function loadCurrentAccount() {
+      try {
+        const res = await api('/api/auth/me');
+        currentUser = res.data || { is_guest: true, provider: 'guest' };
+      } catch {
+        currentUser = { is_guest: true, provider: 'guest' };
+      }
+      renderAccountCard();
+    }
+
+    function renderAccountCard() {
+      const card = document.getElementById('accountStatusCard');
+      const badge = document.getElementById('accountBadgeText');
+      const sub = document.getElementById('accountSubText');
+      const btn = document.getElementById('accountToggleBtn');
+      const panel = document.getElementById('authInlinePanel');
+      if (!card) return;
+
+      if (!currentUser.is_guest && currentUser.account) {
+        card.classList.add('is-member');
+        badge.textContent = `已登录 · ${currentUser.nickname || currentUser.account}（云端保存）`;
+        sub.textContent = `账号 ${currentUser.account}：毛孩子档案、忌口记忆与核验历史已永久绑定云端，换手机登录即可同步。`;
+        btn.textContent = '退出切回游客';
+        btn.className = 'btn sm ghost';
+        btn.onclick = logoutToGuest;
+        panel.classList.add('hidden');
+      } else {
+        card.classList.remove('is-member');
+        badge.textContent = '游客模式 · 本机暂存';
+        sub.textContent = '免注册直接体验；清缓存或换手机会丢失档案，注册账号可一键转正当前数据并跨设备保存。';
+        btn.textContent = '注册/登录永久保存';
+        btn.className = 'btn sm primary';
+        btn.onclick = () => toggleAuthPanel();
+      }
+    }
+
+    function toggleAuthPanel(force) {
+      const panel = document.getElementById('authInlinePanel');
+      const open = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !open);
+      if (open) document.getElementById('authAccountInput').focus();
+    }
+
+    function switchAuthMode(mode) {
+      authPanelMode = mode === 'login' ? 'login' : 'register';
+      const isReg = authPanelMode === 'register';
+      document.getElementById('authTabRegister').classList.toggle('active', isReg);
+      document.getElementById('authTabLogin').classList.toggle('active', !isReg);
+      document.getElementById('authNicknameInput').classList.toggle('hidden', !isReg);
+      document.getElementById('authSubmitBtn').textContent = isReg ? '注册并绑定当前档案' : '登录并同步云端档案';
+    }
+
+    async function submitAccountAuth() {
+      const account = document.getElementById('authAccountInput').value.trim();
+      const password = document.getElementById('authPasswordInput').value;
+      const nickname = document.getElementById('authNicknameInput').value.trim();
+      const btn = document.getElementById('authSubmitBtn');
+      if (!account || !password) {
+        showToast('请先输入账号和密码');
+        return;
+      }
+      btn.disabled = true;
+      const oldText = btn.textContent;
+      btn.textContent = authPanelMode === 'register' ? '正在注册…' : '正在登录…';
+      try {
+        const endpoint = authPanelMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const res = await api(endpoint, 'POST', { account, password, nickname: nickname || undefined, merge_guest: true });
+        token = res.data.token;
+        localStorage.setItem('pfm_token', token);
+        document.getElementById('authPasswordInput').value = '';
+        await loadCurrentAccount();
+        await loadPets();
+        const mig = res.data.migrated_pets ? `，已自动转正 ${res.data.migrated_pets} 只毛孩子档案` : '';
+        showToast((authPanelMode === 'register' ? '注册成功' : '登录成功') + mig);
+        playReactionSfx('GREEN');
+      } catch (err) {
+        showToast(err.error || '账号验证未通过，请检查后重试');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    async function logoutToGuest() {
+      localStorage.removeItem('pfm_token');
+      token = '';
+      activePet = null;
+      pets = [];
+      await ensureAuth();
+      showToast('已退出登录，切回游客模式');
+    }
+
+    function compressPhotoForWidth(file, maxW, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    document.getElementById('petPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const btn = document.getElementById('photoIdentifyBtn');
+      const hint = document.getElementById('photoIdHint');
+      btn.disabled = true;
+      btn.textContent = '识别中…';
+      hint.classList.remove('hidden');
+      hint.textContent = '正在调用视觉 AI 识别毛孩子物种、品种与体况…';
+      try {
+        if (!token) await ensureAuth();
+        const [fullB64, avatarThumb] = await Promise.all([
+          compressPhotoForWidth(file, 640, 0.76),
+          compressPhotoForWidth(file, 140, 0.7),
+        ]);
+        document.getElementById('petFormAvatarPreview').src = avatarThumb;
+        document.getElementById('petAvatarData').value = avatarThumb;
+
+        const res = await api('/api/pet/identify', 'POST', { image_base64: fullB64 });
+        const d = res.data || {};
+        if (d.species === 'cat' || d.species === 'dog') document.getElementById('petSpecies').value = d.species;
+        if (d.breed) document.getElementById('petBreed').value = d.breed;
+        if (['kitten_puppy', 'adult', 'senior'].includes(d.life_stage)) document.getElementById('petStage').value = d.life_stage;
+        if (['偏瘦', '标准', '偏胖'].includes(d.body_condition)) document.getElementById('petBody').value = d.body_condition;
+        if (d.estimated_weight_kg) document.getElementById('petWeight').value = d.estimated_weight_kg;
+
+        hint.textContent =
+          d.source === 'ai_vision_pending_confirm'
+            ? 'AI 已按照片预填（物种与品种较准；体重与年龄为视觉估测，误差可能达 1–3kg，建议核对微调后点“保存档案”）'
+            : '图片较模糊或视觉模型暂未响应，已为你预填默认档并保留真照头像，手动微调后点“保存档案”即可。';
+        playReactionSfx('GREEN');
+        showToast('照片识别完成，核对体重后点击保存档案');
+      } catch {
+        hint.textContent = '这张照片识别没成功，可换一张正面清晰照重试，或直接手填下方几项。';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '重拍识别';
+        e.target.value = '';
+      }
+    });
 
     async function loadPets() {
       const res = await api('/api/pet/profile');
@@ -2918,6 +3210,10 @@
       document.getElementById('petBody').value = p.body_condition || '标准';
       document.getElementById('petWeight').value = p.weight_kg || '';
       document.getElementById('petAllergens').value = (p.allergens || []).join('、');
+      document.getElementById('petAvatarData').value = p.avatar_data_url || '';
+      document.getElementById('petFormAvatarPreview').src =
+        p.avatar_data_url || (p.species === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
+      document.getElementById('photoIdHint').classList.add('hidden');
       selectedTags = new Set(p.health_tags || []);
       document.getElementById('deletePetBtn').classList.toggle('hidden', !p.pet_id);
       renderTagChips();
@@ -2939,6 +3235,10 @@
       document.getElementById('petBreed').value = '';
       document.getElementById('petWeight').value = '';
       document.getElementById('petAllergens').value = '';
+      document.getElementById('petAvatarData').value = '';
+      document.getElementById('petFormAvatarPreview').src =
+        getCurrentSpecies() === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp';
+      document.getElementById('photoIdHint').classList.add('hidden');
       selectedTags = new Set();
       document.getElementById('deletePetBtn').classList.add('hidden');
       renderTagChips();
@@ -2975,6 +3275,7 @@
       btn.disabled = true;
       btn.textContent = '正在保存…';
       try {
+        const avatarVal = document.getElementById('petAvatarData').value;
         const res = await api('/api/pet/profile', 'POST', {
           pet_id: document.getElementById('petId').value || undefined,
           species: document.getElementById('petSpecies').value,
@@ -2984,6 +3285,7 @@
           weight_kg: weightNum,
           allergens,
           health_tags: Array.from(selectedTags),
+          avatar_data_url: avatarVal || undefined,
         });
         activePet = res.data;
         await loadPets();
@@ -3118,7 +3420,7 @@
           </div>
           <div class="kb-rule-reason">${escapeHtml(r.reason)}${escapeHtml(aliasText)}</div>
           <div class="kb-rule-foot">
-            <span>分类：${escapeHtml(r.category)}</span>
+            <span>${escapeHtml(r.source || r.category)}</span>
             <button type="button" class="link-btn kb-ask-btn">结合我家档案细查</button>
           </div>
         `;
@@ -4363,7 +4665,7 @@
           resultBox.classList.remove('hidden');
           if (isUrgent) {
             const handoffText = [
-              `【宠物急诊交接单】`,
+              `【宠物送医信息备忘单（非医疗诊断）】`,
               `宠物：${statePayload.species} / ${statePayload.breed}`,
               `体重：${statePayload.weight_kg}`,
               `疑似误食：${statePayload.hazard}`,
@@ -4372,14 +4674,14 @@
             ].join('\n');
             resultBox.innerHTML = `
               <div class="hitl-confirmed">
-                <strong>急诊交接单已生成</strong>（公益免费，无任何扣费）。建议立刻联系附近 24 小时宠物医院，进门直接把下面信息与包装照片给接诊医生看。
+                <strong>送医信息备忘单已备好</strong>（纯公益工具，不构成医疗诊断，无任何扣费）。请尽快联系附近 24 小时正规宠物医院，进门直接把下面信息与包装照片交给接诊执业兽医。
                 <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn primary copy-triage-btn">复制交接单给医生</button>
+                  <button type="button" class="btn primary copy-triage-btn">复制备忘单给兽医</button>
                 </div>
               </div>
             `;
-            resultBox.querySelector('.copy-triage-btn').addEventListener('click', () => copyText(handoffText, '已复制急诊交接单'));
-            showToast('急诊交接单已备好，进门直接给医生看');
+            resultBox.querySelector('.copy-triage-btn').addEventListener('click', () => copyText(handoffText, '已复制送医备忘单'));
+            showToast('送医备忘单已备好，请尽快联系正规宠物医院');
           } else {
             resultBox.innerHTML = `
               <div class="hitl-confirmed">

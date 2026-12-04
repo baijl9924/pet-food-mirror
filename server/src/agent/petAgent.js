@@ -664,12 +664,16 @@ async function callQwenWithTools(messages) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 14000);
   try {
+    const headers = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${config.dashscope.apiKey}`,
+    };
+    if (config.dashscope.baseUrl.includes('opencode.ai')) {
+      headers['x-opencode-session'] = crypto.randomUUID();
+    }
     const res = await fetch(`${config.dashscope.baseUrl}/chat/completions`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${config.dashscope.apiKey}`,
-      },
+      headers,
       body: JSON.stringify({
         model: config.dashscope.textModel,
         messages,

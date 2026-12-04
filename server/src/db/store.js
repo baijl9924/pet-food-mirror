@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 let tmpSeq = 0;
 
@@ -23,6 +24,7 @@ function getShanghaiDateStr(date = new Date()) {
 
 function createEmptyDb() {
   return {
+    users: {},
     pets: {},
     history: [],
     history_by_user: {},
@@ -153,6 +155,102 @@ function setCachedOffProduct(barcode, data, ttlMs = 7 * 86400 * 1000) {
   });
 }
 
+function hashPassword(password, saltHex = null) {
+  const salt = saltHex || crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(String(password), salt, 32).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+function verifyPassword(password, storedHash) {
+  if (!storedHash || typeof storedHash !== 'string' || !storedHash.includes(':')) return false;
+  const [salt, expectedHex] = storedHash.split(':');
+  if (!salt || !expectedHex) return false;
+  const actualHex = crypto.scryptSync(String(password), salt, 32).toString('hex');
+  const a = Buffer.from(actualHex, 'hex');
+  const b = Buffer.from(expectedHex, 'hex');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function migrateGuestDataInDb(db, guestUserId, targetUserId) {
+  if (!guestUserId || !String(guestUserId).startsWith('guest_') || guestUserId === targetUserId) {
+    return { migrated_pets: 0, migrated_history: 0 };
+  }
+  let migratedPets = 0;
+  for (const pet of Object.values(db.pets || {})) {
+    if (pet && pet.user_id === guestUserId) {
+      pet.user_id = targetUserId;
+      migratedPets += 1;
+    }
+  }
+  let migratedHistory = 0;
+  if (!db.history_by_user || typeof db.history_by_user !== 'object') db.history_by_user = {};
+  const guestHist = Array.isArray(db.history_by_user[guestUserId]) ? db.history_by_user[guestUserId] : [];
+  if (guestHist.length > 0) {
+    const targetHist = Array.isArray(db.history_by_user[targetUserId]) ? db.history_by_user[targetUserId] : [];
+    const merged = [...guestHist.map((h) => ({ ...h, user_id: targetUserId })), ...targetHist];
+    db.history_by_user[targetUserId] = merged.slice(0, 50);
+    delete db.history_by_user[guestUserId];
+    migratedHistory = guestHist.length;
+  }
+  return { migrated_pets: migratedPets, migrated_history: migratedHistory };
+}
+
+function normalizeAccount(account = '') {
+  return String(account || '').trim().toLowerCase();
+}
+
+function registerUser({ account, password, nickname = '', guestUserId = null }) {
+  const normAccount = normalizeAccount(account);
+  return withWriteLock((db) => {
+    if (!db.users || typeof db.users !== 'object') db.users = {};
+    if (db.users[normAccount]) {
+      return { ok: false, status: 409, code: 'ACCOUNT_EXISTS', error: '该账号已被注册，请直接登录或换一个账号名。' };
+    }
+    const userId = `usr_${crypto.randomBytes(6).toString('hex')}`;
+    const cleanNick = String(nickname || '').trim().slice(0, 20) || String(account).trim().slice(0, 20);
+    const user = {
+      user_id: userId,
+      account: normAccount,
+      nickname: cleanNick,
+      password_hash: hashPassword(password),
+      created_at: new Date().toISOString(),
+    };
+    db.users[normAccount] = user;
+    const migration = migrateGuestDataInDb(db, guestUserId, userId);
+    return {
+      ok: true,
+      user: { user_id: user.user_id, account: user.account, nickname: user.nickname },
+      ...migration,
+    };
+  });
+}
+
+function loginUser({ account, password, guestUserId = null, mergeGuest = true }) {
+  const normAccount = normalizeAccount(account);
+  return withWriteLock((db) => {
+    const user = db.users && db.users[normAccount];
+    if (!user || !verifyPassword(password, user.password_hash)) {
+      return { ok: false, status: 401, code: 'INVALID_CREDENTIALS', error: '账号或密码不正确，请检查后再试。' };
+    }
+    const migration = mergeGuest
+      ? migrateGuestDataInDb(db, guestUserId, user.user_id)
+      : { migrated_pets: 0, migrated_history: 0 };
+    return {
+      ok: true,
+      user: { user_id: user.user_id, account: user.account, nickname: user.nickname },
+      ...migration,
+    };
+  });
+}
+
+function getUserById(userId) {
+  const db = readDb();
+  const users = Object.values(db.users || {});
+  const found = users.find((u) => u && u.user_id === userId);
+  if (!found) return null;
+  return { user_id: found.user_id, account: found.account, nickname: found.nickname };
+}
+
 module.exports = {
   getShanghaiDateStr,
   withWriteLock,
@@ -164,4 +262,7 @@ module.exports = {
   listHistory,
   getCachedOffProduct,
   setCachedOffProduct,
+  registerUser,
+  loginUser,
+  getUserById,
 };

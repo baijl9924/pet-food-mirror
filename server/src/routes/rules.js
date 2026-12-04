@@ -20,19 +20,26 @@ function classifyGroup(rule) {
   return rule.level === 'RED' ? 'fatal' : 'table';
 }
 
-const INDEXED_RULES = rules.map((r) => ({
-  id: r.id,
-  level: r.level,
-  species: r.species,
-  category: r.category,
-  group: classifyGroup(r),
-  name: r.keywords[0] || r.category,
-  aliases: r.keywords.slice(1, 6),
-  reason: r.reason,
-  action: r.action,
-  max_position: r.max_position || null,
-  source: 'ASPCA / 兽医毒理规则库',
-}));
+const INDEXED_RULES = rules.map((r) => {
+  const group = classifyGroup(r);
+  const isClinicalToxic =
+    group === 'fatal' ||
+    ['TOX_001', 'TOX_002', 'TOX_003', 'TOX_004', 'TOX_005', 'TOX_006', 'TOX_007', 'TOX_008', 'TOX_009', 'TOX_010', 'TOX_017', 'TOX_021', 'TOX_090'].includes(r.id);
+  return {
+    id: r.id,
+    level: r.level,
+    species: r.species,
+    category: r.category,
+    group,
+    name: r.keywords[0] || r.category,
+    aliases: r.keywords.slice(1, 6),
+    reason: r.reason,
+    action: r.action,
+    max_position: r.max_position || null,
+    source_tier: isClinicalToxic ? 'clinical_toxicology' : 'nutrition_guidance',
+    source: isClinicalToxic ? '临床毒理共识（参考 ASPCA / 兽医毒理）' : '小动物临床营养与日常喂养避坑共识',
+  };
+});
 
 const SUMMARY = {
   total: INDEXED_RULES.length,
@@ -40,11 +47,12 @@ const SUMMARY = {
   yellow: INDEXED_RULES.filter((r) => r.level === 'YELLOW').length,
   green: INDEXED_RULES.filter((r) => r.level === 'GREEN').length,
   brand_catalog_count: brandFoods.length,
+  brand_catalog_note: '配料信息整理自公开包装资料仅供日常速查，实际批次请以商品包装背面为准。',
   external_sources: [
-    { name: '内置猫狗毒理规则库', detail: `${INDEXED_RULES.length} 条硬拦截与配料位次规则（先于大模型执行）` },
-    { name: '国产/进口热门宠粮对照库', detail: `${brandFoods.length} 款常见市售猫狗粮与餐桌高危食品真实配料表（支持两款 PK）` },
-    { name: 'Open Pet Food Facts v3', detail: '全球开源宠粮条码与配料数据库（实时查询 + 7 天缓存）' },
-    { name: 'WSAVA 营养公式引擎', detail: 'RER = 70 × W^0.75 与全生命阶段 DER 热量测算' },
+    { name: '内置猫狗食安规则库', detail: `${INDEXED_RULES.length} 条分层规则（区分临床毒理红线与日常喂养建议，先于大模型执行）` },
+    { name: '市售宠粮参考配料对照库', detail: `${brandFoods.length} 款常见国产/进口宠粮与餐桌高危食品客观成分对照（支持两款 PK）` },
+    { name: 'Open Pet Food Facts v3', detail: '全球开源宠粮条码数据库（实时查询 + 7 天本地缓存）' },
+    { name: 'WSAVA 营养公式引擎', detail: '静息热量 RER = 70 × W^0.75 与全生命阶段 DER 测算' },
   ],
 };
 

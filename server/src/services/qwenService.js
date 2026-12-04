@@ -1,5 +1,17 @@
+const crypto = require('crypto');
 const config = require('../config/env');
 const { calculateNutritionPlan } = require('./nutritionCalculator');
+
+function buildAiHeaders() {
+  const headers = {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${config.dashscope.apiKey}`,
+  };
+  if (config.dashscope.baseUrl.includes('opencode.ai')) {
+    headers['x-opencode-session'] = crypto.randomUUID();
+  }
+  return headers;
+}
 
 const FORBIDDEN_SLANDER_WORDS = ['毒粮', '黑心商家', '黑心粮', '智商税', '垃圾粮', '骗子商家'];
 const ALLOWED_HEALTH_TAGS = ['易软便', '玻璃胃', '泌尿结石', '肾病', '胰腺炎', '糖尿病', '肥胖', '减重期', '已绝育', '挑食', '心脏病'];
@@ -78,10 +90,7 @@ async function callDashScope(model, messages, { maxTokens = 600, timeoutMs = 100
 
       const res = await fetch(`${config.dashscope.baseUrl}/chat/completions`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${config.dashscope.apiKey}`,
-        },
+        headers: buildAiHeaders(),
         body: JSON.stringify(payload),
         signal: controller.signal,
       });

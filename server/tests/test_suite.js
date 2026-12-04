@@ -358,6 +358,68 @@ async function run() {
     passed += 1;
     console.log('  ✓ POST /api/rules/compare（两款宠粮确定性配料评分 PK）通过');
 
+    // 3.7 游客转正注册账号 + 档案/头像无缝迁移 + 登录鉴权 + 分层出处校验
+    const gSess = await reqJson(baseUrl, '/api/auth/guest', { method: 'POST' });
+    const gToken = gSess.data.data.token;
+    const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    const gPet = await reqJson(baseUrl, '/api/pet/profile', {
+      method: 'POST',
+      token: gToken,
+      body: { species: 'cat', breed: '橘猫', weight_kg: 5.5, avatar_data_url: tinyPng },
+    });
+    assert.strictEqual(gPet.status, 200);
+    assert.strictEqual(gPet.data.data.avatar_data_url, tinyPng);
+
+    const regRes = await reqJson(baseUrl, '/api/auth/register', {
+      method: 'POST',
+      token: gToken,
+      body: { account: 'petowner01', password: 'Password123', nickname: '橘座铲屎官' },
+    });
+    assert.strictEqual(regRes.status, 201);
+    assert.strictEqual(regRes.data.data.migrated_pets, 1);
+    const accToken = regRes.data.data.token;
+
+    const meRes = await reqJson(baseUrl, '/api/auth/me', { token: accToken });
+    assert.strictEqual(meRes.status, 200);
+    assert.strictEqual(meRes.data.data.is_guest, false);
+    assert.strictEqual(meRes.data.data.nickname, '橘座铲屎官');
+
+    const migratedPets = await reqJson(baseUrl, '/api/pet/profile', { token: accToken });
+    assert.strictEqual(migratedPets.data.data.length, 1);
+    assert.strictEqual(migratedPets.data.data[0].breed, '橘猫');
+    assert.strictEqual(migratedPets.data.data[0].avatar_data_url, tinyPng);
+
+    const badLogin = await reqJson(baseUrl, '/api/auth/login', {
+      method: 'POST',
+      body: { account: 'petowner01', password: 'wrongpassword' },
+    });
+    assert.strictEqual(badLogin.status, 401);
+
+    const okLogin = await reqJson(baseUrl, '/api/auth/login', {
+      method: 'POST',
+      body: { account: 'petowner01', password: 'Password123' },
+    });
+    assert.strictEqual(okLogin.status, 200);
+    assert.strictEqual(okLogin.data.data.account, 'petowner01');
+    passed += 1;
+    console.log('  ✓ 游客模式一键转正注册账号 + 档案/真照头像迁移 + 密码登录鉴权通过');
+
+    // 3.8 拍照一键建档接口 + 毒理词典分层出处校验
+    const idRes = await reqJson(baseUrl, '/api/pet/identify', {
+      method: 'POST',
+      token: accToken,
+      body: { image_base64: tinyPng },
+    });
+    assert.strictEqual(idRes.status, 200);
+    assert.ok(idRes.data.data.species === 'cat' || idRes.data.data.species === 'dog');
+    assert.ok(typeof idRes.data.data.estimated_weight_kg === 'number');
+
+    const allRulesRes = await reqJson(baseUrl, '/api/rules');
+    const tiers = new Set(allRulesRes.data.data.items.map((r) => r.source_tier));
+    assert.ok(tiers.has('clinical_toxicology') && tiers.has('nutrition_guidance'));
+    passed += 1;
+    console.log('  ✓ POST /api/pet/identify（拍照一键识别建档）与 90 条规则分层出处校验通过');
+
     console.log(`\n✅ Pet-Food-Mirror v6.0 test suite passed (${passed}/${passed} checks)!`);
   } finally {
     server.close();
