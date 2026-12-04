@@ -523,9 +523,9 @@ async function generateQuickRecipe({ petProfile, safeIngredients, cautionIngredi
   return {
     title: `${shortMain}极简水煮加餐`,
     steps: [
-      `将 ${mainText} 彻底洗净，肉类去骨切 1cm 小丁、果蔬去皮去籽切碎（全程零油零盐零调料）。${ratioNote}`,
-      '冷水下锅水煮或上锅清蒸 10-12 分钟至完全熟透（杜绝生蛋白与寄生虫），瓜果压泥。',
-      '放凉至约 38℃ 不烫手后拌匀，可加 1-2 勺原味肉汤帮助补水。',
+      `${mainText}洗净去骨去籽切小丁，全程无油无盐。${ratioNote}`,
+      '冷水下锅煮或清蒸 10–12 分钟至全熟，瓜果压泥。',
+      '放凉至 38℃ 不烫手拌匀，可加 1 勺原味肉汤补水。',
     ],
     portion_guide: `按 ${nutrition.weight_kg}kg ${speciesLabel}（RER ${nutrition.rer_kcal}kcal / DER ${nutrition.der_kcal}kcal）测算，本次自制加餐建议 ${nutrition.treat_grams_range[0]}-${nutrition.treat_grams_range[1]}g（≤每日热量 15%）；自制缺钙与牛磺酸，每周加餐 1-2 次，不可替代全价主粮。`,
     nutrition_plan: nutrition,

@@ -25,14 +25,15 @@
     {
       "type": "mcp",
       "transport": "streamable-http",
-      "endpoint": "/api/mcp",
+      "endpoint": "https://petfood.cc.cd/api/mcp",
       "server_name": "pet-food-mirror-mcp-server",
       "tools": [
         "pet_analyze_food",
         "pet_generate_recipe",
         "pet_lookup_barcode",
         "pet_manage_profile",
-        "pet_emergency_triage_card"
+        "pet_emergency_triage_card",
+        "search_pet_knowledge_base"
       ],
       "ui_resources": [
         "ui://pet-food-mirror/verdict-card.html",

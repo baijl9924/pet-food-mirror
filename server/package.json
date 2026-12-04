@@ -9,7 +9,8 @@
     "benchmark": "node scripts/benchmark_20_products.js",
     "test:adversarial": "node scripts/adversarial_redline_test.js",
     "test:longtail": "node scripts/longtail_regression_50.js",
-    "test:multimodal": "node scripts/multimodal_benchmark.js"
+    "test:multimodal": "node scripts/multimodal_benchmark.js",
+    "test:mcp-client": "node scripts/mcp_client_e2e.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

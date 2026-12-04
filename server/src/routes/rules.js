@@ -1,4 +1,5 @@
 const express = require('express');
+const store = require('../db/store');
 const brandFoods = require('../rules/brand_foods.json');
 const { evaluateRules } = require('../rules/ruleEngine');
 const { getKnowledgeSummary, searchKnowledgeBase } = require('../rules/knowledgeBase');
@@ -241,7 +242,8 @@ router.get('/brands', (req, res) => {
   const q = String(req.query.q || '').trim().toLowerCase();
   const origin = String(req.query.origin || '').trim();
 
-  let list = brandFoods;
+  const communityFoods = store.listCommunityFoods();
+  let list = [...communityFoods, ...brandFoods];
   if (origin && origin !== '全部') {
     list = list.filter((b) => b.origin === origin);
   }
@@ -257,7 +259,7 @@ router.get('/brands', (req, res) => {
       pet_summary: formatRichPetProfile(petProfile),
       total: evaluated.length,
       open_pet_food_facts_count: 16314,
-      source_note: '内置 44 款为手工整理的常见市售品牌公开配方参考（非官方实时同步或实验室送检）；配方可能随批次微调。',
+      source_note: `内置 ${brandFoods.length} 款手工整理常见国产/进口品牌公开配方 + 用户共建长尾配料（非实验室送检），请以实际包装为准。`,
       disclaimer:
         '仅按公开配料表做风险成分初筛，并非实验室送检测评；请以实际包装背面配料为准。',
       items: evaluated,
@@ -415,8 +417,8 @@ router.post('/ai-analyze', async (req, res) => {
  * POST /api/rules/evaluate-custom
  * 支持用户直接粘贴/输入任意长尾国产或小众宠粮配料表，实时过规则引擎 + 宠物个体档案并生成可参与两款 PK 的条目
  */
-router.post('/evaluate-custom', (req, res) => {
-  const { name, ingredients_text, protein_pct = null, price_per_kg = null, pet_profile = {} } = req.body || {};
+router.post('/evaluate-custom', async (req, res) => {
+  const { name, ingredients_text, protein_pct = null, price_per_kg = null, pet_profile = {}, contribute_community = false } = req.body || {};
   const cleanName = String(name || '').trim().slice(0, 60);
   const cleanIng = String(ingredients_text || '').trim().slice(0, 1200);
   if (!cleanName || !cleanIng) {
@@ -427,19 +429,23 @@ router.post('/evaluate-custom', (req, res) => {
     id: `CUSTOM_${Date.now().toString(36)}`,
     name: cleanName,
     brand: cleanName.slice(0, 16),
-    origin: '自定义配料',
+    origin: contribute_community ? '用户共建' : '自定义配料',
     species: [petProfile.species],
-    category: '用户自录配料',
+    category: contribute_community ? '用户实拍共建（仅作风险初筛）' : '用户自录配料',
     protein_pct: Number.isFinite(Number(protein_pct)) && Number(protein_pct) > 0 ? Number(protein_pct) : null,
     price_per_kg: Number.isFinite(Number(price_per_kg)) && Number(price_per_kg) > 0 ? Number(price_per_kg) : null,
     ingredients_text: cleanIng,
-    highlights: '按你粘贴的实际包装配料实时初筛',
+    highlights: contribute_community ? '用户实拍/粘贴共建配料 · 已实时过毒理规则初筛' : '按你粘贴的实际包装配料实时初筛',
   };
+  if (contribute_community) {
+    await store.saveCommunityFood(customItem);
+  }
   const evaluated = evaluateCatalogFood(customItem, petProfile);
   return res.json({
     ok: true,
     data: {
       ...evaluated,
+      contributed: Boolean(contribute_community),
       safety_score: scoreEvaluatedFood(evaluated),
     },
   });

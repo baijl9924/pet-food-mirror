@@ -1,6 +1,6 @@
 function getApiBase() {
   const app = typeof getApp === 'function' ? getApp() : null;
-  return (app && app.globalData && app.globalData.apiBase) || 'http://localhost:3000';
+  return (app && app.globalData && app.globalData.apiBase) || 'https://petfood.cc.cd';
 }
 
 function getStoredToken() {

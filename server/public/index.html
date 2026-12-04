@@ -265,7 +265,7 @@
       .brand-title { font-size: 14.5px; }
       .brand-sub { font-size: 10px; }
       .top-actions { gap: 4px; }
-      .pet-capsule { padding: 2px 7px 2px 3px; font-size: 11px; min-height: 31px; max-width: 102px; }
+      .pet-capsule { padding: 2px 7px 2px 3px; font-size: 11px; min-height: 31px; max-width: 120px; }
       .icon-btn { width: 31px; height: 31px; }
     }
     .pet-avatar {
@@ -1004,7 +1004,31 @@
       .ws-intro { margin-bottom: 8px; }
       .ws-intro h1 { font-size: 18px; }
       .ws-intro p { font-size: 12px; }
+      .scenario-sheet {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
       .scenario-row { padding: 10px 11px; }
+      .scenario-row:nth-child(1), .scenario-row:nth-child(2) { grid-column: 1 / -1; }
+      .scenario-row:nth-child(3), .scenario-row:nth-child(4) {
+        padding: 9px 10px;
+        gap: 7px;
+        align-items: flex-start;
+      }
+      .scenario-row:nth-child(3) .scenario-icon, .scenario-row:nth-child(4) .scenario-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+      }
+      .scenario-row:nth-child(3) .scenario-title, .scenario-row:nth-child(4) .scenario-title {
+        font-size: 12.5px;
+      }
+      .scenario-row:nth-child(3) .scenario-sub, .scenario-row:nth-child(4) .scenario-sub {
+        font-size: 11px;
+        line-height: 1.3;
+      }
+      .scenario-row:nth-child(3) .scenario-arrow, .scenario-row:nth-child(4) .scenario-arrow { display: none; }
       .food-chip { padding: 5px 9px; font-size: 12px; }
     }
     @media (min-width: 1024px) {
@@ -1274,44 +1298,36 @@
       padding: 2px 0;
     }
     @media (max-width: 1023px) {
-      .hero-rail { padding: 10px 12px 6px; gap: 8px; }
+      .hero-rail { padding: 8px 12px 4px; gap: 6px; }
       .hero-card { padding: 10px 12px; border-radius: 18px; }
-      .hero-stage-btn { width: 92px; height: 92px; border-radius: 16px; }
+      .hero-stage-btn { width: 88px; height: 84px; border-radius: 16px; }
       .hero-title { font-size: 15.5px; margin-bottom: 4px; }
-      .hero-quip { padding: 6px 9px; font-size: 12px; }
+      .hero-quip { padding: 5px 9px; font-size: 11.5px; }
       .quick-kb { position: relative; }
       .food-rail-wrap { position: relative; }
-      .food-rail-wrap::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 34px;
-        pointer-events: none;
-        background: linear-gradient(90deg, rgba(255, 253, 245, 0) 0%, #FFFDF5 92%);
-      }
+      .food-rail-wrap::after { display: none; }
       .food-rail {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 7px;
-        padding: 2px 30px 4px 0;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+        padding: 1px 0 2px;
+        overflow: visible;
       }
-      .food-rail::-webkit-scrollbar { display: none; }
       .food-chip {
-        flex-shrink: 0;
+        min-height: 28px;
+        padding: 3px 5px;
+        gap: 4px;
+        font-size: 11px;
+        justify-content: center;
         white-space: nowrap;
-        min-height: 34px;
-        padding: 5px 11px;
-        font-size: 12.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
-      .ws-header { margin-bottom: 10px; }
-      .ws-title { font-size: 17px; }
-      .ws-tabs { margin-bottom: 10px; }
-      .scenario-row { padding: 12px 13px; }
+      .food-dot { width: 6px; height: 6px; flex-shrink: 0; }
+      .ws-header { margin-bottom: 6px; }
+      .ws-title { font-size: 16.5px; }
+      .ws-tabs { margin-bottom: 7px; }
+      .scenario-row { padding: 9px 11px; }
     }
     .food-chip {
       display: inline-flex;
@@ -1672,6 +1688,90 @@
       list-style: none;
     }
     .dev-eco-details summary::-webkit-details-marker { display: none; }
+    .desktop-cap-grid { display: none; }
+    @media (min-width: 1024px) {
+      .desktop-cap-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .desktop-cap-card {
+        text-align: left;
+        padding: 12px 13px;
+        border-radius: 16px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        transition: border-color var(--dur-press) ease, transform var(--dur-press) var(--ease-out);
+      }
+      .desktop-cap-card:hover { border-color: var(--orange-line); transform: translateY(-2px); }
+      .desktop-cap-tag {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 2px 7px;
+        border-radius: var(--r-pill);
+        font-size: 10.5px;
+        font-weight: 800;
+        background: #EEF7F2;
+        color: var(--seal);
+      }
+      .desktop-cap-tag.orange { background: var(--orange-soft); color: var(--orange-press); }
+      .desktop-cap-title { font-size: 13px; font-weight: 800; color: var(--ink); }
+      .desktop-cap-desc { font-size: 11.5px; color: var(--ink-secondary); line-height: 1.45; }
+    }
+    .tag-btn.is-sample-pet {
+      border-style: dashed;
+      border-color: #E3A03B;
+      background: #FFF9EB;
+      color: #92400E;
+    }
+    .tag-btn.is-sample-pet.selected {
+      background: #FEF3C7;
+      border-color: #D97706;
+      color: #78350F;
+    }
+    .sample-warn-strip {
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #FFFBEB;
+      border: 1px dashed #E5A93B;
+      color: #92400E;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    details.dose-calc-box > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    details.dose-calc-box > summary::-webkit-details-marker { display: none; }
+    .dose-summary-main {
+      font-size: 12px;
+      font-weight: 800;
+      color: #8F1B16;
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums;
+    }
+    .dose-summary-toggle {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 2px 6px;
+      border-radius: var(--r-pill);
+      background: #FFFFFF;
+      border: 1px solid #F0C4C0;
+    }
 
     .reason-list { margin: 0 0 10px; padding-left: 17px; font-size: 13.5px; color: var(--ink); }
     .reason-list li { margin: 4px 0; }
@@ -1708,14 +1808,18 @@
     .check-item input[type="checkbox"] { margin: 0; width: 15px; height: 15px; accent-color: var(--seal); flex-shrink: 0; cursor: pointer; }
     .RED .check-item input[type="checkbox"], .hitl.urgent .check-item input[type="checkbox"] { accent-color: var(--red); }
     .check-item.checked { opacity: 0.65; text-decoration: line-through; color: var(--ink-secondary); }
-    .seal-card.RED { padding: 11px 13px; }
-    .seal-card.RED .pet-theater-btn { width: 84px; height: 76px; border-radius: 15px; }
-    .seal-card.RED .seal-title { margin: 4px 0 4px; font-size: 16.5px; }
-    .seal-card.RED .pill-row { margin: 6px 0; }
-    .seal-card.RED .reason-list { margin: 0 0 6px; font-size: 12.5px; }
-    .seal-card.RED .reason-list li { margin: 2px 0; }
-    .seal-card.RED .voice-strip { margin-top: 7px; padding: 7px 9px; font-size: 11.5px; line-height: 1.42; }
-    .seal-card.RED .voice-strip-head { margin-bottom: 4px; }
+    .seal-card.RED { padding: 9px 12px; }
+    .seal-card.RED .pet-theater-btn { width: 76px; height: 70px; border-radius: 14px; }
+    .seal-card.RED .seal-title { margin: 3px 0 3px; font-size: 16px; }
+    .seal-card.RED .pill-row { margin: 5px 0; }
+    .seal-card.RED .reason-list { margin: 0 0 5px; font-size: 12px; line-height: 1.4; }
+    .seal-card.RED .reason-list li { margin: 1px 0; }
+    .seal-card.RED .emergency-strip { margin-top: 6px; padding: 7px 10px; font-size: 12px; line-height: 1.38; }
+    .seal-card.RED .dose-calc-box { margin-top: 5px; padding: 6px 9px; }
+    .seal-card.RED .check-list { margin-top: 5px; gap: 3px; }
+    .seal-card.RED .check-item { padding: 4px 8px; font-size: 11.5px; line-height: 1.32; }
+    .seal-card.RED .voice-strip { margin-top: 6px; padding: 6px 9px; font-size: 11.5px; line-height: 1.38; }
+    .seal-card.RED .voice-strip-head { margin-bottom: 3px; }
 
     /* 阿宝 30 秒语音播报条 + 实时声波动画（纯 transform: scaleY，严守 8ms 预算） */
     @keyframes voice-wave-bounce {
@@ -2527,8 +2631,8 @@
     .kb-tab-btn.active { background: var(--seal); color: #FFFFFF; }
 
     .pk-panel {
-      margin-top: 10px;
-      padding: 12px;
+      margin-top: 8px;
+      padding: 10px 11px;
       border-radius: var(--r-md);
       background: var(--butter);
       border: 1px solid var(--butter-line);
@@ -2538,31 +2642,31 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .pk-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
     }
     .pk-col {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: var(--r-sm);
-      padding: 9px;
+      padding: 7px 8px;
       min-width: 0;
     }
     .pk-col.winner { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green-line); }
-    .pk-name { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.35; margin: 5px 0 4px; }
-    .pk-score-num { font-size: 19px; font-weight: 800; color: var(--seal); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .pk-name { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.3; margin: 4px 0 3px; }
+    .pk-score-num { font-size: 18px; font-weight: 800; color: var(--seal); font-variant-numeric: tabular-nums; line-height: 1.1; }
     .pk-col.RED .pk-score-num { color: var(--red); }
     .pk-col.YELLOW .pk-score-num { color: var(--amber); }
     .pk-meter-track {
-      height: 6px;
+      height: 5px;
       border-radius: var(--r-pill);
       background: var(--ground);
       overflow: hidden;
-      margin: 5px 0 6px;
+      margin: 4px 0 4px;
     }
     .pk-meter-fill {
       height: 100%;
@@ -2576,15 +2680,15 @@
     .pk-col.RED .pk-meter-fill { background: var(--red); }
     .pk-meta { font-size: 11px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
     .pk-verdict {
-      margin-top: 9px;
-      padding: 10px 12px;
+      margin-top: 7px;
+      padding: 7px 10px;
       border-radius: var(--r-sm);
       background: var(--green-bg);
       border: 1.5px solid var(--green-line);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--green-ink);
-      line-height: 1.45;
+      line-height: 1.4;
     }
     /* 红灯急救卡内嵌：按宠物体重反推 mg/kg 临床毒理剂量速算器（ASPCA APCC / 默克兽医手册） */
     .dose-calc-box {
@@ -2944,14 +3048,14 @@
       line-height: 1.4;
     }
     .ai-fit-box {
-      margin-top: 9px;
-      padding: 11px 12px;
+      margin-top: 7px;
+      padding: 8px 10px;
       border-radius: var(--r-sm);
       background: #FFFCF7;
       border: 1.5px solid #F5C58A;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
     }
     .ai-fit-head {
       display: flex;
@@ -3194,6 +3298,43 @@
     }
 
     .hidden { display: none !important; }
+    @media (max-width: 480px) {
+      .hero-rail { padding-top: 8px; gap: 7px; }
+      .pet-hero { padding: 11px 12px 10px; }
+      .hero-copy h2 { font-size: 16.5px; margin: 5px 0 5px; }
+      .hero-quip { padding: 5px 9px; font-size: 11.5px; line-height: 1.35; }
+      .hero-stage-btn { width: 84px; height: 84px; }
+      .section-row-head { margin-bottom: 5px; }
+      .home-search-wrap { margin-bottom: 6px; }
+      .home-search-box { min-height: 36px; }
+      .food-rail { gap: 5px; }
+      .food-chip { min-height: 30px; padding: 3px 4px; font-size: 11.5px; }
+      .ws-header { margin: 8px 0 7px; }
+      .ws-title { font-size: 17.5px; }
+      .ws-sub { font-size: 12px; margin-top: 2px; }
+      .ws-tabs { margin-bottom: 8px; }
+      .ws-tab-btn { min-height: 34px; font-size: 12.5px; }
+      .scenario-sheet {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .scenario-row { padding: 9px 11px; }
+      .scenario-row:nth-child(1), .scenario-row:nth-child(2) { grid-column: 1 / -1; }
+      .scenario-row:nth-child(3), .scenario-row:nth-child(4) {
+        padding: 8px 9px;
+        gap: 6px;
+        align-items: flex-start;
+      }
+      .scenario-row:nth-child(3) .scenario-icon, .scenario-row:nth-child(4) .scenario-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+      }
+      .scenario-row:nth-child(3) .scenario-title, .scenario-row:nth-child(4) .scenario-title { font-size: 12px; }
+      .scenario-row:nth-child(3) .scenario-sub, .scenario-row:nth-child(4) .scenario-sub { font-size: 10.5px; line-height: 1.25; }
+      .scenario-row:nth-child(3) .scenario-arrow, .scenario-row:nth-child(4) .scenario-arrow { display: none; }
+    }
 
     @media (hover: hover) and (pointer: fine) {
       .pet-capsule:hover { background: #FFEDD5; border-color: var(--orange); }
@@ -3395,8 +3536,8 @@
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M3 14h4l-2 4-2-4Z"/><path d="M17 14h4l-2 4-2-4Z"/></svg>
                   </span>
                   <span class="scenario-main">
-                    <span class="scenario-title">冰箱剩菜给猫咪煮顿加餐</span>
-                    <span class="scenario-sub">自动踢出洋葱，按体重算克重</span>
+                    <span class="scenario-title">冰箱剩菜煮加餐</span>
+                    <span class="scenario-sub">剔出洋葱 · 按体重算克重</span>
                   </span>
                   <span class="scenario-arrow" aria-hidden="true">›</span>
                 </button>
@@ -3406,8 +3547,8 @@
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                   </span>
                   <span class="scenario-main">
-                    <span class="scenario-title">记下布偶对三文鱼敏感</span>
-                    <span class="scenario-sub">写入忌口→红灯拦截→自动筛安全替代粮</span>
+                    <span class="scenario-title">记忌口筛替代粮</span>
+                    <span class="scenario-sub">写档案 · 红灯拦截 · 换粮</span>
                   </span>
                   <span class="scenario-arrow" aria-hidden="true">›</span>
                 </button>
@@ -3530,8 +3671,26 @@
           </div>
 
           <div class="ws-trust-note">
-            <span>内置 1,215 条毒理与植物食材库 · 接入 16,314 款开源宠粮库 · AI 个体体质再排查</span>
+            <span>内置 1,215 条毒理与植物食材库 · 238 款主流国产/进口配方 + 16,314+ 开源条码 · AI 按体质排查</span>
             <button type="button" class="ws-trust-link" onclick="openDrawer('rules')">搜索大知识库 ›</button>
+          </div>
+
+          <div class="desktop-cap-grid" aria-label="核心能力与安全壁垒概览">
+            <button type="button" class="desktop-cap-card" onclick="openDrawer('pk')">
+              <span class="desktop-cap-tag">三级食安底座</span>
+              <span class="desktop-cap-title">1,215 毒理硬锁 + 238 主流配方</span>
+              <span class="desktop-cap-desc">覆盖 238 款热门国产/进口配方与 16,314+ 开源条码，未命中可拍包装 OCR 识配料共建。</span>
+            </button>
+            <button type="button" class="desktop-cap-card" onclick="sendPreset('记住我家 4.2kg 布偶猫吃三文鱼就拉软便，帮我看看这款含鲜三文鱼的猫罐头能吃吗，并给它推荐无三文鱼替代粮')">
+              <span class="desktop-cap-tag orange">主动多工具编排</span>
+              <span class="desktop-cap-title">写忌口 → 拦截 → 筛替代粮</span>
+              <span class="desktop-cap-desc">同轮自动联动档案记忆、红灯硬锁、WSAVA 每日克重与 10 天换粮便便自适应打卡。</span>
+            </button>
+            <button type="button" class="desktop-cap-card" onclick="openDrawer('profile')">
+              <span class="desktop-cap-tag">家庭协作 &amp; MCP</span>
+              <span class="desktop-cap-title">家人实时共享 + 开放协议</span>
+              <span class="desktop-cap-desc">免登录分享家人防乱喂链接、导出换粮/复购 .ics 日历，已开放 Streamable HTTP MCP。</span>
+            </button>
           </div>
         </section>
       </main>
@@ -3688,6 +3847,9 @@
           <label>家里毛孩子（支持多宠切换）</label>
           <div id="petChipList" class="chip-row"></div>
         </div>
+        <div id="samplePetWarnBanner" class="sample-warn-strip hidden">
+          🧪 当前正在体验「示例档案」（虚线标注），修改下方真实信息并点保存即转为你的正式档案。
+        </div>
         <div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
           <button type="button" class="btn sm" onclick="resetPetForm()">新增毛孩子</button>
           <button type="button" id="shareFamilyLinkBtn" class="btn sm primary" onclick="generateFamilyShareLink()">家人实时共享链接</button>
@@ -3774,8 +3936,8 @@
             </div>
             <div class="tier-strip" aria-label="数据权威性分层">
               <span class="tier-pill l1">L1 毒理硬规则 · 1,215 条</span>
-              <span class="tier-pill">L2 手工参考配方 · 44 款</span>
-              <span class="tier-pill">L3 全球条码 · 16,314 款（未命中拍包装 OCR）</span>
+              <span class="tier-pill">L2 精选主流配方 · 238 款</span>
+              <span class="tier-pill">L3 OPFF 16,314 开源条码 + OCR 共建</span>
             </div>
             <div class="brand-source-note">
               长尾国产粮可直接点下方<strong>「+ 拍/贴任意长尾粮 PK」</strong>拍照识配料或粘贴入库，仅做风险初筛不代表实验室实测。
@@ -3811,6 +3973,10 @@
             <div id="customFoodOcrHint" class="hidden" style="font-size:11.5px;color:var(--seal);font-weight:700;"></div>
             <input id="customFoodNameInput" class="kb-search" type="text" autocomplete="off" placeholder="宠粮品牌与品名（如：某国产低温烘焙鸭肉猫粮）" style="min-height:36px;font-size:12.5px;" />
             <textarea id="customFoodIngInput" class="kb-search" rows="2" placeholder="拍背面配料表自动识别，或直接粘贴配料文字（如：鲜鸭肉、三文鱼油、南瓜粉…）" style="min-height:56px;font-size:12.5px;resize:vertical;"></textarea>
+            <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-secondary);cursor:pointer;">
+              <input type="checkbox" id="customFoodContributeChk" checked style="accent-color:var(--seal);" />
+              <span>同步共建到长尾宠粮库（帮同品种家长排雷，仅作配料初筛）</span>
+            </label>
             <div style="display:flex;gap:7px;justify-content:flex-end;">
               <button type="button" class="btn sm ghost" onclick="toggleCustomFoodPkForm(false)">取消</button>
               <button type="button" id="submitCustomFoodPkBtn" class="btn sm ai-accent" onclick="submitCustomFoodForPk()">立即初筛并加入列表</button>
@@ -4025,23 +4191,23 @@
     /* 猫咪 vs 狗狗各自高频专属试吃菜单（真实体现物种毒理差异：如百合/柑橘对猫剧毒，木糖醇/巧克力/熟鸡骨对狗高危） */
     const CAT_QUICK_FOODS = [
       { key: '南瓜', label: '蒸南瓜' },
-      { key: '鸡胸肉', label: '水煮鸡胸' },
+      { key: '鸡胸肉', label: '鸡胸肉' },
       { key: '卡拉胶', label: '卡拉胶' },
       { key: '牛油果', label: '牛油果' },
-      { key: '百合花', label: '百合花(猫剧毒)' },
-      { key: '橘子', label: '柑橘/橘子' },
-      { key: '洋葱', label: '洋葱大蒜' },
-      { key: '青提', label: '阳光青提' },
+      { key: '百合花', label: '百合花' },
+      { key: '橘子', label: '柑橘类' },
+      { key: '洋葱', label: '洋葱蒜' },
+      { key: '青提', label: '青提' },
     ];
     const DOG_QUICK_FOODS = [
       { key: '南瓜', label: '蒸南瓜' },
-      { key: '鸡胸肉', label: '水煮鸡胸' },
+      { key: '鸡胸肉', label: '鸡胸肉' },
       { key: '牛油果', label: '牛油果' },
-      { key: '猪肝', label: '动物肝脏' },
-      { key: '木糖醇', label: '木糖醇(狗剧毒)' },
+      { key: '猪肝', label: '动物肝' },
+      { key: '木糖醇', label: '木糖醇' },
       { key: '巧克力', label: '巧克力' },
-      { key: '青提', label: '阳光青提' },
-      { key: '鸡骨头', label: '熟鸡骨头' },
+      { key: '青提', label: '青提' },
+      { key: '鸡骨头', label: '熟鸡骨' },
     ];
 
     /**
@@ -5545,10 +5711,17 @@
             <button type="button" class="stool-chip soft trn-stool-btn" data-stool="soft">偏软放缓</button>
             <button type="button" class="stool-chip warn trn-stool-btn" data-stool="diarrhea">拉稀暂停</button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;">
-            <button type="button" class="btn sm ghost trn-ics-btn" style="min-height:26px;font-size:11px;padding:2px 9px;">📅 导出日历提醒 (.ics)</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:2px;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn sm ghost trn-ics-btn" style="min-height:26px;font-size:11px;padding:2px 8px;">📅 换粮+复购/体检日历 (.ics)</button>
+            </div>
             <button type="button" class="link-btn trn-ai-btn" style="font-size:11.5px;">让 AI 结合便便调餐 ›</button>
           </div>
+          ${!compact ? `
+            <div style="font-size:11px;color:var(--ink-secondary);padding-top:4px;border-top:1px dashed #D3E6DB;">
+              长期守护：按当前体重估算 1.5kg 约吃 20 天，导出日历自动含<strong>提前 5 天复购排雷提醒</strong>与<strong>季度驱虫/年度体检提醒</strong>。
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -5577,6 +5750,7 @@
           `DTEND:${ymd}T084500`,
           `SUMMARY:${summary}`,
           `DESCRIPTION:${desc}`,
+          `URL:https://petfood.cc.cd/?action=checkin&plan=${plan.plan_id}`,
           'BEGIN:VALARM',
           'TRIGGER:-PT10M',
           'ACTION:DISPLAY',
@@ -5585,6 +5759,24 @@
           'END:VEVENT'
         );
       }
+      // 长期复访守护：+15 天复购前配料复核提醒 & +90 天驱虫/体检提醒
+      const longEvents = [
+        { offset: 15, id: 'restock', title: `宠食照妖镜：${plan.pet_name}余粮复购前排雷复查`, body: `预计 5 天后需补购「${plan.target_food}」，打开 petfood.cc.cd 核对新批次配料表或对比平替，避免断粮急换引发软便。` },
+        { offset: 90, id: 'checkup', title: `宠食照妖镜：${plan.pet_name}季度驱虫与体况体重复测`, body: `打开 petfood.cc.cd 更新最新体重，重算 WSAVA 每日克重与年度体检/体质标签。` },
+      ];
+      longEvents.forEach((ev) => {
+        const d = new Date(base.getTime() + ev.offset * 86400000);
+        const ymd = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${plan.plan_id}-${ev.id}@petfood.cc.cd`,
+          `DTSTART:${ymd}T090000`,
+          `DTEND:${ymd}T091500`,
+          `SUMMARY:${ev.title}`,
+          `DESCRIPTION:${ev.body}`,
+          'END:VEVENT'
+        );
+      });
       lines.push('END:VCALENDAR');
       const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -5674,10 +5866,11 @@
         return;
       }
       const spName = activePet.species === 'dog' ? '狗狗' : '猫咪';
+      const shortBreed = String(activePet.breed || spName).replace(/（示例）/g, '').trim() || spName;
       const w = activePet.weight_kg ? ' ' + activePet.weight_kg + 'kg' : '';
       const aCount = (activePet.allergens || []).length;
       const extra = aCount > 0 ? ' · 忌' + aCount : '';
-      el.textContent = `${activePet.breed || spName}${w}${extra}`;
+      el.textContent = `${shortBreed}${w}${extra}`;
     }
 
     function renderDrawerPets() {
@@ -5687,13 +5880,19 @@
         wrap.innerHTML = '<span style="font-size:12.5px;color:var(--ink-secondary);">还没有建档，填下方几项即可保存，后续自动联动避坑。</span>';
       } else {
         pets.forEach((p) => {
+          const isSample = p.source === 'sample_preset' || String(p.breed || '').includes('示例');
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'tag-btn' + (activePet && activePet.pet_id === p.pet_id ? ' selected' : '');
-          btn.textContent = `${p.species === 'dog' ? '狗' : '猫'} · ${p.breed}${p.weight_kg ? ' ' + p.weight_kg + 'kg' : ''}`;
+          btn.className = 'tag-btn' + (isSample ? ' is-sample-pet' : '') + (activePet && activePet.pet_id === p.pet_id ? ' selected' : '');
+          btn.textContent = `${isSample ? '示例 · ' : ''}${p.species === 'dog' ? '狗' : '猫'} · ${String(p.breed || '').replace(/（示例）/g, '')}${p.weight_kg ? ' ' + p.weight_kg + 'kg' : ''}`;
           btn.addEventListener('click', () => selectPet(p));
           wrap.appendChild(btn);
         });
+      }
+      const sampleBanner = document.getElementById('samplePetWarnBanner');
+      if (sampleBanner) {
+        const activeIsSample = Boolean(activePet && (activePet.source === 'sample_preset' || String(activePet.breed || '').includes('示例')));
+        sampleBanner.classList.toggle('hidden', !activeIsSample);
       }
       if (activePet) fillPetForm(activePet);
       else renderTagChips();
@@ -5848,7 +6047,7 @@
               <strong>👨‍👩‍👧 家人实时共享档案已生成（口令 ${escapeHtml(d.share_code)}）</strong>
               <button type="button" class="link-btn copy-fam-link-btn" style="font-size:11.5px;">复制链接</button>
             </div>
-            <div style="font-size:11.5px;color:var(--ink-secondary);">发到家庭群：家人打开无需登录即可实时看到「${escapeHtml(d.pet_breed)}」最新忌口与换粮配比，也可一键同步到自己手机。</div>
+            <div style="font-size:11.5px;color:var(--ink-secondary);">免登录实时看「${escapeHtml(d.pet_breed)}」最新忌口与换粮配比，可一键同步到家人手机。</div>
             <div class="family-share-code">${escapeHtml(fullUrl)}</div>
           `;
           box.querySelector('.copy-fam-link-btn')?.addEventListener('click', () => {
@@ -5887,7 +6086,16 @@
     }
 
     async function checkIncomingFamilyShare() {
-      const code = new URLSearchParams(window.location.search).get('family');
+      const params = new URLSearchParams(window.location.search);
+      const action = params.get('action');
+      if (action === 'checkin') {
+        openDrawer('profile');
+        showToast('已从日历提醒直达今日换粮便便打卡！');
+      } else if (action === 'restock') {
+        openDrawer('pk');
+        showToast('已从复购提醒直达宠粮配料复核与对比！');
+      }
+      const code = params.get('family');
       if (!code) return;
       const slot = document.getElementById('familyIncomingSlot');
       if (!slot) return;
@@ -6290,6 +6498,7 @@
           name,
           ingredients_text: ing,
           pet_profile: getActivePetPayload(),
+          contribute_community: Boolean(document.getElementById('customFoodContributeChk')?.checked),
         });
         const item = res.data;
         customPkFoods.unshift(item);
@@ -6587,10 +6796,18 @@
       }
     }
 
+    let brandListVisibleLimit = 24;
+    let brandListLastQueryKey = '';
+
     function renderBrandList() {
       const isRemote = brandActiveOrigin === '全球开源库';
       syncBrandSearchControls();
       const q = document.getElementById('brandSearchInput').value.trim().toLowerCase();
+      const qKey = `${brandActiveOrigin}|${q}`;
+      if (qKey !== brandListLastQueryKey) {
+        brandListVisibleLimit = 24;
+        brandListLastQueryKey = qKey;
+      }
       let items = isRemote ? (remoteOpffItems || []) : [...customPkFoods, ...(cachedBrandFoods || [])];
       if (!isRemote && brandActiveOrigin !== '全部') {
         items = items.filter((b) => b.origin === brandActiveOrigin);
@@ -6603,7 +6820,7 @@
       const spName = getCurrentSpecies() === 'dog' ? '狗狗' : '猫咪';
       document.getElementById('brandMetaCount').textContent = isRemote
         ? `Open Pet Food Facts 命中 ${remoteOpffTotal} 款 · 展示前 ${items.length} 款（已选 ${pkSelectedIds.length}/2）`
-        : `本地参考 ${items.length} 款 · 已按当前${spName}档案筛查（已选 ${pkSelectedIds.length}/2）`;
+        : `本地精选 ${items.length} 款 · 已按当前${spName}档案筛查（已选 ${pkSelectedIds.length}/2）`;
       document.getElementById('clearPkBtn').classList.toggle('hidden', pkSelectedIds.length === 0);
       syncDemoPkBtnState();
 
@@ -6622,7 +6839,8 @@
       }
       const levelLabel = { RED: '高危', YELLOW: '慎喂', GREEN: '初筛放心' };
       wrap.innerHTML = '';
-      items.forEach((b) => {
+      const displayItems = isRemote ? items : items.slice(0, brandListVisibleLimit);
+      displayItems.forEach((b) => {
         const picked = pkSelectedIds.includes(b.id);
         const card = document.createElement('div');
         card.className = `brand-card ${escapeHtml(b.level)}${picked ? ' pk-picked' : ''}`;
@@ -6683,6 +6901,18 @@
         });
         wrap.appendChild(card);
       });
+      if (!isRemote && items.length > displayItems.length) {
+        const moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        moreBtn.className = 'btn sm ghost';
+        moreBtn.style.cssText = 'width:100%;margin-top:4px;justify-content:center;';
+        moreBtn.textContent = `展开更多主流宠粮（剩余 ${items.length - displayItems.length} 款）`;
+        moreBtn.addEventListener('click', () => {
+          brandListVisibleLimit += 36;
+          renderBrandList();
+        });
+        wrap.appendChild(moreBtn);
+      }
     }
 
     function togglePkPick(foodObj) {
@@ -6792,7 +7022,7 @@
             <button type="button" id="pkAiAnalyzeBtn" class="btn sm ai-accent" style="flex:1;">✨ 结合我家毛孩子档案 · AI 深度对比分析</button>
           </div>
           <div id="pkAiResultBox" class="ai-fit-box hidden"></div>
-          <div style="margin-top:6px;font-size:11px;color:var(--ink-faint);">${escapeHtml(note || '仅按公开配料表初筛，非实验室实测。')}</div>
+          <div style="margin-top:8px;padding:4px 2px 6px;font-size:11.5px;line-height:1.45;color:var(--ink-secondary);">${escapeHtml(note || '仅按公开配料表初筛，非实验室实测。')}</div>
         `;
         const aiBtn = panel.querySelector('#pkAiAnalyzeBtn');
         const aiBox = panel.querySelector('#pkAiResultBox');
@@ -7795,38 +8025,56 @@
               </div>
             `
             : `
-              <div class="dose-calc-box" data-dose-calc="1">
-                <div class="dose-calc-head">
-                  <span>📊 ${escapeHtml(doseProfile.title)}</span>
-                  <span class="dose-weight-ctrl">
-                    <button type="button" class="dose-step-btn" data-step="-1" aria-label="减轻估算体重">−</button>
-                    <strong data-role="dose-weight-val" style="min-width:34px;text-align:center;">${initDoseWeight}kg</strong>
-                    <button type="button" class="dose-step-btn" data-step="1" aria-label="增加估算体重">+</button>
-                    <button type="button" class="dose-verify-btn${initWeightVerified ? ' verified' : ''}" data-role="dose-verify-btn">${initWeightVerified ? '已核实 ✓' : '点此核实体重'}</button>
-                  </span>
+              <details class="dose-calc-box" data-dose-calc="1">
+                <summary>
+                  <span class="dose-summary-main" data-role="dose-summary-line">📊 正在按 ${initDoseWeight}kg 测算毒理剂量…</span>
+                  <span class="dose-summary-toggle">调分量/时间轴 ▾</span>
+                </summary>
+                <div style="display:flex;flex-direction:column;gap:5px;margin-top:5px;">
+                  <div class="dose-calc-head">
+                    <span>📊 ${escapeHtml(doseProfile.title)}</span>
+                    <span class="dose-weight-ctrl">
+                      <button type="button" class="dose-step-btn" data-step="-1" aria-label="减轻估算体重">−</button>
+                      <strong data-role="dose-weight-val" style="min-width:34px;text-align:center;">${initDoseWeight}kg</strong>
+                      <button type="button" class="dose-step-btn" data-step="1" aria-label="增加估算体重">+</button>
+                      <button type="button" class="dose-verify-btn${initWeightVerified ? ' verified' : ''}" data-role="dose-verify-btn">${initWeightVerified ? '已核实 ✓' : '点此核实体重'}</button>
+                    </span>
+                  </div>
+                  <div class="dose-chip-row" data-role="portion-row">
+                    ${doseProfile.portions
+                      .map((p, i) => `<button type="button" class="mini-chip${i === 1 ? ' selected' : ''}" data-mg="${p.mg}" data-label="${escapeHtml(p.label)}">${escapeHtml(p.label)}</button>`)
+                      .join('')}
+                  </div>
+                  <div class="dose-meter-track" aria-hidden="true"><div class="dose-meter-fill" style="transform:scaleX(0.75);"></div></div>
+                  <div class="dose-readout critical" data-role="dose-readout"></div>
+                  <div class="em-timeline-row" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11px;color:var(--ink-secondary);">
+                    <strong style="color:var(--ink);">⏱ 记录时间轴：</strong>
+                    <button type="button" class="mini-chip em-tl-btn" data-ev="刚误食">+刚误食</button>
+                    <button type="button" class="mini-chip em-tl-btn" data-ev="已呕吐">+已呕吐</button>
+                    <button type="button" class="mini-chip em-tl-btn" data-ev="精神萎靡">+精神差</button>
+                    <button type="button" class="mini-chip em-tl-btn" data-ev="已出发就医">+已出发</button>
+                    <span class="em-tl-log" style="font-weight:700;color:var(--red-ink);"></span>
+                  </div>
+                  <div class="dose-ref-body">${escapeHtml(doseProfile.assumptionNote || '')}（已自动同步至下方 24h 急诊单）</div>
                 </div>
-                <div class="dose-chip-row" data-role="portion-row">
-                  ${doseProfile.portions
-                    .map((p, i) => `<button type="button" class="mini-chip${i === 1 ? ' selected' : ''}" data-mg="${p.mg}" data-label="${escapeHtml(p.label)}">${escapeHtml(p.label)}</button>`)
-                    .join('')}
-                </div>
-                <div class="dose-meter-track" aria-hidden="true"><div class="dose-meter-fill" style="transform:scaleX(0.75);"></div></div>
-                <div class="dose-readout critical" data-role="dose-readout"></div>
-                <details class="dose-ref-details">
-                  <summary>查看剂量换算假设与 ASPCA 依据（已自动同步至急诊单）▾</summary>
-                  <div class="dose-ref-body">${escapeHtml(doseProfile.assumptionNote || '')}</div>
-                </details>
-              </div>
+              </details>
             `
           : '';
 
+        const savedVetPhone = (localStorage.getItem('pfm_vet_phone') || '').trim();
         const emergencyChecklist = card.emergency_tip
           ? `
             <div class="emergency-strip">
               <div>急救底线：${escapeHtml(card.emergency_tip)}</div>
-              <div class="em-action-row">
-                <a class="em-quick-btn primary" href="https://uri.amap.com/search?keyword=24%E5%B0%8F%E6%97%B6%E5%AE%A0%E7%89%A9%E5%8C%BB%E9%99%A2" target="_blank" rel="noopener noreferrer">📍 找附近 24h 宠物医院</a>
-                <a class="em-quick-btn" href="tel:114" onclick="showToast('如手机已存常去宠物医院号码，可直接拨打；或点左侧地图查 24h 急诊电话')">📞 速查/拨打急诊电话</a>
+              <div class="em-action-row" style="align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:6px;">
+                <a class="em-quick-btn primary" style="padding:4px 10px;font-size:11px;white-space:nowrap;" href="https://uri.amap.com/search?keyword=24%E5%B0%8F%E6%97%B6%E5%AE%A0%E7%89%A9%E5%8C%BB%E9%99%A2" target="_blank" rel="noopener noreferrer">📍 高德查附近 24h 宠物医院</a>
+                ${savedVetPhone
+                  ? `<a class="link-btn em-vet-dial-link" style="color:#8F1B16;font-size:11px;white-space:nowrap;" href="tel:${escapeHtml(savedVetPhone)}">拨打 ${escapeHtml(savedVetPhone)} ›</a>`
+                  : `<button type="button" class="link-btn em-vet-save-toggle" style="color:#8F1B16;font-size:11px;white-space:nowrap;">预存宠医号 ›</button>`}
+              </div>
+              <div class="em-vet-editor hidden" style="margin-top:6px;display:flex;gap:5px;align-items:center;">
+                <input type="tel" class="em-vet-phone-input" placeholder="输入常去 24h 宠物医院电话（仅存本机）" value="${escapeHtml(savedVetPhone)}" style="flex:1;min-width:0;padding:4px 8px;border-radius:8px;border:1px solid #DF8A84;font-size:11.5px;background:#fff;color:var(--ink);" />
+                <button type="button" class="em-quick-btn primary em-vet-save-btn">保存直拨</button>
               </div>
             </div>
             ${doseCalcHtml}
@@ -7902,6 +8150,53 @@
           cb.addEventListener('change', () => cb.closest('.check-item').classList.toggle('checked', cb.checked));
         });
 
+        // 绑定常去宠医急诊电话预存直拨（仅存本机，绝不编造虚假医院号码）
+        const vetToggle = el.querySelector('.em-vet-save-toggle');
+        const vetEditor = el.querySelector('.em-vet-editor');
+        const vetSaveBtn = el.querySelector('.em-vet-save-btn');
+        if (vetToggle && vetEditor) {
+          vetToggle.addEventListener('click', () => {
+            vetEditor.classList.toggle('hidden');
+            if (!vetEditor.classList.contains('hidden')) vetEditor.querySelector('.em-vet-phone-input')?.focus();
+          });
+        }
+        if (vetSaveBtn && vetEditor) {
+          vetSaveBtn.addEventListener('click', () => {
+            const raw = (vetEditor.querySelector('.em-vet-phone-input')?.value || '').replace(/[^\d+\-]/g, '').slice(0, 18);
+            if (raw.length < 7) {
+              showToast('请输入有效的当地 24h 宠物医院电话');
+              return;
+            }
+            localStorage.setItem('pfm_vet_phone', raw);
+            vetEditor.classList.add('hidden');
+            if (vetToggle) {
+              const dial = document.createElement('a');
+              dial.className = 'em-quick-btn em-vet-dial-link';
+              dial.href = `tel:${raw}`;
+              dial.textContent = `📞 拨打预存宠医 ${raw}`;
+              vetToggle.replaceWith(dial);
+            }
+            showToast(`已保存常去宠医急诊电话 ${raw}，随时一键直拨`);
+          });
+        }
+
+        // 绑定误食观察时间轴记录，并实时同步到 24h 急诊交接单
+        const tlLogEl = el.querySelector('.em-tl-log');
+        const tlEvents = [];
+        el.querySelectorAll('.em-tl-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const now = new Date();
+            const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const tag = `${hhmm} ${btn.getAttribute('data-ev')}`;
+            tlEvents.push(tag);
+            btn.classList.add('selected');
+            const joined = tlEvents.slice(-4).join(' → ');
+            if (tlLogEl) tlLogEl.textContent = joined;
+            document.dispatchEvent(new CustomEvent('pfm:timeline-updated', { detail: { timeline: joined } }));
+            showToast(`已记录时间点：${tag}`);
+          });
+        });
+
         // 绑定急救毒理 mg/kg 实时推演 + 体重二次核实，并同步到同轮的 24h 急诊 HITL 交接单
         const doseBox = el.querySelector('[data-dose-calc="1"]');
         if (doseBox && doseProfile && doseProfile.portions) {
@@ -7909,6 +8204,7 @@
           let weightVerified = initWeightVerified;
           let curPortion = doseProfile.portions[1] || doseProfile.portions[0];
           const readoutEl = doseBox.querySelector('[data-role="dose-readout"]');
+          const summaryLineEl = doseBox.querySelector('[data-role="dose-summary-line"]');
           const weightValEl = doseBox.querySelector('[data-role="dose-weight-val"]');
           const verifyBtn = doseBox.querySelector('[data-role="dose-verify-btn"]');
           const fillEl = doseBox.querySelector('.dose-meter-fill');
@@ -7933,6 +8229,14 @@
             const unitTxt = doseProfile.unitLabel || 'mg/kg';
             const summaryLine = `${dispVal} ${unitTxt}（${curPortion.label} ÷ ${curWeight}kg ${verifyNote}）· ${tierText}`;
             if (readoutEl) readoutEl.textContent = summaryLine;
+            const srcShort = /默克/.test(doseProfile.assumptionNote || '') ? '默克' : 'ASPCA';
+            const shortTier =
+              mgPerKg >= doseProfile.severeMgKg
+                ? '极高致死→急诊'
+                : mgPerKg >= doseProfile.thresholdMgKg
+                ? `超线 ${ratio}×→急诊`
+                : '需咨兽医监测';
+            if (summaryLineEl) summaryLineEl.textContent = `⚠️ ${dispVal} ${unitTxt}（${curWeight}kg·${srcShort}）${shortTier}`;
             window.__latestEmergencyDoseSummary = summaryLine;
             document.dispatchEvent(new CustomEvent('pfm:dose-updated', { detail: { summary: summaryLine, weight: curWeight, verified: weightVerified } }));
           };
@@ -8071,7 +8375,7 @@
             </div>
             <div class="ratio-line" id="${cid}_split">参考配比：主肉约 ${Math.round(initMid * 0.72)}g + 蔬果/蛋黄约 ${Math.max(4, initMid - Math.round(initMid * 0.72))}g（无油无盐）</div>
             <ul class="check-list" aria-label="厨房制作步骤">
-              ${(card.steps || []).map((s, idx) => `<li><label class="check-item"><input type="checkbox" /><span>${idx + 1}. ${escapeHtml(String(s).replace(/^\d+[\.\、\)\s]+/, ''))}</span></label></li>`).join('')}
+              ${(card.steps || []).map((s, idx) => `<li><label class="check-item"><input type="checkbox" /><span>${idx + 1}. ${escapeHtml(String(s).replace(/^\d+[\.\、\)\s]+/, '')).replace(/(\d+cm\s*小丁)/g, '<span style="white-space:nowrap">$1</span>')}</span></label></li>`).join('')}
             </ul>
             ${card.voice_summary_30s ? `
               <div class="voice-strip">
@@ -8291,6 +8595,13 @@
             }
             kvBox.innerHTML = renderKvHtml();
           });
+          document.addEventListener('pfm:timeline-updated', (ev) => {
+            if (!el.isConnected) return;
+            if (ev.detail?.timeline) {
+              statePayload.ingestion_time = ev.detail.timeline;
+              kvBox.innerHTML = renderKvHtml();
+            }
+          });
         }
         el.querySelectorAll('.hitl-quick-row').forEach((row) => {
           const field = row.getAttribute('data-field');
@@ -8372,6 +8683,7 @@
             ${snap.allergens?.length ? `<span class="proactive-snap-chip">已避开：${escapeHtml(snap.allergens.join('、'))}</span>` : ''}
             ${snap.daily_grams ? `<span class="proactive-snap-chip">WSAVA 参考 ${escapeHtml(snap.daily_grams)}</span>` : ''}
             <span class="proactive-snap-chip">建议 ${trnDays} 天温和换粮</span>
+            <span class="proactive-snap-chip">1.5kg 约吃 20 天 · 第 15 天自动复购排雷</span>
           </div>
           ${alts.length ? `
             <div class="proactive-alt-grid">

@@ -30,6 +30,7 @@ function createEmptyDb() {
     history_by_user: {},
     transitions_by_user: {},
     family_shares: {},
+    community_foods: [],
     off_cache: {},
   };
 }
@@ -364,6 +365,23 @@ function getFamilyShareLive(code) {
   };
 }
 
+function listCommunityFoods() {
+  const db = readDb();
+  return Array.isArray(db.community_foods) ? db.community_foods : [];
+}
+
+function saveCommunityFood(item) {
+  return withWriteLock((db) => {
+    if (!Array.isArray(db.community_foods)) db.community_foods = [];
+    const normName = String(item.name || '').trim().toLowerCase();
+    const idx = db.community_foods.findIndex((f) => String(f.name || '').trim().toLowerCase() === normName);
+    if (idx >= 0) db.community_foods[idx] = item;
+    else db.community_foods.unshift(item);
+    db.community_foods = db.community_foods.slice(0, 80);
+    return item;
+  });
+}
+
 module.exports = {
   getShanghaiDateStr,
   withWriteLock,
@@ -378,6 +396,8 @@ module.exports = {
   deleteTransition,
   createFamilyShare,
   getFamilyShareLive,
+  listCommunityFoods,
+  saveCommunityFood,
   getCachedOffProduct,
   setCachedOffProduct,
   registerUser,

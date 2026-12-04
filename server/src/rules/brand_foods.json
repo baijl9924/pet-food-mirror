@@ -618,5 +618,2723 @@
     "protein_pct": 11,
     "ingredients_text": "有机鲜鸡肉、有机猪肉、鸡肉高汤、三文鱼油、矿物质、牛磺酸",
     "highlights": "英国无胶有机主食罐、透明纯肉配方"
+  },
+  {
+    "id": "FOOD_53",
+    "name": "鲜朗低温烘焙幼猫全价粮",
+    "brand": "鲜朗",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫烘焙粮",
+    "price_per_kg": 64,
+    "protein_pct": 43,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、鸡肝、蛋黄粉、羊奶粉、南瓜、益生菌、牛磺酸",
+    "highlights": "无谷低温烘焙小颗粒、适合幼猫离乳期长肉"
+  },
+  {
+    "id": "FOOD_54",
+    "name": "网易严选低温烘焙鸡肉猫粮",
+    "brand": "网易严选",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 46,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鲜鸡胸肉、鸡心、红薯干、南瓜粉、啤酒酵母粉、牛磺酸、益生菌",
+    "highlights": "单一鸡肉源低温烘焙、高性价比国产无谷粮"
+  },
+  {
+    "id": "FOOD_55",
+    "name": "宠率无谷全价鸡肉猫粮",
+    "brand": "宠率",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "国产无谷粮",
+    "price_per_kg": 38,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、鳀鱼、马铃薯干、南瓜、蔓越莓、丝兰粉、牛磺酸",
+    "highlights": "透明肉源标注、添加蔓越莓与丝兰粉减臭"
+  },
+  {
+    "id": "FOOD_56",
+    "name": "顶制 D36 鲜肉烘焙猫粮",
+    "brand": "顶制",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 52,
+    "protein_pct": 41,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、蛋黄粉、南瓜粉、益生元、啤酒酵母粉、牛磺酸",
+    "highlights": "国产鲜肉烘焙工艺、表面干爽不易黑下巴"
+  },
+  {
+    "id": "FOOD_57",
+    "name": "伯纳天纯无谷鸭肉梨猫粮",
+    "brand": "伯纳天纯",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "功能猫粮",
+    "price_per_kg": 58,
+    "protein_pct": 36,
+    "ingredients_text": "鲜鸭肉、鸭肉粉、木薯粉、梨干、南瓜粉、蔓越莓、鱼油、牛磺酸",
+    "highlights": "鸭肉梨经典去泪痕配方、蛋白温和适合玻璃胃"
+  },
+  {
+    "id": "FOOD_58",
+    "name": "海洋之星深海鱼无谷猫粮",
+    "brand": "Fish4Cats 海洋之星",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "美毛猫粮",
+    "price_per_kg": 86,
+    "protein_pct": 34,
+    "ingredients_text": "三文鱼粉、马铃薯、鲜三文鱼、三文鱼油、甜菜粕、牛磺酸",
+    "highlights": "纯深海鱼蛋白美毛配方（对鱼类过敏猫咪需避开）"
+  },
+  {
+    "id": "FOOD_59",
+    "name": "自然光环 Halo 健美无谷鸡肉猫粮",
+    "brand": "Halo 自然光环",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "低脂控重猫粮",
+    "price_per_kg": 96,
+    "protein_pct": 34,
+    "ingredients_text": "鲜鸡肉、去骨鸡肉、蛋粉、豌豆、燕麦、南瓜、益生菌、牛磺酸",
+    "highlights": "全鲜肉低脂配方、适合已绝育及偏胖猫咪控重"
+  },
+  {
+    "id": "FOOD_60",
+    "name": "希尔思 Hill's 科学饮食室内成猫粮",
+    "brand": "Hill's 希尔思",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "经典进口粮",
+    "price_per_kg": 92,
+    "protein_pct": 31,
+    "ingredients_text": "鲜鸡肉、全麦小麦、玉米蛋白粉、鸡脂、甜菜粕、鱼油、牛磺酸",
+    "highlights": "兽医营养研究背景、含谷物与玉米蛋白粉需按需选择"
+  },
+  {
+    "id": "FOOD_61",
+    "name": "法米娜 N&D 石榴鸡幼猫粮",
+    "brand": "Farmina 法米娜",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口幼猫粮",
+    "price_per_kg": 115,
+    "protein_pct": 44,
+    "ingredients_text": "去骨鲜鸡肉、脱水鸡肉、甘薯、鸡油、干蛋粉、石榴粉、鱼油、牛磺酸",
+    "highlights": "意大利高蛋白无谷幼猫配方、适口性口碑出众"
+  },
+  {
+    "id": "FOOD_62",
+    "name": "小李子 Leonardo 禽肉主食德罐",
+    "brand": "Leonardo 小李子",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 84,
+    "protein_pct": 11,
+    "ingredients_text": "禽肉、禽心、禽肝、禽肉汤、蛋壳粉、三文鱼油、牛磺酸",
+    "highlights": "德国经典高性价比主食罐、含水量高助泌尿补水"
+  },
+  {
+    "id": "FOOD_63",
+    "name": "迈格仕 MAC's 兔肉火鸡主食德罐",
+    "brand": "MAC's 迈格仕",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 78,
+    "protein_pct": 10.8,
+    "ingredients_text": "火鸡肉、兔肉、肉汤、矿物质、牛磺酸",
+    "highlights": "无鱼无谷低敏德罐、适合对三文鱼敏感的猫咪"
+  },
+  {
+    "id": "FOOD_64",
+    "name": "比乐原味鲜肉冻干全犬粮",
+    "brand": "比乐",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 44,
+    "protein_pct": 30,
+    "ingredients_text": "鲜鸡肉、鸭肉粉、糙米、冻干鸡肉粒、南瓜、胡萝卜、益生菌",
+    "highlights": "老牌国产冻干双拼犬粮、肠胃接受度较稳"
+  },
+  {
+    "id": "FOOD_65",
+    "name": "蓝氏冻干夹心全价犬粮",
+    "brand": "蓝氏",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 54,
+    "protein_pct": 34,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、红薯干、蛋黄粉、冻干鸡肉碎、鱼油、益生菌",
+    "highlights": "高动物蛋白无谷冻干夹心犬粮"
+  },
+  {
+    "id": "FOOD_66",
+    "name": "素力高无谷全价低脂成犬粮",
+    "brand": "Solid Gold 素力高",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 76,
+    "protein_pct": 28,
+    "ingredients_text": "鸡肉粉、豌豆、鹰嘴豆、干蛋粉、南瓜、胡萝卜、益生菌",
+    "highlights": "适中蛋白低脂配方、适合偏胖及消化敏感犬"
+  },
+  {
+    "id": "FOOD_67",
+    "name": "百利本能高蛋白无谷鸡肉犬粮",
+    "brand": "Instinct 百利",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口高蛋白犬粮",
+    "price_per_kg": 98,
+    "protein_pct": 37,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、火鸡肉粉、木薯、南瓜、冻干生肉涂层、益生菌",
+    "highlights": "冻干生肉涂层适口性高、高蛋白适合活跃犬"
+  },
+  {
+    "id": "FOOD_68",
+    "name": "阿飞和巴弟鸭肉梨去泪痕犬粮",
+    "brand": "阿飞和巴弟",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产功能犬粮",
+    "price_per_kg": 48,
+    "protein_pct": 32,
+    "ingredients_text": "鲜鸭肉、鸭肉粉、红薯干、梨干、南瓜、蛋黄粉、益生菌",
+    "highlights": "单一鸭肉低敏配方、适合泰迪比熊泪痕管理"
+  },
+  {
+    "id": "FOOD_69",
+    "name": "鲜朗低温烘焙鸭肉梨猫粮",
+    "brand": "鲜朗",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 60,
+    "protein_pct": 41,
+    "ingredients_text": "鲜鸭肉、鲜鸡肉、鸭心、梨干、南瓜粉、无乳糖羊奶粉、益生菌、牛磺酸",
+    "highlights": "低温烘焙鸭肉梨、控泪痕不油腻"
+  },
+  {
+    "id": "FOOD_70",
+    "name": "鲜朗低温烘焙兔肉猫粮",
+    "brand": "鲜朗",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 66,
+    "protein_pct": 42,
+    "ingredients_text": "鲜兔肉、鲜鸡肉、兔肝、红薯干、南瓜、益生菌、牛磺酸",
+    "highlights": "高消化率兔肉烘焙、适合玻璃胃"
+  },
+  {
+    "id": "FOOD_71",
+    "name": "鲜朗无胶鸡肉主食猫罐头",
+    "brand": "鲜朗",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 92,
+    "protein_pct": 11.5,
+    "ingredients_text": "鲜鸡肉、鸡心、鸡肝、纯净水、蛋黄粉、牛磺酸",
+    "highlights": "无胶纯肉慕斯主食罐"
+  },
+  {
+    "id": "FOOD_72",
+    "name": "鲜朗全价鲜肉冻干生骨肉猫粮",
+    "brand": "鲜朗",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干主食",
+    "price_per_kg": 168,
+    "protein_pct": 52,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、鸡心、鸡肝、蛋黄、南瓜、牛磺酸",
+    "highlights": "高肉量主食冻干、复水补水"
+  },
+  {
+    "id": "FOOD_73",
+    "name": "蓝氏猎鸟乳鸽冻干双拼幼猫粮",
+    "brand": "蓝氏",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫粮",
+    "price_per_kg": 58,
+    "protein_pct": 43,
+    "ingredients_text": "鲜鸡肉、乳鸽肉、鸡肉粉、蛋黄粉、羊奶粉、冻干生骨肉、益生菌、牛磺酸",
+    "highlights": "专为幼猫设计高蛋白易消化"
+  },
+  {
+    "id": "FOOD_74",
+    "name": "蓝氏猎兔全价烘焙猫粮",
+    "brand": "蓝氏",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 62,
+    "protein_pct": 42,
+    "ingredients_text": "鲜兔肉、鲜鸡肉、木薯粉、南瓜粉、啤酒酵母粉、益生菌、牛磺酸",
+    "highlights": "低脂兔肉烘焙、温和护肠胃"
+  },
+  {
+    "id": "FOOD_75",
+    "name": "蓝氏乳鸽无胶主食猫罐头",
+    "brand": "蓝氏",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 88,
+    "protein_pct": 11,
+    "ingredients_text": "鲜鸡肉、鲜乳鸽、鸡汤、鱼油、牛磺酸",
+    "highlights": "乳鸽禽肉高汤主食罐"
+  },
+  {
+    "id": "FOOD_76",
+    "name": "诚实一口 N33 全价成猫粮",
+    "brand": "诚实一口",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "膨化猫粮",
+    "price_per_kg": 42,
+    "protein_pct": 36,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、鸭肉粉、马铃薯、甜菜粕、鱼油、啤酒酵母粉、牛磺酸",
+    "highlights": "温和蛋白膨化粮、性价比高"
+  },
+  {
+    "id": "FOOD_77",
+    "name": "诚实一口黑金低温烘焙鸡肉猫粮",
+    "brand": "诚实一口",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 58,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、鸡肝、红薯、南瓜、益生菌、牛磺酸",
+    "highlights": "全鲜肉低温烘焙、颗颗酥脆"
+  },
+  {
+    "id": "FOOD_78",
+    "name": "诚实一口 K01 幼猫全价粮",
+    "brand": "诚实一口",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫粮",
+    "price_per_kg": 52,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、蛋黄粉、全脂羊奶粉、鱼油、益生元、牛磺酸",
+    "highlights": "添加羊奶粉与益生元助力幼猫发育"
+  },
+  {
+    "id": "FOOD_79",
+    "name": "诚实一口无谷全价鲜肉犬粮",
+    "brand": "诚实一口",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 46,
+    "protein_pct": 33,
+    "ingredients_text": "鲜鸡肉、鸭肉粉、红薯、豌豆、南瓜、胡萝卜、鱼油、益生菌",
+    "highlights": "高动物蛋白无谷全价犬粮"
+  },
+  {
+    "id": "FOOD_80",
+    "name": "网易严选全价七种鱼无谷猫粮",
+    "brand": "网易严选",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "膨化猫粮",
+    "price_per_kg": 40,
+    "protein_pct": 41,
+    "ingredients_text": "鳀鱼、马鲛鱼、三文鱼粉、鲜鸡肉、红薯干、啤酒酵母粉、牛磺酸",
+    "highlights": "多鱼种美毛配方（对鱼敏猫咪慎选）"
+  },
+  {
+    "id": "FOOD_81",
+    "name": "网易严选全价兔肉烘焙猫粮",
+    "brand": "网易严选",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 52,
+    "protein_pct": 41,
+    "ingredients_text": "鲜兔肉、鲜鸡肉、南瓜粉、红薯干、益生菌、牛磺酸",
+    "highlights": "兔肉低敏温和烘焙配方"
+  },
+  {
+    "id": "FOOD_82",
+    "name": "网易严选鲜肉无胶鸡肉主食罐",
+    "brand": "网易严选",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 68,
+    "protein_pct": 11,
+    "ingredients_text": "鲜鸡肉、鸡肉高汤、鸡心、蛋黄、牛磺酸",
+    "highlights": "平价无胶纯鸡肉主食罐"
+  },
+  {
+    "id": "FOOD_83",
+    "name": "网易严选全价无谷鲜肉成犬粮",
+    "brand": "网易严选",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 38,
+    "protein_pct": 30,
+    "ingredients_text": "鲜鸡肉、鸭肉粉、糙米、南瓜、胡萝卜、鱼油、益生菌",
+    "highlights": "国产高性价比全犬主粮"
+  },
+  {
+    "id": "FOOD_84",
+    "name": "麦富迪霸弗生骨肉冻干双拼猫粮",
+    "brand": "麦富迪",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干双拼",
+    "price_per_kg": 54,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、冻干鸡肉生骨肉、南瓜、蔓越莓、鱼油、牛磺酸",
+    "highlights": "生骨肉冻干双拼、适口性强"
+  },
+  {
+    "id": "FOOD_85",
+    "name": "麦富迪弗列加特高肉烘焙鸡肉猫粮",
+    "brand": "麦富迪",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "高端烘焙",
+    "price_per_kg": 68,
+    "protein_pct": 44,
+    "ingredients_text": "鲜鸡肉、鲜鸡胸肉、鸡心、鸡肝、蛋黄粉、南瓜、益生菌、牛磺酸",
+    "highlights": "鲜肉高比例低温烘焙、无肉粉添加"
+  },
+  {
+    "id": "FOOD_86",
+    "name": "麦富迪弗列加特大红肉全价猫粮",
+    "brand": "麦富迪",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "高端膨化",
+    "price_per_kg": 66,
+    "protein_pct": 43,
+    "ingredients_text": "鲜牛肉、鲜鸡肉、鲜鹿肉、红薯、南瓜、益生菌、牛磺酸",
+    "highlights": "多肉源高蛋白营养配方"
+  },
+  {
+    "id": "FOOD_87",
+    "name": "麦富迪百利合作鸡肉冻干犬粮",
+    "brand": "麦富迪",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 48,
+    "protein_pct": 32,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、糙米、冻干鸡肉粒、胡萝卜、益生菌",
+    "highlights": "适口性佳的双拼犬粮"
+  },
+  {
+    "id": "FOOD_88",
+    "name": "麦富迪清火鸭肉梨全价犬粮",
+    "brand": "麦富迪",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 42,
+    "protein_pct": 29,
+    "ingredients_text": "鲜鸭肉、鸭肉粉、糙米、雪梨干、菊花提取物、鱼油",
+    "highlights": "经典鸭肉梨配方、清爽去泪痕"
+  },
+  {
+    "id": "FOOD_89",
+    "name": "卫仕全价膳食平衡无谷猫粮",
+    "brand": "卫仕",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "膨化猫粮",
+    "price_per_kg": 44,
+    "protein_pct": 38,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、鲜鸭肉、红薯、南瓜、蔓越莓、鱼油、牛磺酸",
+    "highlights": "多维果蔬膳食平衡配方"
+  },
+  {
+    "id": "FOOD_90",
+    "name": "卫仕仙气兔肉烘焙猫粮",
+    "brand": "卫仕",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 64,
+    "protein_pct": 42,
+    "ingredients_text": "鲜兔肉、鲜鸡肉、南瓜、红薯干、益生菌、牛磺酸",
+    "highlights": "兔肉低敏干爽烘焙粮"
+  },
+  {
+    "id": "FOOD_91",
+    "name": "卫仕全价无谷膳食成犬粮",
+    "brand": "卫仕",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 42,
+    "protein_pct": 30,
+    "ingredients_text": "鲜鸡肉、鸭肉粉、红薯、豌豆、胡萝卜、南瓜、益生菌",
+    "highlights": "全价无谷均衡犬粮"
+  },
+  {
+    "id": "FOOD_92",
+    "name": "高爷家益生菌许翠花联名烘焙猫粮",
+    "brand": "高爷家",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 58,
+    "protein_pct": 41,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、鸡肝、红薯、双歧杆菌益生菌、牛磺酸",
+    "highlights": "主打百亿益生菌护肠胃软便友好"
+  },
+  {
+    "id": "FOOD_93",
+    "name": "高爷家益生菌幼猫全价粮",
+    "brand": "高爷家",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫粮",
+    "price_per_kg": 50,
+    "protein_pct": 41,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、羊奶粉、蛋黄粉、益生菌、牛磺酸",
+    "highlights": "专研幼猫肠道适应益生菌配方"
+  },
+  {
+    "id": "FOOD_94",
+    "name": "高爷家纯鸡肉无胶主食猫罐",
+    "brand": "高爷家",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 72,
+    "protein_pct": 11,
+    "ingredients_text": "鲜鸡肉、纯净水、鸡肝、蛋黄、益生元、牛磺酸",
+    "highlights": "无胶低敏单肉源主食罐"
+  },
+  {
+    "id": "FOOD_95",
+    "name": "阿飞和巴弟 E76 兔肉冻干猫粮",
+    "brand": "阿飞和巴弟",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干双拼",
+    "price_per_kg": 56,
+    "protein_pct": 41,
+    "ingredients_text": "鲜鸡肉、鲜兔肉、鸡肉粉、冻干兔肉粒、南瓜、益生菌、牛磺酸",
+    "highlights": "兔肉双拼温和低敏"
+  },
+  {
+    "id": "FOOD_96",
+    "name": "阿飞和巴弟低温烘焙鲜鸡猫粮",
+    "brand": "阿飞和巴弟",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 58,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鸡心、鸡肝、南瓜粉、益生菌、牛磺酸",
+    "highlights": "单一禽肉低温烘焙减少黑下巴"
+  },
+  {
+    "id": "FOOD_97",
+    "name": "阿飞和巴弟幼猫离乳全价粮",
+    "brand": "阿飞和巴弟",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫粮",
+    "price_per_kg": 54,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、羊奶粉、蛋黄粉、鱼油、益生菌、牛磺酸",
+    "highlights": "小颗粒易咀嚼幼猫主粮"
+  },
+  {
+    "id": "FOOD_98",
+    "name": "领先全价低温烘焙兔肉猫粮",
+    "brand": "领先",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 60,
+    "protein_pct": 42,
+    "ingredients_text": "鲜兔肉、鲜鸡肉、红薯干、南瓜、啤酒酵母粉、牛磺酸",
+    "highlights": "单一禽兔肉源温和好消化"
+  },
+  {
+    "id": "FOOD_99",
+    "name": "领先 99 鲜肉无胶鸡肉主食罐",
+    "brand": "领先",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 78,
+    "protein_pct": 11.5,
+    "ingredients_text": "鲜鸡肉、鸡肉汤、鸡肝、牛磺酸",
+    "highlights": "高肉含量无胶主食湿粮"
+  },
+  {
+    "id": "FOOD_100",
+    "name": "领先低温烘焙鲜肉成犬粮",
+    "brand": "领先",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 54,
+    "protein_pct": 34,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、红薯、南瓜、胡萝卜、益生菌",
+    "highlights": "国产鲜肉烘焙犬粮"
+  },
+  {
+    "id": "FOOD_101",
+    "name": "帕特低温烘焙纯鸡肉猫粮",
+    "brand": "帕特",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 62,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鸡心、鸡肝、红薯干、南瓜、益生菌、牛磺酸",
+    "highlights": "单一鸡肉烘焙配方"
+  },
+  {
+    "id": "FOOD_102",
+    "name": "帕特生骨肉主食冻干鹿肉猫粮",
+    "brand": "帕特",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干主食",
+    "price_per_kg": 188,
+    "protein_pct": 54,
+    "ingredients_text": "鲜鹿肉、鲜鸡肉、鸡心、鸡肝、蛋黄、牛磺酸",
+    "highlights": "8:1:1 生骨肉比例主食冻干"
+  },
+  {
+    "id": "FOOD_103",
+    "name": "帕特生骨肉冻干鸭肉犬粮",
+    "brand": "帕特",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 56,
+    "protein_pct": 34,
+    "ingredients_text": "鲜鸭肉、鲜鸡肉、红薯、冻干鸭肉粒、南瓜、益生菌",
+    "highlights": "鸭肉冻干双拼全犬粮"
+  },
+  {
+    "id": "FOOD_104",
+    "name": "倍内菲黑金烘焙鲜肉猫粮",
+    "brand": "倍内菲",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 58,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、红薯、南瓜、益生菌、牛磺酸",
+    "highlights": "干爽烘焙无谷猫粮"
+  },
+  {
+    "id": "FOOD_105",
+    "name": "倍内菲无谷羊肉冻干全犬粮",
+    "brand": "倍内菲",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 52,
+    "protein_pct": 32,
+    "ingredients_text": "鲜羊肉、羊肉粉、红薯、冻干羊肉粒、南瓜、胡萝卜",
+    "highlights": "羊肉低敏双拼全犬粮"
+  },
+  {
+    "id": "FOOD_106",
+    "name": "喵梵思经典鸡肉全价猫粮",
+    "brand": "喵梵思",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "膨化猫粮",
+    "price_per_kg": 34,
+    "protein_pct": 40,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、红薯干、啤酒酵母粉、南瓜、牛磺酸",
+    "highlights": "平价透明国产全价猫粮"
+  },
+  {
+    "id": "FOOD_107",
+    "name": "喵梵思低温烘焙鲜鸡猫粮",
+    "brand": "喵梵思",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 46,
+    "protein_pct": 41,
+    "ingredients_text": "鲜鸡肉、鸡心、鸡肝、红薯、南瓜粉、益生菌、牛磺酸",
+    "highlights": "高性价比低温烘焙猫粮"
+  },
+  {
+    "id": "FOOD_108",
+    "name": "喵梵思金标鸽肉全价猫粮",
+    "brand": "喵梵思",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "膨化猫粮",
+    "price_per_kg": 44,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸽肉、鲜鸡肉、鸡肉粉、蛋黄粉、南瓜、牛磺酸",
+    "highlights": "鸽肉滋补无谷配方"
+  },
+  {
+    "id": "FOOD_109",
+    "name": "醇粹冷压低温烘焙猫粮",
+    "brand": "醇粹",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 52,
+    "protein_pct": 41,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、红薯干、南瓜、啤酒酵母粉、牛磺酸",
+    "highlights": "无谷冷压烘焙、颗粒不油"
+  },
+  {
+    "id": "FOOD_110",
+    "name": "醇粹黑标无谷鲜肉全犬粮",
+    "brand": "醇粹",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 42,
+    "protein_pct": 31,
+    "ingredients_text": "鲜鸡肉、鸭肉粉、马铃薯、豌豆、胡萝卜、益生菌",
+    "highlights": "国产热门黑标无谷犬粮"
+  },
+  {
+    "id": "FOOD_111",
+    "name": "里兜兔肉单一肉源烘焙猫粮",
+    "brand": "里兜",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 62,
+    "protein_pct": 41,
+    "ingredients_text": "鲜兔肉、木薯粉、南瓜粉、啤酒酵母粉、益生菌、牛磺酸",
+    "highlights": "极简单一兔肉防过敏配方"
+  },
+  {
+    "id": "FOOD_112",
+    "name": "里兜无胶纯兔肉主食猫罐",
+    "brand": "里兜",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 82,
+    "protein_pct": 11,
+    "ingredients_text": "鲜兔肉、兔肝、纯净水、蛋黄、牛磺酸",
+    "highlights": "单一兔肉低敏主食罐"
+  },
+  {
+    "id": "FOOD_113",
+    "name": "久生无谷鸡肉控重成猫粮",
+    "brand": "久生",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "低脂猫粮",
+    "price_per_kg": 52,
+    "protein_pct": 38,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、豌豆、南瓜、车前子壳粉、左旋肉碱、牛磺酸",
+    "highlights": "低脂高纤维、适合绝育偏胖猫"
+  },
+  {
+    "id": "FOOD_114",
+    "name": "久生低脂鸭肉梨全犬粮",
+    "brand": "久生",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 48,
+    "protein_pct": 29,
+    "ingredients_text": "鲜鸭肉、鸭肉粉、糙米、梨干、南瓜、益生菌",
+    "highlights": "温和低脂防泪痕犬粮"
+  },
+  {
+    "id": "FOOD_115",
+    "name": "伯纳天纯生鲜低温烘焙猫粮",
+    "brand": "伯纳天纯",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 60,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、南瓜、蔓越莓、鱼油、益生菌、牛磺酸",
+    "highlights": "鲜肉烘焙均衡配方"
+  },
+  {
+    "id": "FOOD_116",
+    "name": "伯纳天纯经典羊肉蔓越莓犬粮",
+    "brand": "伯纳天纯",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 54,
+    "protein_pct": 28,
+    "ingredients_text": "羊肉粉、糙米、燕麦、甜菜粕、蔓越莓、鱼油",
+    "highlights": "温和羊肉低敏犬粮"
+  },
+  {
+    "id": "FOOD_117",
+    "name": "伯纳天纯小型犬幼犬生鲜粮",
+    "brand": "伯纳天纯",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产幼犬粮",
+    "price_per_kg": 56,
+    "protein_pct": 32,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、蛋黄粉、羊奶粉、益生菌、鱼油",
+    "highlights": "小型幼犬高消化配方"
+  },
+  {
+    "id": "FOOD_118",
+    "name": "比瑞吉天然无谷鸡肉成猫粮",
+    "brand": "比瑞吉",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "膨化猫粮",
+    "price_per_kg": 46,
+    "protein_pct": 36,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、红薯、豌豆、南瓜、啤酒酵母粉、牛磺酸",
+    "highlights": "老牌国产天然无谷猫粮"
+  },
+  {
+    "id": "FOOD_119",
+    "name": "比瑞吉俱乐部全价成犬粮",
+    "brand": "比瑞吉",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "平价犬粮",
+    "price_per_kg": 28,
+    "protein_pct": 24,
+    "ingredients_text": "鸡肉粉、玉米、小麦、大米、鸭油、甜菜粕、食盐",
+    "highlights": "商超平价谷物犬粮（含玉米小麦）"
+  },
+  {
+    "id": "FOOD_120",
+    "name": "比瑞吉贵宾泰迪专用美毛犬粮",
+    "brand": "比瑞吉",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "品种犬粮",
+    "price_per_kg": 44,
+    "protein_pct": 28,
+    "ingredients_text": "鸡肉粉、大米、鸭肉粉、三文鱼油、海藻粉、胡萝卜",
+    "highlights": "温和护毛犬粮"
+  },
+  {
+    "id": "FOOD_121",
+    "name": "宠率低温烘焙鸡肉猫粮",
+    "brand": "宠率",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 48,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鸡心、鸡肝、红薯干、南瓜、益生菌、牛磺酸",
+    "highlights": "透明原料国产烘焙粮"
+  },
+  {
+    "id": "FOOD_122",
+    "name": "宠率无谷鸡肉鸭肉全犬粮",
+    "brand": "宠率",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 36,
+    "protein_pct": 31,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、红薯干、南瓜、胡萝卜、丝兰粉",
+    "highlights": "高肉性价比国产犬粮"
+  },
+  {
+    "id": "FOOD_123",
+    "name": "宠率鸭肉梨低脂成犬粮",
+    "brand": "宠率",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 38,
+    "protein_pct": 28,
+    "ingredients_text": "鲜鸭肉、鸭肉粉、糙米、梨干、南瓜、车前子",
+    "highlights": "清火低脂犬粮"
+  },
+  {
+    "id": "FOOD_124",
+    "name": "顶制 M45 鲜肉冻干猫粮",
+    "brand": "顶制",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干双拼",
+    "price_per_kg": 54,
+    "protein_pct": 43,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、鸡肉粉、冻干鸡肉粒、南瓜、益生菌、牛磺酸",
+    "highlights": "现做鲜肉双拼猫粮"
+  },
+  {
+    "id": "FOOD_125",
+    "name": "顶制 D38 鲜肉全价犬粮",
+    "brand": "顶制",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 46,
+    "protein_pct": 32,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、红薯、南瓜、冻干肉碎、益生菌",
+    "highlights": "鲜肉无谷全犬粮"
+  },
+  {
+    "id": "FOOD_126",
+    "name": "比乐守护者鸭肉梨无谷犬粮",
+    "brand": "比乐",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 48,
+    "protein_pct": 29,
+    "ingredients_text": "鲜鸭肉、鸭肉粉、红薯、梨干、南瓜、益生菌",
+    "highlights": "鸭肉梨经典去泪痕配方"
+  },
+  {
+    "id": "FOOD_127",
+    "name": "比乐原味冻干全价成猫粮",
+    "brand": "比乐",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干双拼",
+    "price_per_kg": 46,
+    "protein_pct": 39,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、冻干鸡肉、红薯、鱼油、牛磺酸",
+    "highlights": "老牌冻干双拼猫粮"
+  },
+  {
+    "id": "FOOD_128",
+    "name": "江小傲低温烘焙乳鸽猫粮",
+    "brand": "江小傲",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 62,
+    "protein_pct": 42,
+    "ingredients_text": "鲜乳鸽、鲜鸡肉、南瓜粉、红薯、益生菌、牛磺酸",
+    "highlights": "乳鸽高蛋白低温烘焙"
+  },
+  {
+    "id": "FOOD_129",
+    "name": "江小傲低温烘焙鸭肉成犬粮",
+    "brand": "江小傲",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "国产犬粮",
+    "price_per_kg": 52,
+    "protein_pct": 32,
+    "ingredients_text": "鲜鸭肉、鲜鸡肉、红薯、南瓜、益生菌",
+    "highlights": "干爽烘焙成犬粮"
+  },
+  {
+    "id": "FOOD_130",
+    "name": "朗诺冻干纯鸭肉粒零食",
+    "brand": "朗诺",
+    "origin": "国产",
+    "species": [
+      "cat",
+      "dog"
+    ],
+    "category": "冻干零食",
+    "price_per_kg": 148,
+    "protein_pct": 72,
+    "ingredients_text": "鲜鸭胸肉",
+    "highlights": "单一纯鸭肉冻干零食"
+  },
+  {
+    "id": "FOOD_131",
+    "name": "朗诺冻干三文鱼块零食",
+    "brand": "朗诺",
+    "origin": "国产",
+    "species": [
+      "cat",
+      "dog"
+    ],
+    "category": "冻干零食",
+    "price_per_kg": 180,
+    "protein_pct": 68,
+    "ingredients_text": "鲜三文鱼",
+    "highlights": "纯三文鱼冻干（鱼敏宠物避开）"
+  },
+  {
+    "id": "FOOD_132",
+    "name": "朗诺冻干鸡肉蛋黄主食块",
+    "brand": "朗诺",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干主食",
+    "price_per_kg": 165,
+    "protein_pct": 56,
+    "ingredients_text": "鲜鸡肉、鲜蛋黄、鸡心、鸡肝、牛磺酸",
+    "highlights": "主食级鸡肉蛋黄冻干"
+  },
+  {
+    "id": "FOOD_133",
+    "name": "凯锐思无谷鲜鸡全价猫粮",
+    "brand": "凯锐思",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "平价猫粮",
+    "price_per_kg": 30,
+    "protein_pct": 36,
+    "ingredients_text": "鸡肉粉、鲜鸡肉、红薯、豌豆、鱼油、牛磺酸",
+    "highlights": "平价无谷入门猫粮"
+  },
+  {
+    "id": "FOOD_134",
+    "name": "疯狂小狗冻干双拼全价猫粮",
+    "brand": "疯狂小",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "平价猫粮",
+    "price_per_kg": 34,
+    "protein_pct": 38,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、冻干鸡肉粒、红薯、鱼油、牛磺酸",
+    "highlights": "平价国民冻干双拼猫粮"
+  },
+  {
+    "id": "FOOD_135",
+    "name": "好主人金装全价成猫粮",
+    "brand": "好主人",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "平价猫粮",
+    "price_per_kg": 24,
+    "protein_pct": 30,
+    "ingredients_text": "鸡肉粉、玉米、小麦、大米、鸡油、甜菜粕、食盐、牛磺酸",
+    "highlights": "商超谷物猫粮（前三位含玉米小麦）"
+  },
+  {
+    "id": "FOOD_136",
+    "name": "好主人金装全价成犬粮",
+    "brand": "好主人",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "平价犬粮",
+    "price_per_kg": 22,
+    "protein_pct": 24,
+    "ingredients_text": "鸡肉粉、玉米、小麦、大米、鸭油、胡萝卜干、食盐",
+    "highlights": "商超谷物犬粮（谷物占比较高）"
+  },
+  {
+    "id": "FOOD_137",
+    "name": "力狼全价牛肉成犬粮",
+    "brand": "力狼全",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "平价犬粮",
+    "price_per_kg": 20,
+    "protein_pct": 23,
+    "ingredients_text": "玉米、小麦、鸡肉粉、牛肉粉、鸭油、食盐",
+    "highlights": "平价谷物犬粮（前两位为玉米小麦）"
+  },
+  {
+    "id": "FOOD_138",
+    "name": "宝路牛肉蔬菜全价成犬粮",
+    "brand": "宝路牛",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "商超犬粮",
+    "price_per_kg": 26,
+    "protein_pct": 22,
+    "ingredients_text": "谷物（玉米、小麦）、肉类及副产品、植物蛋白、矿物质、食盐",
+    "highlights": "传统商超谷物犬粮、蛋白偏低"
+  },
+  {
+    "id": "FOOD_139",
+    "name": "伟嘉海洋鱼味全价成猫粮",
+    "brand": "伟嘉海",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "商超猫粮",
+    "price_per_kg": 28,
+    "protein_pct": 30,
+    "ingredients_text": "谷物（玉米、小麦）、禽肉粉、鱼粉、植物蛋白、风味增强剂、牛磺酸",
+    "highlights": "传统商超猫粮（含谷物与风味剂）"
+  },
+  {
+    "id": "FOOD_140",
+    "name": "珍致白肉金枪鱼零食罐",
+    "brand": "珍致白",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "零食湿粮",
+    "price_per_kg": 96,
+    "protein_pct": 12,
+    "ingredients_text": "金枪鱼、水、增稠剂、维生素E",
+    "highlights": "经典零食汤罐（不可长期当唯一主食）"
+  },
+  {
+    "id": "FOOD_141",
+    "name": "希宝金罐鸡肉慕斯零食罐",
+    "brand": "希宝金",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "零食湿粮",
+    "price_per_kg": 105,
+    "protein_pct": 11,
+    "ingredients_text": "鸡肉、水、木薯淀粉、增稠胶质、牛磺酸",
+    "highlights": "适口性高的零食湿粮罐"
+  },
+  {
+    "id": "FOOD_142",
+    "name": "顽皮鲜封包鸡肉蔬菜湿粮",
+    "brand": "顽皮鲜",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "零食湿粮",
+    "price_per_kg": 64,
+    "protein_pct": 9,
+    "ingredients_text": "鸡肉、胡萝卜、豌豆、水、卡拉胶、维生素",
+    "highlights": "平价零食妙鲜包（含卡拉胶软便猫慎选）"
+  },
+  {
+    "id": "FOOD_143",
+    "name": "味当家全价烘焙鸡肉猫粮",
+    "brand": "味当家",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 50,
+    "protein_pct": 41,
+    "ingredients_text": "鲜鸡肉、鸡心、鸡肝、红薯、南瓜、益生菌、牛磺酸",
+    "highlights": "国产纯鸡肉烘焙粮"
+  },
+  {
+    "id": "FOOD_144",
+    "name": "宽福无谷鸡肉全价成猫粮",
+    "brand": "宽福无",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "膨化猫粮",
+    "price_per_kg": 42,
+    "protein_pct": 40,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、马铃薯、豌豆、鱼油、牛磺酸",
+    "highlights": "国产平价无谷猫粮"
+  },
+  {
+    "id": "FOOD_145",
+    "name": "豆柴肠胃宝温和护肠犬粮",
+    "brand": "豆柴肠",
+    "origin": "国产",
+    "species": [
+      "dog"
+    ],
+    "category": "功能犬粮",
+    "price_per_kg": 58,
+    "protein_pct": 30,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、糙米、南瓜、益生菌、山药粉",
+    "highlights": "专为软便玻璃胃犬设计的温和配方"
+  },
+  {
+    "id": "FOOD_146",
+    "name": "鲜纳多低温烘焙鸡肉猫粮",
+    "brand": "鲜纳多",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 54,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鲜鸭肉、红薯干、南瓜、益生菌、牛磺酸",
+    "highlights": "无谷鲜肉烘焙粮"
+  },
+  {
+    "id": "FOOD_147",
+    "name": "瓜洲牧全价无谷鸡肉猫粮",
+    "brand": "瓜洲牧",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "平价猫粮",
+    "price_per_kg": 32,
+    "protein_pct": 36,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、红薯、豌豆、鱼油、牛磺酸",
+    "highlights": "高性价比无谷猫粮"
+  },
+  {
+    "id": "FOOD_148",
+    "name": "喵彩无谷冻干鸡肉全价猫粮",
+    "brand": "喵彩无",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干双拼",
+    "price_per_kg": 38,
+    "protein_pct": 40,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、冻干鸡胸肉、南瓜、牛磺酸",
+    "highlights": "双拼平价国产猫粮"
+  },
+  {
+    "id": "FOOD_149",
+    "name": "小壳鲜肉烘焙护肠猫粮",
+    "brand": "小壳鲜",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "烘焙猫粮",
+    "price_per_kg": 62,
+    "protein_pct": 42,
+    "ingredients_text": "鲜鸡肉、鸡肝、蛋黄粉、南瓜粉、益生菌、牛磺酸",
+    "highlights": "添加益生菌的鲜肉烘焙猫粮"
+  },
+  {
+    "id": "FOOD_150",
+    "name": "尾巴生活鲜肉无胶鸡肉主食罐",
+    "brand": "尾巴生",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 74,
+    "protein_pct": 11.5,
+    "ingredients_text": "鲜鸡肉、鸡心、鸡肝、鸡汤、牛磺酸",
+    "highlights": "国货无胶慕斯主食罐"
+  },
+  {
+    "id": "FOOD_151",
+    "name": "红狗营养膏辅食（非主粮）",
+    "brand": "红狗营",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "营养辅食",
+    "price_per_kg": 240,
+    "protein_pct": 6,
+    "ingredients_text": "麦芽糖浆、植物油、鱼油、维生素群、牛磺酸",
+    "highlights": "含糖浆类辅食，肥胖/糖尿病宠慎用"
+  },
+  {
+    "id": "FOOD_152",
+    "name": "发育宝泌尿舒缓全价猫粮",
+    "brand": "发育宝",
+    "origin": "国产",
+    "species": [
+      "cat"
+    ],
+    "category": "功能猫粮",
+    "price_per_kg": 56,
+    "protein_pct": 36,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、糙米、蔓越莓、DL-蛋氨酸、牛磺酸",
+    "highlights": "老牌台湾研发泌尿友好配方"
+  },
+  {
+    "id": "FOOD_153",
+    "name": "渴望六种鱼无谷全价猫粮",
+    "brand": "Orijen 渴望",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口高端粮",
+    "price_per_kg": 132,
+    "protein_pct": 40,
+    "ingredients_text": "鲜沙丁鱼、鲜鲭鱼、鲜鲱鱼、鲜比目鱼、鲜鳕鱼、三文鱼油、南瓜、牛磺酸",
+    "highlights": "加拿大高蛋白深海鱼美毛猫粮"
+  },
+  {
+    "id": "FOOD_154",
+    "name": "渴望红肉无谷全价猫粮",
+    "brand": "Orijen 渴望",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口高端粮",
+    "price_per_kg": 138,
+    "protein_pct": 40,
+    "ingredients_text": "鲜牛肉、鲜野猪肉、鲜羊肉、鲜猪肉、扁豆、南瓜、牛磺酸",
+    "highlights": "全红肉高蛋白配方、适合增肌"
+  },
+  {
+    "id": "FOOD_155",
+    "name": "渴望幼猫原味鸡肉无谷粮",
+    "brand": "Orijen 渴望",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口幼猫粮",
+    "price_per_kg": 135,
+    "protein_pct": 40,
+    "ingredients_text": "鲜鸡肉、鲜火鸡肉、鲜三文鱼、整蛋、鸡肝、南瓜、牛磺酸",
+    "highlights": "高肉量无谷幼猫专用粮"
+  },
+  {
+    "id": "FOOD_156",
+    "name": "渴望原味鸡肉成犬无谷粮",
+    "brand": "Orijen 渴望",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口高端犬粮",
+    "price_per_kg": 124,
+    "protein_pct": 38,
+    "ingredients_text": "鲜鸡肉、鲜火鸡肉、鲜鸡蛋、鸡肝、鲱鱼、南瓜、胡萝卜",
+    "highlights": "加拿大旗舰高动物蛋白全犬粮"
+  },
+  {
+    "id": "FOOD_157",
+    "name": "渴望红肉无谷全犬粮",
+    "brand": "Orijen 渴望",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口高端犬粮",
+    "price_per_kg": 136,
+    "protein_pct": 38,
+    "ingredients_text": "鲜牛肉、鲜羊肉、鲜猪肉、扁豆、南瓜、苹果、益生菌",
+    "highlights": "红肉高蛋白无谷成犬粮"
+  },
+  {
+    "id": "FOOD_158",
+    "name": "渴望小型犬无谷鸡肉粮",
+    "brand": "Orijen 渴望",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口高端犬粮",
+    "price_per_kg": 128,
+    "protein_pct": 38,
+    "ingredients_text": "鲜鸡肉、鲜火鸡肉、鲱鱼、整蛋、南瓜、蔓越莓、益生菌",
+    "highlights": "小颗粒高营养小型犬配方"
+  },
+  {
+    "id": "FOOD_159",
+    "name": "爱肯拿农场盛宴鸡肉猫粮",
+    "brand": "Acana 爱肯拿",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 102,
+    "protein_pct": 37,
+    "ingredients_text": "鲜鸡肉、脱水鸡肉、火鸡肉、鸡肝、鹰嘴豆、南瓜、鱼油、牛磺酸",
+    "highlights": "经典高性价比加拿大农场禽肉猫粮"
+  },
+  {
+    "id": "FOOD_160",
+    "name": "爱肯拿室内成猫低脂鸡肉粮",
+    "brand": "Acana 爱肯拿",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口控重粮",
+    "price_per_kg": 104,
+    "protein_pct": 37,
+    "ingredients_text": "鲜鸡肉、脱水鸡肉、燕麦、扁豆、南瓜、车前子、牛磺酸",
+    "highlights": "专为室内绝育猫设计的控重化毛粮"
+  },
+  {
+    "id": "FOOD_161",
+    "name": "爱肯拿幼猫第一盛宴鸡肉粮",
+    "brand": "Acana 爱肯拿",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口幼猫粮",
+    "price_per_kg": 106,
+    "protein_pct": 37,
+    "ingredients_text": "鲜鸡肉、脱水鸡肉、鲱鱼、整蛋、燕麦、鱼油、牛磺酸",
+    "highlights": "幼猫温和成长配方"
+  },
+  {
+    "id": "FOOD_162",
+    "name": "爱肯拿经典红肉成犬粮",
+    "brand": "Acana 爱肯拿",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 92,
+    "protein_pct": 29,
+    "ingredients_text": "脱水牛肉、燕麦、鲜猪肉、鲜牛肉、扁豆、苹果、南瓜",
+    "highlights": "含优质燕麦经典红肉成犬粮"
+  },
+  {
+    "id": "FOOD_163",
+    "name": "爱肯拿无谷鸭肉梨单肉源犬粮",
+    "brand": "Acana 爱肯拿",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口低敏犬粮",
+    "price_per_kg": 112,
+    "protein_pct": 31,
+    "ingredients_text": "鲜鸭肉、鸭肉粉、全梨、鹰嘴豆、南瓜、益生菌",
+    "highlights": "单一鸭肉低敏犬粮、护皮毛防过敏"
+  },
+  {
+    "id": "FOOD_164",
+    "name": "爱肯拿小型成犬无谷鸡肉粮",
+    "brand": "Acana 爱肯拿",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 104,
+    "protein_pct": 31,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、红扁豆、鲜鸡蛋、鲱鱼、南瓜",
+    "highlights": "小型犬适口高肉无谷配方"
+  },
+  {
+    "id": "FOOD_165",
+    "name": "百利无谷鸡肉冻干生鲜猫粮",
+    "brand": "Instinct 百利",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口冻干粮",
+    "price_per_kg": 124,
+    "protein_pct": 41,
+    "ingredients_text": "鸡肉粉、鲜鸡肉、木薯、冻干鸡肉生鲜粒、南瓜、益生菌、牛磺酸",
+    "highlights": "自带冻干鸡肉块、高蛋白长肉口碑王"
+  },
+  {
+    "id": "FOOD_166",
+    "name": "百利无谷鸭肉全价猫粮",
+    "brand": "Instinct 百利",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 112,
+    "protein_pct": 40,
+    "ingredients_text": "鸭肉粉、火鸡肉粉、木薯、鲜鸭肉、南瓜、益生菌、牛磺酸",
+    "highlights": "鸭肉高蛋白无谷猫粮"
+  },
+  {
+    "id": "FOOD_167",
+    "name": "百利无谷三文鱼成猫粮",
+    "brand": "Instinct 百利",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 116,
+    "protein_pct": 40,
+    "ingredients_text": "三文鱼粉、鲜三文鱼、木薯、豌豆、南瓜、益生菌、牛磺酸",
+    "highlights": "深海三文鱼无谷美毛猫粮"
+  },
+  {
+    "id": "FOOD_168",
+    "name": "百利鸡肉冻干生鲜成犬粮",
+    "brand": "Instinct 百利",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口冻干犬粮",
+    "price_per_kg": 108,
+    "protein_pct": 36,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、冻干鸡肉块、木薯、南瓜、益生菌",
+    "highlights": "经典冻干生鲜高蛋白成犬粮"
+  },
+  {
+    "id": "FOOD_169",
+    "name": "百利无谷羊肉低敏成犬粮",
+    "brand": "Instinct 百利",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口低敏犬粮",
+    "price_per_kg": 106,
+    "protein_pct": 34,
+    "ingredients_text": "羊肉粉、鲜羊肉、木薯、豌豆、南瓜、益生菌",
+    "highlights": "单一羊肉低敏无谷犬粮"
+  },
+  {
+    "id": "FOOD_170",
+    "name": "法米娜 N&D 鲱鱼甜橙无谷猫粮",
+    "brand": "Farmina 法米娜",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 118,
+    "protein_pct": 44,
+    "ingredients_text": "鲜鲱鱼、脱水鲱鱼、甘薯、鱼油、干蛋粉、甜橙粉、牛磺酸",
+    "highlights": "意大利深海鲱鱼美毛无谷粮"
+  },
+  {
+    "id": "FOOD_171",
+    "name": "法米娜 N&D 羊肉蓝莓无谷猫粮",
+    "brand": "Farmina 法米娜",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 120,
+    "protein_pct": 42,
+    "ingredients_text": "去骨鲜羊肉、脱水羊肉、甘薯、干蛋粉、蓝莓粉、鱼油、牛磺酸",
+    "highlights": "羊肉低敏无谷高端成猫粮"
+  },
+  {
+    "id": "FOOD_172",
+    "name": "法米娜 N&D 海洋鳕鱼甜橙成猫粮",
+    "brand": "Farmina 法米娜",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 122,
+    "protein_pct": 44,
+    "ingredients_text": "鲜鳕鱼、脱水鳕鱼、甘薯、鱼油、甜橙粉、牛磺酸",
+    "highlights": "单一白鱼低敏美毛配方"
+  },
+  {
+    "id": "FOOD_173",
+    "name": "法米娜 N&D 南瓜鸡肉无谷成犬粮",
+    "brand": "Farmina 法米娜",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 108,
+    "protein_pct": 30,
+    "ingredients_text": "去骨鲜鸡肉、脱水鸡肉、干南瓜、鸡油、石榴粉、益生菌",
+    "highlights": "添加南瓜护肠胃低升糖成犬粮"
+  },
+  {
+    "id": "FOOD_174",
+    "name": "法米娜 N&D 羊肉蓝莓无谷成犬粮",
+    "brand": "Farmina 法米娜",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 114,
+    "protein_pct": 34,
+    "ingredients_text": "去骨鲜羊肉、脱水羊肉、甘薯、蓝莓粉、鱼油",
+    "highlights": "羊肉蓝莓低敏进口成犬粮"
+  },
+  {
+    "id": "FOOD_175",
+    "name": "法米娜处方泌尿道参考猫粮（遵医嘱）",
+    "brand": "Farmina 法米娜",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "处方参考",
+    "price_per_kg": 136,
+    "protein_pct": 33,
+    "ingredients_text": "大米、玉米蛋白粉、脱水鸡肉、鸡脂、硫酸钙、鱼油、牛磺酸",
+    "highlights": "临床泌尿道调理方向，请遵执业兽医医嘱"
+  },
+  {
+    "id": "FOOD_176",
+    "name": "纽翠斯黑钻红肉冻干猫粮",
+    "brand": "Nutrience 纽翠斯",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口冻干粮",
+    "price_per_kg": 106,
+    "protein_pct": 40,
+    "ingredients_text": "鲜牛肉、鲜野猪肉、鲜羊肉、冻干肉粒、红扁豆、南瓜、牛磺酸",
+    "highlights": "加拿大高性价比红肉冻干粮"
+  },
+  {
+    "id": "FOOD_177",
+    "name": "纽翠斯黑钻深海鱼冻干猫粮",
+    "brand": "Nutrience 纽翠斯",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口冻干粮",
+    "price_per_kg": 104,
+    "protein_pct": 40,
+    "ingredients_text": "鲜三文鱼、鲱鱼、鳕鱼、冻干鱼粒、红扁豆、南瓜、牛磺酸",
+    "highlights": "深海鱼高蛋白冻干粮"
+  },
+  {
+    "id": "FOOD_178",
+    "name": "纽翠斯黑钻鸡肉冻干成犬粮",
+    "brand": "Nutrience 纽翠斯",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口冻干犬粮",
+    "price_per_kg": 96,
+    "protein_pct": 38,
+    "ingredients_text": "鲜鸡肉、火鸡肉、冻干鸡肉粒、红扁豆、南瓜、益生菌",
+    "highlights": "加拿大高蛋白无谷冻干犬粮"
+  },
+  {
+    "id": "FOOD_179",
+    "name": "纽翠斯黑钻红肉冻干成犬粮",
+    "brand": "Nutrience 纽翠斯",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口冻干犬粮",
+    "price_per_kg": 102,
+    "protein_pct": 38,
+    "ingredients_text": "鲜牛肉、鲜羊肉、冻干红肉粒、扁豆、南瓜、益生菌",
+    "highlights": "红肉增肌美毛冻干犬粮"
+  },
+  {
+    "id": "FOOD_180",
+    "name": "素力高无谷低脂控重成猫粮",
+    "brand": "Solid Gold 素力高",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口低脂粮",
+    "price_per_kg": 78,
+    "protein_pct": 36,
+    "ingredients_text": "鸡肉粉、豌豆、鹰嘴豆、南瓜、左旋肉碱、益生菌、牛磺酸",
+    "highlights": "经典低脂防肥胖猫粮"
+  },
+  {
+    "id": "FOOD_181",
+    "name": "素力高深海鱼无谷成猫粮",
+    "brand": "Solid Gold 素力高",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 82,
+    "protein_pct": 42,
+    "ingredients_text": "三文鱼粉、海洋鱼粉、豌豆、鹰嘴豆、三文鱼油、牛磺酸",
+    "highlights": "高蛋白无谷海鱼猫粮"
+  },
+  {
+    "id": "FOOD_182",
+    "name": "素力高金装鸡肉幼猫粮",
+    "brand": "Solid Gold 素力高",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口幼猫粮",
+    "price_per_kg": 80,
+    "protein_pct": 42,
+    "ingredients_text": "鸡肉粉、鲜鸡肉、豌豆、鸡蛋粉、鱼油、益生菌、牛磺酸",
+    "highlights": "高蛋白幼猫成长主粮"
+  },
+  {
+    "id": "FOOD_183",
+    "name": "素力高黑金羊肉糙米犬粮",
+    "brand": "Solid Gold 素力高",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 74,
+    "protein_pct": 24,
+    "ingredients_text": "羊肉粉、糙米、大麦、燕麦、甜菜粕、鱼油、益生菌",
+    "highlights": "低敏温和羊肉全犬粮"
+  },
+  {
+    "id": "FOOD_184",
+    "name": "巅峰 Ziwi 风干马鲛鱼羊肉猫粮",
+    "brand": "ZiwiPeak 巅峰",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "风干主食",
+    "price_per_kg": 298,
+    "protein_pct": 43,
+    "ingredients_text": "马鲛鱼、羊肉、羊肺、羊肚、羊肝、绿唇贻贝、海带、牛磺酸",
+    "highlights": "新西兰顶级风干粮、含绿唇贻贝护关节"
+  },
+  {
+    "id": "FOOD_185",
+    "name": "巅峰 Ziwi 风干鹿肉全价猫粮",
+    "brand": "ZiwiPeak 巅峰",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "风干主食",
+    "price_per_kg": 345,
+    "protein_pct": 45,
+    "ingredients_text": "鹿肉、鹿肚、鹿心、鹿肝、绿唇贻贝、菊苣、牛磺酸",
+    "highlights": "极低敏单一鹿肉顶级风干粮"
+  },
+  {
+    "id": "FOOD_186",
+    "name": "巅峰 Ziwi 风干牛肉全犬粮",
+    "brand": "ZiwiPeak 巅峰",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "风干犬粮",
+    "price_per_kg": 278,
+    "protein_pct": 38,
+    "ingredients_text": "牛肉、牛心、牛肾、牛肚、牛肝、绿唇贻贝、海带",
+    "highlights": "新西兰纯肉风干犬粮"
+  },
+  {
+    "id": "FOOD_187",
+    "name": "巅峰 Ziwi 兔肉羊肉主食猫罐",
+    "brand": "ZiwiPeak 巅峰",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 188,
+    "protein_pct": 12,
+    "ingredients_text": "兔肉、羊肉、羊肝、绿唇贻贝、鹰嘴豆、牛磺酸",
+    "highlights": "新西兰顶级无谷纯肉主食罐"
+  },
+  {
+    "id": "FOOD_188",
+    "name": "Feline Natural 牛肉鳕鱼冻干猫粮",
+    "brand": "K9 Natural / Feline Natural",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "冻干主食",
+    "price_per_kg": 285,
+    "protein_pct": 48,
+    "ingredients_text": "牛肉、鳕鱼、牛心、牛肾、牛肝、鱼油、牛磺酸",
+    "highlights": "新西兰高含肉主食冻干"
+  },
+  {
+    "id": "FOOD_189",
+    "name": "K9 Natural 羊肉三文鱼主食冻干犬粮",
+    "brand": "K9 Natural / Feline Natural",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "冻干犬粮",
+    "price_per_kg": 268,
+    "protein_pct": 42,
+    "ingredients_text": "羊肉、三文鱼、羊心、羊肾、羊肚、鸡蛋、绿唇贻贝",
+    "highlights": "新西兰纯肉无谷犬主食冻干"
+  },
+  {
+    "id": "FOOD_190",
+    "name": "Feline Natural 鸡肉羊肉主食猫罐",
+    "brand": "K9 Natural / Feline Natural",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 176,
+    "protein_pct": 10.5,
+    "ingredients_text": "鸡肉、羊肉、纯净水、亚麻籽油、牛磺酸",
+    "highlights": "无胶纯净汤汁新西兰主食罐"
+  },
+  {
+    "id": "FOOD_191",
+    "name": "皇家 K36 幼猫全价猫粮",
+    "brand": "Royal Canin 皇家",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫粮",
+    "price_per_kg": 86,
+    "protein_pct": 36,
+    "ingredients_text": "脱水禽肉蛋白、大米、植物分离蛋白、动物脂肪、玉米、鱼油、牛磺酸",
+    "highlights": "经典幼猫离乳膨化粮（含谷物按需选）"
+  },
+  {
+    "id": "FOOD_192",
+    "name": "皇家英短成猫专用全价粮",
+    "brand": "Royal Canin 皇家",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "品种猫粮",
+    "price_per_kg": 88,
+    "protein_pct": 34,
+    "ingredients_text": "脱水禽肉蛋白、大米、植物分离蛋白、动物脂肪、玉米、鱼油、牛磺酸",
+    "highlights": "专为英短脸型定制大颗粒"
+  },
+  {
+    "id": "FOOD_193",
+    "name": "皇家布偶成猫专用全价粮",
+    "brand": "Royal Canin 皇家",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "品种猫粮",
+    "price_per_kg": 92,
+    "protein_pct": 32,
+    "ingredients_text": "脱水禽肉蛋白、玉米、动物脂肪、植物分离蛋白、小麦、鱼油、牛磺酸",
+    "highlights": "布偶定制颗粒（含玉米小麦按需参考）"
+  },
+  {
+    "id": "FOOD_194",
+    "name": "皇家贵宾泰迪成犬专用粮",
+    "brand": "Royal Canin 皇家",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "品种犬粮",
+    "price_per_kg": 78,
+    "protein_pct": 30,
+    "ingredients_text": "玉米、脱水禽肉蛋白、植物分离蛋白、动物脂肪、大米、鱼油",
+    "highlights": "经典品种犬粮（首位玉米需关注）"
+  },
+  {
+    "id": "FOOD_195",
+    "name": "皇家拉布拉多成犬专用粮",
+    "brand": "Royal Canin 皇家",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "品种犬粮",
+    "price_per_kg": 72,
+    "protein_pct": 30,
+    "ingredients_text": "脱水禽肉蛋白、大米、小麦、玉米、动物脂肪、葡萄糖胺",
+    "highlights": "中大型犬控速中空颗粒"
+  },
+  {
+    "id": "FOOD_196",
+    "name": "皇家低脂易消化处方犬粮（遵医嘱）",
+    "brand": "Royal Canin 皇家",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "处方参考",
+    "price_per_kg": 128,
+    "protein_pct": 22,
+    "ingredients_text": "大米、脱水禽肉蛋白、小麦、大麦、甜菜粕、鱼油、益生元",
+    "highlights": "临床胰腺炎低脂管理方向，请遵兽医医嘱"
+  },
+  {
+    "id": "FOOD_197",
+    "name": "冠能幼猫初乳护肠全价粮",
+    "brand": "Pro Plan 冠能",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫粮",
+    "price_per_kg": 78,
+    "protein_pct": 40,
+    "ingredients_text": "鲜鸡肉、脱水禽肉蛋白、大米、玉米蛋白粉、初乳粉、鱼油、牛磺酸",
+    "highlights": "添加牛初乳护幼猫免疫力"
+  },
+  {
+    "id": "FOOD_198",
+    "name": "冠能赋活舒敏抗过敏猫粮",
+    "brand": "Pro Plan 冠能",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "功能猫粮",
+    "price_per_kg": 108,
+    "protein_pct": 36,
+    "ingredients_text": "鲜火鸡肉、脱水禽肉蛋白、大米、鸡蛋粉、鱼油、牛磺酸",
+    "highlights": "专利蛋黄抗体降低致敏原"
+  },
+  {
+    "id": "FOOD_199",
+    "name": "冠能中大型犬健壮成犬粮",
+    "brand": "Pro Plan 冠能",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 68,
+    "protein_pct": 28,
+    "ingredients_text": "鲜鸡肉、全麦小麦、大米、鸡肉粉、鱼油、葡萄糖胺",
+    "highlights": "大型犬关节营养均衡配方"
+  },
+  {
+    "id": "FOOD_200",
+    "name": "希尔思科学饮食幼猫鸡肉粮",
+    "brand": "Hill's 希尔思",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫粮",
+    "price_per_kg": 94,
+    "protein_pct": 35,
+    "ingredients_text": "鲜鸡肉、糙米、小麦面筋、鸡脂、全麦燕麦、鱼油、牛磺酸",
+    "highlights": "临床营养背景幼猫粮"
+  },
+  {
+    "id": "FOOD_201",
+    "name": "希尔思科学饮食小型犬成犬粮",
+    "brand": "Hill's 希尔思",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 86,
+    "protein_pct": 24,
+    "ingredients_text": "鲜鸡肉、糙米、全麦小麦、大麦、鸡脂、亚麻籽",
+    "highlights": "经典小颗粒温和易消化犬粮"
+  },
+  {
+    "id": "FOOD_202",
+    "name": "希尔思 k/d 肾脏护理参考猫粮（遵医嘱）",
+    "brand": "Hill's 希尔思",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "处方参考",
+    "price_per_kg": 142,
+    "protein_pct": 28,
+    "ingredients_text": "糙米、玉米蛋白粉、鸡肉、鸡脂、鱼油、低磷矿物质、牛磺酸",
+    "highlights": "临床低磷低钠肾护参考，请遵兽医医嘱"
+  },
+  {
+    "id": "FOOD_203",
+    "name": "Go! 九种肉无谷高蛋白猫粮",
+    "brand": "Go! Solutions / Now Fresh",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 96,
+    "protein_pct": 46,
+    "ingredients_text": "鸡肉粉、去骨鸡肉、火鸡肉粉、鸭肉粉、三文鱼粉、豌豆、南瓜、牛磺酸",
+    "highlights": "超高蛋白多肉源（玻璃胃需 10 天温和过渡）"
+  },
+  {
+    "id": "FOOD_204",
+    "name": "Now Fresh 无谷鲜肉成猫粮",
+    "brand": "Go! Solutions / Now Fresh",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 102,
+    "protein_pct": 31,
+    "ingredients_text": "去骨鲜火鸡肉、马铃薯粉、豌豆、鲜三文鱼、鲜鸭肉、南瓜、益生菌、牛磺酸",
+    "highlights": "全鲜肉无肉粉、蛋白温和适合软便猫"
+  },
+  {
+    "id": "FOOD_205",
+    "name": "Now Fresh 无谷鲜肉成犬粮",
+    "brand": "Go! Solutions / Now Fresh",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 96,
+    "protein_pct": 26,
+    "ingredients_text": "去骨鲜火鸡肉、马铃薯、豌豆、鲜三文鱼、鲜鸭肉、南瓜、益生菌",
+    "highlights": "温和低敏全鲜肉无谷犬粮"
+  },
+  {
+    "id": "FOOD_206",
+    "name": "Go! 敏感肠胃单一鸭肉无谷犬粮",
+    "brand": "Go! Solutions / Now Fresh",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口低敏犬粮",
+    "price_per_kg": 104,
+    "protein_pct": 24,
+    "ingredients_text": "去骨鲜鸭肉、鸭肉粉、马铃薯、燕麦、南瓜、益生菌",
+    "highlights": "单一鸭肉低敏温和护肠犬粮"
+  },
+  {
+    "id": "FOOD_207",
+    "name": "Wellness CORE 无谷原味鸡肉猫粮",
+    "brand": "Wellness 宠物健康",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 98,
+    "protein_pct": 45,
+    "ingredients_text": "去骨鲜火鸡肉、去骨鲜鸡肉、鸡肉粉、豌豆、南瓜、益生菌、牛磺酸",
+    "highlights": "美系高蛋白无谷经典猫粮"
+  },
+  {
+    "id": "FOOD_208",
+    "name": "Wellness CORE 无谷低脂室内猫粮",
+    "brand": "Wellness 宠物健康",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口低脂粮",
+    "price_per_kg": 102,
+    "protein_pct": 38,
+    "ingredients_text": "去骨鲜鸡肉、鸡肉粉、火鸡肉粉、豌豆、蔓越莓、左旋肉碱、牛磺酸",
+    "highlights": "室内绝育控重无谷配方"
+  },
+  {
+    "id": "FOOD_209",
+    "name": "Wellness CORE 无谷原味成犬粮",
+    "brand": "Wellness 宠物健康",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 94,
+    "protein_pct": 34,
+    "ingredients_text": "去骨鲜火鸡肉、火鸡肉粉、鸡肉粉、豌豆、菠菜、益生菌",
+    "highlights": "高蛋白无谷成犬粮"
+  },
+  {
+    "id": "FOOD_210",
+    "name": "迈格仕 MAC's 鸡肉纯肉主食德罐",
+    "brand": "德国主食罐头系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 76,
+    "protein_pct": 10.8,
+    "ingredients_text": "鸡肉、鸡心、鸡肝、鸡肉汤、矿物质、牛磺酸",
+    "highlights": "高性价比单一鸡肉德国主食罐"
+  },
+  {
+    "id": "FOOD_211",
+    "name": "小李子 Leonardo 兔肉主食德罐",
+    "brand": "德国主食罐头系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 86,
+    "protein_pct": 11,
+    "ingredients_text": "禽肉、兔肉、肉汤、蛋壳粉、三文鱼油、牛磺酸",
+    "highlights": "低敏兔肉德系主食湿粮"
+  },
+  {
+    "id": "FOOD_212",
+    "name": "交响乐 GranataPet 禽肉石榴主食德罐",
+    "brand": "德国主食罐头系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 92,
+    "protein_pct": 10.5,
+    "ingredients_text": "禽肉、禽心、禽肝、肉汤、石榴籽、三文鱼油、牛磺酸",
+    "highlights": "添加石榴籽抗氧化德罐"
+  },
+  {
+    "id": "FOOD_213",
+    "name": "凯兹 Catz Finefood 禽肉主食德罐",
+    "brand": "德国主食罐头系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 96,
+    "protein_pct": 11,
+    "ingredients_text": "禽肉、禽汤、蔓越莓、蒲公英、红花油、牛磺酸",
+    "highlights": "德系经典无谷透明肉源主食罐"
+  },
+  {
+    "id": "FOOD_214",
+    "name": "马卡 Mjamjam 纯鸡肉胡萝卜主食德罐",
+    "brand": "德国主食罐头系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 94,
+    "protein_pct": 11.5,
+    "ingredients_text": "鸡肉、鸡心、鸡肝、肉汤、胡萝卜、矿物质、牛磺酸",
+    "highlights": "高含肉量德系单一禽肉主食罐"
+  },
+  {
+    "id": "FOOD_215",
+    "name": "菲力克斯 Venandi 纯火鸡主食德罐",
+    "brand": "德国主食罐头系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 92,
+    "protein_pct": 11,
+    "ingredients_text": "火鸡肉、火鸡心、火鸡肝、肉汤、矿物质、牛磺酸",
+    "highlights": "单一火鸡低敏德罐"
+  },
+  {
+    "id": "FOOD_216",
+    "name": "阿曼达 Animonda Carny 牛肉火鸡德罐",
+    "brand": "德国主食罐头系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食德罐",
+    "price_per_kg": 68,
+    "protein_pct": 11.5,
+    "ingredients_text": "牛肉、牛肺、牛心、火鸡肉、矿物质、牛磺酸",
+    "highlights": "平价德系纯肉主食罐"
+  },
+  {
+    "id": "FOOD_217",
+    "name": "雪山 Natural Balance 鸭肉薯仔低敏犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口低敏犬粮",
+    "price_per_kg": 88,
+    "protein_pct": 21,
+    "ingredients_text": "鸭肉、鸭肉粉、甘薯、马铃薯、亚麻籽、维生素E",
+    "highlights": "经典单一鸭肉防过敏低蛋白犬粮"
+  },
+  {
+    "id": "FOOD_218",
+    "name": "福摩 Fromm 无谷三文鱼蔬菜犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 96,
+    "protein_pct": 30,
+    "ingredients_text": "三文鱼、三文鱼粉、豌豆、马铃薯、南瓜、益生菌",
+    "highlights": "百年美系口碑美毛犬粮"
+  },
+  {
+    "id": "FOOD_219",
+    "name": "福摩 Fromm 鸭肉甜薯无谷猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 102,
+    "protein_pct": 34,
+    "ingredients_text": "鸭肉、鸭肉粉、鸡肉粉、甜薯、豌豆、益生菌、牛磺酸",
+    "highlights": "美系温和低敏成猫粮"
+  },
+  {
+    "id": "FOOD_220",
+    "name": "卡比 Canidae 无谷纯三文鱼犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口低敏犬粮",
+    "price_per_kg": 92,
+    "protein_pct": 32,
+    "ingredients_text": "三文鱼、三文鱼粉、红薯、豌豆、益生菌",
+    "highlights": "极简 8 种核心原料低敏犬粮"
+  },
+  {
+    "id": "FOOD_221",
+    "name": "麻利 Merrick 无谷德州牛肉犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 96,
+    "protein_pct": 34,
+    "ingredients_text": "去骨鲜牛肉、羊肉粉、红薯、豌豆、苹果、益生菌",
+    "highlights": "美系高肉无谷成犬粮"
+  },
+  {
+    "id": "FOOD_222",
+    "name": "纽顿 Nutram T22 无谷鸡肉火鸡猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 86,
+    "protein_pct": 36,
+    "ingredients_text": "去骨鸡肉、鸡肉粉、火鸡肉粉、扁豆、豌豆、南瓜、牛磺酸",
+    "highlights": "加拿大低升糖草本无谷猫粮"
+  },
+  {
+    "id": "FOOD_223",
+    "name": "纽顿 Nutram T24 鳟鱼三文鱼猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 88,
+    "protein_pct": 36,
+    "ingredients_text": "去骨鳟鱼、三文鱼粉、豌豆、扁豆、三文鱼油、牛磺酸",
+    "highlights": "鱼油美毛低升糖猫粮"
+  },
+  {
+    "id": "FOOD_224",
+    "name": "纽顿 Nutram T25 鳟鱼三文鱼成犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 84,
+    "protein_pct": 30,
+    "ingredients_text": "去骨鳟鱼、三文鱼粉、豌豆、扁豆、南瓜、三文鱼油",
+    "highlights": "低升糖深海鱼美毛犬粮"
+  },
+  {
+    "id": "FOOD_225",
+    "name": "欧冠 Arden Grange 无谷鲜鸡成犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 74,
+    "protein_pct": 25,
+    "ingredients_text": "鸡肉粉、马铃薯、鲜鸡肉、甜菜粕、鱼油、益生元",
+    "highlights": "英国温和低敏无谷成犬粮"
+  },
+  {
+    "id": "FOOD_226",
+    "name": "欧冠 Arden Grange 敏感海洋白鱼犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口低敏犬粮",
+    "price_per_kg": 78,
+    "protein_pct": 25,
+    "ingredients_text": "海洋白鱼粉、马铃薯、甜菜粕、啤酒酵母粉、鱼油",
+    "highlights": "英国白鱼低敏护皮毛犬粮"
+  },
+  {
+    "id": "FOOD_227",
+    "name": "海洋之星大颗粒三文鱼成犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口美毛犬粮",
+    "price_per_kg": 86,
+    "protein_pct": 26,
+    "ingredients_text": "三文鱼粉、马铃薯、鲜三文鱼、三文鱼油、豌豆纤维",
+    "highlights": "中大型犬美毛无谷配方"
+  },
+  {
+    "id": "FOOD_228",
+    "name": "美士 Nutro 天然无谷鸡肉成猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 84,
+    "protein_pct": 38,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、豌豆、红薯、葵花籽油、牛磺酸",
+    "highlights": "美系温和无谷成猫粮"
+  },
+  {
+    "id": "FOOD_229",
+    "name": "美士 Nutro 一分为二火鸡肉主食猫罐",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 135,
+    "protein_pct": 10.5,
+    "ingredients_text": "火鸡肉、鸡汤、猪肝、矿物质、牛磺酸",
+    "highlights": "小份量防浪费无胶餐盒"
+  },
+  {
+    "id": "FOOD_230",
+    "name": "自然光环 Halo 幼猫无谷鸡肉粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口幼猫粮",
+    "price_per_kg": 98,
+    "protein_pct": 36,
+    "ingredients_text": "鲜鸡肉、干蛋粉、燕麦、豌豆、鱼油、益生菌、牛磺酸",
+    "highlights": "全鲜肉无肉粉幼猫粮"
+  },
+  {
+    "id": "FOOD_231",
+    "name": "自然光环 Halo 老年犬低脂鸡肉粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口老年犬粮",
+    "price_per_kg": 94,
+    "protein_pct": 24,
+    "ingredients_text": "鲜鸡肉、燕麦、大麦、豌豆、南瓜、葡萄糖胺",
+    "highlights": "低脂护关节老年犬配方"
+  },
+  {
+    "id": "FOOD_232",
+    "name": "爱立方 Rawz 脱水无谷鸡肉猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口高端粮",
+    "price_per_kg": 148,
+    "protein_pct": 40,
+    "ingredients_text": "脱水鸡肉、鲜火鸡肉、鸡肝、豌豆、南瓜、牛磺酸",
+    "highlights": "低温脱水工艺无肉粉无胶高端粮"
+  },
+  {
+    "id": "FOOD_233",
+    "name": "罗斯 Rawz 纯鸡肉无胶主食猫罐",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 152,
+    "protein_pct": 11.5,
+    "ingredients_text": "鲜鸡肉、鸡肉高汤、鸡肝、胡芦巴籽、牛磺酸",
+    "highlights": "美系无胶高含肉主食罐"
+  },
+  {
+    "id": "FOOD_234",
+    "name": "SC 星益生趣冻干涂层鸡肉猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口冻干粮",
+    "price_per_kg": 118,
+    "protein_pct": 40,
+    "ingredients_text": "鲜鸡肉、鸡肉粉、冻干生肉涂层、豌豆、南瓜、牛磺酸",
+    "highlights": "生鲜冻干裹粉超高适口性"
+  },
+  {
+    "id": "FOOD_235",
+    "name": "SC 星益生趣冻干牛肉成犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口冻干犬粮",
+    "price_per_kg": 112,
+    "protein_pct": 34,
+    "ingredients_text": "鲜牛肉、牛肉粉、冻干生肉粒、豌豆、南瓜、益生菌",
+    "highlights": "高蛋白冻干涂层成犬粮"
+  },
+  {
+    "id": "FOOD_236",
+    "name": "荒野盛宴 Taste of the Wild 鹿肉熏鲑猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 76,
+    "protein_pct": 42,
+    "ingredients_text": "鸡肉粉、豌豆、甘薯、烘烤鹿肉、熏鲑鱼、牛磺酸",
+    "highlights": "美系高性价比无谷猫粮"
+  },
+  {
+    "id": "FOOD_237",
+    "name": "荒野盛宴 Taste of the Wild 烤野牛犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口犬粮",
+    "price_per_kg": 72,
+    "protein_pct": 32,
+    "ingredients_text": "水牛肉、羊肉粉、鸡肉粉、红薯、豌豆、益生菌",
+    "highlights": "经典高肉无谷成犬粮"
+  },
+  {
+    "id": "FOOD_238",
+    "name": "蓝爵 Blue Buffalo 荒野无谷鸡肉猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 88,
+    "protein_pct": 40,
+    "ingredients_text": "去骨鲜鸡肉、鸡肉粉、木薯淀粉、豌豆、亚麻籽、牛磺酸",
+    "highlights": "经典美系高蛋白无谷猫粮"
+  },
+  {
+    "id": "FOOD_239",
+    "name": "绿福摩四星鸭肉无谷猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 98,
+    "protein_pct": 35,
+    "ingredients_text": "鸭肉、鸭肉粉、鸡肉粉、红薯、豌豆、益生菌、牛磺酸",
+    "highlights": "四星系列经典低敏换粮选择"
+  },
+  {
+    "id": "FOOD_240",
+    "name": "德金 Tiki Cat 夏威夷鸡肉清汤主食罐",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 138,
+    "protein_pct": 16,
+    "ingredients_text": "鸡胸肉、鸡肉高汤、葵花籽油、牛磺酸",
+    "highlights": "极低脂纯肉丝补水主食罐"
+  },
+  {
+    "id": "FOOD_241",
+    "name": "德金 Tiki Cat 慕斯鸡肉幼猫主食包",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "幼猫湿粮",
+    "price_per_kg": 142,
+    "protein_pct": 12,
+    "ingredients_text": "鸡肉、鸡汤、干蛋粉、鱼油、牛磺酸",
+    "highlights": "细腻慕斯质地适合离乳幼猫"
+  },
+  {
+    "id": "FOOD_242",
+    "name": "唯美味 Weruva 鸡肉南瓜低脂主食罐",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "主食湿粮",
+    "price_per_kg": 132,
+    "protein_pct": 11,
+    "ingredients_text": "鸡胸肉、纯净水、南瓜、木薯淀粉、牛磺酸",
+    "highlights": "低脂低磷补水主食罐"
+  },
+  {
+    "id": "FOOD_243",
+    "name": "百娜吉 B.N.G 鸭肉无谷全价猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口无谷粮",
+    "price_per_kg": 92,
+    "protein_pct": 40,
+    "ingredients_text": "鲜鸭肉、鸭肉粉、豌豆、南瓜、益生菌、牛磺酸",
+    "highlights": "温和禽肉无谷配方"
+  },
+  {
+    "id": "FOOD_244",
+    "name": "滋益巅峰风干鸡肉全价猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "风干主食",
+    "price_per_kg": 292,
+    "protein_pct": 44,
+    "ingredients_text": "散养鸡肉、鸡肝、鸡心、新西兰绿唇贻贝、海带、牛磺酸",
+    "highlights": "新西兰高端风干散养鸡肉主食"
+  },
+  {
+    "id": "FOOD_245",
+    "name": "法米娜 N&D 藜麦皮肤低敏鸭肉犬粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "dog"
+    ],
+    "category": "进口功能犬粮",
+    "price_per_kg": 122,
+    "protein_pct": 23,
+    "ingredients_text": "鲜鸭肉、脱水鸭肉、藜麦籽、鱼油、椰子、姜黄",
+    "highlights": "针对皮肤敏感泪痕的藜麦低敏配方"
+  },
+  {
+    "id": "FOOD_246",
+    "name": "法米娜 N&D 藜麦消化护肠羊肉猫粮",
+    "brand": "美系与全球经典进口系列",
+    "origin": "进口",
+    "species": [
+      "cat"
+    ],
+    "category": "进口功能猫粮",
+    "price_per_kg": 126,
+    "protein_pct": 33,
+    "ingredients_text": "鲜羊肉、脱水羊肉、藜麦籽、茴香、薄荷、牛磺酸",
+    "highlights": "针对软便玻璃胃的藜麦护肠配方"
   }
 ]

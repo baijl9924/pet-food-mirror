@@ -1,6 +1,6 @@
 App({
   globalData: {
-    apiBase: 'http://localhost:3000',
+    apiBase: 'https://petfood.cc.cd',
     userId: 'alipay_demo_user',
     activePet: null,
     lastResult: null,
