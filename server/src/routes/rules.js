@@ -3,7 +3,7 @@ const brandFoods = require('../rules/brand_foods.json');
 const { evaluateRules } = require('../rules/ruleEngine');
 const { getKnowledgeSummary, searchKnowledgeBase } = require('../rules/knowledgeBase');
 const { searchOpenPetFoodFacts } = require('../services/offService');
-const { generateIndividualizedCatalogAnalysis, formatRichPetProfile } = require('../services/qwenService');
+const { generateIndividualizedCatalogAnalysis, formatRichPetProfile, extractIngredientsFromImage } = require('../services/qwenService');
 
 const router = express.Router();
 
@@ -345,18 +345,18 @@ router.post('/compare', (req, res) => {
   const scoreA = scoreEvaluatedFood(a);
   const scoreB = scoreEvaluatedFood(b);
 
-  const levelZh = { GREEN: '初筛放心', YELLOW: '需留意配料', RED: '含高危/忌口风险' };
-  const totalWarnA = a.risk_hits.length + (a.personal_alerts?.length || 0);
-  const totalWarnB = b.risk_hits.length + (b.personal_alerts?.length || 0);
+  const levelZh = { GREEN: '放心选', YELLOW: '需留意配料', RED: '命中高危或忌口' };
   let verdict;
   if (a.unverified_ingredients || b.unverified_ingredients) {
-    verdict = '其中一款开源条码条目暂缺完整配料文字，建议拍实际包装配料表或点下方 AI 个体分析。';
+    verdict = '其中一款暂缺完整配料文字，建议拍实际包装背面配料表再确认。';
   } else if (scoreA > scoreB) {
-    verdict = `按公开配料与当前宠物档案初筛，「${a.name}」风险更少（${levelZh[a.level] || a.level} vs ${levelZh[b.level] || b.level}，风险/体质提醒 ${totalWarnA} 项 vs ${totalWarnB} 项）。`;
+    const whyB = b.level === 'RED' ? '另一款命中了高危或忌口红线' : b.personal_alerts?.length ? '另一款存在体质留意项' : '配料负担更轻';
+    verdict = `更推荐「${a.name}」：按当前档案风险更少（${whyB}）。`;
   } else if (scoreB > scoreA) {
-    verdict = `按公开配料与当前宠物档案初筛，「${b.name}」风险更少（${levelZh[b.level] || b.level} vs ${levelZh[a.level] || a.level}，风险/体质提醒 ${totalWarnB} 项 vs ${totalWarnA} 项）。`;
+    const whyA = a.level === 'RED' ? '另一款命中了高危或忌口红线' : a.personal_alerts?.length ? '另一款存在体质留意项' : '配料负担更轻';
+    verdict = `更推荐「${b.name}」：按当前档案风险更少（${whyA}）。`;
   } else {
-    verdict = `两款按公开配料初筛表现接近（均为${levelZh[a.level] || a.level}），建议点下方结合毛孩子档案做 AI 深度适配分析。`;
+    verdict = `两款表现接近（均为${levelZh[a.level] || a.level}），建议结合适口性和毛孩子便便反应选择。`;
   }
 
   return res.json({
@@ -407,6 +407,74 @@ router.post('/ai-analyze', async (req, res) => {
       pet_summary: formatRichPetProfile(petProfile),
       items: evaluatedItems,
       analysis,
+    },
+  });
+});
+
+/**
+ * POST /api/rules/evaluate-custom
+ * 支持用户直接粘贴/输入任意长尾国产或小众宠粮配料表，实时过规则引擎 + 宠物个体档案并生成可参与两款 PK 的条目
+ */
+router.post('/evaluate-custom', (req, res) => {
+  const { name, ingredients_text, protein_pct = null, price_per_kg = null, pet_profile = {} } = req.body || {};
+  const cleanName = String(name || '').trim().slice(0, 60);
+  const cleanIng = String(ingredients_text || '').trim().slice(0, 1200);
+  if (!cleanName || !cleanIng) {
+    return res.status(400).json({ ok: false, error: '请填写宠粮名称和配料表文字。' });
+  }
+  const petProfile = buildPetProfileFromInput(pet_profile);
+  const customItem = {
+    id: `CUSTOM_${Date.now().toString(36)}`,
+    name: cleanName,
+    brand: cleanName.slice(0, 16),
+    origin: '自定义配料',
+    species: [petProfile.species],
+    category: '用户自录配料',
+    protein_pct: Number.isFinite(Number(protein_pct)) && Number(protein_pct) > 0 ? Number(protein_pct) : null,
+    price_per_kg: Number.isFinite(Number(price_per_kg)) && Number(price_per_kg) > 0 ? Number(price_per_kg) : null,
+    ingredients_text: cleanIng,
+    highlights: '按你粘贴的实际包装配料实时初筛',
+  };
+  const evaluated = evaluateCatalogFood(customItem, petProfile);
+  return res.json({
+    ok: true,
+    data: {
+      ...evaluated,
+      safety_score: scoreEvaluatedFood(evaluated),
+    },
+  });
+});
+
+/**
+ * POST /api/rules/ocr-ingredients
+ * 拍任意长尾宠粮包装背面照片，调用视觉模型提取配料表文字回填至自定义 PK 框
+ */
+router.post('/ocr-ingredients', async (req, res) => {
+  const { image_base64 } = req.body || {};
+  if (!image_base64 || typeof image_base64 !== 'string' || image_base64.trim().length < 30) {
+    return res.status(400).json({ ok: false, error: '请先选择或拍摄清晰的包装背面配料表图片。' });
+  }
+  const ocrText = await extractIngredientsFromImage(image_base64);
+  if (ocrText) {
+    return res.json({
+      ok: true,
+      data: {
+        recognized: true,
+        ingredients_text: ocrText,
+        mode: 'qwen_vl_ocr',
+        source: 'qwen_vl_ocr',
+      },
+    });
+  }
+  return res.json({
+    ok: true,
+    data: {
+      recognized: false,
+      ingredients_text: '',
+      mode: 'fallback_manual',
+      source: 'fallback_manual',
+      note: '离线或图片反光/模糊暂未自动提字，请贴近配料表重拍或直接粘贴文字，绝不凭空杜撰配料。',
+      hint: '离线或图片反光暂未自动提字，请直接粘贴或补充关键配料文字。',
     },
   });
 });

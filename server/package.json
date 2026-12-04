@@ -6,7 +6,10 @@
   "scripts": {
     "start": "node src/index.js",
     "test": "node tests/test_suite.js",
-    "benchmark": "node scripts/benchmark_20_products.js"
+    "benchmark": "node scripts/benchmark_20_products.js",
+    "test:adversarial": "node scripts/adversarial_redline_test.js",
+    "test:longtail": "node scripts/longtail_regression_50.js",
+    "test:multimodal": "node scripts/multimodal_benchmark.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

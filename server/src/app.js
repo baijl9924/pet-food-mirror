@@ -248,6 +248,13 @@ app.post('/api/auth/alipay-login', rateLimiter({ max: 15 }), async (req, res, ne
 
 app.use('/api/rules', rateLimiter({ max: 60 }), rulesRoutes);
 app.use('/api/tts', rateLimiter({ max: 40 }), ttsRoutes);
+app.get('/api/family/:code', rateLimiter({ max: 60 }), (req, res) => {
+  const live = store.getFamilyShareLive(req.params.code);
+  if (!live) {
+    return res.status(404).json({ ok: false, error: '该家人共享档案不存在或已被主人删除' });
+  }
+  return res.json({ ok: true, data: live });
+});
 app.use('/api/pet', authMiddleware, rateLimiter({ max: 40 }), profileRoutes);
 app.use('/api/food', authMiddleware, rateLimiter({ max: 25 }), analyzeRoutes);
 app.use('/api/recipe', authMiddleware, rateLimiter({ max: 25 }), recipeRoutes);

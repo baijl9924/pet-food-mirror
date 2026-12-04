@@ -514,8 +514,98 @@ async function run() {
 
     const ttsBad = await reqJson(baseUrl, '/api/tts');
     assert.strictEqual(ttsBad.status, 400);
+
+    // 3.11 自定义长尾宠粮配料初筛并加入两款 PK
+    const customEval = await reqJson(baseUrl, '/api/rules/evaluate-custom', {
+      method: 'POST',
+      body: {
+        name: '某国产长尾三文鱼烘焙猫粮',
+        ingredients_text: '鲜鸡肉、鲜三文鱼、三文鱼油、南瓜粉、牛磺酸',
+        pet_profile: { species: 'cat', breed: '布偶猫', weight_kg: 4.2, allergens: ['三文鱼'], health_tags: ['易软便'] },
+      },
+    });
+    assert.strictEqual(customEval.status, 200);
+    assert.strictEqual(customEval.data.data.level, 'RED');
+
+    // 3.12 7/10天科学换粮日历与每日便便打卡自适应放缓校验
+    const trnCreate = await reqJson(baseUrl, '/api/pet/transitions', {
+      method: 'POST',
+      token: accToken,
+      body: {
+        target_food: '皇家室内成猫全价粮',
+        species: 'cat',
+        health_tags: ['易软便', '玻璃胃'],
+      },
+    });
+    assert.strictEqual(trnCreate.status, 201);
+    assert.strictEqual(trnCreate.data.data.total_days, 10);
+    assert.strictEqual(trnCreate.data.data.today_new_pct, 10);
+    const planId = trnCreate.data.data.plan_id;
+
+    const trnNormal = await reqJson(baseUrl, `/api/pet/transitions/${planId}/checkin`, {
+      method: 'POST',
+      token: accToken,
+      body: { stool_status: 'normal' },
+    });
+    assert.strictEqual(trnNormal.status, 200);
+    assert.strictEqual(trnNormal.data.data.current_day, 2);
+
+    const trnSoft = await reqJson(baseUrl, `/api/pet/transitions/${planId}/checkin`, {
+      method: 'POST',
+      token: accToken,
+      body: { stool_status: 'soft' },
+    });
+    assert.strictEqual(trnSoft.status, 200);
+    assert.strictEqual(trnSoft.data.data.status, 'slowed');
+    assert.strictEqual(trnSoft.data.data.current_day, 2);
+
+    // 3.13 主动照护多工具串联（写入过敏原 -> 红灯拦截 -> 主动筛出无三文鱼安全替代粮）+ 包装 OCR 接口校验
+    const proactiveRes = await reqJson(baseUrl, '/api/agent/chat', {
+      method: 'POST',
+      token: accToken,
+      body: {
+        message: '记住我家 4.2kg 布偶猫吃三文鱼就拉软便，帮我看看这款含鲜三文鱼的猫罐头能吃吗，并给它推荐无三文鱼替代粮',
+        force_offline: true,
+      },
+    });
+    assert.strictEqual(proactiveRes.status, 200);
+    const pCards = proactiveRes.data.data.cards || [];
+    const pRed = pCards.find((c) => c.type === 'verdict_card');
+    const pCare = pCards.find((c) => c.type === 'proactive_care_card');
+    assert.ok(pRed && pRed.level === 'RED', 'Salmon can should trigger RED allergen block');
+    assert.ok(pCare && Array.isArray(pCare.alternatives) && pCare.alternatives.length >= 1, 'Proactive care card should return safe alternatives');
+    assert.ok(
+      pCare.alternatives.every((a) => !/三文鱼/.test(`${a.name} ${a.highlights}`)),
+      'Recommended alternatives must not contain salmon'
+    );
+
+    const ocrBad = await reqJson(baseUrl, '/api/rules/ocr-ingredients', { method: 'POST', body: {} });
+    assert.strictEqual(ocrBad.status, 400);
+
+    // 3.14 家人实时共享忌口档案链接 + 公开免登录查看 + 家人一键同步导入
+    const shareCreate = await reqJson(baseUrl, '/api/pet/share', {
+      method: 'POST',
+      token: accToken,
+      body: {},
+    });
+    assert.strictEqual(shareCreate.status, 201);
+    const shareCode = shareCreate.data.data.share_code;
+    assert.ok(shareCode && shareCode.length >= 6);
+
+    const sharePublic = await reqJson(baseUrl, `/api/family/${shareCode}`);
+    assert.strictEqual(sharePublic.status, 200);
+    assert.ok(sharePublic.data.data.pet && sharePublic.data.data.share_code === shareCode);
+
+    const famGuest = await reqJson(baseUrl, '/api/auth/guest', { method: 'POST' });
+    const famAdopt = await reqJson(baseUrl, `/api/pet/share/${shareCode}/adopt`, {
+      method: 'POST',
+      token: famGuest.data.data.token,
+    });
+    assert.strictEqual(famAdopt.status, 201);
+    assert.strictEqual(famAdopt.data.data.shared_from_code, shareCode);
+
     passed += 1;
-    console.log('  ✓ 扩展体质与自定义医嘱标签落库 + GET /api/tts 路由鉴参校验通过');
+    console.log('  ✓ 扩展体质 + /api/tts + 长尾自定义 PK + 换粮打卡 + 主动安全替代串联 + 家人实时共享协作通过');
 
     console.log(`\n✅ Pet-Food-Mirror v6.0 test suite passed (${passed}/${passed} checks)!`);
   } finally {

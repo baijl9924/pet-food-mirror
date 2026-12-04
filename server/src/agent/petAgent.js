@@ -3,6 +3,8 @@ const config = require('../config/env');
 const store = require('../db/store');
 const { evaluateRules, detectEmergencyContext, DISCLAIMER } = require('../rules/ruleEngine');
 const { searchKnowledgeBase, findExtendedHitsInText } = require('../rules/knowledgeBase');
+const brandFoods = require('../rules/brand_foods.json');
+const { calculateNutritionPlan } = require('../services/nutritionCalculator');
 const { lookupBarcode } = require('../services/offService');
 const {
   extractIngredientsFromImage,
@@ -135,6 +137,20 @@ const AGENT_TOOLS_SPEC = [
           },
         },
         required: ['question', 'quick_options'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'recommend_safe_alternatives',
+      description:
+        '当某款粮命中红灯过敏原/禁忌或用户要求推荐替代粮时，结合毛孩子完整档案（物种、体重、过敏原、健康体质标签）从宠粮库自动剔除含过敏原与高危项，筛出 2 款更安全的替代主粮并算出 WSAVA 每日克重与换粮天数，生成可一键开启换粮打卡的主动照护卡。',
+      parameters: {
+        type: 'object',
+        properties: {
+          avoid_reason: { type: 'string', description: '避开原因摘要（如：三文鱼过敏、易软便）' },
+        },
       },
     },
   },
@@ -383,7 +399,7 @@ function buildAlipayEcosystemCard({ cardKind, petProfile, hazardSummary, ingesti
       pet_id: petProfile?.pet_id || '待创建',
       species: sp,
       breed: petProfile?.breed || '默认档案',
-      weight_kg: petProfile?.weight_kg || '未填写',
+      weight_kg: petProfile?.weight_kg || '待建档补充',
       allergens: petProfile?.allergens || [],
       health_tags: petProfile?.health_tags || [],
     },
@@ -404,6 +420,7 @@ async function executeTool(toolName, rawArgs, ctx) {
     generate_wsava_recipe: '逐项排查高危食材并按体重算克重',
     manage_pet_profile: '读取或更新毛孩子喂养档案',
     lookup_barcode_product: '查询 Open Pet Food Facts 条码与配料',
+    recommend_safe_alternatives: '按体质与忌口主动筛安全替代粮',
     request_clarification: '整理待补充的关键信息',
     prepare_alipay_ecosystem_card: '整理需本人确认的服务单',
   };
@@ -698,6 +715,57 @@ async function executeTool(toolName, rawArgs, ctx) {
       ctx.emit({ type: 'clarification', clarification: clar });
       toolOutput = clar;
       summary = `已生成聚焦追问（${clar.quick_options.length} 个快捷选项）`;
+    } else if (toolName === 'recommend_safe_alternatives') {
+      const pet = ctx.petProfile || { species: 'cat', allergens: [], health_tags: [] };
+      const sp = pet.species === 'dog' ? 'dog' : 'cat';
+      const tags = Array.isArray(pet.health_tags) ? pet.health_tags : [];
+      const allergens = Array.isArray(pet.allergens) ? pet.allergens : [];
+      const nutrition = calculateNutritionPlan(pet);
+      const estMin = Math.max(20, Math.round((nutrition.der_kcal / 4.0) * 0.92));
+      const estMax = Math.max(estMin + 8, Math.round((nutrition.der_kcal / 3.6) * 1.05));
+      const needsGentle =
+        tags.includes('易软便') || tags.includes('玻璃胃') || tags.includes('胰腺炎') || pet.life_stage === 'kitten_puppy' || pet.life_stage === 'senior';
+      const trnDays = needsGentle ? 10 : 7;
+
+      const candidates = brandFoods
+        .filter((b) => Array.isArray(b.species) && b.species.includes(sp) && !/零食|小鱼干/.test(b.category || ''))
+        .map((b) => {
+          const ev = evaluateRules(`配料表：${b.ingredients_text || ''}`, pet);
+          const gentleBonus =
+            needsGentle && /益生菌|兔肉|单一|烘焙|南瓜/.test(`${b.name} ${b.ingredients_text} ${b.highlights || ''}`) ? 12 : 0;
+          const score = (ev.locked_level === 'GREEN' ? 92 : ev.locked_level === 'YELLOW' ? 68 : 0) + gentleBonus;
+          return { ...b, eval_level: ev.locked_level, rank_score: score };
+        })
+        .filter((b) => b.eval_level === 'GREEN')
+        .sort((x, y) => y.rank_score - x.rank_score)
+        .slice(0, 2);
+
+      const card = {
+        type: 'proactive_care_card',
+        badge: '主动照护串联',
+        title: `已按「${pet.breed || (sp === 'dog' ? '狗狗' : '猫咪')}」忌口与体质筛出安全替代方案`,
+        summary: `已自动排除含${allergens.length ? '「' + allergens.join('、') + '」及同源油脂' : '高危成分'}的配方，优先保留护肠胃低敏主粮；支持一键开启 ${trnDays} 天换粮打卡或导出家庭防乱喂冰箱贴。`,
+        pet_snapshot: {
+          breed: pet.breed || (sp === 'dog' ? '狗狗' : '猫咪'),
+          weight_kg: nutrition.weight_kg,
+          allergens,
+          health_tags: tags,
+          daily_grams: `${estMin}–${estMax}g/日`,
+          transition_days: trnDays,
+        },
+        alternatives: candidates.map((c) => ({
+          id: c.id,
+          name: c.name,
+          origin: c.origin,
+          protein_pct: c.protein_pct,
+          price_per_kg: c.price_per_kg,
+          highlights: c.highlights || '未检出当前宠物忌口与高危项',
+        })),
+      };
+      ctx.cards.push(card);
+      ctx.emit({ type: 'card', card });
+      toolOutput = card;
+      summary = `已自动剔除忌口成分，筛出 ${candidates.length} 款安全替代主粮（配 ${trnDays} 天换粮计划）`;
     } else if (toolName === 'prepare_alipay_ecosystem_card') {
       const card = buildAlipayEcosystemCard({
         cardKind: args.card_kind === 'alipay_profile_sync' ? 'alipay_profile_sync' : 'vet_emergency_triage',
@@ -787,6 +855,9 @@ async function runOfflineIntentPlanner(ctx) {
   // 1. 显式档案/记忆更新检测
   const allergenMatch = msg.match(/对([\u4e00-\u9fa5]{1,6}?)过敏|吃([\u4e00-\u9fa5]{1,6}?)(?:会|就|易|总是)?(?:拉软便|拉稀|软便|过敏|呕吐|吐)/);
   const detectedTags = ALLOWED_HEALTH_TAGS.filter((t) => msg.includes(t));
+  if (/拉软便|总软便|容易软便/.test(msg) && !detectedTags.includes('易软便')) {
+    detectedTags.push('易软便');
+  }
   const wantsProfileUpdate =
     Boolean(allergenMatch) ||
     Boolean(inferredWeight && /公斤|kg|斤|体重|建档|记住/.test(msg)) ||
@@ -808,8 +879,9 @@ async function runOfflineIntentPlanner(ctx) {
     );
   }
 
-  // 2. 支付宝小程序档案同步意图（放到核验与食谱之后再出卡，确保主结论排在第一位）
+  // 2. 支付宝小程序档案同步意图 / 主动安全替代粮推荐意图
   const wantsAlipaySync = /支付宝|小程序.*同步|同步.*档案/.test(msg);
+  const wantsSafeAlternative = /替代|换什么粮|换哪款|推荐.*粮|安全替代/.test(msg);
 
   // 3. 冰箱食谱意图
   const wantsRecipe = /冰箱|食谱|自制|水煮|清蒸|煮一顿|煮顿|做饭|猫饭|狗饭|加餐/.test(msg);
@@ -853,6 +925,16 @@ async function runOfflineIntentPlanner(ctx) {
       },
       ctx
     );
+
+    // 过敏原红灯拦截或显式求替代粮时：主动触发安全替代粮筛选与换粮照护串联（真正的主动式多工具涌现！）
+    const hitAllergenRed = analyzeOut && analyzeOut.level === 'RED' && (analyzeOut.rule_hits || []).some((h) => h.id === 'ALLERGEN_MATCH');
+    if ((hitAllergenRed || wantsSafeAlternative) && !(analyzeOut && analyzeOut.is_emergency_ingestion)) {
+      await executeTool(
+        'recommend_safe_alternatives',
+        { avoid_reason: (ctx.petProfile?.allergens || []).join('、') || '避开高危或敏感成分' },
+        ctx
+      );
+    }
 
     // 红灯紧急误食：自动生成 24h 合作宠医人工确认卡 + 缺误食时间/体重时礼貌追问
     if (analyzeOut && analyzeOut.level === 'RED' && (analyzeOut.is_emergency_ingestion || emCtx.isEmergency)) {
@@ -968,6 +1050,8 @@ async function runOfflineIntentPlanner(ctx) {
           ? card.portion_guide
           : `已排雷并算出加餐克重，可直接在下方拖动体重微调并勾选做饭步骤。`
       );
+    } else if (card.type === 'proactive_care_card') {
+      parts.push(`已结合档案为你筛出 ${card.alternatives?.length || 0} 款不含忌口成分的替代主粮，可直接一键开启 ${card.pet_snapshot?.transition_days || 7} 天换粮打卡或生成家庭忌口冰箱贴。`);
     } else if (card.type === 'alipay_hitl_card') {
       parts.push(
         card.card_kind === 'vet_emergency_triage'

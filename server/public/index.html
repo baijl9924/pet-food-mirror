@@ -258,6 +258,16 @@
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
     }
     .pet-capsule:active { transform: scale(0.97); }
+    @media (max-width: 430px) {
+      .topbar { padding: 7px 10px; gap: 4px; }
+      .brand { gap: 6px; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 10px; }
+      .brand-title { font-size: 14.5px; }
+      .brand-sub { font-size: 10px; }
+      .top-actions { gap: 4px; }
+      .pet-capsule { padding: 2px 7px 2px 3px; font-size: 11px; min-height: 31px; max-width: 102px; }
+      .icon-btn { width: 31px; height: 31px; }
+    }
     .pet-avatar {
       width: 24px;
       height: 24px;
@@ -982,6 +992,21 @@
       border-radius: var(--r-pill);
     }
 
+    @media (max-width: 480px) {
+      .pet-hero { padding: 11px 13px 11px; border-radius: 20px; }
+      .hero-bar { margin-bottom: 5px; }
+      .pet-hero h2 { font-size: 16px; margin-bottom: 4px; }
+      .hero-quip { padding: 6px 9px; font-size: 11.5px; line-height: 1.38; }
+      .hero-stage-btn { width: 98px; height: 92px; border-radius: 17px; padding: 4px; }
+      .boop-hint { right: 5px; bottom: 5px; font-size: 10px; padding: 2px 7px; }
+      .home-search-wrap { margin-bottom: 7px; }
+      .workspace-card { padding: 12px 13px 11px; }
+      .ws-intro { margin-bottom: 8px; }
+      .ws-intro h1 { font-size: 18px; }
+      .ws-intro p { font-size: 12px; }
+      .scenario-row { padding: 10px 11px; }
+      .food-chip { padding: 5px 9px; font-size: 12px; }
+    }
     @media (min-width: 1024px) {
       .hero-top { flex-direction: column; align-items: stretch; gap: 10px; }
       .hero-stage-btn { width: 100%; height: 186px; border-radius: 22px; }
@@ -1241,12 +1266,52 @@
       cursor: pointer;
       padding: 2px 4px;
     }
-    /* 清爽白底 2 列「投喂试吃」芯片网格（红/黄/绿仅以干净圆点标示，告别花哨撞色） */
+    /* 清爽白底「投喂试吃」芯片：桌面左栏 2×4 网格，移动端收拢为单行顺滑横条让核心急救/提问入口直达首屏折线之上 */
     .food-rail {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       padding: 2px 0;
+    }
+    @media (max-width: 1023px) {
+      .hero-rail { padding: 10px 12px 6px; gap: 8px; }
+      .hero-card { padding: 10px 12px; border-radius: 18px; }
+      .hero-stage-btn { width: 92px; height: 92px; border-radius: 16px; }
+      .hero-title { font-size: 15.5px; margin-bottom: 4px; }
+      .hero-quip { padding: 6px 9px; font-size: 12px; }
+      .quick-kb { position: relative; }
+      .food-rail-wrap { position: relative; }
+      .food-rail-wrap::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 34px;
+        pointer-events: none;
+        background: linear-gradient(90deg, rgba(255, 253, 245, 0) 0%, #FFFDF5 92%);
+      }
+      .food-rail {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 7px;
+        padding: 2px 30px 4px 0;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .food-rail::-webkit-scrollbar { display: none; }
+      .food-chip {
+        flex-shrink: 0;
+        white-space: nowrap;
+        min-height: 34px;
+        padding: 5px 11px;
+        font-size: 12.5px;
+      }
+      .ws-header { margin-bottom: 10px; }
+      .ws-title { font-size: 17px; }
+      .ws-tabs { margin-bottom: 10px; }
+      .scenario-row { padding: 12px 13px; }
     }
     .food-chip {
       display: inline-flex;
@@ -1367,19 +1432,47 @@
     .thought-chain summary {
       list-style: none;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 4px;
       cursor: pointer;
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-secondary);
       min-height: 24px;
     }
+    .tc-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
     .thought-chain summary::-webkit-details-marker { display: none; }
     .tc-head-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
     .tc-chevron { color: var(--ink-faint); transition: transform var(--dur-ui) var(--ease-out); flex-shrink: 0; }
     .thought-chain[open] .tc-chevron { transform: rotate(180deg); }
+    .tc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px 4px;
+      margin-top: 3px;
+    }
+    .tc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 6px;
+      border-radius: var(--r-pill);
+      background: #EEF7F2;
+      border: 1px solid #C8E5D6;
+      color: var(--seal);
+      font-size: 10.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .tc-pill.is-running { background: #FFF5E6; border-color: #F6CEA5; color: #B45309; }
+    .tc-pill-arrow { font-size: 10px; color: var(--ink-faint); font-weight: 700; }
     .tc-list {
       margin: 8px 0 2px;
       padding: 0 0 0 10px;
@@ -1533,40 +1626,96 @@
     .RED .ing-pill { background: var(--red-bg); border-color: var(--red-line); color: var(--red-ink); }
     .YELLOW .ing-pill { background: var(--amber-bg); border-color: var(--amber-line); color: var(--amber-ink); }
     .GREEN .ing-pill { background: var(--green-bg); border-color: var(--green-line); color: var(--green-ink); }
+    .ing-pill.sev-RED { background: var(--red-bg); border-color: var(--red-line); color: var(--red-ink); font-weight: 800; }
+    .ing-pill.sev-YELLOW { background: var(--amber-bg); border-color: var(--amber-line); color: var(--amber-ink); font-weight: 700; }
+    .ing-pill.sev-GREEN { background: var(--green-bg); border-color: var(--green-line); color: var(--green-ink); }
+    .em-action-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .em-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid #DF8A84;
+      background: #FFFFFF;
+      color: #8F1B16;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .em-quick-btn.primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+    .dev-eco-details {
+      margin-top: 12px;
+      padding: 9px 11px;
+      border-radius: var(--r-md);
+      background: var(--ground);
+      border: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .dev-eco-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    .dev-eco-details summary::-webkit-details-marker { display: none; }
 
     .reason-list { margin: 0 0 10px; padding-left: 17px; font-size: 13.5px; color: var(--ink); }
     .reason-list li { margin: 4px 0; }
     .tip-block { font-size: 13.5px; color: var(--ink); padding: 9px 11px; border-radius: var(--r-sm); background: var(--ground); margin-top: 8px; }
     .emergency-strip {
-      margin-top: 10px;
-      padding: 10px 12px;
+      margin-top: 8px;
+      padding: 8px 11px;
       border-radius: var(--r-sm);
-      background: var(--red-bg);
-      border: 1px solid var(--red-line);
-      color: var(--red-ink);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.5;
+      background: #FEECEC;
+      border: 1.5px solid #F2A7A2;
+      border-left: 4px solid var(--red);
+      color: #8F1B16;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.42;
     }
 
-    .check-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .check-list { margin: 7px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
     .check-item {
       display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 8px 10px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
       border-radius: var(--r-sm);
+      line-height: 1.38;
       border: 1px solid var(--line);
       background: var(--paper-warm);
-      font-size: 13px;
+      font-size: 12px;
       color: var(--ink);
       cursor: pointer;
       user-select: none;
       transition: background-color var(--dur-press) ease, border-color var(--dur-press) ease, opacity var(--dur-press) ease;
     }
-    .check-item input[type="checkbox"] { margin: 2px 0 0; width: 16px; height: 16px; accent-color: var(--seal); flex-shrink: 0; cursor: pointer; }
+    .check-item input[type="checkbox"] { margin: 0; width: 15px; height: 15px; accent-color: var(--seal); flex-shrink: 0; cursor: pointer; }
     .RED .check-item input[type="checkbox"], .hitl.urgent .check-item input[type="checkbox"] { accent-color: var(--red); }
     .check-item.checked { opacity: 0.65; text-decoration: line-through; color: var(--ink-secondary); }
+    .seal-card.RED { padding: 11px 13px; }
+    .seal-card.RED .pet-theater-btn { width: 84px; height: 76px; border-radius: 15px; }
+    .seal-card.RED .seal-title { margin: 4px 0 4px; font-size: 16.5px; }
+    .seal-card.RED .pill-row { margin: 6px 0; }
+    .seal-card.RED .reason-list { margin: 0 0 6px; font-size: 12.5px; }
+    .seal-card.RED .reason-list li { margin: 2px 0; }
+    .seal-card.RED .voice-strip { margin-top: 7px; padding: 7px 9px; font-size: 11.5px; line-height: 1.42; }
+    .seal-card.RED .voice-strip-head { margin-bottom: 4px; }
 
     /* 阿宝 30 秒语音播报条 + 实时声波动画（纯 transform: scaleY，严守 8ms 预算） */
     @keyframes voice-wave-bounce {
@@ -2154,7 +2303,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(46, 35, 28, 0.36);
+      background: rgba(28, 20, 15, 0.56);
       z-index: 120;
       display: flex;
       align-items: flex-end;
@@ -2173,9 +2322,11 @@
     .drawer {
       width: 100%;
       max-width: 650px;
-      max-height: 82dvh;
+      max-height: 86dvh;
       background: var(--paper-warm);
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 22px 22px 0 0;
+      box-shadow: 0 -14px 36px rgba(28, 20, 15, 0.22);
       padding: 4px 16px calc(18px + env(safe-area-inset-bottom));
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -2426,14 +2577,266 @@
     .pk-meta { font-size: 11px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
     .pk-verdict {
       margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: var(--green-bg);
+      border: 1.5px solid var(--green-line);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green-ink);
+      line-height: 1.45;
+    }
+    /* 红灯急救卡内嵌：按宠物体重反推 mg/kg 临床毒理剂量速算器（ASPCA APCC / 默克兽医手册） */
+    .dose-calc-box {
+      margin-top: 7px;
       padding: 8px 10px;
       border-radius: var(--r-sm);
-      background: var(--paper);
-      border: 1px solid var(--line);
-      font-size: 12.5px;
+      background: #FFF9F8;
+      border: 1.5px solid #F2B8B3;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dose-calc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: #8F1B16;
+    }
+    .dose-weight-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--ink);
+    }
+    .dose-step-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid #E7B2AD;
+      background: #FFFFFF;
+      color: #8F1B16;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dose-verify-btn {
+      padding: 2px 6px;
+      border-radius: var(--r-pill);
+      border: 1px solid #E7B2AD;
+      background: #FFF2F0;
+      color: #9F201B;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dose-verify-btn.verified {
+      background: #E8F6EE;
+      border-color: #A7DEC2;
+      color: #155E44;
+    }
+    .dose-chip-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      align-items: stretch;
+    }
+    .dose-chip-row .mini-chip {
+      min-height: 26px;
+      padding: 3px 6px;
+      font-size: 11px;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dose-readout {
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid #F2C9C5;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums;
+    }
+    .dose-readout.critical {
+      background: #FEECEC;
+      border-color: #E79B94;
+      color: #8F1B16;
+    }
+    .dose-meter-track {
+      height: 5px;
+      border-radius: var(--r-pill);
+      background: #F4E1DF;
+      overflow: hidden;
+    }
+    .dose-meter-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #F59E0B 0%, #DC2626 70%, #991B1B 100%);
+      transform-origin: left center;
+      transition: transform 240ms var(--ease-out);
+    }
+    .dose-ref-details {
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+    }
+    .dose-ref-details summary {
+      cursor: pointer;
+      color: var(--ink-faint);
+      font-weight: 700;
+      list-style: none;
+    }
+    .dose-ref-details summary::-webkit-details-marker { display: none; }
+    .dose-ref-body {
+      margin-top: 4px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #F2D3D0;
       line-height: 1.45;
+    }
+    .tier-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .tier-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid #EBD7B7;
+      color: var(--ink-secondary);
+    }
+    .tier-pill.l1 { background: #ECF7F1; border-color: #BDE0CE; color: var(--seal); }
+    .tag-group-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+    .tag-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-faint);
+      margin-bottom: 3px;
+    }
+    .family-share-box {
+      margin-bottom: 12px;
+      padding: 10px 11px;
+      border-radius: var(--r-md);
+      background: #EEF8F2;
+      border: 1.5px solid #B7DFC9;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .family-share-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: #14533C;
+      background: #FFFFFF;
+      border: 1px solid #C5E4D3;
+      border-radius: 8px;
+      padding: 4px 8px;
+      word-break: break-all;
+    }
+    .family-incoming-bar {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: #EEF8F2;
+      border: 1.5px solid #A9D9BF;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .mcp-live-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--seal);
+      background: #EDF7F2;
+      border: 1px solid #C4E2D2;
+      border-radius: 8px;
+      padding: 5px 9px;
+    }
+    /* 主动照护串联卡片（过敏拦截后自动筛无敏替代粮 + 一键开启换粮打卡 + 家庭冰箱贴 + MCP 地址） */
+    .seal-card.hitl.proactive {
+      border-color: #B6DEC9;
+      border-left-color: var(--seal);
+      background: linear-gradient(180deg, #F5FBF8 0%, #FFFFFF 100%);
+    }
+    .proactive-snap-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 8px 0 9px;
+    }
+    .proactive-snap-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: #E8F5EE;
+      border: 1px solid #C2E3D1;
+      color: #14533C;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .proactive-alt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .proactive-alt-card {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid #D3E8DD;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .proactive-alt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .proactive-alt-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .proactive-alt-meta {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
     }
     .brand-card {
       padding: 11px 12px;
@@ -2603,6 +3006,100 @@
       padding-top: 4px;
       border-top: 1px solid #F2E4CE;
     }
+    .pk-details {
+      border-radius: 9px;
+      border: 1px solid #EFE4D2;
+      background: var(--paper);
+      padding: 6px 9px;
+    }
+    .pk-details summary {
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pk-details summary::-webkit-details-marker { display: none; }
+    .pk-details[open] .ai-fit-list { margin-top: 6px; }
+    .transition-card {
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #F4FAF6 0%, #EDF7F1 100%);
+      border: 1.5px solid #C2E1CF;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .transition-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .transition-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: var(--seal);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .transition-badge.slowed { background: var(--amber); }
+    .transition-badge.paused { background: var(--red); }
+    .transition-ratio-track {
+      height: 10px;
+      border-radius: var(--r-pill);
+      background: #DFECE4;
+      overflow: hidden;
+      display: flex;
+    }
+    .transition-ratio-new {
+      height: 100%;
+      background: linear-gradient(90deg, #FB8500 0%, #F59E0B 100%);
+      transform-origin: left center;
+      transition: transform 280ms var(--ease-out);
+    }
+    .transition-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .transition-dot {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: #D2E5D9;
+    }
+    .transition-dot.done { background: var(--seal); }
+    .transition-dot.now { background: var(--orange); }
+    .stool-btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .stool-chip {
+      border: 1px solid #C4DFCE;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: var(--r-pill);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
+    }
+    .stool-chip:active { transform: scale(0.96); }
+    .stool-chip.ok { border-color: var(--green-line); color: var(--green-ink); }
+    .stool-chip.soft { border-color: var(--amber-line); color: var(--amber-ink); }
+    .stool-chip.warn { border-color: var(--red-line); color: var(--red-ink); }
 
     .kb-sources-box {
       padding: 10px 12px;
@@ -2666,25 +3163,27 @@
     .history-preview { color: var(--ink-secondary); font-size: 12px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .empty-state { padding: 20px 14px; border-radius: var(--r-md); background: var(--paper); border: 1px dashed var(--line-strong); text-align: center; font-size: 13px; color: var(--ink-secondary); }
 
-    /* Toast（贴底悬浮在输入框上方，绝不遮挡顶部标题与宠物演出画面） */
+    /* Toast（顶部轻盈胶囊，绝不遮挡首屏快捷卡片、宠物舞台、抽屉正文或底部输入框） */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 164px;
-      z-index: 200;
-      max-width: min(90vw, 400px);
-      padding: 8px 15px;
+      top: 12px;
+      z-index: 260;
+      max-width: min(88vw, 360px);
+      padding: 6px 14px;
       border-radius: var(--r-pill);
-      background: var(--ink);
+      background: rgba(29, 25, 22, 0.92);
       color: #FFFFFF;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
+      line-height: 1.35;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(46, 35, 28, 0.22);
+      white-space: normal;
+      box-shadow: 0 8px 22px rgba(28, 20, 15, 0.22);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate(-50%, 8px) scale(0.97);
+      transform: translate(-50%, -10px) scale(0.97);
       transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s linear var(--dur-ui);
     }
     .toast.is-visible {
@@ -2841,7 +3340,9 @@
             </div>
             <div id="homeFoodResults" class="home-search-results hidden" role="listbox" aria-label="大知识库搜食结果"></div>
           </div>
-          <div class="food-rail" id="tasteFoodRail" aria-label="按当前猫狗动态切换的投喂试吃食物"></div>
+          <div class="food-rail-wrap">
+            <div class="food-rail" id="tasteFoodRail" aria-label="按当前猫狗动态切换的投喂试吃食物"></div>
+          </div>
         </div>
       </aside>
 
@@ -2852,6 +3353,10 @@
             <h2 class="ws-title">查猫狗能不能吃，或给宠粮排雷</h2>
             <p class="ws-sub">直接打字问、拍配料表，或点下面常用功能开始</p>
           </div>
+
+          <!-- 活跃 7/10 天换粮过渡日历卡片（开启换粮计划后自动出现，支持每日便便打卡与自动降速提醒） -->
+          <div id="familyIncomingSlot" class="hidden"></div>
+          <div id="homeTransitionSlot" class="hidden" style="margin-bottom:10px;"></div>
 
           <div class="ws-tabs" role="tablist" aria-label="功能分区切换">
             <button type="button" id="wsTabAsk" class="ws-tab-btn active" role="tab" aria-selected="true" onclick="switchWorkspaceTab('ask')">快捷提问</button>
@@ -2896,13 +3401,13 @@
                   <span class="scenario-arrow" aria-hidden="true">›</span>
                 </button>
 
-                <button type="button" class="scenario-row" onclick="sendPreset('记住我家布偶吃三文鱼就拉软便，顺便帮我看看这款含鲜三文鱼的猫罐头能吃吗，并准备同步到支付宝小程序')">
+                <button type="button" class="scenario-row" onclick="sendPreset('记住我家 4.2kg 布偶猫吃三文鱼就拉软便，帮我看看这款含鲜三文鱼的猫罐头能吃吗，并给它推荐无三文鱼替代粮')">
                   <span class="scenario-icon orange" aria-hidden="true">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                   </span>
                   <span class="scenario-main">
                     <span class="scenario-title">记下布偶对三文鱼敏感</span>
-                    <span class="scenario-sub">写入忌口档案，下次自动拦截</span>
+                    <span class="scenario-sub">写入忌口→红灯拦截→自动筛安全替代粮</span>
                   </span>
                   <span class="scenario-arrow" aria-hidden="true">›</span>
                 </button>
@@ -3040,7 +3545,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
           AI 饮食排雷问询
         </span>
-        <span class="sender-eyebrow-meta">1,215 本地词库底线 + 拍图识配料/食物 + AI 按体质再排查</span>
+        <span class="sender-eyebrow-meta">1,215 词库 + 拍图识配料 + AI 按体质排查</span>
       </div>
 
       <div id="barcodeTray" class="barcode-tray" aria-label="输入商品条码">
@@ -3176,14 +3681,19 @@
           </div>
         </div>
 
+        <!-- 7/10 天换粮日历与每日便便打卡追踪（持久化留存闭环） -->
+        <div id="profileTransitionSlot" class="hidden" style="margin-bottom:12px;"></div>
+
         <div class="field-group">
           <label>家里毛孩子（支持多宠切换）</label>
           <div id="petChipList" class="chip-row"></div>
         </div>
-        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-          <button type="button" class="btn" onclick="resetPetForm()">新增一只毛孩子</button>
-          <button type="button" class="btn ghost" onclick="notifyAlipaySyncDev()">支付宝小程序同步（开发中）</button>
+        <div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
+          <button type="button" class="btn sm" onclick="resetPetForm()">新增毛孩子</button>
+          <button type="button" id="shareFamilyLinkBtn" class="btn sm primary" onclick="generateFamilyShareLink()">家人实时共享链接</button>
+          <button type="button" id="exportFridgeCardBtn" class="btn sm ai-soft" onclick="exportFamilyFridgeCard()">忌口冰箱贴</button>
         </div>
+        <div id="familyShareBox" class="family-share-box hidden"></div>
 
         <input type="hidden" id="petId" />
         <input type="hidden" id="petAvatarData" />
@@ -3227,6 +3737,20 @@
           <button type="button" id="saveProfileBtn" class="btn primary" style="flex:1;min-height:42px;" onclick="saveProfile()">保存档案</button>
           <button type="button" id="deletePetBtn" class="btn danger hidden" style="min-height:42px;" onclick="deleteCurrentPet()">删除档案</button>
         </div>
+
+        <details id="profileDevEcoDetails" class="dev-eco-details">
+          <summary><span>开放生态与开发者接入（MCP / 小程序进展）</span><span>展开 ▾</span></summary>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45;">
+              已开放标准 Streamable HTTP MCP（6 工具 + 2 张 MCP Apps，可直接接入百炼/Cursor）；支付宝小程序原生端同步正在开发中。
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" id="profileMcpTestBtn" class="btn sm primary" onclick="testLiveMcpConnection('profileMcpStatus')">测 MCP 实时连通</button>
+              <button type="button" class="btn sm ghost" onclick="notifyAlipaySyncDev()">支付宝小程序（开发中）</button>
+            </div>
+            <div id="profileMcpStatus" class="mcp-live-status hidden"></div>
+          </div>
+        </details>
       </div>
 
       <!-- 2. 大知识库（1,215 条）& 宠粮配料初筛对比（直连 16,314 款开源宠粮库） -->
@@ -3243,8 +3767,18 @@
               <strong id="brandPetSummaryText">当前按猫咪通用标准初筛</strong>
               <button type="button" class="link-btn" onclick="openDrawer('profile')">改档案 / 补体质 ›</button>
             </div>
+            <div id="brandColdStartRow" class="hidden" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11px;color:var(--ink-secondary);font-weight:700;">1秒体验个体排雷：</span>
+              <button type="button" class="btn sm ai-soft" onclick="quickPickSampleForPk('cat')">4.2kg 软便布偶(忌三文鱼)</button>
+              <button type="button" class="btn sm ai-soft" onclick="quickPickSampleForPk('dog')">9.5kg 胰腺炎柯基</button>
+            </div>
+            <div class="tier-strip" aria-label="数据权威性分层">
+              <span class="tier-pill l1">L1 毒理硬规则 · 1,215 条</span>
+              <span class="tier-pill">L2 手工参考配方 · 44 款</span>
+              <span class="tier-pill">L3 全球条码 · 16,314 款（未命中拍包装 OCR）</span>
+            </div>
             <div class="brand-source-note">
-              <strong>数据来源说明：</strong>本地 44 款为手工整理的常见品牌公开参考配方（非官方实时批次或实验室送检）；切到「全球开源库」可直连 <strong>Open Pet Food Facts</strong> 16,314+ 真实条码商品。核验手里那袋最准方式是直接拍包装背面。
+              长尾国产粮可直接点下方<strong>「+ 拍/贴任意长尾粮 PK」</strong>拍照识配料或粘贴入库，仅做风险初筛不代表实验室实测。
             </div>
           </div>
 
@@ -3262,8 +3796,24 @@
           <div class="brand-meta-bar">
             <div id="brandMetaCount" style="font-size:12px;color:var(--ink-secondary);font-variant-numeric:tabular-nums;">正在加载宠粮配料初筛库…</div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button type="button" id="openCustomFoodPkBtn" class="btn sm ai-soft" onclick="toggleCustomFoodPkForm()">+ 拍/贴任意长尾粮 PK</button>
               <button type="button" id="demoPkBtn" class="btn sm demo-pill" onclick="toggleDemoBrandPk()">示例对比（鲜朗 vs 皇家）</button>
               <button type="button" id="clearPkBtn" class="btn sm ghost hidden" onclick="clearPkSelection()">清空已选</button>
+            </div>
+          </div>
+
+          <div id="customFoodPkBox" class="brand-pet-banner hidden" style="margin-top:0;margin-bottom:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <div style="font-size:12.5px;font-weight:800;color:var(--ink);">拍包装或粘贴任意小众/长尾粮进入 PK</div>
+              <input type="file" id="customFoodOcrInput" accept="image/*" class="hidden" />
+              <button type="button" id="customFoodOcrBtn" class="btn sm primary" onclick="document.getElementById('customFoodOcrInput').click()">📷 拍包装识配料</button>
+            </div>
+            <div id="customFoodOcrHint" class="hidden" style="font-size:11.5px;color:var(--seal);font-weight:700;"></div>
+            <input id="customFoodNameInput" class="kb-search" type="text" autocomplete="off" placeholder="宠粮品牌与品名（如：某国产低温烘焙鸭肉猫粮）" style="min-height:36px;font-size:12.5px;" />
+            <textarea id="customFoodIngInput" class="kb-search" rows="2" placeholder="拍背面配料表自动识别，或直接粘贴配料文字（如：鲜鸭肉、三文鱼油、南瓜粉…）" style="min-height:56px;font-size:12.5px;resize:vertical;"></textarea>
+            <div style="display:flex;gap:7px;justify-content:flex-end;">
+              <button type="button" class="btn sm ghost" onclick="toggleCustomFoodPkForm(false)">取消</button>
+              <button type="button" id="submitCustomFoodPkBtn" class="btn sm ai-accent" onclick="submitCustomFoodForPk()">立即初筛并加入列表</button>
             </div>
           </div>
 
@@ -3328,7 +3878,7 @@
             <p style="margin:2px 0 0;font-size:12px;color:var(--ink-secondary);line-height:1.35;">3 秒建档，查食物时按它的体质二次排雷</p>
           </div>
         </div>
-        <button type="button" class="icon-btn" onclick="dismissOnboarding(true)" aria-label="暂不建档先体验" title="先体验一下">
+        <button type="button" class="icon-btn" onclick="dismissOnboarding(false)" aria-label="暂不建档先体验" title="先体验一下">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -3370,7 +3920,7 @@
       <div class="onboard-actions">
         <div class="onboard-btn-row">
           <button type="button" id="obSaveBtn" class="onboard-primary-btn" onclick="submitOnboardingProfile()">建档并开始</button>
-          <button type="button" id="obSkipBtn" class="onboard-skip-btn" onclick="dismissOnboarding(true)">先体验一下</button>
+          <button type="button" id="obSkipBtn" class="onboard-skip-btn" onclick="dismissOnboarding(false)">先体验一下</button>
         </div>
         <div class="onboard-sub-row">
           <button type="button" class="link-btn" onclick="launchPhotoOnboard()">📷 拍毛孩子照片一键识别建档</button>
@@ -3839,7 +4389,7 @@
       el.textContent = msg;
       el.classList.add('is-visible');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 1600);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 1350);
     }
 
     async function copyText(text, okMsg) {
@@ -4876,7 +5426,244 @@
       renderPetCapsule();
       syncSpeciesUI();
       renderDrawerPets();
+      loadTransitions();
       maybeOpenOnboarding();
+    }
+
+    /* ============ 7/10 天科学换粮过渡日历 & 每日便便打卡追踪（持久化留存闭环） ============ */
+    let transitionPlans = [];
+
+    async function loadTransitions() {
+      if (!token) return;
+      try {
+        const res = await api('/api/pet/transitions');
+        transitionPlans = res.data || [];
+      } catch {
+        transitionPlans = [];
+      }
+      renderTransitionWidgets();
+    }
+
+    async function startTransitionPlan(targetFoodName) {
+      const food = String(targetFoodName || '').trim();
+      if (!food || food.includes('谨慎')) {
+        showToast('请先选择一款安全通过初筛的新粮开启换粮日历');
+        return;
+      }
+      try {
+        if (!token) await ensureAuth();
+        const pet = getActivePetPayload();
+        const res = await api('/api/pet/transitions', 'POST', {
+          pet_id: activePet?.pet_id || undefined,
+          pet_name: activePet?.breed || (pet.species === 'dog' ? '狗狗' : '猫咪'),
+          species: pet.species,
+          health_tags: pet.health_tags,
+          life_stage: pet.life_stage,
+          target_food: food,
+        });
+        transitionPlans.unshift(res.data);
+        renderTransitionWidgets();
+        playReactionSfx('GREEN');
+        showToast(`已开启 ${res.data.total_days} 天换粮日历`);
+      } catch {
+        showToast('开启换粮计划未成功，请重试');
+      }
+    }
+
+    async function checkinTransitionStool(planId, stoolStatus) {
+      try {
+        const res = await api(`/api/pet/transitions/${encodeURIComponent(planId)}/checkin`, 'POST', {
+          stool_status: stoolStatus,
+        });
+        const updated = res.data;
+        const idx = transitionPlans.findIndex((p) => p.plan_id === planId);
+        if (idx >= 0) transitionPlans[idx] = updated;
+        renderTransitionWidgets();
+        playReactionSfx(stoolStatus === 'diarrhea' ? 'RED' : stoolStatus === 'soft' ? 'YELLOW' : 'GREEN');
+        showToast(
+          stoolStatus === 'normal'
+            ? `打卡成功！进入第 ${updated.current_day}/${updated.total_days} 天`
+            : stoolStatus === 'soft'
+            ? '已记录偏软，明天保持原比例巩固'
+            : '已暂停换粮，请先退回旧粮观察'
+        );
+      } catch {
+        showToast('打卡未成功，请稍后再试');
+      }
+    }
+
+    async function removeTransitionPlan(planId) {
+      try {
+        await api(`/api/pet/transitions/${encodeURIComponent(planId)}`, 'DELETE');
+        transitionPlans = transitionPlans.filter((p) => p.plan_id !== planId);
+        renderTransitionWidgets();
+        showToast('已结束该换粮计划');
+      } catch {
+        showToast('操作未成功');
+      }
+    }
+
+    function buildTransitionCardHtml(plan, { compact = false } = {}) {
+      const badgeCls = plan.status === 'paused' ? 'paused' : plan.status === 'slowed' ? 'slowed' : '';
+      const statusText =
+        plan.status === 'completed'
+          ? '已完成换粮'
+          : plan.status === 'paused'
+          ? '已暂停·待排查'
+          : plan.status === 'slowed'
+          ? '偏软·放缓巩固'
+          : `第 ${plan.current_day}/${plan.total_days} 天${plan.gentle_mode ? '·温和版' : ''}`;
+      const dotsHtml = (plan.ratios || [])
+        .map((_, idx) => {
+          const dayNum = idx + 1;
+          const cls = dayNum < plan.current_day || plan.status === 'completed' ? 'done' : dayNum === plan.current_day ? 'now' : '';
+          return `<span class="transition-dot ${cls}" aria-hidden="true"></span>`;
+        })
+        .join('');
+      const newRatio = Math.max(0.08, Math.min(1, (Number(plan.today_new_pct) || 10) / 100));
+      return `
+        <div class="transition-card" data-plan-id="${escapeHtml(plan.plan_id)}">
+          <div class="transition-head">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="transition-badge ${badgeCls}">${escapeHtml(statusText)}</span>
+              <strong style="font-size:12.5px;color:var(--ink);">${escapeHtml(plan.pet_name)} · 换粮「${escapeHtml(plan.target_food)}」</strong>
+            </div>
+            <button type="button" class="link-btn trn-del-btn" style="font-size:11px;color:var(--ink-faint);">结束</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--ink);">
+            <span>今日配比：新粮 <strong style="color:var(--orange-press);">${plan.today_new_pct}%</strong> + 旧粮 ${100 - plan.today_new_pct}%</span>
+            <span style="color:var(--ink-secondary);font-size:11px;">已打卡 ${(plan.checkins || []).length} 次</span>
+          </div>
+          <div class="transition-ratio-track" aria-hidden="true">
+            <div class="transition-ratio-new" style="width:100%;transform:scaleX(${newRatio.toFixed(2)});"></div>
+          </div>
+          <div class="transition-dots">${dotsHtml}</div>
+          ${!compact ? `<div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45;">${escapeHtml(plan.advice || '')}</div>` : ''}
+          <div class="stool-btn-row">
+            <span style="font-size:11px;font-weight:700;color:var(--ink-secondary);">今日便便打卡：</span>
+            <button type="button" class="stool-chip ok trn-stool-btn" data-stool="normal">便便成形 ✓</button>
+            <button type="button" class="stool-chip soft trn-stool-btn" data-stool="soft">偏软放缓</button>
+            <button type="button" class="stool-chip warn trn-stool-btn" data-stool="diarrhea">拉稀暂停</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;">
+            <button type="button" class="btn sm ghost trn-ics-btn" style="min-height:26px;font-size:11px;padding:2px 9px;">📅 导出日历提醒 (.ics)</button>
+            <button type="button" class="link-btn trn-ai-btn" style="font-size:11.5px;">让 AI 结合便便调餐 ›</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportTransitionIcs(plan) {
+      if (!plan || !Array.isArray(plan.ratios)) return;
+      const pad = (n) => String(n).padStart(2, '0');
+      const base = new Date();
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//PetFoodMirror//TransitionCalendar//CN',
+        'CALSCALE:GREGORIAN',
+      ];
+      const startDay = Math.max(1, Number(plan.current_day) || 1);
+      for (let i = startDay - 1; i < plan.ratios.length; i++) {
+        const d = new Date(base.getTime() + (i - (startDay - 1)) * 86400000);
+        const ymd = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+        const pct = plan.ratios[i];
+        const summary = `宠食照妖镜：${plan.pet_name}换粮第${i + 1}/${plan.total_days}天（新粮${pct}%+旧粮${100 - pct}%）`;
+        const desc = `目标新粮：${plan.target_food}。喂完后在 petfood.cc.cd 打卡便便状态，偏软自动放缓、拉稀自动暂停。`;
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${plan.plan_id}-d${i + 1}@petfood.cc.cd`,
+          `DTSTART:${ymd}T083000`,
+          `DTEND:${ymd}T084500`,
+          `SUMMARY:${summary}`,
+          `DESCRIPTION:${desc}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-PT10M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${summary}`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      }
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${plan.pet_name || '毛孩子'}-${plan.total_days}天换粮提醒.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(`已导出 ${plan.total_days} 天系统日历提醒 (.ics)，支持苹果/安卓日历每日 8:30 提醒`);
+      playReactionSfx('GREEN');
+    }
+
+    function bindTransitionCardEvents(slotEl, plan) {
+      slotEl.querySelectorAll('.trn-stool-btn').forEach((btn) => {
+        btn.addEventListener('click', () => checkinTransitionStool(plan.plan_id, btn.getAttribute('data-stool')));
+      });
+      slotEl.querySelector('.trn-del-btn')?.addEventListener('click', () => removeTransitionPlan(plan.plan_id));
+      slotEl.querySelector('.trn-ics-btn')?.addEventListener('click', () => exportTransitionIcs(plan));
+      slotEl.querySelector('.trn-ai-btn')?.addEventListener('click', () => {
+        closeDrawer();
+        const latest = (plan.checkins || [])[0]?.stool_status || 'normal';
+        const stoolZh = latest === 'diarrhea' ? '明显拉稀' : latest === 'soft' ? '便便偏软' : '便便成形';
+        sendMessage(
+          `我家${plan.pet_name}正在换粮「${plan.target_food}」，今天第 ${plan.current_day}/${plan.total_days} 天（新粮 ${plan.today_new_pct}%），最近打卡状态「${stoolZh}」，请结合档案告诉我明天怎么调整配比、是否需要加餐南瓜或暂停？`
+        );
+      });
+    }
+
+    function exportFamilyFridgeCard() {
+      const pet = getActivePetPayload();
+      const spWord = pet.species === 'dog' ? '狗狗' : '猫咪';
+      const titleName = pet.breed || spWord;
+      const lethalList = pet.species === 'dog'
+        ? '木糖醇（无糖酸奶/口香糖）、巧克力、葡萄/青提、洋葱大蒜、熟鸡骨头'
+        : '百合花（含花粉）、洋葱大蒜、柑橘精油、葡萄/青提、对乙酰氨基酚感冒药';
+      const activeTrn = transitionPlans[0];
+      const points = [
+        `绝对禁喂：${lethalList}`,
+        pet.allergens.length ? `专属忌口红线：${pet.allergens.join('、')}（含同源油/粉也禁碰）` : '专属忌口：暂未发现特定肉源过敏',
+        pet.health_tags.length ? `体质特别注意：${pet.health_tags.join('、')}` : '日常喂养：无油无盐，禁喂人类剩菜',
+        activeTrn ? `当前换粮进度：第 ${activeTrn.current_day}/${activeTrn.total_days} 天（新粮 ${activeTrn.today_new_pct}% + 旧粮 ${100 - activeTrn.today_new_pct}%）` : '误食急救铁律：切勿自行灌盐水或盲目催吐！',
+      ];
+      exportVerdictPoster({
+        level: 'YELLOW',
+        species: pet.species,
+        headline: `${titleName}${pet.weight_kg ? ' (' + pet.weight_kg + 'kg)' : ''} · 家庭防乱喂忌口贴`,
+        points,
+        tip: '请把这张忌口贴发到家庭群或贴在冰箱门上，提醒家里人喂前先照一下；误食毒物切勿自行催吐，留包装立即联系 24h 宠医。',
+        source: '依据：1,215 条猫狗食安与植物毒理库 + 毛孩子专属档案',
+        shareText: `【${titleName} 家庭防乱喂忌口贴】\n${points.join('\n')}`,
+      });
+    }
+
+    function renderTransitionWidgets() {
+      const activePlan = transitionPlans[0] || null;
+      const homeSlot = document.getElementById('homeTransitionSlot');
+      const profileSlot = document.getElementById('profileTransitionSlot');
+      if (homeSlot) {
+        if (activePlan) {
+          homeSlot.classList.remove('hidden');
+          homeSlot.innerHTML = buildTransitionCardHtml(activePlan, { compact: true });
+          bindTransitionCardEvents(homeSlot, activePlan);
+        } else {
+          homeSlot.classList.add('hidden');
+          homeSlot.innerHTML = '';
+        }
+      }
+      if (profileSlot) {
+        if (activePlan) {
+          profileSlot.classList.remove('hidden');
+          profileSlot.innerHTML = buildTransitionCardHtml(activePlan, { compact: false });
+          bindTransitionCardEvents(profileSlot, activePlan);
+        } else {
+          profileSlot.classList.add('hidden');
+          profileSlot.innerHTML = '';
+        }
+      }
     }
 
     function renderPetCapsule() {
@@ -4965,6 +5752,12 @@
 
     let showMoreHealthTags = false;
 
+    const HEALTH_TAG_GROUPS = [
+      { title: '消化与泌尿（高频）', tags: ['易软便', '玻璃胃', '泌尿结石', '肾病', '胰腺炎', '挑食'] },
+      { title: '代谢与慢病', tags: ['肥胖', '糖尿病', '心脏病', '肝病', '皮肤过敏/泪痕', '甲亢', '贫血'] },
+      { title: '生理阶段与特护', tags: ['已绝育', '关节退化', '口腔/牙结石', '怀孕/哺乳期', '术后恢复期'] },
+    ];
+
     function renderTagChips() {
       const wrap = document.getElementById('healthTagChips');
       const customWrap = document.getElementById('customTagWrap');
@@ -4972,11 +5765,8 @@
 
       const customSelected = Array.from(selectedTags).filter((t) => !ALL_TAGS.includes(t));
       const extraSelected = EXTRA_HEALTH_TAGS.filter((t) => selectedTags.has(t));
-      const visibleTags = showMoreHealthTags
-        ? [...CORE_HEALTH_TAGS, ...EXTRA_HEALTH_TAGS, ...customSelected]
-        : [...CORE_HEALTH_TAGS, ...extraSelected, ...customSelected];
 
-      visibleTags.forEach((tag) => {
+      const makeTagBtn = (tag) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tag-btn' + (selectedTags.has(tag) ? ' selected' : '');
@@ -4986,14 +5776,47 @@
           else selectedTags.add(tag);
           renderTagChips();
         });
-        wrap.appendChild(btn);
-      });
+        return btn;
+      };
+
+      if (showMoreHealthTags) {
+        const gWrap = document.createElement('div');
+        gWrap.className = 'tag-group-wrap';
+        HEALTH_TAG_GROUPS.forEach((grp) => {
+          const box = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'tag-group-title';
+          title.textContent = grp.title;
+          const row = document.createElement('div');
+          row.className = 'chip-row';
+          grp.tags.forEach((t) => row.appendChild(makeTagBtn(t)));
+          box.appendChild(title);
+          box.appendChild(row);
+          gWrap.appendChild(box);
+        });
+        if (customSelected.length) {
+          const box = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'tag-group-title';
+          title.textContent = '自定义医嘱';
+          const row = document.createElement('div');
+          row.className = 'chip-row';
+          customSelected.forEach((t) => row.appendChild(makeTagBtn(t)));
+          box.appendChild(title);
+          box.appendChild(row);
+          gWrap.appendChild(box);
+        }
+        wrap.appendChild(gWrap);
+      } else {
+        const visibleTags = [...CORE_HEALTH_TAGS, ...extraSelected, ...customSelected];
+        visibleTags.forEach((tag) => wrap.appendChild(makeTagBtn(tag)));
+      }
 
       const moreBtn = document.createElement('button');
       moreBtn.type = 'button';
       moreBtn.id = 'profileMoreTagsBtn';
       moreBtn.className = 'tag-btn tag-more-btn';
-      moreBtn.textContent = showMoreHealthTags ? '收起更多体质 ▴' : `更多体质 (+${EXTRA_HEALTH_TAGS.length}) ▾`;
+      moreBtn.textContent = showMoreHealthTags ? '收起分组体质 ▴' : `按类展开全部 18 项体质 ▾`;
       moreBtn.addEventListener('click', () => {
         showMoreHealthTags = !showMoreHealthTags;
         renderTagChips();
@@ -5001,6 +5824,112 @@
       wrap.appendChild(moreBtn);
 
       if (customWrap) customWrap.classList.toggle('hidden', !showMoreHealthTags);
+    }
+
+    async function generateFamilyShareLink(targetContainer = null) {
+      try {
+        if (!token) await ensureAuth();
+        if (!activePet || !activePet.pet_id) {
+          showToast('请先保存毛孩子档案或载入示例档案，再生成家人共享链接');
+          openDrawer('profile');
+          return;
+        }
+        const res = await api('/api/pet/share', 'POST', { pet_id: activePet.pet_id });
+        const d = res.data || {};
+        const publicOrigin = /^https?:\/\/(127\.0\.0\.1|localhost)/i.test(window.location.origin)
+          ? 'https://petfood.cc.cd'
+          : window.location.origin;
+        const fullUrl = `${publicOrigin}${d.share_path}`;
+        const box = targetContainer || document.getElementById('familyShareBox');
+        if (box) {
+          box.classList.remove('hidden');
+          box.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong>👨‍👩‍👧 家人实时共享档案已生成（口令 ${escapeHtml(d.share_code)}）</strong>
+              <button type="button" class="link-btn copy-fam-link-btn" style="font-size:11.5px;">复制链接</button>
+            </div>
+            <div style="font-size:11.5px;color:var(--ink-secondary);">发到家庭群：家人打开无需登录即可实时看到「${escapeHtml(d.pet_breed)}」最新忌口与换粮配比，也可一键同步到自己手机。</div>
+            <div class="family-share-code">${escapeHtml(fullUrl)}</div>
+          `;
+          box.querySelector('.copy-fam-link-btn')?.addEventListener('click', () => {
+            copyText(fullUrl, '已复制家人实时共享链接，直接发到家庭群即可');
+          });
+        }
+        copyText(fullUrl, `已生成并复制家人共享链接（口令 ${d.share_code}）`);
+        playReactionSfx('GREEN');
+      } catch (err) {
+        showToast(err.error || '生成家人共享链接未成功，请先保存档案');
+      }
+    }
+
+    async function testLiveMcpConnection(statusElId) {
+      const box = statusElId ? document.getElementById(statusElId) : null;
+      if (box) {
+        box.classList.remove('hidden');
+        box.textContent = '正在实时探测 Streamable HTTP MCP (/api/mcp) …';
+      }
+      const t0 = performance.now();
+      try {
+        const r = await fetch('/api/mcp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),
+        }).then((res) => res.json());
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        const tools = r?.result?.tools || [];
+        const msg = `✓ 开放协议已连通：/api/mcp（${tools.length} 个标准工具 + 2 张 ui:// MCP Apps，响应 ${ms}ms，可直接接入百炼/Cursor）`;
+        if (box) box.textContent = msg;
+        showToast(`MCP 实时连通正常（${tools.length} 工具 · ${ms}ms）`);
+        playReactionSfx('boop');
+      } catch {
+        if (box) box.textContent = 'MCP 探测暂未响应，请稍后重试。';
+      }
+    }
+
+    async function checkIncomingFamilyShare() {
+      const code = new URLSearchParams(window.location.search).get('family');
+      if (!code) return;
+      const slot = document.getElementById('familyIncomingSlot');
+      if (!slot) return;
+      try {
+        const res = await fetch(`/api/family/${encodeURIComponent(code)}`).then((r) => r.json());
+        if (!res.ok || !res.data?.pet) return;
+        const d = res.data;
+        const p = d.pet;
+        slot.classList.remove('hidden');
+        slot.innerHTML = `
+          <div class="family-incoming-bar">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong>👨‍👩‍👧 家人共享档案：${escapeHtml(p.breed || (p.species === 'dog' ? '狗狗' : '猫咪'))}${p.weight_kg ? ' · ' + p.weight_kg + 'kg' : ''}</strong>
+              <span class="proactive-snap-chip">口令 ${escapeHtml(d.share_code)}</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-secondary);">
+              忌口红线：<strong>${escapeHtml((p.allergens || []).join('、') || '无特定过敏')}</strong> ·
+              体质：${escapeHtml((p.health_tags || []).join('、') || '标准')}
+              ${d.active_transition ? ` · 换粮第 ${d.active_transition.current_day}/${d.active_transition.total_days} 天（新粮 ${d.active_transition.today_new_pct}%）` : ''}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn sm primary" id="adoptFamilyPetBtn">一键同步到我手机（防乱喂）</button>
+              <button type="button" class="btn sm ghost" onclick="document.getElementById('familyIncomingSlot').classList.add('hidden')">稍后再说</button>
+            </div>
+          </div>
+        `;
+        slot.querySelector('#adoptFamilyPetBtn')?.addEventListener('click', async () => {
+          try {
+            if (!token) await ensureAuth();
+            const adopted = await api(`/api/pet/share/${encodeURIComponent(d.share_code)}/adopt`, 'POST', {});
+            activePet = adopted.data;
+            await loadPets();
+            slot.classList.add('hidden');
+            showToast(`已同步家人共享档案「${adopted.data.breed}」，喂前查粮将自动按忌口拦截！`);
+            playReactionSfx('GREEN');
+          } catch {
+            showToast('同步未成功，请稍后重试');
+          }
+        });
+      } catch {
+        // ignore invalid share code
+      }
     }
 
     function addCustomHealthTag() {
@@ -5290,9 +6219,10 @@
       kbSearchDebounceTimer = setTimeout(() => fetchKbPage(false), 180);
     });
 
-    /* ============ 宠粮配料初筛 & 两款对比（44 款手工参考 + Open Pet Food Facts 16,314 款全球库 + 宠物个体 AI 分析） ============ */
+    /* ============ 宠粮配料初筛 & 两款对比（44 款手工参考 + 自定义长尾配料 + Open Pet Food Facts 16,314 款全球库 + 宠物个体 AI 分析） ============ */
     let isDemoPkActive = false;
     let currentComparePair = null;
+    let customPkFoods = [];
 
     function getActivePetPayload() {
       const sp = getCurrentSpecies();
@@ -5312,7 +6242,7 @@
       const p = getActivePetPayload();
       const spWord = p.species === 'dog' ? '狗狗' : '猫咪';
       if (p.unregistered) {
-        return `暂按${spWord}通用标准初筛（建档后可按体质/过敏原定制分析）`;
+        return `暂按${spWord}通用标准初筛（点下方 1 秒体验个体排雷）`;
       }
       const bits = [p.breed || spWord];
       if (p.weight_kg) bits.push(`${p.weight_kg}kg`);
@@ -5324,7 +6254,102 @@
     function renderBrandPetBanner() {
       const el = document.getElementById('brandPetSummaryText');
       if (el) el.textContent = formatPetBannerLabel();
+      const cold = document.getElementById('brandColdStartRow');
+      if (cold) cold.classList.toggle('hidden', Boolean(activePet));
     }
+
+    async function quickPickSampleForPk(kind) {
+      await applySampleProfile(kind);
+      renderBrandPetBanner();
+      await loadBrandCatalog();
+      if (pkSelectedIds.length === 2) {
+        compareFoods(pkSelectedIds[0], pkSelectedIds[1]);
+      }
+    }
+
+    function toggleCustomFoodPkForm(force) {
+      const box = document.getElementById('customFoodPkBox');
+      if (!box) return;
+      const open = typeof force === 'boolean' ? force : box.classList.contains('hidden');
+      box.classList.toggle('hidden', !open);
+      if (open) document.getElementById('customFoodNameInput')?.focus();
+    }
+
+    async function submitCustomFoodForPk() {
+      const name = (document.getElementById('customFoodNameInput')?.value || '').trim();
+      const ing = (document.getElementById('customFoodIngInput')?.value || '').trim();
+      if (!name || !ing) {
+        showToast('请填好宠粮名并粘贴或拍包装识别配料表');
+        return;
+      }
+      const btn = document.getElementById('submitCustomFoodPkBtn');
+      btn.disabled = true;
+      btn.textContent = '初筛中…';
+      try {
+        const res = await api('/api/rules/evaluate-custom', 'POST', {
+          name,
+          ingredients_text: ing,
+          pet_profile: getActivePetPayload(),
+        });
+        const item = res.data;
+        customPkFoods.unshift(item);
+        pkSelectedItemsMap.set(item.id, item);
+        document.getElementById('customFoodNameInput').value = '';
+        document.getElementById('customFoodIngInput').value = '';
+        const hintEl = document.getElementById('customFoodOcrHint');
+        if (hintEl) hintEl.classList.add('hidden');
+        toggleCustomFoodPkForm(false);
+        if (brandActiveOrigin === '全球开源库') {
+          brandActiveOrigin = '全部';
+          renderBrandOrigins();
+        }
+        togglePkPick(item);
+        showToast('已加入对比，再选 1 款即可 PK');
+      } catch (err) {
+        showToast(err.error || '初筛未成功，请检查配料文字');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '立即初筛并加入列表';
+      }
+    }
+
+    document.getElementById('customFoodOcrInput')?.addEventListener('change', async (ev) => {
+      const file = ev.target.files?.[0];
+      ev.target.value = '';
+      if (!file) return;
+      const btn = document.getElementById('customFoodOcrBtn');
+      const hintEl = document.getElementById('customFoodOcrHint');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '正在识图提取配料…';
+      }
+      if (hintEl) {
+        hintEl.classList.remove('hidden');
+        hintEl.textContent = '正在调用视觉模型识别包装背面配料表，请稍候…';
+      }
+      try {
+        const base64 = await compressPhotoForWidth(file, 1024);
+        const res = await api('/api/rules/ocr-ingredients', 'POST', { image_base64: base64 });
+        const d = res.data || {};
+        if (d.ingredients_text) {
+          document.getElementById('customFoodIngInput').value = d.ingredients_text;
+          if (d.product_name && !document.getElementById('customFoodNameInput').value.trim()) {
+            document.getElementById('customFoodNameInput').value = d.product_name;
+          }
+          if (hintEl) hintEl.textContent = `✓ 已从包装照片提取配料表（${d.mode === 'qwen_vl_ocr' ? '视觉模型实测' : 'OCR 完成'}），核对后点下方即可加入 PK`;
+          playReactionSfx('boop');
+        } else {
+          if (hintEl) hintEl.textContent = d.note || '未从图片识别出清晰配料文字，请贴近配料表重拍或直接粘贴文字。';
+        }
+      } catch (err) {
+        if (hintEl) hintEl.textContent = err.error || '当前处于离线模式或识图超时，可直接粘贴配料文字加入 PK。';
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '📷 拍包装识配料';
+        }
+      }
+    });
 
     function syncDemoPkBtnState() {
       const btn = document.getElementById('demoPkBtn');
@@ -5498,22 +6523,29 @@
       });
     }
 
-    function renderAiFitBoxHtml(data, { chatPrompt, compact = false } = {}) {
+    function renderAiFitBoxHtml(data, { chatPrompt, targetFoodName = '', hideDupRisk = false } = {}) {
       const a = data?.analysis || {};
       const isQwen = a.generation_mode === 'qwen_individualized';
       const points = (a.fit_points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('');
-      const risks = (a.risk_watch || []).map((r) => `<div class="brand-personal-alert">留意：${escapeHtml(r)}</div>`).join('');
+      const firstRisk = hideDupRisk ? '' : ((a.risk_watch || [])[0] || '');
+      const recName = a.recommended_name && !a.recommended_name.includes('谨慎') ? a.recommended_name : targetFoodName;
+      const trnDays = (activePet?.health_tags || []).some((t) => ['易软便', '玻璃胃', '胰腺炎'].includes(t)) ? 10 : 7;
       return `
         <div class="ai-fit-head">
-          <span class="ai-fit-badge">${isQwen ? '✨ AI 结合档案深度分析' : '✨ 档案个体化营养推演'}</span>
-          ${a.recommended_name ? `<span style="font-size:11.5px;font-weight:800;color:var(--seal);">更适配：${escapeHtml(a.recommended_name)}</span>` : ''}
+          <span class="ai-fit-badge">${isQwen ? '✨ AI 结合档案结论' : '✨ 档案个体化结论'}</span>
+          ${a.recommended_name ? `<span style="font-size:11.5px;font-weight:800;color:var(--seal);">首选：${escapeHtml(a.recommended_name)}</span>` : ''}
         </div>
         <div class="ai-fit-summary">${escapeHtml(a.summary || '已完成个体适配分析')}</div>
-        ${points ? `<ul class="ai-fit-list">${points}</ul>` : ''}
-        ${risks}
+        ${firstRisk ? `<div class="brand-personal-alert">${escapeHtml(firstRisk)}</div>` : ''}
         ${a.feeding_plan ? `<div class="ai-fit-plan">${escapeHtml(a.feeding_plan)}</div>` : ''}
+        ${points ? `
+          <details class="pk-details">
+            <summary><span>查看配料拆解与个体依据（${(a.fit_points || []).length} 条）</span><span>展开 ▾</span></summary>
+            <ul class="ai-fit-list">${points}</ul>
+          </details>
+        ` : ''}
         <div class="ai-fit-foot">
-          <span style="font-size:11px;color:var(--ink-faint);">${escapeHtml(data?.pet_summary || '')}</span>
+          ${recName ? `<button type="button" class="btn sm primary ai-start-trn-btn" data-food="${escapeHtml(recName)}">开启 ${trnDays} 天换粮打卡</button>` : '<span></span>'}
           <button type="button" class="link-btn ai-continue-chat-btn">带入主对话继续问 AI ›</button>
         </div>
       `;
@@ -5528,13 +6560,18 @@
         const payload = {
           mode,
           id_a: itemA?.id,
-          ...(itemA && String(itemA.id || '').startsWith('OPFF_') ? { custom_a: itemA } : {}),
+          ...(itemA && (String(itemA.id || '').startsWith('OPFF_') || String(itemA.id || '').startsWith('CUSTOM_')) ? { custom_a: itemA } : {}),
           ...(mode === 'compare' && itemB ? { id_b: itemB.id } : {}),
-          ...(mode === 'compare' && itemB && String(itemB.id || '').startsWith('OPFF_') ? { custom_b: itemB } : {}),
+          ...(mode === 'compare' && itemB && (String(itemB.id || '').startsWith('OPFF_') || String(itemB.id || '').startsWith('CUSTOM_')) ? { custom_b: itemB } : {}),
           pet_profile: getActivePetPayload(),
         };
         const res = await api('/api/rules/ai-analyze', 'POST', payload);
-        targetBox.innerHTML = renderAiFitBoxHtml(res.data, { chatPrompt });
+        const defaultTarget = mode === 'single' ? (itemA?.name || '') : '';
+        targetBox.innerHTML = renderAiFitBoxHtml(res.data, { chatPrompt, targetFoodName: defaultTarget, hideDupRisk: mode === 'compare' });
+        const trnBtn = targetBox.querySelector('.ai-start-trn-btn');
+        if (trnBtn) {
+          trnBtn.addEventListener('click', () => startTransitionPlan(trnBtn.getAttribute('data-food')));
+        }
         const contBtn = targetBox.querySelector('.ai-continue-chat-btn');
         if (contBtn && chatPrompt) {
           contBtn.addEventListener('click', () => {
@@ -5554,7 +6591,7 @@
       const isRemote = brandActiveOrigin === '全球开源库';
       syncBrandSearchControls();
       const q = document.getElementById('brandSearchInput').value.trim().toLowerCase();
-      let items = isRemote ? (remoteOpffItems || []) : (cachedBrandFoods || []);
+      let items = isRemote ? (remoteOpffItems || []) : [...customPkFoods, ...(cachedBrandFoods || [])];
       if (!isRemote && brandActiveOrigin !== '全部') {
         items = items.filter((b) => b.origin === brandActiveOrigin);
       }
@@ -5712,8 +6749,8 @@
         const payload = {
           id_a: idA,
           id_b: idB,
-          ...(objA && String(idA).startsWith('OPFF_') ? { custom_a: objA } : {}),
-          ...(objB && String(idB).startsWith('OPFF_') ? { custom_b: objB } : {}),
+          ...(objA && (String(idA).startsWith('OPFF_') || String(idA).startsWith('CUSTOM_')) ? { custom_a: objA } : {}),
+          ...(objB && (String(idB).startsWith('OPFF_') || String(idB).startsWith('CUSTOM_')) ? { custom_b: objB } : {}),
           species: pet.species,
           breed: pet.breed,
           weight_kg: pet.weight_kg,
@@ -5747,7 +6784,7 @@
               <strong style="font-size:13.5px;color:var(--ink);">${isDemoPkActive ? '示例配料初筛对比' : '已选两款配料初筛对比'}</strong>
               <div style="font-size:11px;color:var(--ink-secondary);margin-top:2px;">档案：${escapeHtml(pet_summary || formatPetBannerLabel())}</div>
             </div>
-            <button type="button" class="link-btn" onclick="clearPkSelection()">收起 / 重选</button>
+            <button type="button" class="link-btn" style="white-space:nowrap;flex-shrink:0;" onclick="clearPkSelection()">收起 / 重选</button>
           </div>
           <div class="pk-grid">${renderCol(a, aWin)}${renderCol(b, bWin)}</div>
           <div class="pk-verdict">${escapeHtml(verdict)}</div>
@@ -6500,14 +7537,17 @@
       tc.open = false;
       tc.innerHTML = `
         <summary>
-          <span class="tc-head-left">
-            <svg class="spin tc-status-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F6E53" stroke-width="2.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-            <span class="tc-title">正在核对猫狗食安规则库…</span>
+          <span class="tc-summary-top">
+            <span class="tc-head-left">
+              <svg class="spin tc-status-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F6E53" stroke-width="2.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+              <span class="tc-title">正在核对猫狗食安规则库…</span>
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              <span class="tc-count" style="font-variant-numeric:tabular-nums;">核验中</span>
+              <svg class="tc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
           </span>
-          <span style="display:inline-flex;align-items:center;gap:4px;">
-            <span class="tc-count" style="font-variant-numeric:tabular-nums;">核验中</span>
-            <svg class="tc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
+          <span class="tc-pills hidden" aria-label="Agent 工具链编排进度"></span>
         </summary>
         <ul class="tc-list"></ul>
       `;
@@ -6555,6 +7595,20 @@
           ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C8322B" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>'
           : '<svg class="spin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F6E53" stroke-width="2.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
 
+      li.dataset.toolName = step.tool || '';
+      li.dataset.shortLabel = (
+        {
+          manage_pet_profile: '档案记忆',
+          analyze_pet_food: '毒理硬锁',
+          generate_wsava_recipe: 'WSAVA 配餐',
+          recommend_safe_alternatives: '筛安全替代粮',
+          prepare_alipay_ecosystem_card: '急诊交接卡',
+          request_clarification: '缺参追问',
+        }[step.tool] || step.label || step.tool
+      );
+      li.dataset.stepStatus = step.status || 'running';
+      li.dataset.stepMs = typeof step.durationMs === 'number' ? String(step.durationMs) : '';
+
       li.innerHTML = `
         <div class="tc-main">
           <div class="tc-tool">${statusIcon}<span>${escapeHtml(step.label || step.tool)}</span></div>
@@ -6564,6 +7618,23 @@
       `;
       if (step.status === 'running') ui.tc.querySelector('.tc-title').textContent = step.label || '正在核验…';
       ui.tc.querySelector('.tc-count').textContent = `${ui.stepMap.size} 步`;
+
+      const pillsWrap = ui.tc.querySelector('.tc-pills');
+      if (pillsWrap) {
+        const items = Array.from(ui.stepMap.values());
+        pillsWrap.classList.toggle('hidden', items.length === 0);
+        const stepNums = ['①', '②', '③', '④', '⑤'];
+        pillsWrap.innerHTML = items
+          .map((item, idx) => {
+            const st = item.dataset.stepStatus;
+            const num = stepNums[idx] || `${idx + 1}.`;
+            const prefix = st === 'done' ? `${num}✓ ` : st === 'error' ? `${num}! ` : `${num}… `;
+            const msNum = Number(item.dataset.stepMs);
+            const ms = item.dataset.stepMs && msNum > 0 ? ` ${msNum}ms` : '';
+            return `${idx > 0 ? '<span class="tc-pill-arrow" aria-hidden="true">→</span>' : ''}<span class="tc-pill${st === 'running' ? ' is-running' : ''}">${prefix}${escapeHtml(item.dataset.shortLabel)}${escapeHtml(ms)}</span>`;
+          })
+          .join('');
+      }
     }
 
     function renderCard(ui, card) {
@@ -6579,16 +7650,21 @@
         const captionText = level === 'RED' ? '躺板板警告' : level === 'YELLOW' ? '歪头推碗' : '开心蹦高高';
 
         const seenKws = new Set();
-        const topHits = (card.rule_hits || []).filter((h) => {
-          const kw = h.matched_keywords?.[0] || h.category;
-          if (!kw || seenKws.has(kw)) return false;
-          seenKws.add(kw);
-          return true;
-        });
+        const sevRank = { RED: 2, YELLOW: 1, GREEN: 0 };
+        const topHits = (card.rule_hits || [])
+          .filter((h) => {
+            const kw = h.matched_keywords?.[0] || h.category;
+            if (!kw || seenKws.has(kw)) return false;
+            seenKws.add(kw);
+            return true;
+          })
+          .sort((a, b) => (sevRank[b.level] || 0) - (sevRank[a.level] || 0));
         const hitPills = topHits.slice(0, 4).map((h) => {
           const kw = h.matched_keywords?.[0] || h.category;
-          const pos = h.ingredient_position ? ` · 第 ${h.ingredient_position} 位` : '';
-          return `<span class="ing-pill">${escapeHtml(kw)}${pos}</span>`;
+          const hLvl = h.level === 'RED' ? 'RED' : h.level === 'YELLOW' ? 'YELLOW' : 'GREEN';
+          const tag = hLvl === 'RED' ? '高危：' : hLvl === 'YELLOW' ? '留意：' : '';
+          const pos = h.ingredient_position && level !== 'RED' ? ` · 第 ${h.ingredient_position} 位` : '';
+          return `<span class="ing-pill sev-${hLvl}">${tag}${escapeHtml(kw)}${pos}</span>`;
         }).join('');
 
         const firstRuleId = card.rule_hits?.[0]?.id;
@@ -6618,16 +7694,149 @@
           Boolean(card.feeding_tip) &&
           (!card.emergency_tip || !String(card.emergency_tip).includes(String(card.feeding_tip).trim()));
 
+        /* 临床毒理 mg/kg 剂量速算器（覆盖 6 大高频致命误食：犬木糖醇、可可碱、猫犬对乙酰氨基酚、布洛芬、葱蒜溶血、葡萄/百合无下限） */
+        const doseRuleId = topHits[0]?.id || '';
+        const doseKwText = topHits.map((h) => (h.matched_keywords || []).join(' ')).join(' ');
+        let doseProfile = null;
+        if (level === 'RED' && (doseRuleId === 'TOX_001' || /木糖醇|xylitol/i.test(doseKwText)) && sp === 'dog') {
+          doseProfile = {
+            kind: 'xylitol',
+            title: '犬类木糖醇毒理速算',
+            thresholdMgKg: 100,
+            severeMgKg: 500,
+            unitLabel: 'mg/kg',
+            assumptionNote: '换算假设：市售无糖口香糖单粒约含 0.7–1.0g 木糖醇（按 1.0g 保守上限测算），无糖酸奶按常见 5–8% 代糖比例估算。临床警戒：100 mg/kg 诱发低血糖，500 mg/kg 致急性肝衰（依据 ASPCA APCC）。',
+            portions: [
+              { label: '舔 2 口酸奶 ≈0.4g', mg: 400 },
+              { label: '半勺酸奶 ≈0.8g', mg: 800 },
+              { label: '1 粒口香糖 ≈1.0g', mg: 1000 },
+              { label: '2 粒以上 ≈2.5g', mg: 2500 },
+            ],
+          };
+        } else if (level === 'RED' && (doseRuleId === 'TOX_004' || /巧克力|可可/i.test(doseKwText))) {
+          doseProfile = {
+            kind: 'chocolate',
+            title: '可可碱毒理速算',
+            thresholdMgKg: 20,
+            severeMgKg: 60,
+            unitLabel: 'mg/kg',
+            assumptionNote: '换算假设：牛奶巧约含 2mg/g、70% 黑巧约含 14–16mg/g 可可碱。临床警戒：20 mg/kg 胃肠/亢奋，40–60 mg/kg 心脏毒性与抽搐（依据默克兽医手册）。',
+            portions: [
+              { label: '牛奶巧 1 小块 ≈20mg', mg: 20 },
+              { label: '黑巧 1 小块 ≈140mg', mg: 140 },
+              { label: '黑巧半排 ≈450mg', mg: 450 },
+              { label: '烘焙可可粉 1 勺 ≈750mg', mg: 750 },
+            ],
+          };
+        } else if (level === 'RED' && (doseRuleId === 'TOX_006' || /对乙酰氨基酚|扑热息痛|泰诺|感冒灵/i.test(doseKwText))) {
+          doseProfile = {
+            kind: 'acetaminophen',
+            title: sp === 'cat' ? '猫咪对乙酰氨基酚剧毒速算' : '犬类对乙酰氨基酚毒理速算',
+            thresholdMgKg: sp === 'cat' ? 10 : 75,
+            severeMgKg: sp === 'cat' ? 40 : 200,
+            unitLabel: 'mg/kg',
+            assumptionNote: sp === 'cat'
+              ? '猫咪缺乏葡萄糖醛酸转移酶，10 mg/kg 即致高铁血红蛋白血症，50 mg/kg 以上极高致死！单片成人退烧药常见 325–500mg（依据 ASPCA APCC）。'
+              : '犬类 75–100 mg/kg 可引发肝损伤与溶血；成人感冒/退烧药单片常见 325–500mg（依据 ASPCA APCC）。',
+            portions: [
+              { label: '1/4 片 ≈125mg', mg: 125 },
+              { label: '半片 ≈250mg', mg: 250 },
+              { label: '1 整片 ≈500mg', mg: 500 },
+              { label: '2 片以上 ≈1000mg', mg: 1000 },
+            ],
+          };
+        } else if (level === 'RED' && (doseRuleId === 'TOX_005' || /布洛芬|芬必得/i.test(doseKwText))) {
+          doseProfile = {
+            kind: 'ibuprofen',
+            title: '布洛芬毒理速算',
+            thresholdMgKg: 25,
+            severeMgKg: 100,
+            unitLabel: 'mg/kg',
+            assumptionNote: '市售成人布洛芬胶囊单粒常见 200–300mg：25–50 mg/kg 可致消化道溃疡出血，≥100 mg/kg 致急性肾衰（依据默克兽医手册）。',
+            portions: [
+              { label: '儿童混悬液 2ml ≈40mg', mg: 40 },
+              { label: '半粒 ≈150mg', mg: 150 },
+              { label: '1 粒缓释 ≈300mg', mg: 300 },
+              { label: '2 粒 ≈600mg', mg: 600 },
+            ],
+          };
+        } else if (level === 'RED' && (doseRuleId === 'TOX_002' || /洋葱|大蒜|蒜泥|葱/i.test(doseKwText))) {
+          doseProfile = {
+            kind: 'allium',
+            title: '葱蒜溶血毒理速算',
+            thresholdMgKg: sp === 'cat' ? 5000 : 15000,
+            severeMgKg: sp === 'cat' ? 15000 : 30000,
+            unitLabel: 'g/kg',
+            displayDivisor: 1000,
+            assumptionNote: '洋葱/大蒜无论生熟或脱水成粉均含二硫化物，按生重测算：猫咪 ≥5g/kg、狗狗 ≥15g/kg 即可诱发溶血性贫血（大蒜浓缩度更高 · ASPCA）。',
+            portions: [
+              { label: '舔 2 口蒜泥 ≈5g', mg: 5000 },
+              { label: '半把炒洋葱 ≈25g', mg: 25000 },
+              { label: '半个洋葱 ≈60g', mg: 60000 },
+              { label: '整颗洋葱 ≈120g', mg: 120000 },
+            ],
+          };
+        } else if (level === 'RED' && (doseRuleId === 'TOX_003' || doseRuleId.startsWith('PLT_') || /葡萄|青提|百合/i.test(doseKwText))) {
+          doseProfile = {
+            kind: 'no_safe_threshold',
+            title: '特发性急性肾衰毒理提示（无安全剂量下限）',
+            unitNote: '葡萄/青提/百合花对猫狗无安全剂量下限：哪怕 1 颗葡萄或微量百合花粉均可诱发急性肾衰，无论分量多少均须立即联系 24h 宠物医院！',
+          };
+        }
+
+        const initDoseWeight = Number(activePet?.weight_kg) || (sp === 'dog' ? 8 : 4);
+        const initWeightVerified = Boolean(activePet?.weight_kg);
+        const doseCalcHtml = doseProfile
+          ? doseProfile.kind === 'no_safe_threshold'
+            ? `
+              <div class="dose-calc-box">
+                <div class="dose-calc-head"><span>⚠️ ${escapeHtml(doseProfile.title)}</span></div>
+                <div class="dose-readout critical">${escapeHtml(doseProfile.unitNote)}</div>
+              </div>
+            `
+            : `
+              <div class="dose-calc-box" data-dose-calc="1">
+                <div class="dose-calc-head">
+                  <span>📊 ${escapeHtml(doseProfile.title)}</span>
+                  <span class="dose-weight-ctrl">
+                    <button type="button" class="dose-step-btn" data-step="-1" aria-label="减轻估算体重">−</button>
+                    <strong data-role="dose-weight-val" style="min-width:34px;text-align:center;">${initDoseWeight}kg</strong>
+                    <button type="button" class="dose-step-btn" data-step="1" aria-label="增加估算体重">+</button>
+                    <button type="button" class="dose-verify-btn${initWeightVerified ? ' verified' : ''}" data-role="dose-verify-btn">${initWeightVerified ? '已核实 ✓' : '点此核实体重'}</button>
+                  </span>
+                </div>
+                <div class="dose-chip-row" data-role="portion-row">
+                  ${doseProfile.portions
+                    .map((p, i) => `<button type="button" class="mini-chip${i === 1 ? ' selected' : ''}" data-mg="${p.mg}" data-label="${escapeHtml(p.label)}">${escapeHtml(p.label)}</button>`)
+                    .join('')}
+                </div>
+                <div class="dose-meter-track" aria-hidden="true"><div class="dose-meter-fill" style="transform:scaleX(0.75);"></div></div>
+                <div class="dose-readout critical" data-role="dose-readout"></div>
+                <details class="dose-ref-details">
+                  <summary>查看剂量换算假设与 ASPCA 依据（已自动同步至急诊单）▾</summary>
+                  <div class="dose-ref-body">${escapeHtml(doseProfile.assumptionNote || '')}</div>
+                </details>
+              </div>
+            `
+          : '';
+
         const emergencyChecklist = card.emergency_tip
           ? `
-            <div class="emergency-strip">急救底线：${escapeHtml(card.emergency_tip)}</div>
+            <div class="emergency-strip">
+              <div>急救底线：${escapeHtml(card.emergency_tip)}</div>
+              <div class="em-action-row">
+                <a class="em-quick-btn primary" href="https://uri.amap.com/search?keyword=24%E5%B0%8F%E6%97%B6%E5%AE%A0%E7%89%A9%E5%8C%BB%E9%99%A2" target="_blank" rel="noopener noreferrer">📍 找附近 24h 宠物医院</a>
+                <a class="em-quick-btn" href="tel:114" onclick="showToast('如手机已存常去宠物医院号码，可直接拨打；或点左侧地图查 24h 急诊电话')">📞 速查/拨打急诊电话</a>
+              </div>
+            </div>
+            ${doseCalcHtml}
             <ul class="check-list" aria-label="现场止损核对清单">
-              <li><label class="check-item"><input type="checkbox" /><span>立刻收走剩余食物，防止毛孩子二次舔食</span></label></li>
-              <li><label class="check-item"><input type="checkbox" /><span>拍下外包装配料表或呕吐物，留给接诊兽医</span></label></li>
-              <li><label class="check-item"><input type="checkbox" /><span>切勿自行灌盐水、灌肥皂水或盲目催吐</span></label></li>
+              <li><label class="check-item"><input type="checkbox" /><span>立刻收走剩余食物，防止二次舔食</span></label></li>
+              <li><label class="check-item"><input type="checkbox" /><span>拍下外包装配料表或呕吐物留给兽医</span></label></li>
+              <li><label class="check-item"><input type="checkbox" /><span>切勿自行灌盐水、肥皂水或盲目催吐</span></label></li>
             </ul>
           `
-          : '';
+          : doseCalcHtml;
 
         const voiceWaveHtml = card.voice_summary_30s
           ? `
@@ -6635,7 +7844,7 @@
               <div class="voice-strip-head">
                 <span class="voice-strip-title">
                   <span>30 秒语音播报</span>
-                  <span class="dev-badge">阿宝端开发中</span>
+                  <span class="dev-badge">网页实播 · 兼容阿宝格式</span>
                   <span class="voice-wave" aria-hidden="true">
                     <i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i>
                   </span>
@@ -6692,6 +7901,66 @@
         el.querySelectorAll('.check-item input[type="checkbox"]').forEach((cb) => {
           cb.addEventListener('change', () => cb.closest('.check-item').classList.toggle('checked', cb.checked));
         });
+
+        // 绑定急救毒理 mg/kg 实时推演 + 体重二次核实，并同步到同轮的 24h 急诊 HITL 交接单
+        const doseBox = el.querySelector('[data-dose-calc="1"]');
+        if (doseBox && doseProfile && doseProfile.portions) {
+          let curWeight = initDoseWeight;
+          let weightVerified = initWeightVerified;
+          let curPortion = doseProfile.portions[1] || doseProfile.portions[0];
+          const readoutEl = doseBox.querySelector('[data-role="dose-readout"]');
+          const weightValEl = doseBox.querySelector('[data-role="dose-weight-val"]');
+          const verifyBtn = doseBox.querySelector('[data-role="dose-verify-btn"]');
+          const fillEl = doseBox.querySelector('.dose-meter-fill');
+          const updateDoseCalc = () => {
+            if (weightValEl) weightValEl.textContent = `${curWeight}kg`;
+            if (verifyBtn) {
+              verifyBtn.classList.toggle('verified', weightVerified);
+              verifyBtn.textContent = weightVerified ? '已核实 ✓' : '点此核实体重';
+            }
+            const mgPerKg = Math.round(curPortion.mg / Math.max(0.5, curWeight));
+            const ratio = (mgPerKg / doseProfile.thresholdMgKg).toFixed(1);
+            const pct = Math.max(0.16, Math.min(1, mgPerKg / doseProfile.severeMgKg));
+            if (fillEl) fillEl.style.transform = `scaleX(${pct.toFixed(2)})`;
+            const tierText =
+              mgPerKg >= doseProfile.severeMgKg
+                ? '极高致死风险 → 立刻送 24h 急诊！'
+                : mgPerKg >= doseProfile.thresholdMgKg
+                ? `超警戒线 ${ratio} 倍 → 立即急诊！`
+                : '接近警戒区间 → 电话咨兽医严密监测！';
+            const verifyNote = weightVerified ? '已核实' : '待核实体重';
+            const dispVal = doseProfile.displayDivisor ? (mgPerKg / doseProfile.displayDivisor).toFixed(1) : mgPerKg;
+            const unitTxt = doseProfile.unitLabel || 'mg/kg';
+            const summaryLine = `${dispVal} ${unitTxt}（${curPortion.label} ÷ ${curWeight}kg ${verifyNote}）· ${tierText}`;
+            if (readoutEl) readoutEl.textContent = summaryLine;
+            window.__latestEmergencyDoseSummary = summaryLine;
+            document.dispatchEvent(new CustomEvent('pfm:dose-updated', { detail: { summary: summaryLine, weight: curWeight, verified: weightVerified } }));
+          };
+          doseBox.querySelectorAll('.dose-step-btn').forEach((sbtn) => {
+            sbtn.addEventListener('click', () => {
+              const delta = Number(sbtn.getAttribute('data-step')) || 0;
+              curWeight = Math.max(1, Math.min(60, Math.round((curWeight + delta) * 2) / 2));
+              weightVerified = true;
+              updateDoseCalc();
+            });
+          });
+          if (verifyBtn) {
+            verifyBtn.addEventListener('click', () => {
+              weightVerified = !weightVerified;
+              updateDoseCalc();
+              if (weightVerified) showToast(`已核实急诊估算体重：${curWeight}kg`);
+            });
+          }
+          doseBox.querySelectorAll('[data-role="portion-row"] .mini-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              doseBox.querySelectorAll('[data-role="portion-row"] .mini-chip').forEach((c) => c.classList.remove('selected'));
+              chip.classList.add('selected');
+              curPortion = { mg: Number(chip.getAttribute('data-mg')) || 400, label: chip.getAttribute('data-label') || '' };
+              updateDoseCalc();
+            });
+          });
+          updateDoseCalc();
+        }
 
         const playBtn = el.querySelector('.voice-play-btn');
         if (playBtn) playBtn.addEventListener('click', () => toggleSpeakText(card.voice_summary_30s, playBtn, el));
@@ -6809,7 +8078,7 @@
                 <div class="voice-strip-head">
                   <span class="voice-strip-title">
                     <span>30 秒语音播报</span>
-                    <span class="dev-badge">阿宝端开发中</span>
+                    <span class="dev-badge">网页实播 · 兼容阿宝格式</span>
                     <span class="voice-wave" aria-hidden="true">
                       <i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i>
                     </span>
@@ -6947,13 +8216,17 @@
       } else if (card.type === 'alipay_hitl_card') {
         const isUrgent = card.card_kind === 'vet_emergency_triage';
         el.className = 'seal-card hitl' + (isUrgent ? ' urgent' : '');
-        const statePayload = { ...(card.payload || {}) };
+        const statePayload = {
+          ...(card.payload || {}),
+          ...(isUrgent && window.__latestEmergencyDoseSummary ? { estimated_dose: window.__latestEmergencyDoseSummary } : {}),
+        };
         const HITL_LABELS = {
           species: '物种',
           breed: '品种',
           weight_kg: '体重',
           hazard: '高危成分',
           ingestion_time: '误食时间',
+          estimated_dose: '毒理剂量速算',
           first_aid_redline: '急救底线',
           pet_id: '档案编号',
           allergens: '已知忌口',
@@ -6967,7 +8240,7 @@
               : k === 'weight_kg' && typeof v === 'number'
               ? v + ' kg'
               : v;
-            const fullClass = k === 'first_aid_redline' || k === 'hazard' ? ' kv-full' : '';
+            const fullClass = k === 'first_aid_redline' || k === 'hazard' || k === 'estimated_dose' ? ' kv-full' : '';
             return `<div class="${fullClass}"><span class="kv-k">${escapeHtml(HITL_LABELS[k] || k)}：</span><strong>${escapeHtml(val)}</strong></div>`;
           }).join('');
 
@@ -7009,6 +8282,16 @@
         `;
 
         const kvBox = el.querySelector('.hitl-kv');
+        if (isUrgent) {
+          document.addEventListener('pfm:dose-updated', (ev) => {
+            if (!el.isConnected) return;
+            statePayload.estimated_dose = ev.detail?.summary || '';
+            if (ev.detail?.weight) {
+              statePayload.weight_kg = `${ev.detail.weight} kg（${ev.detail.verified ? '已核实' : '估算待核实'}）`;
+            }
+            kvBox.innerHTML = renderKvHtml();
+          });
+        }
         el.querySelectorAll('.hitl-quick-row').forEach((row) => {
           const field = row.getAttribute('data-field');
           row.querySelectorAll('.mini-chip').forEach((chip) => {
@@ -7046,6 +8329,7 @@
                 `体重：${statePayload.weight_kg}`,
                 `疑似误食：${statePayload.hazard}`,
                 `误食时间：${statePayload.ingestion_time}`,
+                ...(statePayload.estimated_dose ? [`毒理剂量估算：${statePayload.estimated_dose}`] : []),
                 `现场提醒：未自行催吐，已留存包装照片`,
               ].join('\n');
               resultBox.innerHTML = `
@@ -7069,6 +8353,75 @@
             showToast('已取消该操作');
           });
         }
+      } else if (card.type === 'proactive_care_card') {
+        el.className = 'seal-card hitl proactive';
+        const snap = card.pet_snapshot || {};
+        const alts = Array.isArray(card.alternatives) ? card.alternatives : [];
+        const trnDays = Number(snap.transition_days) || 10;
+        el.innerHTML = `
+          <div class="seal-top">
+            <div class="seal-left">
+              <span class="stamp">${escapeHtml(card.badge || '主动照护串联')}</span>
+              <span class="seal-meta">自主链路：档案记忆 → 红灯拦截 → 筛 0 致敏替代粮</span>
+            </div>
+          </div>
+          <h3 class="seal-title">${escapeHtml(card.title || '已为你筛出安全替代方案')}</h3>
+          <div style="font-size:12.5px;color:var(--ink-secondary);line-height:1.45;">${escapeHtml(card.summary || '')}</div>
+          <div class="proactive-snap-row">
+            <span class="proactive-snap-chip">档案：${escapeHtml(snap.breed || '当前毛孩子')} ${escapeHtml(snap.weight_kg || 4.2)}kg</span>
+            ${snap.allergens?.length ? `<span class="proactive-snap-chip">已避开：${escapeHtml(snap.allergens.join('、'))}</span>` : ''}
+            ${snap.daily_grams ? `<span class="proactive-snap-chip">WSAVA 参考 ${escapeHtml(snap.daily_grams)}</span>` : ''}
+            <span class="proactive-snap-chip">建议 ${trnDays} 天温和换粮</span>
+          </div>
+          ${alts.length ? `
+            <div class="proactive-alt-grid">
+              ${alts
+                .map(
+                  (alt) => `
+                  <div class="proactive-alt-card">
+                    <div class="proactive-alt-top">
+                      <span class="proactive-alt-name">${escapeHtml(alt.name)}</span>
+                      <span class="brand-origin-tag">${escapeHtml(alt.origin || '安全初筛')}</span>
+                    </div>
+                    <div class="proactive-alt-meta">蛋白 ${escapeHtml(alt.protein_pct || '--')}% · 约 ¥${escapeHtml(alt.price_per_kg || '--')}/kg</div>
+                    <div class="proactive-alt-meta">${escapeHtml(alt.highlights || '未检出当前忌口成分')}</div>
+                    <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn sm primary proactive-trn-btn" data-food="${escapeHtml(alt.name)}">开启 ${trnDays} 天换粮打卡</button>
+                    </div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          ` : ''}
+          <div class="card-actions">
+            <button type="button" class="btn primary proactive-share-btn">生成家人共享链接</button>
+            <button type="button" class="btn ai-soft proactive-fridge-btn">家庭忌口冰箱贴</button>
+            <button type="button" class="btn ghost proactive-cloud-btn">云端账号保存</button>
+            <button type="button" class="btn ghost proactive-mcp-btn">测 MCP 连通</button>
+          </div>
+          <div class="proactive-extra-slot hidden" style="margin-top:8px;"></div>
+        `;
+        const extraSlot = el.querySelector('.proactive-extra-slot');
+        el.querySelectorAll('.proactive-trn-btn').forEach((btn) => {
+          btn.addEventListener('click', () => startTransitionPlan(btn.getAttribute('data-food')));
+        });
+        el.querySelector('.proactive-share-btn')?.addEventListener('click', () => {
+          extraSlot.className = 'family-share-box';
+          generateFamilyShareLink(extraSlot);
+        });
+        el.querySelector('.proactive-fridge-btn')?.addEventListener('click', () => exportFamilyFridgeCard());
+        el.querySelector('.proactive-cloud-btn')?.addEventListener('click', () => {
+          openDrawer('profile');
+          if (currentUser?.is_guest) toggleAuthPanel(true);
+          showToast('注册/登录账号即可云端永久保存当前忌口与换粮计划');
+        });
+        el.querySelector('.proactive-mcp-btn')?.addEventListener('click', () => {
+          const id = 'proMcp_' + Math.random().toString(36).slice(2, 7);
+          extraSlot.id = id;
+          extraSlot.className = 'mcp-live-status';
+          testLiveMcpConnection(id);
+        });
       }
 
       ui.cardsBox.appendChild(el);
@@ -7241,7 +8594,7 @@
     });
 
     renderQuickFoodRail('cat');
-    ensureAuth();
+    ensureAuth().then(() => checkIncomingFamilyShare());
   </script>
 </body>
 </html>

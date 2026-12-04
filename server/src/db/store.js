@@ -28,6 +28,8 @@ function createEmptyDb() {
     pets: {},
     history: [],
     history_by_user: {},
+    transitions_by_user: {},
+    family_shares: {},
     off_cache: {},
   };
 }
@@ -192,6 +194,20 @@ function migrateGuestDataInDb(db, guestUserId, targetUserId) {
     delete db.history_by_user[guestUserId];
     migratedHistory = guestHist.length;
   }
+  if (!db.transitions_by_user || typeof db.transitions_by_user !== 'object') db.transitions_by_user = {};
+  const guestTrn = Array.isArray(db.transitions_by_user[guestUserId]) ? db.transitions_by_user[guestUserId] : [];
+  if (guestTrn.length > 0) {
+    const targetTrn = Array.isArray(db.transitions_by_user[targetUserId]) ? db.transitions_by_user[targetUserId] : [];
+    db.transitions_by_user[targetUserId] = [...guestTrn, ...targetTrn].slice(0, 12);
+    delete db.transitions_by_user[guestUserId];
+  }
+  if (db.family_shares && typeof db.family_shares === 'object') {
+    for (const share of Object.values(db.family_shares)) {
+      if (share && share.owner_user_id === guestUserId) {
+        share.owner_user_id = targetUserId;
+      }
+    }
+  }
   return { migrated_pets: migratedPets, migrated_history: migratedHistory };
 }
 
@@ -243,12 +259,109 @@ function loginUser({ account, password, guestUserId = null, mergeGuest = true })
   });
 }
 
+function listTransitions(userId = 'default_user') {
+  const db = readDb();
+  const list = db.transitions_by_user && db.transitions_by_user[userId];
+  return Array.isArray(list) ? list : [];
+}
+
+function saveTransition(userId, plan) {
+  return withWriteLock((db) => {
+    if (!db.transitions_by_user || typeof db.transitions_by_user !== 'object') {
+      db.transitions_by_user = {};
+    }
+    const uid = userId || 'default_user';
+    const list = Array.isArray(db.transitions_by_user[uid]) ? db.transitions_by_user[uid] : [];
+    const idx = list.findIndex((t) => t.plan_id === plan.plan_id);
+    if (idx >= 0) list[idx] = plan;
+    else list.unshift(plan);
+    db.transitions_by_user[uid] = list.slice(0, 12);
+    return plan;
+  });
+}
+
+function deleteTransition(userId, planId) {
+  return withWriteLock((db) => {
+    const uid = userId || 'default_user';
+    const list = Array.isArray(db.transitions_by_user?.[uid]) ? db.transitions_by_user[uid] : [];
+    const next = list.filter((t) => t.plan_id !== planId);
+    if (db.transitions_by_user) db.transitions_by_user[uid] = next;
+    return { ok: true, deleted_plan_id: planId };
+  });
+}
+
 function getUserById(userId) {
   const db = readDb();
   const users = Object.values(db.users || {});
   const found = users.find((u) => u && u.user_id === userId);
   if (!found) return null;
   return { user_id: found.user_id, account: found.account, nickname: found.nickname };
+}
+
+function createFamilyShare({ petId, ownerUserId, ownerNickname = '' }) {
+  return withWriteLock((db) => {
+    if (!db.family_shares || typeof db.family_shares !== 'object') db.family_shares = {};
+    const existing = Object.values(db.family_shares).find(
+      (s) => s && s.pet_id === petId && s.owner_user_id === ownerUserId
+    );
+    if (existing) {
+      existing.updated_at = new Date().toISOString();
+      return existing;
+    }
+    const code = crypto.randomBytes(4).toString('hex').toUpperCase();
+    const record = {
+      share_code: code,
+      pet_id: petId,
+      owner_user_id: ownerUserId,
+      owner_nickname: String(ownerNickname || '家长').slice(0, 20),
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    db.family_shares[code] = record;
+    return record;
+  });
+}
+
+function getFamilyShareLive(code) {
+  const norm = String(code || '').trim().toUpperCase();
+  if (!norm) return null;
+  const db = readDb();
+  const share = db.family_shares && db.family_shares[norm];
+  if (!share) return null;
+  const pet = db.pets && db.pets[share.pet_id];
+  if (!pet) return null;
+  const ownerPlans = Array.isArray(db.transitions_by_user?.[share.owner_user_id])
+    ? db.transitions_by_user[share.owner_user_id]
+    : [];
+  const activePlan =
+    ownerPlans.find((p) => p && p.pet_id === pet.pet_id && p.status !== 'completed') ||
+    ownerPlans.find((p) => p && p.status !== 'completed') ||
+    null;
+  return {
+    share_code: share.share_code,
+    owner_nickname: share.owner_nickname || '家长',
+    updated_at: pet.updated_at || share.updated_at,
+    pet: {
+      species: pet.species,
+      breed: pet.breed,
+      weight_kg: pet.weight_kg,
+      life_stage: pet.life_stage,
+      body_condition: pet.body_condition,
+      allergens: Array.isArray(pet.allergens) ? pet.allergens : [],
+      health_tags: Array.isArray(pet.health_tags) ? pet.health_tags : [],
+      preference_note: pet.preference_note || '',
+    },
+    active_transition: activePlan
+      ? {
+          target_food: activePlan.target_food,
+          current_day: activePlan.current_day,
+          total_days: activePlan.total_days,
+          today_new_pct: activePlan.today_new_pct,
+          status: activePlan.status,
+          advice: activePlan.advice,
+        }
+      : null,
+  };
 }
 
 module.exports = {
@@ -260,6 +373,11 @@ module.exports = {
   deletePet,
   appendHistory,
   listHistory,
+  listTransitions,
+  saveTransition,
+  deleteTransition,
+  createFamilyShare,
+  getFamilyShareLive,
   getCachedOffProduct,
   setCachedOffProduct,
   registerUser,
