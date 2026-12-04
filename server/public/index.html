@@ -1602,15 +1602,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 5px;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-bottom: 6px;
     }
     .voice-strip-title {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-weight: 700;
       color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .voice-wave {
       display: inline-flex;
@@ -1641,6 +1644,115 @@
     .voice-strip.is-playing .wave-bar:nth-child(6) { animation-delay: 0.15s; }
     .voice-strip.is-playing .wave-bar:nth-child(7) { animation-delay: 0.34s; }
     .voice-strip strong { color: var(--ink); }
+    .dev-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #F3ECE0;
+      border: 1px solid #E3D6C0;
+      color: var(--ink-secondary);
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .voice-strip-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .voice-select {
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink-secondary);
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      min-height: 24px;
+      cursor: pointer;
+    }
+    .sample-profiles-box {
+      margin-bottom: 12px;
+      padding: 10px 11px;
+      border-radius: var(--r-md);
+      background: #FFFBF3;
+      border: 1px solid #EEDDC0;
+    }
+    .sample-profiles-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .sample-profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .sample-profile-card {
+      text-align: left;
+      padding: 8px 9px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color var(--dur-press) ease, transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease;
+    }
+    .sample-profile-card:hover { border-color: var(--orange); background: #FFF8EE; }
+    .sample-profile-card:active { transform: scale(0.97); }
+    .sample-profile-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .sample-profile-top img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .sample-profile-sub {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+    .tag-btn.tag-more-btn {
+      border-style: dashed;
+      border-color: #D8B480;
+      background: #FFF9EE;
+      color: #9A4A05;
+      font-weight: 700;
+    }
+    .custom-tag-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .custom-tag-row input {
+      flex: 1;
+      min-width: 0;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
 
     /* Canvas 安检签海报预览弹窗 */
     .poster-backdrop {
@@ -3029,13 +3141,36 @@
           <div id="photoIdHint" class="photo-id-hint hidden"></div>
         </div>
 
+        <!-- 2 份真实示例档案：零门槛 1 秒体验猫/狗个体化排雷 -->
+        <div id="sampleProfilesBox" class="sample-profiles-box">
+          <div class="sample-profiles-head">
+            <span>一键体验示例档案（自动保存，随时可修改或删除）</span>
+          </div>
+          <div class="sample-profile-grid">
+            <button type="button" id="sampleProfileCatBtn" class="sample-profile-card" onclick="applySampleProfile('cat')">
+              <span class="sample-profile-top">
+                <img src="/assets/avatar-cat.webp" alt="" width="22" height="22" />
+                <span>布偶猫 · 4.2kg</span>
+              </span>
+              <span class="sample-profile-sub">易软便 / 玻璃胃 · 忌三文鱼</span>
+            </button>
+            <button type="button" id="sampleProfileDogBtn" class="sample-profile-card" onclick="applySampleProfile('dog')">
+              <span class="sample-profile-top">
+                <img src="/assets/avatar-dog.webp" alt="" width="22" height="22" />
+                <span>柯基 · 9.5kg</span>
+              </span>
+              <span class="sample-profile-sub">偏胖 / 胰腺炎 · 忌鸡肉粉</span>
+            </button>
+          </div>
+        </div>
+
         <div class="field-group">
           <label>家里毛孩子（支持多宠切换）</label>
           <div id="petChipList" class="chip-row"></div>
         </div>
         <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
           <button type="button" class="btn" onclick="resetPetForm()">新增一只毛孩子</button>
-          <button type="button" class="btn ghost" onclick="triggerAlipaySyncCard()">同步到支付宝小程序</button>
+          <button type="button" class="btn ghost" onclick="notifyAlipaySyncDev()">支付宝小程序同步（开发中）</button>
         </div>
 
         <input type="hidden" id="petId" />
@@ -3069,8 +3204,12 @@
           <input id="petAllergens" autocomplete="off" placeholder="例如：三文鱼、鸡肉" />
         </div>
         <div class="field-group">
-          <label>体质标签（命中后自动升级红灯拦截）</label>
+          <label>体质标签（命中后自动升级预警，点「更多」展开 18 项常见体质）</label>
           <div id="healthTagChips" class="chip-row"></div>
+          <div id="customTagWrap" class="custom-tag-row hidden">
+            <input id="customTagInput" type="text" maxlength="14" autocomplete="off" placeholder="自定义补充体质/医嘱（如 低镁饮食、炎性肠病）" />
+            <button type="button" class="btn sm" onclick="addCustomHealthTag()">添加</button>
+          </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:8px;">
           <button type="button" id="saveProfileBtn" class="btn primary" style="flex:1;min-height:42px;" onclick="saveProfile()">保存档案</button>
@@ -3204,6 +3343,16 @@
         <button type="button" class="tag-btn" data-ob-tag="肾病" onclick="toggleOnboardTag(this)">肾病</button>
         <button type="button" class="tag-btn" data-ob-tag="胰腺炎" onclick="toggleOnboardTag(this)">胰腺炎</button>
         <button type="button" class="tag-btn" data-ob-tag="肥胖" onclick="toggleOnboardTag(this)">肥胖</button>
+        <button type="button" id="obMoreTagBtn" class="tag-btn tag-more-btn" onclick="toggleOnboardMoreTags()">更多 ▾</button>
+      </div>
+      <div id="obMoreTagRow" class="onboard-tags hidden" aria-label="更多体质标签">
+        <button type="button" class="tag-btn" data-ob-tag="玻璃胃" onclick="toggleOnboardTag(this)">玻璃胃</button>
+        <button type="button" class="tag-btn" data-ob-tag="糖尿病" onclick="toggleOnboardTag(this)">糖尿病</button>
+        <button type="button" class="tag-btn" data-ob-tag="心脏病" onclick="toggleOnboardTag(this)">心脏病</button>
+        <button type="button" class="tag-btn" data-ob-tag="肝病" onclick="toggleOnboardTag(this)">肝病</button>
+        <button type="button" class="tag-btn" data-ob-tag="皮肤过敏/泪痕" onclick="toggleOnboardTag(this)">皮肤过敏/泪痕</button>
+        <button type="button" class="tag-btn" data-ob-tag="已绝育" onclick="toggleOnboardTag(this)">已绝育</button>
+        <button type="button" class="tag-btn" data-ob-tag="挑食" onclick="toggleOnboardTag(this)">挑食</button>
       </div>
 
       <div class="onboard-actions">
@@ -3221,7 +3370,29 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const ALL_TAGS = ['易软便', '玻璃胃', '泌尿结石', '肾病', '胰腺炎', '糖尿病', '肥胖', '已绝育', '挑食'];
+    const CORE_HEALTH_TAGS = ['易软便', '玻璃胃', '泌尿结石', '肾病', '胰腺炎', '肥胖', '已绝育', '挑食'];
+    const EXTRA_HEALTH_TAGS = ['糖尿病', '心脏病', '肝病', '皮肤过敏/泪痕', '关节退化', '口腔/牙结石', '贫血', '甲亢', '怀孕/哺乳期', '术后恢复期'];
+    const ALL_TAGS = [...CORE_HEALTH_TAGS, ...EXTRA_HEALTH_TAGS];
+    const SAMPLE_PET_PROFILES = {
+      cat: {
+        species: 'cat',
+        breed: '布偶猫（示例）',
+        weight_kg: 4.2,
+        life_stage: 'adult',
+        body_condition: '标准',
+        allergens: ['三文鱼'],
+        health_tags: ['易软便', '玻璃胃'],
+      },
+      dog: {
+        species: 'dog',
+        breed: '柯基（示例）',
+        weight_kg: 9.5,
+        life_stage: 'adult',
+        body_condition: '偏胖',
+        allergens: ['鸡肉粉'],
+        health_tags: ['胰腺炎', '肥胖'],
+      },
+    };
     const FORCE_OFFLINE = new URLSearchParams(window.location.search).get('offline') === '1';
 
     const CAT_QUIPS = [
@@ -4407,6 +4578,15 @@
       }
     }
 
+    function toggleOnboardMoreTags() {
+      const row = document.getElementById('obMoreTagRow');
+      const btn = document.getElementById('obMoreTagBtn');
+      if (!row || !btn) return;
+      const open = row.classList.contains('hidden');
+      row.classList.toggle('hidden', !open);
+      btn.textContent = open ? '收起 ▴' : '更多 ▾';
+    }
+
     function openOnboardingModal() {
       const el = document.getElementById('onboardBackdrop');
       if (!el) return;
@@ -4771,10 +4951,20 @@
       document.getElementById('petBreed').focus();
     }
 
+    let showMoreHealthTags = false;
+
     function renderTagChips() {
       const wrap = document.getElementById('healthTagChips');
+      const customWrap = document.getElementById('customTagWrap');
       wrap.innerHTML = '';
-      ALL_TAGS.forEach((tag) => {
+
+      const customSelected = Array.from(selectedTags).filter((t) => !ALL_TAGS.includes(t));
+      const extraSelected = EXTRA_HEALTH_TAGS.filter((t) => selectedTags.has(t));
+      const visibleTags = showMoreHealthTags
+        ? [...CORE_HEALTH_TAGS, ...EXTRA_HEALTH_TAGS, ...customSelected]
+        : [...CORE_HEALTH_TAGS, ...extraSelected, ...customSelected];
+
+      visibleTags.forEach((tag) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tag-btn' + (selectedTags.has(tag) ? ' selected' : '');
@@ -4786,6 +4976,76 @@
         });
         wrap.appendChild(btn);
       });
+
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.id = 'profileMoreTagsBtn';
+      moreBtn.className = 'tag-btn tag-more-btn';
+      moreBtn.textContent = showMoreHealthTags ? '收起更多体质 ▴' : `更多体质 (+${EXTRA_HEALTH_TAGS.length}) ▾`;
+      moreBtn.addEventListener('click', () => {
+        showMoreHealthTags = !showMoreHealthTags;
+        renderTagChips();
+      });
+      wrap.appendChild(moreBtn);
+
+      if (customWrap) customWrap.classList.toggle('hidden', !showMoreHealthTags);
+    }
+
+    function addCustomHealthTag() {
+      const inp = document.getElementById('customTagInput');
+      if (!inp) return;
+      const val = (inp.value || '').trim().slice(0, 14);
+      if (!val) {
+        inp.focus();
+        return;
+      }
+      selectedTags.add(val);
+      inp.value = '';
+      renderTagChips();
+      showToast(`已添加体质标签「${val}」，别忘了点保存档案`);
+    }
+
+    document.getElementById('customTagInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCustomHealthTag();
+      }
+    });
+
+    async function applySampleProfile(kind) {
+      const sample = SAMPLE_PET_PROFILES[kind === 'dog' ? 'dog' : 'cat'];
+      if (!sample) return;
+      try {
+        if (!token) await ensureAuth();
+        // 若已有同名示例档案直接切换，避免重复建一堆
+        const existing = pets.find((p) => p.breed === sample.breed && p.species === sample.species);
+        if (existing) {
+          selectPet(existing);
+          showToast(`已切换到示例档案「${existing.breed}」，可直接改参数或去测粮！`);
+          return;
+        }
+        const res = await api('/api/pet/profile', 'POST', {
+          ...sample,
+          source: 'sample_preset',
+        });
+        activePet = res.data;
+        await loadPets();
+        playReactionSfx('GREEN');
+        showToast(
+          kind === 'dog'
+            ? '已载入示例档案：9.5kg 偏胖胰腺炎柯基（忌鸡肉粉）！'
+            : '已载入示例档案：4.2kg 易软便布偶猫（忌三文鱼）！'
+        );
+      } catch {
+        showToast('载入示例档案未成功，请重试');
+      }
+    }
+
+    function notifyAlipaySyncDev() {
+      showToast('支付宝小程序同步功能正在开发中；可点上方「注册/登录永久保存」立即云端同步');
+      const card = document.getElementById('accountStatusCard');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (currentUser?.is_guest) toggleAuthPanel(true);
     }
 
     async function saveProfile() {
@@ -5795,7 +6055,59 @@
       rec.start();
     }
 
+    let currentTtsAudio = null;
+    let currentTtsUrl = null;
+    let currentTtsAbort = null;
+    let preferredTtsVoice = localStorage.getItem('pfm_tts_voice') || 'xiaoxiao';
+
+    function setPreferredTtsVoice(val) {
+      preferredTtsVoice = ['xiaoxiao', 'xiaoyi', 'yunxi'].includes(val) ? val : 'xiaoxiao';
+      localStorage.setItem('pfm_tts_voice', preferredTtsVoice);
+      document.querySelectorAll('.voice-select').forEach((sel) => {
+        if (sel.value !== preferredTtsVoice) sel.value = preferredTtsVoice;
+      });
+    }
+
+    function pickBestBrowserZhVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const zh = voices.filter((v) => /zh|cmn/i.test(v.lang || ''));
+      if (!zh.length) return null;
+      const preferredOrder = [
+        /Xiaoxiao.*Online|Xiaoxiao/i,
+        /Xiaoyi.*Online|Xiaoyi/i,
+        /Yunxi.*Online|Yunxi/i,
+        /Tingting|Meijia|Sinji|Yating/i,
+        /Google.*普通话|Google.*Chinese/i,
+        /Natural|Neural/i,
+      ];
+      for (const re of preferredOrder) {
+        const hit = zh.find((v) => re.test(v.name || ''));
+        if (hit) return hit;
+      }
+      return zh[0];
+    }
+
+    function stopTtsAudio() {
+      if (currentTtsAbort) {
+        try { currentTtsAbort.abort(); } catch {}
+        currentTtsAbort = null;
+      }
+      if (currentTtsAudio) {
+        try {
+          currentTtsAudio.pause();
+          currentTtsAudio.src = '';
+        } catch {}
+        currentTtsAudio = null;
+      }
+      if (currentTtsUrl) {
+        try { URL.revokeObjectURL(currentTtsUrl); } catch {}
+        currentTtsUrl = null;
+      }
+    }
+
     function stopSpeakingVisuals() {
+      stopTtsAudio();
       clearTimeout(speakingFallbackTimer);
       speakingFallbackTimer = null;
       if (speakingBtn) {
@@ -5812,7 +6124,28 @@
       }
     }
 
-    function toggleSpeakText(text, btn, cardEl) {
+    function speakWithBrowserFallback(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = 1.02;
+        u.pitch = 1.04;
+        const best = pickBestBrowserZhVoice();
+        if (best) u.voice = best;
+        u.onend = () => {
+          if (u._startedAt && Date.now() - u._startedAt > 900 && speakingBtn === btn) {
+            stopSpeakingVisuals();
+          }
+        };
+        u._startedAt = Date.now();
+        window.speechSynthesis.speak(u);
+      } catch {
+        // 无声环境下保持波形视觉反馈
+      }
+    }
+
+    async function toggleSpeakText(text, btn, cardEl) {
       const stripEl = cardEl ? cardEl.querySelector('.voice-strip') : null;
       const actorEl = cardEl ? (cardEl.querySelector('.pet-theater-btn') || cardEl.querySelector('.kitchen-actor')) : null;
       if (speakingBtn === btn) {
@@ -5831,27 +6164,47 @@
       if (actorEl) actorEl.classList.add('is-speaking');
       playReactionSfx('boop');
 
-      const estimatedMs = Math.max(4500, Math.min(18000, String(text || '').length * 165));
+      const estimatedMs = Math.max(5500, Math.min(22000, String(text || '').length * 190));
       speakingFallbackTimer = setTimeout(() => {
         if (speakingBtn === btn) stopSpeakingVisuals();
       }, estimatedMs);
 
-      if ('speechSynthesis' in window) {
+      // 优先使用服务端自然神经语音（晓晓/晓伊/云希）；离线或不可用时自动无缝回退最佳本地中文人声
+      if (!FORCE_OFFLINE) {
         try {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'zh-CN';
-          u.rate = 1.04;
-          u.onend = () => {
-            // 若真机朗读正常完成则收起波形；若无语音引擎瞬退则保留波形演示
-            if (u._startedAt && Date.now() - u._startedAt > 900 && speakingBtn === btn) {
-              stopSpeakingVisuals();
-            }
-          };
-          u._startedAt = Date.now();
-          window.speechSynthesis.speak(u);
+          const ac = new AbortController();
+          currentTtsAbort = ac;
+          const timer = setTimeout(() => ac.abort(), 5500);
+          const qs = new URLSearchParams({ text: String(text || '').slice(0, 260), voice: preferredTtsVoice });
+          const res = await fetch('/api/tts?' + qs.toString(), { signal: ac.signal });
+          clearTimeout(timer);
+          if (speakingBtn !== btn) return;
+          if (res.ok && (res.headers.get('content-type') || '').includes('audio')) {
+            const blob = await res.blob();
+            if (speakingBtn !== btn) return;
+            const url = URL.createObjectURL(blob);
+            currentTtsUrl = url;
+            const audio = new Audio(url);
+            currentTtsAudio = audio;
+            audio.onended = () => {
+              if (speakingBtn === btn) stopSpeakingVisuals();
+            };
+            audio.onerror = () => {
+              if (speakingBtn === btn) speakWithBrowserFallback(text, btn);
+            };
+            await audio.play();
+            clearTimeout(speakingFallbackTimer);
+            speakingFallbackTimer = setTimeout(() => {
+              if (speakingBtn === btn) stopSpeakingVisuals();
+            }, 34000);
+            return;
+          }
         } catch {
-          // 无声环境下保持波形视觉反馈
+          // 静默回退到本地精选人声
         }
+      }
+      if (speakingBtn === btn) {
+        speakWithBrowserFallback(text, btn);
       }
     }
 
@@ -6269,12 +6622,20 @@
             <div class="voice-strip">
               <div class="voice-strip-head">
                 <span class="voice-strip-title">
-                  <span>阿宝 30 秒语音播报</span>
+                  <span>30 秒语音播报</span>
+                  <span class="dev-badge">阿宝端开发中</span>
                   <span class="voice-wave" aria-hidden="true">
                     <i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i>
                   </span>
                 </span>
-                <button type="button" class="link-btn voice-play-btn">播报 30 秒版</button>
+                <span class="voice-strip-controls">
+                  <select class="voice-select" aria-label="选择播报音色" onchange="setPreferredTtsVoice(this.value)">
+                    <option value="xiaoxiao"${preferredTtsVoice === 'xiaoxiao' ? ' selected' : ''}>温柔晓晓</option>
+                    <option value="xiaoyi"${preferredTtsVoice === 'xiaoyi' ? ' selected' : ''}>元气晓伊</option>
+                    <option value="yunxi"${preferredTtsVoice === 'yunxi' ? ' selected' : ''}>阳光云希</option>
+                  </select>
+                  <button type="button" class="link-btn voice-play-btn">播报 30 秒版</button>
+                </span>
               </div>
               <div>${escapeHtml(card.voice_summary_30s)}</div>
             </div>
@@ -6435,12 +6796,20 @@
               <div class="voice-strip">
                 <div class="voice-strip-head">
                   <span class="voice-strip-title">
-                    <span>阿宝 30 秒语音播报</span>
+                    <span>30 秒语音播报</span>
+                    <span class="dev-badge">阿宝端开发中</span>
                     <span class="voice-wave" aria-hidden="true">
                       <i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i>
                     </span>
                   </span>
-                  <button type="button" class="link-btn voice-play-btn">播报 30 秒版</button>
+                  <span class="voice-strip-controls">
+                    <select class="voice-select" aria-label="选择播报音色" onchange="setPreferredTtsVoice(this.value)">
+                      <option value="xiaoxiao"${preferredTtsVoice === 'xiaoxiao' ? ' selected' : ''}>温柔晓晓</option>
+                      <option value="xiaoyi"${preferredTtsVoice === 'xiaoyi' ? ' selected' : ''}>元气晓伊</option>
+                      <option value="yunxi"${preferredTtsVoice === 'yunxi' ? ' selected' : ''}>阳光云希</option>
+                    </select>
+                    <button type="button" class="link-btn voice-play-btn">播报 30 秒版</button>
+                  </span>
                 </div>
                 <div>${escapeHtml(card.voice_summary_30s)}</div>
               </div>
@@ -6590,11 +6959,12 @@
             return `<div class="${fullClass}"><span class="kv-k">${escapeHtml(HITL_LABELS[k] || k)}：</span><strong>${escapeHtml(val)}</strong></div>`;
           }).join('');
 
+        const isComingSoon = !isUrgent && (card.coming_soon || card.card_kind === 'alipay_profile_sync');
         el.innerHTML = `
           <div class="seal-top">
             <div class="seal-left">
-              <span class="stamp">${escapeHtml(card.badge || '需本人确认')}</span>
-              <span class="seal-meta">免费生成 · 不触发扣费</span>
+              <span class="stamp">${escapeHtml(card.badge || (isComingSoon ? '开发中 · 预览' : '需本人确认'))}</span>
+              <span class="seal-meta">${isComingSoon ? '路线图预览 · 暂未实连支付宝' : '免费生成 · 不触发扣费'}</span>
             </div>
           </div>
           <h3 class="seal-title">${escapeHtml(card.title)}</h3>
@@ -6615,8 +6985,13 @@
           ` : ''}
           <div class="hitl-kv">${renderKvHtml()}</div>
           <div class="card-actions">
-            <button type="button" class="btn ${isUrgent ? 'danger' : 'primary'} hitl-confirm-btn">${escapeHtml(card.confirm_label || '确认执行')}</button>
-            <button type="button" class="btn ghost hitl-cancel-btn">${escapeHtml(card.cancel_label || '暂不执行')}</button>
+            ${isComingSoon ? `
+              <button type="button" class="btn ghost" disabled>${escapeHtml(card.confirm_label || '支付宝小程序接入中 · 敬请期待')}</button>
+              <button type="button" class="btn primary hitl-cloud-sync-btn">${escapeHtml(card.cancel_label || '先用账号云端保存 ›')}</button>
+            ` : `
+              <button type="button" class="btn ${isUrgent ? 'danger' : 'primary'} hitl-confirm-btn">${escapeHtml(card.confirm_label || '确认执行')}</button>
+              <button type="button" class="btn ghost hitl-cancel-btn">${escapeHtml(card.cancel_label || '暂不执行')}</button>
+            `}
           </div>
           <div class="hitl-result hidden"></div>
         `;
@@ -6638,44 +7013,50 @@
         const actionsBar = el.querySelector('.card-actions');
         const confirmBtn = el.querySelector('.hitl-confirm-btn');
         const cancelBtn = el.querySelector('.hitl-cancel-btn');
+        const cloudSyncBtn = el.querySelector('.hitl-cloud-sync-btn');
 
-        confirmBtn.addEventListener('click', () => {
-          actionsBar.classList.add('hidden');
-          resultBox.classList.remove('hidden');
-          if (isUrgent) {
-            const handoffText = [
-              `【宠物送医信息备忘单（非医疗诊断）】`,
-              `宠物：${statePayload.species} / ${statePayload.breed}`,
-              `体重：${statePayload.weight_kg}`,
-              `疑似误食：${statePayload.hazard}`,
-              `误食时间：${statePayload.ingestion_time}`,
-              `现场提醒：未自行催吐，已留存包装照片`,
-            ].join('\n');
-            resultBox.innerHTML = `
-              <div class="hitl-confirmed">
-                <strong>送医信息备忘单已备好</strong>（仅供送医信息整理，不构成医疗诊断，无任何扣费）。请尽快联系附近 24 小时正规宠物医院，进门直接把下面信息与包装照片交给接诊执业兽医。
-                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn primary copy-triage-btn">复制备忘单给兽医</button>
+        if (cloudSyncBtn) {
+          cloudSyncBtn.addEventListener('click', () => {
+            openDrawer('profile');
+            if (currentUser?.is_guest) toggleAuthPanel(true);
+            showToast('在这里注册/登录账号，即可免费永久云端保存并跨设备同步');
+          });
+        }
+
+        if (confirmBtn) {
+          confirmBtn.addEventListener('click', () => {
+            actionsBar.classList.add('hidden');
+            resultBox.classList.remove('hidden');
+            if (isUrgent) {
+              const handoffText = [
+                `【宠物送医信息备忘单（非医疗诊断）】`,
+                `宠物：${statePayload.species} / ${statePayload.breed}`,
+                `体重：${statePayload.weight_kg}`,
+                `疑似误食：${statePayload.hazard}`,
+                `误食时间：${statePayload.ingestion_time}`,
+                `现场提醒：未自行催吐，已留存包装照片`,
+              ].join('\n');
+              resultBox.innerHTML = `
+                <div class="hitl-confirmed">
+                  <strong>送医信息备忘单已备好</strong>（仅供送医信息整理，不构成医疗诊断，无任何扣费）。请尽快联系附近 24 小时正规宠物医院，进门直接把下面信息与包装照片交给接诊执业兽医。
+                  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn primary copy-triage-btn">复制备忘单给兽医</button>
+                  </div>
                 </div>
-              </div>
-            `;
-            resultBox.querySelector('.copy-triage-btn').addEventListener('click', () => copyText(handoffText, '已复制送医备忘单'));
-            showToast('送医备忘单已备好，请尽快联系正规宠物医院');
-          } else {
-            resultBox.innerHTML = `
-              <div class="hitl-confirmed">
-                <strong>已确认同步档案</strong>：仅同步当前毛孩子的物种、体重、忌口与体质标签至支付宝小程序与阿宝语音端，不涉及任何支付或扣费。
-              </div>
-            `;
-            showToast('已确认同步档案');
-          }
-        });
+              `;
+              resultBox.querySelector('.copy-triage-btn').addEventListener('click', () => copyText(handoffText, '已复制送医备忘单'));
+              showToast('送医备忘单已备好，请尽快联系正规宠物医院');
+            }
+          });
+        }
 
-        cancelBtn.addEventListener('click', () => {
-          resultBox.classList.remove('hidden');
-          resultBox.innerHTML = '<div style="margin-top:8px;font-size:12.5px;color:var(--ink-secondary);">已取消，未发送或同步任何信息。</div>';
-          showToast('已取消该操作');
-        });
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', () => {
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = '<div style="margin-top:8px;font-size:12.5px;color:var(--ink-secondary);">已取消，未发送或同步任何信息。</div>';
+            showToast('已取消该操作');
+          });
+        }
       }
 
       ui.cardsBox.appendChild(el);

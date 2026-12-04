@@ -10,6 +10,7 @@ const analyzeRoutes = require('./routes/analyze');
 const recipeRoutes = require('./routes/recipe');
 const agentRoutes = require('./routes/agent');
 const rulesRoutes = require('./routes/rules');
+const ttsRoutes = require('./routes/tts');
 const { createMcpRouter } = require('./mcp/mcpServer');
 const alipayOAuth = require('./services/alipayOAuth');
 
@@ -26,7 +27,7 @@ app.use((_req, res, next) => {
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self'"
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self'"
   );
   next();
 });
@@ -246,6 +247,7 @@ app.post('/api/auth/alipay-login', rateLimiter({ max: 15 }), async (req, res, ne
 });
 
 app.use('/api/rules', rateLimiter({ max: 60 }), rulesRoutes);
+app.use('/api/tts', rateLimiter({ max: 40 }), ttsRoutes);
 app.use('/api/pet', authMiddleware, rateLimiter({ max: 40 }), profileRoutes);
 app.use('/api/food', authMiddleware, rateLimiter({ max: 25 }), analyzeRoutes);
 app.use('/api/recipe', authMiddleware, rateLimiter({ max: 25 }), recipeRoutes);

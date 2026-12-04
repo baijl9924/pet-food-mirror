@@ -88,6 +88,34 @@ function buildPetFoodPersonalAlerts(item, petProfile) {
     }
   }
 
+  // 心脏病提醒
+  if (tags.includes('心脏病')) {
+    if (/食盐|氯化钠|火腿|香肠|salt|sodium/.test(textLow) || !/牛磺酸|taurine/.test(textLow)) {
+      alerts.push('心脏病档案提醒：需严格控钠并关注牛磺酸/左旋肉碱含量，重盐零食严禁喂食');
+    }
+  }
+
+  // 肝病提醒
+  if (tags.includes('肝病')) {
+    if (/肝|内脏|铜|liver|copper|动物脂肪/.test(textLow)) {
+      alerts.push('肝病档案提醒：含动物内脏/高铜或高脂成分，肝病期建议遵医嘱选低铜、易消化护肝配方');
+    }
+  }
+
+  // 皮肤过敏/泪痕提醒
+  if (tags.includes('皮肤过敏/泪痕')) {
+    if (/玉米|小麦|大豆|诱食剂|风味增强剂|食用香精|corn|wheat|soy/.test(textLow)) {
+      alerts.push('皮肤过敏/泪痕提醒：配方含易敏谷物或诱食风味剂，建议优先单一肉源低敏配方并注意控盐');
+    }
+  }
+
+  // 怀孕/哺乳期提醒
+  if (tags.includes('怀孕/哺乳期')) {
+    if (protein > 0 && protein < 32) {
+      alerts.push(`怀孕/哺乳期提醒：标称蛋白 ${protein}% 偏基础，孕哺期建议选高营养全阶段或幼宠高蛋白配方`);
+    }
+  }
+
   // 生命阶段匹配提醒
   if (stage === 'kitten_puppy' && /成猫|成犬|adult/i.test(item.name || '') && !/全阶段|幼/i.test(item.name || '')) {
     alerts.push('幼宠阶段提醒：该款标为成年配方，幼猫/幼犬生长期需确认钙磷比与能量是否达幼宠标准');

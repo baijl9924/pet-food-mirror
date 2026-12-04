@@ -496,6 +496,27 @@ async function run() {
     passed += 1;
     console.log('  ✓ 宠粮个体化健康体质初筛 + POST /api/rules/ai-analyze（按档案与体重 WSAVA 个体分析）通过');
 
+    // 3.10 扩展体质标签（心脏病/肝病/自定义）保存与排雷 + /api/tts 参数校验
+    const extPetRes = await reqJson(baseUrl, '/api/pet/profile', {
+      method: 'POST',
+      token: accToken,
+      body: {
+        species: 'dog',
+        breed: '柯基（示例）',
+        weight_kg: 9.5,
+        body_condition: '偏胖',
+        allergens: ['鸡肉粉'],
+        health_tags: ['胰腺炎', '心脏病', '低镁饮食'],
+      },
+    });
+    assert.strictEqual(extPetRes.status, 200);
+    assert.ok(extPetRes.data.data.health_tags.includes('心脏病') && extPetRes.data.data.health_tags.includes('低镁饮食'));
+
+    const ttsBad = await reqJson(baseUrl, '/api/tts');
+    assert.strictEqual(ttsBad.status, 400);
+    passed += 1;
+    console.log('  ✓ 扩展体质与自定义医嘱标签落库 + GET /api/tts 路由鉴参校验通过');
+
     console.log(`\n✅ Pet-Food-Mirror v6.0 test suite passed (${passed}/${passed} checks)!`);
   } finally {
     server.close();

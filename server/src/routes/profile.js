@@ -76,7 +76,7 @@ router.post('/profile', async (req, res, next) => {
             new Set(
               body.health_tags
                 .map((s) => String(s || '').trim())
-                .filter((s) => s && (ALLOWED_HEALTH_TAGS.includes(s) || s.length <= 10))
+                .filter((s) => s && (ALLOWED_HEALTH_TAGS.includes(s) || s.length <= 14))
             )
           )
         : existing?.health_tags || [];

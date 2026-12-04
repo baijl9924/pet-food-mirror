@@ -373,11 +373,12 @@ function buildAlipayEcosystemCard({ cardKind, petProfile, hazardSummary, ingesti
   return {
     type: 'alipay_hitl_card',
     card_kind: 'alipay_profile_sync',
+    coming_soon: true,
     requires_user_confirmation: true,
     free_service: true,
-    title: '同步喂养档案到支付宝小程序',
-    badge: '本人确认后同步',
-    summary: '只会在你点确认后，把这只毛孩子的物种、体重、忌口和体质标签同步到支付宝小程序与阿宝语音端，不涉及支付或扣费。',
+    title: '同步喂养档案到支付宝小程序（开发中）',
+    badge: '开发中 · 预览',
+    summary: '支付宝小程序端档案授权同步正在接入开发中（暂未实连支付宝开放平台）。现在可直接用上方「注册/登录」免费云端永久保存档案并跨设备同步。',
     payload: {
       pet_id: petProfile?.pet_id || '待创建',
       species: sp,
@@ -386,8 +387,8 @@ function buildAlipayEcosystemCard({ cardKind, petProfile, hazardSummary, ingesti
       allergens: petProfile?.allergens || [],
       health_tags: petProfile?.health_tags || [],
     },
-    confirm_label: '确认同步档案',
-    cancel_label: '暂不同步',
+    confirm_label: '支付宝小程序接入中 · 敬请期待',
+    cancel_label: '先用账号云端保存 ›',
   };
 }
 
@@ -709,8 +710,8 @@ async function executeTool(toolName, rawArgs, ctx) {
       toolOutput = card;
       summary =
         card.card_kind === 'vet_emergency_triage'
-          ? '已准备 24h 合作宠医急诊连线人工确认卡'
-          : '已准备支付宝小程序档案同步人工确认卡';
+          ? '已准备 24h 宠物急诊交接单人工确认卡'
+          : '已展示支付宝小程序同步（开发中预览卡）';
     } else {
       throw new Error(`未知工具: ${toolName}`);
     }
@@ -971,7 +972,7 @@ async function runOfflineIntentPlanner(ctx) {
       parts.push(
         card.card_kind === 'vet_emergency_triage'
           ? '急诊交接单已备好，核对信息后点下方确认即可一键复制给医生。'
-          : '同步确认单已备好，核对范围后点确认才会同步到支付宝。'
+          : '支付宝小程序同步功能正在开发中，当前可先注册账号把档案免费保存到云端。'
       );
     }
   }

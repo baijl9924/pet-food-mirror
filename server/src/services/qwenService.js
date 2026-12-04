@@ -14,7 +14,27 @@ function buildAiHeaders() {
 }
 
 const FORBIDDEN_SLANDER_WORDS = ['毒粮', '黑心商家', '黑心粮', '智商税', '垃圾粮', '骗子商家'];
-const ALLOWED_HEALTH_TAGS = ['易软便', '玻璃胃', '泌尿结石', '肾病', '胰腺炎', '糖尿病', '肥胖', '减重期', '已绝育', '挑食', '心脏病'];
+const ALLOWED_HEALTH_TAGS = [
+  '易软便',
+  '玻璃胃',
+  '泌尿结石',
+  '肾病',
+  '胰腺炎',
+  '肥胖',
+  '已绝育',
+  '挑食',
+  '糖尿病',
+  '心脏病',
+  '肝病',
+  '皮肤过敏/泪痕',
+  '关节退化',
+  '口腔/牙结石',
+  '贫血',
+  '甲亢',
+  '怀孕/哺乳期',
+  '术后恢复期',
+  '减重期',
+];
 
 function sanitizeComplianceText(str = '') {
   let out = String(str || '');
