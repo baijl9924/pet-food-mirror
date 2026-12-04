@@ -5222,12 +5222,20 @@
       closeQrModal();
       document.body.classList.add('app-active');
       playReactionSfx('boop');
+      maybeOpenOnboarding(420);
     }
 
     function exitAppExperience() {
+      clearTimeout(onboardTimer);
       closeDrawer();
       closePosterModal();
       closeQrModal();
+      const ob = document.getElementById('onboardBackdrop');
+      if (ob && ob.classList.contains('is-open')) {
+        ob.classList.remove('is-open');
+        ob.setAttribute('aria-hidden', 'true');
+        onboardCheckedOnce = false;
+      }
       document.body.classList.remove('app-active');
     }
 
@@ -6111,12 +6119,23 @@
       }
     }
 
-    function maybeOpenOnboarding() {
+    let onboardTimer = null;
+
+    function maybeOpenOnboarding(delayMs = 320) {
+      if (isDesktopLandingMode()) return;
       if (onboardCheckedOnce) return;
-      onboardCheckedOnce = true;
       const skipParam = new URLSearchParams(window.location.search).get('skip_onboard') === '1';
-      if (skipParam || localStorage.getItem('pfm_onboarded') === '1' || pets.length > 0 || window.innerWidth >= 1024) return;
-      setTimeout(openOnboardingModal, 320);
+      if (skipParam || localStorage.getItem('pfm_onboarded') === '1' || pets.length > 0) {
+        onboardCheckedOnce = true;
+        return;
+      }
+      onboardCheckedOnce = true;
+      clearTimeout(onboardTimer);
+      onboardTimer = setTimeout(() => {
+        if (!isDesktopLandingMode() && pets.length === 0 && localStorage.getItem('pfm_onboarded') !== '1') {
+          openOnboardingModal();
+        }
+      }, delayMs);
     }
 
     document.getElementById('onboardBackdrop').addEventListener('click', (e) => {
