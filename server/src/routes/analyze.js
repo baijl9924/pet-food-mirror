@@ -2,7 +2,7 @@ const express = require('express');
 const store = require('../db/store');
 const { evaluateRules } = require('../rules/ruleEngine');
 const { lookupBarcode } = require('../services/offService');
-const { extractIngredientsFromImage, generateFoodVerdict } = require('../services/qwenService');
+const { extractIngredientsDetailed, generateFoodVerdict } = require('../services/qwenService');
 const { buildFoodVoiceSummary } = require('../services/voiceSummary');
 const profileRouter = require('./profile');
 
@@ -61,10 +61,16 @@ router.post('/analyze', async (req, res, next) => {
     }
 
     if (!combinedText && image_base64) {
-      const ocrText = await extractIngredientsFromImage(image_base64);
-      if (ocrText) {
+      const ocrDetail = await extractIngredientsDetailed(image_base64);
+      if (ocrDetail.ok && ocrDetail.text) {
         sourceChannel = 'qwen_vl_ocr';
-        combinedText = ocrText;
+        combinedText = ocrDetail.text;
+      } else if (ocrDetail.rejectedSubject) {
+        return res.status(422).json({
+          ok: false,
+          code: 'NON_FOOD_IMAGE',
+          error: `这张图片识别为「${ocrDetail.rejectedSubject}」，未检测到食物或配料表，请改拍食品包装背面配料表或餐桌食物。`,
+        });
       } else {
         return res.status(422).json({
           ok: false,

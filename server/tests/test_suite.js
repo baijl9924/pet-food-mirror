@@ -452,15 +452,18 @@ async function run() {
     passed += 1;
     console.log('  ✓ 游客模式一键转正注册账号 + 档案/真照头像迁移 + 密码登录鉴权通过');
 
-    // 3.8 拍照一键建档接口 + 毒理词典分层出处校验
+    // 3.8 拍照一键建档接口（诚实拒识/无视觉Key不伪造猫狗） + 毒理词典分层出处校验
     const idRes = await reqJson(baseUrl, '/api/pet/identify', {
       method: 'POST',
       token: accToken,
       body: { image_base64: tinyPng },
     });
     assert.strictEqual(idRes.status, 200);
-    assert.ok(idRes.data.data.species === 'cat' || idRes.data.data.species === 'dog');
-    assert.ok(typeof idRes.data.data.estimated_weight_kg === 'number');
+    assert.strictEqual(idRes.data.ok, true);
+    // 1x1 透明像素图或离线无 Key 环境绝不可强行编造成猫或狗
+    assert.strictEqual(idRes.data.data.is_pet, false);
+    assert.strictEqual(idRes.data.data.species, 'none');
+    assert.ok(typeof idRes.data.data.reject_reason === 'string' && idRes.data.data.reject_reason.length > 0);
 
     const allRulesRes = await reqJson(baseUrl, '/api/rules');
     const tiers = new Set(allRulesRes.data.data.items.map((r) => r.source_tier));

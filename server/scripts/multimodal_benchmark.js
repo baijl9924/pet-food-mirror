@@ -74,21 +74,25 @@ async function run() {
     passed += 1;
     console.log('  ✅ [02] /api/rules/ocr-ingredients 畸形过短字符串拦截 (HTTP 400)');
 
-    // 3. 真实猫咪头像 WebP 资产识宠建档
+    // 3. 真实猫咪头像 WebP 资产识宠建档（有 Key 识别为猫，离线诚实返回 vision_unavailable 不伪造）
     const catImg = fileToDataUrl(path.resolve(__dirname, '../public/assets/avatar-cat.webp'), 'image/webp');
     const c3 = await reqJson(baseUrl, '/api/pet/identify', { method: 'POST', token, body: { image_base64: catImg } });
     assert.strictEqual(c3.status, 200);
-    assert.ok(c3.data.ok && c3.data.data && ['cat', 'dog'].includes(c3.data.data.species));
+    assert.ok(c3.data.ok && c3.data.data && ['cat', 'dog', 'none'].includes(c3.data.data.species));
+    if (c3.data.data.is_pet === false) {
+      assert.strictEqual(c3.data.data.species, 'none');
+      assert.ok(c3.data.data.reject_reason);
+    }
     passed += 1;
-    console.log(`  ✅ [03] /api/pet/identify 真实猫咪资产识别返回结构化 JSON (species=${c3.data.data.species})`);
+    console.log(`  ✅ [03] /api/pet/identify 猫咪资产返回诚实结构化 JSON (is_pet=${c3.data.data.is_pet}, species=${c3.data.data.species})`);
 
     // 4. 真实狗狗头像 WebP 资产识宠建档
     const dogImg = fileToDataUrl(path.resolve(__dirname, '../public/assets/avatar-dog.webp'), 'image/webp');
     const c4 = await reqJson(baseUrl, '/api/pet/identify', { method: 'POST', token, body: { image_base64: dogImg } });
     assert.strictEqual(c4.status, 200);
-    assert.ok(c4.data.ok && c4.data.data);
+    assert.ok(c4.data.ok && c4.data.data && ['cat', 'dog', 'none'].includes(c4.data.data.species));
     passed += 1;
-    console.log(`  ✅ [04] /api/pet/identify 真实狗狗资产识别返回结构化 JSON (species=${c4.data.data.species})`);
+    console.log(`  ✅ [04] /api/pet/identify 狗狗资产返回诚实结构化 JSON (is_pet=${c4.data.data.is_pet}, species=${c4.data.data.species})`);
 
     // 5. 多宠合照大图资产识宠（大尺寸 WebP 稳定性）
     const heroImg = fileToDataUrl(path.resolve(__dirname, '../public/assets/hero-pets.webp'), 'image/webp');

@@ -136,20 +136,46 @@ async function callDashScope(model, messages, { maxTokens = 600, timeoutMs = 100
 
 /**
  * 拍图 AI 自动识别毛孩子物种/品种/生命阶段/体况（Qwen-VL）
+ * 严格门禁：非猫狗图片（文本作业、文档截图、食物包装、物品、风景、纯人像等）必须如实拒识，绝不强行编造猫狗。
  */
 async function identifyPetFromImage(imageBase64) {
-  const prompt = `你是一位经验丰富的宠物识别助手。请根据图片识别这只宠物的基本信息，严格返回以下 JSON（不要输出多余文字）：
+  if (!imageBase64 || typeof imageBase64 !== 'string' || imageBase64.trim().length < 24) {
+    return {
+      is_pet: false,
+      species: 'none',
+      detected_subject: '未上传有效图片',
+      reject_reason: '请先选择一张清晰的猫咪或狗狗照片',
+      source: 'invalid_image',
+      editable_hint: '未检测到有效图片，请重新选择毛孩子照片或直接手填档案',
+    };
+  }
+
+  const prompt = `你是一位严谨的宠物图像审核与识别助手。请严格按以下两步判断，仅返回合法 JSON（禁止输出多余文字或 Markdown）：
+
+第一步：先判断图片里是否真实、清晰地出现了猫或狗（含宠物实拍照片或清晰的猫狗形象）。
+如果图片实际内容是：手写/打印文字、作业、试卷、文档/聊天/网页截图、食品包装配料表、人类自拍、家具/物品、风景、纯色/模糊图、或其他非猫狗动物，必须严格返回：
 {
+  "is_pet": false,
+  "species": "none",
+  "detected_subject": "用简短中文说明图片里实际是什么（例如：文字作业、文档截图、食品包装、人物照片等，12字以内）",
+  "reject_reason": "这张图里没有检测到猫咪或狗狗，请上传清晰的毛孩子正面或全身照片"
+}
+
+第二步：只有当画面中确实清晰可见猫咪或狗狗时，才返回：
+{
+  "is_pet": true,
   "species": "cat | dog",
-  "breed": "大致品种（中文，如英短蓝猫、柴犬、田园猫）",
+  "breed": "大致品种（中文，如英短蓝猫、柯基、中华田园猫）",
   "life_stage": "kitten_puppy | adult | senior",
   "life_stage_label": "幼年 | 成年 | 老年",
   "body_condition": "偏瘦 | 标准 | 偏胖",
   "estimated_weight_kg": 4.0,
-  "confidence_note": "视觉年龄可能存在误差，可点选微调"
-}`;
+  "confidence_note": "视觉年龄与体重可能存在误差，可点选微调"
+}
 
-  if (config.dashscope.apiKey && imageBase64) {
+严禁把非宠物图片（如文字、作业、截图、物品）强行识别成猫或狗！`;
+
+  if (config.dashscope.apiKey) {
     try {
       const dataUri = imageBase64.startsWith('data:')
         ? imageBase64
@@ -168,36 +194,58 @@ async function identifyPetFromImage(imageBase64) {
         { timeoutMs: 12000, retries: 1 }
       );
       const parsed = extractJsonObject(content);
-      if (parsed && (parsed.species === 'cat' || parsed.species === 'dog')) {
+      if (parsed) {
+        if (parsed.is_pet === false || (parsed.species !== 'cat' && parsed.species !== 'dog')) {
+          const subject = String(parsed.detected_subject || '非猫狗画面').trim().slice(0, 32);
+          return {
+            is_pet: false,
+            species: 'none',
+            detected_subject: subject,
+            reject_reason: String(
+              parsed.reject_reason || `未检测到猫咪或狗狗（画面更像是「${subject}」），请上传毛孩子清晰照片`
+            ).slice(0, 90),
+            source: 'ai_vision_rejected_non_pet',
+            editable_hint: '未识别到猫咪或狗狗，已保留原档案，请换一张毛孩子照片或手填',
+          };
+        }
         return {
-          ...parsed,
+          is_pet: true,
+          species: parsed.species,
+          breed: String(parsed.breed || (parsed.species === 'dog' ? '狗狗' : '猫咪')).slice(0, 30),
+          life_stage: ['kitten_puppy', 'adult', 'senior'].includes(parsed.life_stage) ? parsed.life_stage : 'adult',
+          life_stage_label: parsed.life_stage_label || '成年',
+          body_condition: ['偏瘦', '标准', '偏胖'].includes(parsed.body_condition) ? parsed.body_condition : '标准',
+          estimated_weight_kg: Number.isFinite(Number(parsed.estimated_weight_kg))
+            ? Math.max(0.4, Math.min(80, Number(parsed.estimated_weight_kg)))
+            : (parsed.species === 'dog' ? 8.0 : 4.2),
+          confidence_note: parsed.confidence_note || '视觉年龄与体重可能存在误差，可点选微调',
           source: 'ai_vision_pending_confirm',
           editable_hint: 'AI 预估，点选即可修改',
         };
       }
     } catch (err) {
-      console.warn('[qwenService.identifyPetFromImage] fallback:', err.message);
+      console.warn('[qwenService.identifyPetFromImage] vision error:', err.message);
     }
   }
 
   return {
-    species: 'cat',
-    breed: '中华田园猫（待确认）',
-    life_stage: 'adult',
-    life_stage_label: '成年',
-    body_condition: '标准',
-    estimated_weight_kg: 4.0,
-    source: 'fallback_prefill',
-    editable_hint: '未配置 Qwen-VL API Key 或图像模糊，已为你预填默认档，点选即可微调',
+    is_pet: false,
+    species: 'none',
+    detected_subject: '视觉识别暂不可用',
+    reject_reason: config.dashscope.apiKey
+      ? '视觉模型本次未返回有效结果，未自动填入猫狗档案，请换清晰照片重试或手动填写'
+      : '当前未启用视觉识宠模型，无法自动识别图片，请直接手动选择猫/狗并填写档案',
+    source: 'vision_unavailable',
+    editable_hint: '视觉识别未完成，未覆盖当前档案，可重试或直接手填',
   };
 }
 
 /**
- * 图片 OCR 提取配料表文本（Qwen-VL）
+ * 图片 OCR 提取配料表/食物/植物/药品文本（Qwen-VL，带严格非相关图片拦截）
  */
-async function extractIngredientsFromImage(imageBase64) {
+async function extractIngredientsDetailed(imageBase64) {
   if (!config.dashscope.apiKey || !imageBase64) {
-    return null;
+    return { ok: false, text: null, rejectedSubject: null };
   }
 
   const dataUri = imageBase64.startsWith('data:')
@@ -214,18 +262,34 @@ async function extractIngredientsFromImage(imageBase64) {
             { type: 'image_url', image_url: { url: dataUri } },
             {
               type: 'text',
-              text: '请精准提取图片中食品包装上的产品名称、原料组成/配料表与添加剂，若为人类餐桌食物请直接描述食物名称和可见配料。仅输出客观提取文本，不要编造。',
+              text:
+                '你是一位严谨的宠食配料表与食材识别助手。\n' +
+                '第一步：先判断图片里是否包含宠物食品包装、配料表/成分表、人类食品/饮品、餐桌食材、居家花草植物、或人用药品/日化品。\n' +
+                '如果图片明显与食物、配料表、植物、药品无关（例如文本作业、试卷、学习笔记、代码/聊天截图、纯风景、纯人像或无关杂物），必须严格只输出一行：NO_FOOD_DETECTED:<用12字以内中文说明图片实际是什么>\n' +
+                '第二步：如果图片确实包含食品包装配料表、餐桌食物、植物或药品，请精准客观地提取产品名称、原料组成/配料表与添加剂，或直接描述可见食物/植物/药品名称，严禁编造。',
             },
           ],
         },
       ],
       { timeoutMs: 12000, retries: 1 }
     );
-    return content ? content.trim() : null;
+    const trimmed = content ? content.trim() : '';
+    if (!trimmed) return { ok: false, text: null, rejectedSubject: null };
+    const rejectMatch = trimmed.match(/^NO_FOOD_DETECTED[:：]?\s*(.*)$/i);
+    if (rejectMatch) {
+      const subject = (rejectMatch[1] || '非食物/配料表图片').trim().slice(0, 32);
+      return { ok: false, text: null, rejectedSubject: subject || '非食物/配料表图片' };
+    }
+    return { ok: true, text: trimmed, rejectedSubject: null };
   } catch (err) {
-    console.warn('[qwenService.extractIngredientsFromImage] error:', err.message);
-    return null;
+    console.warn('[qwenService.extractIngredientsDetailed] error:', err.message);
+    return { ok: false, text: null, rejectedSubject: null };
   }
+}
+
+async function extractIngredientsFromImage(imageBase64) {
+  const detail = await extractIngredientsDetailed(imageBase64);
+  return detail.ok ? detail.text : null;
 }
 
 /**
@@ -692,6 +756,7 @@ async function generateIndividualizedCatalogAnalysis({ mode = 'single', items = 
 module.exports = {
   identifyPetFromImage,
   extractIngredientsFromImage,
+  extractIngredientsDetailed,
   generateFoodVerdict,
   generateQuickRecipe,
   generateIndividualizedCatalogAnalysis,

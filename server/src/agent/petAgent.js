@@ -7,7 +7,7 @@ const brandFoods = require('../rules/brand_foods.json');
 const { calculateNutritionPlan } = require('../services/nutritionCalculator');
 const { lookupBarcode } = require('../services/offService');
 const {
-  extractIngredientsFromImage,
+  extractIngredientsDetailed,
   generateFoodVerdict,
   generateQuickRecipe,
   ALLOWED_HEALTH_TAGS,
@@ -1102,23 +1102,52 @@ async function runPetAgentChat({
     emit,
   };
 
-  // 若用户上传图片，先走 Qwen-VL OCR（无 Key 时诚实降级并继续）
+  // 若用户上传图片，先走 Qwen-VL OCR（严格拦截非食物/配料/植物/药品图片，绝不把作业截图当食物放行）
   if (imageBase64) {
     const t0 = Date.now();
     const ocrStep = { id: 'step_ocr', tool: 'qwen_vl_ocr', label: '正在识别图片中的配料表或餐桌食物…', status: 'running' };
     emit({ type: 'thought_step', step: ocrStep });
-    const extracted = await extractIngredientsFromImage(imageBase64);
-    if (extracted) {
-      ctx.ocrText = extracted;
+    const ocrDetail = await extractIngredientsDetailed(imageBase64);
+    if (ocrDetail.ok && ocrDetail.text) {
+      ctx.ocrText = ocrDetail.text;
     }
     const ocrDone = {
       ...ocrStep,
       status: 'done',
       durationMs: Date.now() - t0,
-      summary: extracted ? `已提取 ${extracted.length} 字图片配料内容` : '未配置视觉 Key 或图片偏模糊，将结合文字分析',
+      summary: ocrDetail.ok
+        ? `已提取 ${ocrDetail.text.length} 字图片配料内容`
+        : ocrDetail.rejectedSubject
+        ? `识别为「${ocrDetail.rejectedSubject}」，非食物或配料表图片`
+        : '未配置视觉 Key 或图片偏模糊，将结合文字分析',
     };
     ctx.steps.push(ocrDone);
     emit({ type: 'thought_step', step: ocrDone });
+
+    // 用户仅传了无关图片（如文本作业/截图）且未附带具体文字提问 → 直接诚实拦截提醒，绝不乱判绿灯
+    if (ocrDetail.rejectedSubject && !cleanMessage && !ctx.barcode) {
+      const clar = {
+        question: `这张图片看起来是「${ocrDetail.rejectedSubject}」，未检测到食物、宠粮配料表、居家植物或药品。请改拍背面配料表或餐桌食物，也可以直接点下面常见场景：`,
+        missing_slots: ['food_or_ingredients'],
+        quick_options: [
+          { label: '狗舔了含木糖醇酸奶', reply_text: '我家柯基刚偷舔了两口0蔗糖酸奶，配料表写着木糖醇，现在怎么办？' },
+          { label: '看一款成猫粮配料表', reply_text: '帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸' },
+          { label: '冰箱剩菜煮顿加餐', reply_text: '冰箱里剩鸭胸肉、南瓜、蛋黄，给猫咪煮顿加餐' },
+        ],
+      };
+      ctx.clarification = clar;
+      emit({ type: 'clarification', clarification: clar });
+      return {
+        reply: `这张图片识别为「${ocrDetail.rejectedSubject}」，未发现食物或配料表，请改拍食品包装配料表或直接输入想查的食物名称。`,
+        runtime_mode: 'vision_non_food_guard',
+        cards: ctx.cards,
+        clarification: clar,
+        steps: ctx.steps,
+        memory_updated: false,
+        pet_profile: ctx.petProfile,
+        disclaimer: '分析结果基于公开配料与毒理规则，仅供日常喂养参考，不能替代执业兽医诊断。',
+      };
+    }
   }
 
   let replyText = '';

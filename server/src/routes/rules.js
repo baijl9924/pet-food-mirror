@@ -4,7 +4,7 @@ const brandFoods = require('../rules/brand_foods.json');
 const { evaluateRules } = require('../rules/ruleEngine');
 const { getKnowledgeSummary, searchKnowledgeBase } = require('../rules/knowledgeBase');
 const { searchOpenPetFoodFacts } = require('../services/offService');
-const { generateIndividualizedCatalogAnalysis, formatRichPetProfile, extractIngredientsFromImage } = require('../services/qwenService');
+const { generateIndividualizedCatalogAnalysis, formatRichPetProfile, extractIngredientsDetailed } = require('../services/qwenService');
 
 const router = express.Router();
 
@@ -460,15 +460,30 @@ router.post('/ocr-ingredients', async (req, res) => {
   if (!image_base64 || typeof image_base64 !== 'string' || image_base64.trim().length < 30) {
     return res.status(400).json({ ok: false, error: '请先选择或拍摄清晰的包装背面配料表图片。' });
   }
-  const ocrText = await extractIngredientsFromImage(image_base64);
-  if (ocrText) {
+  const ocrDetail = await extractIngredientsDetailed(image_base64);
+  if (ocrDetail.ok && ocrDetail.text) {
     return res.json({
       ok: true,
       data: {
         recognized: true,
-        ingredients_text: ocrText,
+        ingredients_text: ocrDetail.text,
         mode: 'qwen_vl_ocr',
         source: 'qwen_vl_ocr',
+      },
+    });
+  }
+  if (ocrDetail.rejectedSubject) {
+    return res.json({
+      ok: true,
+      data: {
+        recognized: false,
+        rejected_non_food: true,
+        detected_subject: ocrDetail.rejectedSubject,
+        ingredients_text: '',
+        mode: 'rejected_non_food',
+        source: 'rejected_non_food',
+        note: `这张图看起来是「${ocrDetail.rejectedSubject}」，未识别到宠粮包装或配料表，请改拍包装背面配料表。`,
+        hint: `未识别到配料表（画面内容：${ocrDetail.rejectedSubject}），请重拍包装背面配料表或手动粘贴。`,
       },
     });
   }

@@ -3210,6 +3210,12 @@
       color: var(--amber-ink);
       line-height: 1.45;
     }
+    .photo-id-hint.is-error {
+      background: var(--red-bg);
+      border-color: var(--red-line);
+      color: var(--red-ink);
+      font-weight: 600;
+    }
 
     /* 知识库 & 热门宠粮 PK 抽屉 */
     .kb-tabs {
@@ -6307,32 +6313,43 @@
       const hint = document.getElementById('photoIdHint');
       btn.disabled = true;
       btn.textContent = '识别中…';
-      hint.classList.remove('hidden');
-      hint.textContent = '正在调用视觉 AI 识别毛孩子物种、品种与体况…';
+      hint.classList.remove('hidden', 'is-error');
+      hint.textContent = '正在核验图片是否为猫咪/狗狗并识别品种与体况…';
       try {
         if (!token) await ensureAuth();
         const [fullB64, avatarThumb] = await Promise.all([
           compressPhotoForWidth(file, 640, 0.76),
           compressPhotoForWidth(file, 140, 0.7),
         ]);
-        document.getElementById('petFormAvatarPreview').src = avatarThumb;
-        document.getElementById('petAvatarData').value = avatarThumb;
 
         const res = await api('/api/pet/identify', 'POST', { image_base64: fullB64 });
         const d = res.data || {};
-        if (d.species === 'cat' || d.species === 'dog') document.getElementById('petSpecies').value = d.species;
+
+        // 严格拒识非猫狗图片（如文本作业、截图、物品等）：绝不覆盖头像、绝不强行填成猫狗
+        if (d.is_pet === false || (d.species !== 'cat' && d.species !== 'dog')) {
+          hint.classList.add('is-error');
+          const subj = d.detected_subject && d.source === 'ai_vision_rejected_non_pet'
+            ? `（画面识别为：${d.detected_subject}）`
+            : '';
+          hint.textContent = `${d.reject_reason || '未检测到猫咪或狗狗，请上传清晰的毛孩子照片'}${subj}，原档案与头像未改动。`;
+          playReactionSfx('YELLOW');
+          showToast(d.source === 'ai_vision_rejected_non_pet' ? '未检测到猫狗，请上传毛孩子照片' : '暂未能识别照片，可重试或直接手填');
+          return;
+        }
+
+        document.getElementById('petFormAvatarPreview').src = avatarThumb;
+        document.getElementById('petAvatarData').value = avatarThumb;
+        document.getElementById('petSpecies').value = d.species;
         if (d.breed) document.getElementById('petBreed').value = d.breed;
         if (['kitten_puppy', 'adult', 'senior'].includes(d.life_stage)) document.getElementById('petStage').value = d.life_stage;
         if (['偏瘦', '标准', '偏胖'].includes(d.body_condition)) document.getElementById('petBody').value = d.body_condition;
         if (d.estimated_weight_kg) document.getElementById('petWeight').value = d.estimated_weight_kg;
 
-        hint.textContent =
-          d.source === 'ai_vision_pending_confirm'
-            ? 'AI 已按照片预填（物种与品种较准；体重与年龄为视觉估测，误差可能达 1–3kg，建议核对微调后点“保存档案”）'
-            : '图片较模糊或视觉模型暂未响应，已为你预填默认档并保留真照头像，手动微调后点“保存档案”即可。';
+        hint.textContent = 'AI 已按毛孩子照片预填（物种与品种较准；体重与年龄为视觉估测，建议核对微调后点“保存档案”）';
         playReactionSfx('GREEN');
         showToast('照片识别完成，核对体重后点击保存档案');
       } catch {
+        hint.classList.add('is-error');
         hint.textContent = '这张照片识别没成功，可换一张正面清晰照重试，或直接手填下方几项。';
       } finally {
         btn.disabled = false;
