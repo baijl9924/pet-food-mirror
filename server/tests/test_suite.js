@@ -331,6 +331,33 @@ async function run() {
     passed += 1;
     console.log(`  ✓ skill/SKILL.md 与 ${evalsJson.evals.length} 条意图自测集（含正反例）校验通过`);
 
+    // 3.6 90 条毒理词典 + 52 款国产/进口热门宠粮库 + 两款配料确定性 PK 接口校验
+    const rulesRes = await reqJson(baseUrl, '/api/rules?q=' + encodeURIComponent('木糖醇'));
+    assert.strictEqual(rulesRes.status, 200);
+    assert.strictEqual(rulesRes.data.data.summary.total, 90);
+    assert.ok(rulesRes.data.data.items.some((r) => r.id === 'TOX_001'));
+    passed += 1;
+    console.log('  ✓ GET /api/rules（90 条确定性毒理词典与关键词检索）通过');
+
+    const brandsRes = await reqJson(baseUrl, '/api/rules/brands?species=cat&allergens=' + encodeURIComponent('三文鱼'));
+    assert.strictEqual(brandsRes.status, 200);
+    assert.ok(brandsRes.data.data.total >= 50, `Expected >=50 brand foods, got ${brandsRes.data.data.total}`);
+    const acana = brandsRes.data.data.items.find((b) => b.id === 'FOOD_03');
+    assert.strictEqual(acana.level, 'RED', 'Salmon allergen should upgrade salmon cat food to RED');
+    passed += 1;
+    console.log(`  ✓ GET /api/rules/brands（${brandsRes.data.data.total} 款国产/进口宠粮实时判定 + 忌口联动红灯）通过`);
+
+    const pkRes = await reqJson(baseUrl, '/api/rules/compare', {
+      method: 'POST',
+      body: { id_a: 'FOOD_01', id_b: 'FOOD_09', species: 'cat' },
+    });
+    assert.strictEqual(pkRes.status, 200);
+    assert.strictEqual(pkRes.data.data.a.level, 'GREEN');
+    assert.ok(pkRes.data.data.a.safety_score > pkRes.data.data.b.safety_score);
+    assert.ok(pkRes.data.data.verdict.includes('鲜朗'));
+    passed += 1;
+    console.log('  ✓ POST /api/rules/compare（两款宠粮确定性配料评分 PK）通过');
+
     console.log(`\n✅ Pet-Food-Mirror v6.0 test suite passed (${passed}/${passed} checks)!`);
   } finally {
     server.close();

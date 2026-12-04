@@ -86,16 +86,16 @@ function getVerdictCardHtml() {
       margin-top: 10px;
       padding: 8px 10px;
       border-radius: 8px;
-      background: #EFF2ED;
+      background: #FCEFD1;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--ink);
     }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
     button {
       min-height: 36px;
       padding: 6px 12px;
       border-radius: 8px;
-      border: 1px solid #C6CFC9;
+      border: 1px solid #D4C5AE;
       background: var(--card);
       color: var(--ink);
       font-size: 12.5px;

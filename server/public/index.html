@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF6EE" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F6E53'/%3E%3Ccircle cx='11.5' cy='12' r='2.3' fill='%23FCEFD1'/%3E%3Ccircle cx='20.5' cy='12' r='2.3' fill='%23FCEFD1'/%3E%3Ccircle cx='8.5' cy='17' r='2' fill='%23FCEFD1'/%3E%3Ccircle cx='23.5' cy='17' r='2' fill='%23FCEFD1'/%3E%3Cpath d='M16 14.5c3 0 5.5 2.4 5.5 5 0 2-1.6 3.5-3.4 3.5-1 0-1.6-.4-2.1-.4s-1.1.4-2.1.4c-1.8 0-3.4-1.5-3.4-3.5 0-2.6 2.5-5 5.5-5z' fill='%23FCEFD1'/%3E%3C/svg%3E" />
-  <title>宠食照妖镜 — 猫狗饮食安全与加餐换算</title>
+  <title>宠食照妖镜 — 毛孩子饮食试吃小剧场</title>
   <style>
     :root {
       /* 暖调宠物绘本色板：阳光燕麦奶 × 奶油食碗 × 暖可可棕 × 森林青 × 蜜糖橘 */
@@ -42,7 +42,7 @@
       --green-line: #9AC8AD;
       --green-ink: #144A36;
 
-      /* 统一动效 Token（严守 120Hz / 8ms 帧预算） */
+      /* 统一动效 Token（120Hz / 8ms 帧预算） */
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
       --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -63,7 +63,7 @@
       font-family: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--ground);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: rgba(217, 122, 23, 0.14);
@@ -109,6 +109,27 @@
       overflow: hidden;
     }
 
+    .main-split {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 13px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .hero-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stream {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
     @media (min-width: 680px) {
       body {
         background: var(--ground-outer);
@@ -122,27 +143,60 @@
       }
     }
 
-    /* 顶栏：暖白净面 + 可爱猫狗头像档案胶囊 + 百科/历史按钮 */
+    /* 桌面端真双栏养宠工作台（左栏常驻活宠物试吃剧场，右栏专注冰箱快选与行动卡片） */
+    @media (min-width: 1024px) {
+      body { padding: 18px 24px; }
+      .shell {
+        max-width: 1120px;
+        height: calc(100dvh - 36px);
+        display: grid;
+        grid-template-columns: 408px 1fr;
+        grid-template-rows: auto 1fr auto;
+      }
+      .topbar { grid-column: 1 / -1; grid-row: 1; }
+      .main-split { display: contents; }
+      .hero-rail {
+        grid-column: 1;
+        grid-row: 2 / 4;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 18px 18px 22px;
+        background: var(--paper-warm);
+        border-right: 1px solid var(--line);
+      }
+      .stream {
+        grid-column: 2;
+        grid-row: 2;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 18px 24px 24px;
+      }
+      .sender-wrap {
+        grid-column: 2;
+        grid-row: 3;
+        padding: 10px 24px 14px;
+      }
+      .scroll-jump {
+        left: calc(408px + (100% - 408px) / 2);
+      }
+    }
+
+    /* 顶栏 */
     .topbar {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      min-height: 58px;
-      padding: 9px 14px;
+      gap: 6px;
+      min-height: 56px;
+      padding: 8px 11px;
       background: var(--paper-warm);
       border-bottom: 1px solid var(--line);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; flex-shrink: 0; }
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       background: var(--seal);
       color: var(--butter);
@@ -153,14 +207,15 @@
     .brand-text { min-width: 0; }
     .brand-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.02em;
       line-height: 1.2;
+      white-space: nowrap;
     }
     .brand-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -168,47 +223,39 @@
       line-height: 1.3;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .top-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 1; min-width: 0; }
     .pet-capsule {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 3px 10px 3px 4px;
+      gap: 5px;
+      min-height: 32px;
+      padding: 2px 8px 2px 3px;
       border-radius: var(--r-pill);
       border: 1px solid var(--butter-line);
       background: var(--butter);
       color: var(--ink);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      max-width: 158px;
+      max-width: 114px;
+      min-width: 0;
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
     }
     .pet-capsule:active { transform: scale(0.97); }
     .pet-avatar {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid #fff;
       background: var(--butter);
       flex-shrink: 0;
     }
-    .pet-capsule-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .pet-capsule-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 31px;
+      height: 31px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--paper);
       color: var(--ink-secondary);
@@ -219,44 +266,168 @@
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
     }
     .icon-btn:active { transform: scale(0.95); }
+    @media (min-width: 520px) {
+      .topbar { padding: 9px 14px; gap: 8px; }
+      .brand-title { font-size: 16px; }
+      .top-actions { gap: 6px; }
+      .pet-capsule { max-width: 164px; font-size: 12px; min-height: 34px; padding: 3px 10px 3px 4px; }
+      .icon-btn { width: 34px; height: 34px; border-radius: 10px; }
+    }
 
-    /* 主内容流 */
-    .stream {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 14px 24px;
+    /* 冰箱剩料一键快选区（暖绘本纸面，去白盒 SaaS 感） */
+    .fridge-picker {
+      background: #FFFDF7;
+      border: 1.5px dashed #DFCFAF;
+      border-radius: 20px;
+      padding: 13px 14px;
+    }
+    .fridge-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .fridge-title { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .fridge-sub { font-size: 12px; color: var(--ink-secondary); }
+    .fridge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .fridge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
+    }
+    .fridge-chip:active { transform: scale(0.95); }
+    .fridge-chip.selected {
+      background: var(--seal);
+      border-color: var(--seal);
+      color: #FFFFFF;
+    }
+    .fridge-chip.is-hazard.selected {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+    .fridge-chip.selected .sig-dot { background: #FFFFFF; }
+
+    /* 桌面端右栏底部暖绘本底座总览与 3 秒互动钩子（消除桌面留白） */
+    .desktop-hook-board {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .desktop-hook-board {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 14px;
+        padding: 15px 16px;
+        border-radius: 20px;
+        background: var(--butter);
+        background-image: radial-gradient(rgba(165, 134, 92, 0.16) 1px, transparent 1px);
+        background-size: 16px 16px;
+        border: 1.5px solid var(--butter-line);
+      }
+      .hook-board-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .hook-board-title { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+      .hook-board-sub { font-size: 12.5px; color: var(--ink-secondary); margin-top: 2px; }
+      .hook-pillar-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .hook-pillar {
+        padding: 8px 9px;
+        border-radius: 12px;
+        background: rgba(255, 253, 247, 0.9);
+        border: 1px solid rgba(165, 134, 92, 0.24);
+      }
+      .hook-pillar strong { display: block; font-size: 14px; font-weight: 800; color: var(--seal); font-variant-numeric: tabular-nums; }
+      .hook-pillar span { font-size: 11.5px; color: var(--ink-secondary); }
+    }
+    .fridge-action-bar {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fridge-picked-summary { font-size: 12px; color: var(--ink-secondary); font-weight: 600; }
+
+    /* 桌面端左侧快捷知识入口条 */
+    .kb-shortcut-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .kb-shortcut-btn {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      overscroll-behavior: contain;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 9px 10px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
     }
+    .kb-shortcut-btn:active { transform: scale(0.97); }
+    .kb-shortcut-btn strong { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .kb-shortcut-btn span { font-size: 11px; color: var(--ink-secondary); line-height: 1.25; }
 
-    /* 首屏：阳光奶油猫狗互动主舞台（宠物感 + 灵动感核心记忆点） */
+    /* ============ 首屏「活宠物试吃小剧场」主舞台（暖绘本纸纹） ============ */
     .pet-hero {
       background: var(--butter);
-      border: 1px solid var(--butter-line);
-      border-radius: 20px;
-      padding: 16px 16px 14px;
+      background-image: radial-gradient(rgba(165, 134, 92, 0.16) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1.5px solid var(--butter-line);
+      border-radius: 24px;
+      padding: 15px 15px 14px;
       position: relative;
       overflow: hidden;
+      transition: background-color 240ms ease, border-color 240ms ease;
     }
+    .pet-hero.mood-GREEN { background: #E9F3E6; border-color: var(--green-line); }
+    .pet-hero.mood-YELLOW { background: #FDEECB; border-color: var(--amber-line); }
+    .pet-hero.mood-RED { background: #FCEBE9; border-color: var(--red-line); }
+
     .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .hero-copy {
-      flex: 1;
-      min-width: 0;
-    }
+    .hero-copy { flex: 1; min-width: 0; }
     .species-toggle {
       display: inline-flex;
       padding: 3px;
       border-radius: var(--r-pill);
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--butter-line);
-      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(46, 35, 28, 0.1);
+      margin-bottom: 8px;
     }
     .species-pill {
       display: inline-flex;
@@ -274,135 +445,274 @@
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease;
     }
     .species-pill:active { transform: scale(0.96); }
-    .species-pill.active {
-      background: var(--seal);
-      color: #FFFFFF;
-    }
+    .species-pill.active { background: var(--seal); color: #FFFFFF; }
+
     .pet-hero h2 {
-      margin: 0 0 5px;
+      margin: 0 0 6px;
       font-size: 20px;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.02em;
-      line-height: 1.28;
+      line-height: 1.26;
     }
     .hero-quip {
       display: inline-block;
-      margin: 4px 0 0;
-      padding: 5px 10px;
+      margin: 2px 0 0;
+      padding: 6px 10px;
       border-radius: 12px 12px 12px 3px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--butter-line);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(46, 35, 28, 0.09);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
       line-height: 1.4;
       transition: transform 200ms var(--ease-pop), opacity 160ms ease;
     }
-    .hero-quip.pop { transform: scale(1.03); }
+    .hero-quip.pop { transform: scale(1.04); }
 
-    .hero-art-btn {
+    /* 活宠物舞台容器（放大主角位） */
+    .hero-stage-btn {
       flex-shrink: 0;
       border: none;
       background: transparent;
       padding: 0;
       cursor: pointer;
       position: relative;
-      width: 146px;
-      border-radius: 14px;
-      transition: transform 240ms var(--ease-pop);
+      width: 162px;
+      height: 142px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      transition: transform 220ms var(--ease-pop);
     }
-    .hero-art-btn:active { transform: scale(0.95) rotate(-1.5deg); }
-    .hero-art-btn.boop { transform: translateY(-4px) scale(1.04); }
+    .hero-stage-btn:active { transform: scale(0.95); }
+    .hero-stage-btn.boop { transform: translateY(-5px) scale(1.05); }
     .hero-art-img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: contain;
       display: block;
-      border-radius: 12px;
-      animation: gentle-bob 4.2s var(--ease-in-out) infinite;
-    }
-    @keyframes gentle-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
+      animation: gentle-bob 4s var(--ease-in-out) infinite;
     }
     .boop-hint {
       position: absolute;
       right: 2px;
-      bottom: -2px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--amber-ink);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--butter-line);
-      padding: 1px 6px;
+      bottom: 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(46, 35, 28, 0.16);
+      padding: 2px 8px;
       border-radius: var(--r-pill);
     }
 
     @media (min-width: 520px) {
-      .hero-art-btn { width: 196px; }
+      .hero-stage-btn { width: 190px; height: 156px; }
       .pet-hero h2 { font-size: 22px; }
     }
 
-    /* 首屏权威知识库依据条（一目了然非纯 AI 瞎编） */
-    .kb-strip {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--butter-line);
+    /* 首屏试吃即时结果条（点食物芯片后直接在主舞台下方弹出） */
+    .taste-result-bar {
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(46, 35, 28, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .taste-result-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .kb-badges {
+    .taste-result-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+    .taste-result-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-      font-weight: 600;
     }
-    .kb-dot-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: var(--r-pill);
-      background: rgba(255, 255, 255, 0.78);
+
+    /* ============ 活宠物 SVG 动效库（仅动 transform + opacity，严守 8ms 帧预算） ============ */
+    .pet-actor {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+    .pet-actor .actor-rig { transform-box: fill-box; transform-origin: 50% 62%; }
+    .pet-actor .actor-head { transform-box: fill-box; transform-origin: 50% 70%; }
+    .pet-actor .actor-ear-l { transform-box: fill-box; transform-origin: 70% 85%; }
+    .pet-actor .actor-ear-r { transform-box: fill-box; transform-origin: 30% 85%; }
+    .pet-actor .actor-tail { transform-box: fill-box; transform-origin: 15% 85%; }
+    .pet-actor .actor-bowl { transform-box: fill-box; transform-origin: 50% 50%; }
+    .pet-actor .actor-fx { transform-box: fill-box; transform-origin: 50% 50%; }
+    .pet-actor .actor-soul { transform-box: fill-box; transform-origin: 50% 80%; }
+
+    @keyframes gentle-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* 1. 绿灯能吃：吃一口开心蹦高高 + 挤压拉伸 + 飘爱心 */
+    @keyframes pet-happy-jump {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      14% { transform: translateY(3px) scale(1.07, 0.91); }
+      38% { transform: translateY(-14px) scale(0.94, 1.08); }
+      56% { transform: translateY(2px) scale(1.05, 0.94); }
+      72% { transform: translateY(-7px) scale(0.97, 1.04); }
+      86% { transform: translateY(0) scale(1, 1); }
+    }
+    @keyframes tail-happy-wag {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes float-spark {
+      0%, 100% { transform: translateY(2px) scale(0.92); opacity: 0.55; }
+      50% { transform: translateY(-7px) scale(1.08); opacity: 1; }
+    }
+    .pet-actor.state-happy-jump .actor-rig { animation: pet-happy-jump 1.35s var(--ease-out) infinite; }
+    .pet-actor.state-happy-jump .actor-tail { animation: tail-happy-wag 0.45s var(--ease-in-out) infinite; }
+    .pet-actor.state-happy-jump .actor-fx { animation: float-spark 1.2s var(--ease-in-out) infinite; }
+
+    /* 2. 黄灯慎喂：歪头眯眼 + 抖耳朵 + 把碗轻轻推开 */
+    @keyframes pet-caution-tilt {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg) translateX(-2px); }
+      65% { transform: rotate(7deg) translateX(1px); }
+    }
+    @keyframes ear-twitch {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(-14deg); }
+      94% { transform: rotate(6deg); }
+    }
+    @keyframes push-bowl {
+      0%, 20% { transform: translateX(0); }
+      55%, 85% { transform: translateX(8px) rotate(3deg); }
+      100% { transform: translateX(0); }
+    }
+    .pet-actor.state-caution-tilt .actor-head { animation: pet-caution-tilt 2.2s var(--ease-in-out) infinite; }
+    .pet-actor.state-caution-tilt .actor-ear-r { animation: ear-twitch 2.4s ease infinite; }
+    .pet-actor.state-caution-tilt .actor-bowl { animation: push-bowl 2.2s var(--ease-in-out) infinite; }
+
+    /* 3. 红灯不能吃：受惊小跳 -> 啪叽翻身四脚朝天「躺板板」+ 飘出小魂魄 */
+    @keyframes pet-lie-flat {
+      0% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+      14% { transform: translateY(-10px) rotate(-14deg) scale(0.95, 1.07); }
+      32% { transform: translateY(7px) rotate(180deg) scale(1.08, 0.9); }
+      44% { transform: translateY(5px) rotate(176deg) scale(0.98, 1.02); }
+      56% { transform: translateY(6px) rotate(182deg) scale(1, 1); }
+      100% { transform: translateY(6px) rotate(180deg) scale(1, 1); }
+    }
+    @keyframes soul-float {
+      0% { transform: translateY(8px) scale(0.85); opacity: 0; }
+      28% { opacity: 0.92; }
+      85% { transform: translateY(-14px) scale(1.05); opacity: 0.78; }
+      100% { transform: translateY(-18px) scale(1.08); opacity: 0; }
+    }
+    @keyframes dizzy-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .pet-actor.state-lie-flat .actor-rig { animation: pet-lie-flat 1.5s var(--ease-out) forwards; }
+    .pet-actor.state-lie-flat .actor-soul { animation: soul-float 2.1s var(--ease-out) infinite; animation-delay: 0.35s; }
+    .pet-actor.state-lie-flat .dizzy-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: dizzy-spin 2.4s linear infinite; }
+
+    /* 4. 厨房等加餐活宠物 + 随滑块动态缩放肉块食碗 */
+    @keyframes tail-wag {
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes kitchen-cheer {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      35% { transform: translateY(-9px) scale(0.95, 1.07); }
+      70% { transform: translateY(2px) scale(1.04, 0.96); }
+    }
+    .kitchen-actor {
+      width: 102px;
+      height: 86px;
+      border-radius: 16px;
+      border: 1.5px solid var(--green-line);
+      background: #E9F3E6;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      padding: 3px;
+      overflow: hidden;
+    }
+    .kitchen-actor svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .kitchen-actor .tail-wag-part { transform-box: fill-box; transform-origin: 18% 82%; animation: tail-wag 0.65s var(--ease-in-out) infinite; }
+    .kitchen-actor .bowl-fill-group { transform-box: fill-box; transform-origin: 50% 88%; transition: transform 180ms var(--ease-out); }
+    .kitchen-actor.cheering .kitchen-rig { transform-box: fill-box; transform-origin: 50% 80%; animation: kitchen-cheer 520ms var(--ease-out) 1; }
+
+    .wsava-formula-box {
+      margin: 8px 0 10px;
+      padding: 9px 11px;
+      border-radius: var(--r-sm);
+      background: var(--paper-warm);
       border: 1px solid var(--butter-line);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .wsava-eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
       color: var(--ink);
     }
-    .kb-open-btn {
-      border: none;
-      background: var(--paper);
-      color: var(--seal);
-      border: 1px solid var(--green-line);
+    .wsava-bar-track {
+      margin-top: 7px;
+      height: 8px;
       border-radius: var(--r-pill);
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 28px;
-      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease;
+      background: var(--ground);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
     }
-    .kb-open-btn:active { transform: scale(0.96); }
+    .wsava-bar-main {
+      flex: 1;
+      background: #CFE0D4;
+    }
+    .wsava-bar-treat {
+      width: 24%;
+      background: var(--seal);
+      transform-origin: left center;
+      transition: transform 180ms var(--ease-out);
+    }
+    .wsava-bar-legend {
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
 
-    /* 「能不能吃」热门食物知识库速查横向条 */
-    .quick-kb {
-      margin-top: 14px;
-    }
+    /* 音效开关静音态 */
+    .icon-btn.sfx-muted { color: var(--ink-faint); background: var(--ground); }
+
+    /* 「投喂试吃台」食物芯片条 */
+    .quick-kb { margin-top: 12px; }
     .section-row-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 0 2px 8px;
+      margin: 0 2px 7px;
     }
-    .section-cue {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink-secondary);
-    }
+    .section-cue { font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); }
     .section-more {
       border: none;
       background: transparent;
@@ -425,34 +735,34 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      min-height: 34px;
-      padding: 5px 11px;
+      min-height: 36px;
+      padding: 5px 12px;
       border-radius: var(--r-pill);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       background: var(--paper);
       color: var(--ink);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
     }
-    .food-chip:active { transform: scale(0.96); }
-    .sig-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .food-chip:active { transform: scale(0.95); }
+    .food-chip.active-taste {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
     }
+    .sig-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .sig-dot.RED { background: var(--red); }
     .sig-dot.YELLOW { background: var(--honey); }
     .sig-dot.GREEN { background: var(--green); }
 
-    /* 单一纸面细线生活场景清单 */
+    /* 生活场景清单（暖纸笔记本风） */
     .scenario-section { margin-top: 12px; }
     .scenario-sheet {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
+      background: #FFFDF7;
+      border: 1.5px solid #E5D6BC;
+      border-radius: 20px;
       overflow: hidden;
     }
     .scenario-row {
@@ -483,12 +793,7 @@
       color: var(--ink);
       line-height: 1.35;
     }
-    .scenario-sub {
-      margin-top: 2px;
-      font-size: 12px;
-      color: var(--ink-secondary);
-      line-height: 1.4;
-    }
+    .scenario-sub { margin-top: 2px; font-size: 12px; color: var(--ink-secondary); line-height: 1.4; }
     .scenario-tag {
       flex-shrink: 0;
       font-size: 11.5px;
@@ -498,22 +803,11 @@
       border-radius: 8px;
       background: var(--seal-soft);
     }
-    .scenario-tag.urgent {
-      color: var(--red);
-      background: var(--red-bg);
-    }
-    .scenario-tag.honey {
-      color: var(--amber-ink);
-      background: var(--honey-soft);
-    }
+    .scenario-tag.urgent { color: var(--red); background: var(--red-bg); }
+    .scenario-tag.honey { color: var(--amber-ink); background: var(--honey-soft); }
 
     /* 对话消息流 */
-    .msg-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 100%;
-    }
+    .msg-row { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
     .msg-row.user { align-items: flex-end; }
     .msg-row.assistant { align-items: stretch; }
 
@@ -557,17 +851,8 @@
       min-height: 24px;
     }
     .thought-chain summary::-webkit-details-marker { display: none; }
-    .tc-head-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .tc-chevron {
-      color: var(--ink-faint);
-      transition: transform var(--dur-ui) var(--ease-out);
-      flex-shrink: 0;
-    }
+    .tc-head-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .tc-chevron { color: var(--ink-faint); transition: transform var(--dur-ui) var(--ease-out); flex-shrink: 0; }
     .thought-chain[open] .tc-chevron { transform: rotate(180deg); }
     .tc-list {
       margin: 8px 0 2px;
@@ -578,30 +863,13 @@
       gap: 7px;
       border-left: 2px solid var(--butter-line);
     }
-    .tc-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-    }
+    .tc-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; font-size: 12px; }
     .tc-main { min-width: 0; flex: 1; }
-    .tc-tool {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+    .tc-tool { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ink); }
     .tc-summary { color: var(--ink-secondary); font-size: 11.5px; margin-top: 1px; }
-    .tc-ms {
-      font-variant-numeric: tabular-nums;
-      font-size: 11px;
-      color: var(--ink-faint);
-      white-space: nowrap;
-    }
+    .tc-ms { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
 
-    /* 结构化轻量骨架屏（仅动画 opacity） */
+    /* 骨架屏 */
     .skeleton-card {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -621,29 +889,17 @@
     .sk-line.title { width: 58%; height: 18px; }
     .sk-line.mid { width: 86%; }
     .sk-line.short { width: 62%; }
-    @keyframes pulse-opacity {
-      0%, 100% { opacity: 0.92; }
-      50% { opacity: 0.42; }
-    }
+    @keyframes pulse-opacity { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.42; } }
 
-    .reply-lead {
-      margin: 0;
-      padding: 0 2px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      white-space: pre-wrap;
-    }
+    .reply-lead { margin: 0; padding: 0 2px; font-size: 13.5px; color: var(--ink-secondary); white-space: pre-wrap; }
 
-    /* 安检签 + 三态可爱萌宠贴纸 */
+    /* 安检签 + 活态宠物反应小舞台 */
     .card-enter {
       opacity: 0;
       transform: translateY(8px) scale(0.985);
       transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
     }
-    .card-enter[data-entered="true"] {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    .card-enter[data-entered="true"] { opacity: 1; transform: translateY(0) scale(1); }
 
     .seal-card {
       background: var(--paper);
@@ -660,9 +916,45 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .verdict-head-main { flex: 1; min-width: 0; }
+
+    /* 可点击重播/拍醒的活宠物演出窗（放大绘本主角位） */
+    .pet-theater-btn {
+      width: 110px;
+      height: 100px;
+      border-radius: 18px;
+      border: 2px solid var(--line);
+      padding: 4px;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: transform var(--dur-press) var(--ease-out);
+    }
+    .pet-theater-btn:active { transform: scale(0.95); }
+    .GREEN .pet-theater-btn { background: #E9F3E6; border-color: var(--green-line); }
+    .YELLOW .pet-theater-btn { background: #FDEECB; border-color: var(--amber-line); }
+    .RED .pet-theater-btn { background: #FDF0EE; border-color: var(--red-line); }
+    .theater-caption {
+      position: absolute;
+      left: 50%;
+      bottom: -9px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: var(--paper);
+      border: 1.5px solid var(--line-strong);
+      color: var(--ink);
+    }
+    .RED .theater-caption { color: var(--red); border-color: var(--red-line); background: #fff; }
+    .GREEN .theater-caption { color: var(--green); border-color: var(--green-line); background: #fff; }
+    .YELLOW .theater-caption { color: var(--amber-ink); border-color: var(--amber-line); background: #fff; }
 
     .pet-sticker {
       width: 68px;
@@ -672,33 +964,13 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      border: 1.5px solid var(--line);
-      transform: rotate(2deg);
+      border: 1.5px solid var(--green-line);
+      background: #E3EADC;
     }
-    .GREEN .pet-sticker { background: #E3EADC; border-color: var(--green-line); }
-    .YELLOW .pet-sticker { background: #FDEECB; border-color: var(--amber-line); }
-    .RED .pet-sticker { background: #FDF0EE; border-color: var(--red-line); }
-    .pet-sticker img,
-    .pet-sticker svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .pet-sticker img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .seal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .seal-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .seal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .seal-left { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .stamp {
       display: inline-flex;
       align-items: center;
@@ -708,33 +980,17 @@
       font-weight: 800;
       letter-spacing: 0.04em;
     }
-    .RED .stamp { background: var(--red); color: #fff; }
-    .YELLOW .stamp { background: var(--amber); color: #fff; }
-    .GREEN .stamp { background: var(--green); color: #fff; }
+    .RED .stamp, .stamp.RED { background: var(--red); color: #fff; }
+    .YELLOW .stamp, .stamp.YELLOW { background: var(--amber); color: #fff; }
+    .GREEN .stamp, .stamp.GREEN { background: var(--green); color: #fff; }
     .recipe .stamp, .hitl .stamp { background: var(--seal-soft); color: var(--seal); }
     .hitl.urgent .stamp { background: var(--red-bg); color: var(--red); }
 
-    .seal-meta {
-      font-size: 11.5px;
-      color: var(--ink-faint);
-      font-weight: 600;
-    }
-    .seal-title {
-      margin: 7px 0 6px;
-      font-size: 17.5px;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-      line-height: 1.32;
-    }
+    .seal-meta { font-size: 11.5px; color: var(--ink-faint); font-weight: 600; }
+    .seal-title { margin: 7px 0 6px; font-size: 17.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; line-height: 1.32; }
     .RED .seal-title { color: var(--red-ink); }
 
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0 10px;
-    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
     .ing-pill {
       display: inline-flex;
       align-items: center;
@@ -752,23 +1008,9 @@
     .YELLOW .ing-pill { background: var(--amber-bg); border-color: var(--amber-line); color: var(--amber-ink); }
     .GREEN .ing-pill { background: var(--green-bg); border-color: var(--green-line); color: var(--green-ink); }
 
-    .reason-list {
-      margin: 0 0 10px;
-      padding-left: 17px;
-      font-size: 13.5px;
-      color: var(--ink);
-    }
+    .reason-list { margin: 0 0 10px; padding-left: 17px; font-size: 13.5px; color: var(--ink); }
     .reason-list li { margin: 4px 0; }
-
-    .tip-block {
-      font-size: 13.5px;
-      color: var(--ink);
-      padding: 9px 11px;
-      border-radius: var(--r-sm);
-      background: var(--ground);
-      margin-top: 8px;
-    }
-
+    .tip-block { font-size: 13.5px; color: var(--ink); padding: 9px 11px; border-radius: var(--r-sm); background: var(--ground); margin-top: 8px; }
     .emergency-strip {
       margin-top: 10px;
       padding: 10px 12px;
@@ -781,14 +1023,7 @@
       line-height: 1.5;
     }
 
-    .check-list {
-      margin: 10px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .check-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
     .check-item {
       display: flex;
       align-items: flex-start;
@@ -803,36 +1038,126 @@
       user-select: none;
       transition: background-color var(--dur-press) ease, border-color var(--dur-press) ease, opacity var(--dur-press) ease;
     }
-    .check-item input[type="checkbox"] {
-      margin: 2px 0 0;
-      width: 16px;
-      height: 16px;
-      accent-color: var(--seal);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .RED .check-item input[type="checkbox"],
-    .hitl.urgent .check-item input[type="checkbox"] {
-      accent-color: var(--red);
-    }
-    .check-item.checked {
-      opacity: 0.65;
-      text-decoration: line-through;
-      color: var(--ink-secondary);
-    }
+    .check-item input[type="checkbox"] { margin: 2px 0 0; width: 16px; height: 16px; accent-color: var(--seal); flex-shrink: 0; cursor: pointer; }
+    .RED .check-item input[type="checkbox"], .hitl.urgent .check-item input[type="checkbox"] { accent-color: var(--red); }
+    .check-item.checked { opacity: 0.65; text-decoration: line-through; color: var(--ink-secondary); }
 
+    /* 阿宝 30 秒语音播报条 + 实时声波动画（纯 transform: scaleY，严守 8ms 预算） */
+    @keyframes voice-wave-bounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes actor-speak-nod {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-2px) rotate(3deg); }
+    }
+    .pet-theater-btn.is-speaking .actor-head,
+    .kitchen-actor.is-speaking .kitchen-rig {
+      animation: actor-speak-nod 0.42s var(--ease-in-out) infinite;
+    }
     .voice-strip {
       margin-top: 10px;
-      padding: 8px 11px;
+      padding: 9px 11px;
       border-radius: var(--r-sm);
       background: var(--ground);
+      border: 1px solid var(--line);
       font-size: 12px;
       color: var(--ink-secondary);
       line-height: 1.5;
+      transition: background-color 180ms ease, border-color 180ms ease;
     }
+    .voice-strip.is-playing {
+      background: var(--butter);
+      border-color: var(--butter-line);
+      color: var(--ink);
+    }
+    .voice-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .voice-strip-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .voice-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+      padding: 0 2px;
+    }
+    .wave-bar {
+      display: block;
+      width: 2.5px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--seal);
+      transform-origin: center center;
+      transform: scaleY(0.32);
+      opacity: 0.48;
+      transition: opacity 160ms ease;
+    }
+    .voice-strip.is-playing .wave-bar {
+      opacity: 1;
+      animation: voice-wave-bounce 0.68s var(--ease-in-out) infinite;
+    }
+    .voice-strip.is-playing .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .voice-strip.is-playing .wave-bar:nth-child(3) { animation-delay: 0.22s; }
+    .voice-strip.is-playing .wave-bar:nth-child(4) { animation-delay: 0.06s; }
+    .voice-strip.is-playing .wave-bar:nth-child(5) { animation-delay: 0.28s; }
+    .voice-strip.is-playing .wave-bar:nth-child(6) { animation-delay: 0.15s; }
+    .voice-strip.is-playing .wave-bar:nth-child(7) { animation-delay: 0.34s; }
     .voice-strip strong { color: var(--ink); }
 
-    /* 知识库来源角标（破除“全靠AI”误解） */
+    /* Canvas 安检签海报预览弹窗 */
+    .poster-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 35, 28, 0.52);
+      z-index: 160;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), visibility 0s linear 220ms;
+    }
+    .poster-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 220ms var(--ease-out), visibility 0s linear 0s;
+    }
+    .poster-modal {
+      width: min(94vw, 390px);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--paper-warm);
+      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transform: translateY(10px) scale(0.97);
+      transition: transform 240ms var(--ease-out);
+    }
+    .poster-backdrop.is-open .poster-modal { transform: translateY(0) scale(1); }
+    .poster-preview-img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
     .source-foot {
       margin-top: 9px;
       display: flex;
@@ -855,14 +1180,7 @@
       font-weight: 600;
     }
 
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 11px;
-      padding-top: 11px;
-      border-top: 1px solid var(--line);
-    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
 
     .btn {
       display: inline-flex;
@@ -887,20 +1205,11 @@
     .btn.danger { background: var(--red); border-color: var(--red); color: #FFFFFF; }
     .btn.ghost { border-color: transparent; background: var(--ground); color: var(--ink); }
     .btn.done { background: var(--green-bg); border-color: var(--green-line); color: var(--green-ink); }
+    .btn.sm { min-height: 30px; padding: 3px 10px; font-size: 12px; }
 
-    /* 厨房称重滑块区 + 灵动小食碗缩放指示 */
-    .weight-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .weight-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
+    /* 厨房称重滑块区 */
+    .weight-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .weight-right { display: inline-flex; align-items: center; gap: 8px; }
     .bowl-meter {
       display: inline-flex;
       align-items: center;
@@ -912,56 +1221,21 @@
       color: var(--amber-ink);
       transition: transform 160ms var(--ease-out);
     }
-    .weight-readout {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--seal);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
+    .weight-readout { font-size: 20px; font-weight: 800; color: var(--seal); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
     .slider-wrap { margin: 6px 0 10px; }
-    .slider-wrap input[type="range"] {
-      width: 100%;
-      accent-color: var(--seal);
-      height: 28px;
-      cursor: pointer;
-      margin: 0;
-    }
-    .wsava-kpi {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 8px 0 10px;
-      font-variant-numeric: tabular-nums;
-    }
-    .kpi-cell {
-      background: var(--paper-warm);
-      border: 1px solid var(--line);
-      border-radius: var(--r-sm);
-      padding: 8px 6px;
-      text-align: center;
-    }
+    .slider-wrap input[type="range"] { width: 100%; accent-color: var(--seal); height: 28px; cursor: pointer; margin: 0; }
+    .wsava-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; font-variant-numeric: tabular-nums; }
+    .kpi-cell { background: var(--paper-warm); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 6px; text-align: center; }
     .kpi-num { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.25; }
     .kpi-cell.highlight { background: var(--butter); border-color: var(--butter-line); }
     .kpi-cell.highlight .kpi-num { color: var(--seal); }
     .kpi-label { font-size: 11px; color: var(--ink-secondary); margin-top: 2px; }
-    .ratio-line {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 8px;
-    }
+    .ratio-line { font-size: 12.5px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
 
-    /* 急诊交接单 / 支付宝同步确认单 */
+    /* 急诊交接单 / 支付宝同步 */
     .seal-card.hitl { border-left-color: var(--seal); }
     .seal-card.hitl.urgent { border-color: var(--red-line); border-left-color: var(--red); }
-    .hitl-quick-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .hitl-quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
     .hitl-quick-label { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
     .mini-chip {
       min-height: 30px;
@@ -1001,13 +1275,8 @@
       line-height: 1.55;
     }
 
-    /* 缺参追问芯片 */
-    .clarify-box {
-      padding: 11px 13px;
-      border-radius: var(--r-md);
-      background: var(--paper-warm);
-      border: 1px solid var(--butter-line);
-    }
+    /* 追问芯片 */
+    .clarify-box { padding: 11px 13px; border-radius: var(--r-md); background: var(--paper-warm); border: 1px solid var(--butter-line); }
     .clarify-q { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip-btn {
@@ -1023,7 +1292,6 @@
       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
     }
     .chip-btn:active { transform: scale(0.97); }
-
     .disclaimer-line { font-size: 11.5px; color: var(--ink-faint); padding: 0 2px; }
     .error-box {
       padding: 12px 14px;
@@ -1075,7 +1343,6 @@
       border-top: 1px solid var(--line);
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     }
-
     .barcode-tray {
       margin-bottom: 8px;
       padding: 10px 12px;
@@ -1098,15 +1365,7 @@
       font-size: 13px;
       font-variant-numeric: tabular-nums;
     }
-    .barcode-hint {
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-    }
+    .barcode-hint { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink-secondary); }
     .link-btn {
       border: none;
       background: transparent;
@@ -1118,7 +1377,6 @@
       text-decoration: underline;
       text-underline-offset: 2px;
     }
-
     .attach-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .attach-pill {
       display: inline-flex;
@@ -1132,16 +1390,7 @@
       font-weight: 600;
     }
     .attach-pill img { width: 22px; height: 22px; border-radius: 4px; object-fit: cover; }
-    .attach-pill button {
-      border: none;
-      background: transparent;
-      color: var(--seal);
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 14px;
-      line-height: 1;
-      padding: 0 2px;
-    }
+    .attach-pill button { border: none; background: transparent; color: var(--seal); cursor: pointer; font-weight: 800; font-size: 14px; line-height: 1; padding: 0 2px; }
 
     .sender-box {
       display: flex;
@@ -1184,13 +1433,7 @@
     .send-btn:active:not(:disabled) { transform: scale(0.95); }
     .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .sender-tools {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .sender-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
     .tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .tool-chip {
       display: inline-flex;
@@ -1211,7 +1454,7 @@
     .tool-chip.active { background: var(--butter); border-color: var(--honey); color: var(--amber-ink); }
     .sender-note { font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
 
-    /* 抽屉：移动端底抽屉 / 桌面端侧抽屉（含档案、历史、90 条毒理百科三模式） */
+    /* 抽屉 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -1247,15 +1490,7 @@
       transition: transform var(--dur-drawer) var(--ease-drawer);
     }
     .drawer-backdrop.is-open .drawer { transform: translateY(0); }
-    .drawer-handle {
-      width: 38px;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--line-strong);
-      margin: 0 auto 2px;
-      flex-shrink: 0;
-    }
-
+    .drawer-handle { width: 38px; height: 4px; border-radius: 99px; background: var(--line-strong); margin: 0 auto 2px; flex-shrink: 0; }
     @media (min-width: 680px) {
       .drawer-backdrop { align-items: stretch; justify-content: flex-end; }
       .drawer {
@@ -1269,21 +1504,13 @@
       .drawer-backdrop.is-open .drawer { transform: translateX(0); }
       .drawer-handle { display: none; }
     }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
-    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
     .drawer-head h2 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); }
 
     .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
     .field-group label { font-size: 12px; font-weight: 700; color: var(--ink-secondary); }
-    .field-group input,
-    .field-group select {
+    .field-group input, .field-group select {
       min-height: 40px;
       padding: 8px 10px;
       border: 1px solid var(--line-strong);
@@ -1307,7 +1534,128 @@
     .tag-btn:active { transform: scale(0.96); }
     .tag-btn.selected { background: var(--seal); color: #FFFFFF; border-color: var(--seal); }
 
-    /* 90 条知识库百科抽屉样式 */
+    /* 知识库 & 热门宠粮 PK 抽屉 */
+    .kb-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--r-md);
+      background: var(--ground);
+      border: 1px solid var(--line);
+    }
+    .kb-tab-btn {
+      min-height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease;
+    }
+    .kb-tab-btn:active { transform: scale(0.97); }
+    .kb-tab-btn.active { background: var(--seal); color: #FFFFFF; }
+
+    .pk-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--r-md);
+      background: var(--butter);
+      border: 1px solid var(--butter-line);
+    }
+    .pk-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pk-col {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 9px;
+      min-width: 0;
+    }
+    .pk-col.winner { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green-line); }
+    .pk-name { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.35; margin: 5px 0 4px; }
+    .pk-score-num { font-size: 19px; font-weight: 800; color: var(--seal); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .pk-col.RED .pk-score-num { color: var(--red); }
+    .pk-col.YELLOW .pk-score-num { color: var(--amber); }
+    .pk-meter-track {
+      height: 6px;
+      border-radius: var(--r-pill);
+      background: var(--ground);
+      overflow: hidden;
+      margin: 5px 0 6px;
+    }
+    .pk-meter-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--r-pill);
+      background: var(--green);
+      transform-origin: left center;
+      transition: transform 280ms var(--ease-out);
+    }
+    .pk-col.YELLOW .pk-meter-fill { background: var(--amber); }
+    .pk-col.RED .pk-meter-fill { background: var(--red); }
+    .pk-meta { font-size: 11px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+    .pk-verdict {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .brand-card {
+      padding: 11px 12px;
+      border-radius: var(--r-md);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--seal);
+      margin-bottom: 8px;
+      transition: border-color var(--dur-press) ease, background-color var(--dur-press) ease;
+    }
+    .brand-card.RED { border-left-color: var(--red); }
+    .brand-card.YELLOW { border-left-color: var(--amber); }
+    .brand-card.GREEN { border-left-color: var(--green); }
+    .brand-card.pk-picked { background: var(--paper-warm); border-color: var(--seal); }
+    .brand-origin-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--ground);
+      color: var(--ink-secondary);
+      border: 1px solid var(--line);
+    }
+    .brand-ing-preview {
+      margin: 6px 0;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+    .brand-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+    .brand-stats { font-size: 11.5px; font-weight: 700; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+
     .kb-sources-box {
       padding: 10px 12px;
       border-radius: var(--r-md);
@@ -1329,17 +1677,8 @@
       color: var(--ink);
       font-size: 13.5px;
     }
-    .kb-filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .kb-filter-row .tag-btn {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
+    .kb-filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .kb-filter-row .tag-btn { flex-shrink: 0; white-space: nowrap; }
     .kb-filter-row::-webkit-scrollbar { display: none; }
     .kb-rule-card {
       padding: 11px 12px;
@@ -1352,23 +1691,11 @@
     .kb-rule-card.RED { border-left-color: var(--red); }
     .kb-rule-card.YELLOW { border-left-color: var(--amber); }
     .kb-rule-card.GREEN { border-left-color: var(--green); }
-    .kb-rule-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .kb-rule-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .kb-rule-name { font-size: 14px; font-weight: 800; color: var(--ink); }
     .kb-rule-id { font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
     .kb-rule-reason { font-size: 12.5px; color: var(--ink-secondary); margin: 5px 0 7px; }
-    .kb-rule-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--ink-faint);
-    }
+    .kb-rule-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink-faint); }
 
     .history-item {
       width: 100%;
@@ -1387,41 +1714,18 @@
     .history-item.YELLOW { border-left-color: var(--amber); }
     .history-item.GREEN { border-left-color: var(--green); }
     .history-item:active { transform: scale(0.99); background: var(--ground); }
-    .history-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .history-preview {
-      color: var(--ink-secondary);
-      font-size: 12px;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .empty-state {
-      padding: 20px 14px;
-      border-radius: var(--r-md);
-      background: var(--paper);
-      border: 1px dashed var(--line-strong);
-      text-align: center;
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
+    .history-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .history-preview { color: var(--ink-secondary); font-size: 12px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty-state { padding: 20px 14px; border-radius: var(--r-md); background: var(--paper); border: 1px dashed var(--line-strong); text-align: center; font-size: 13px; color: var(--ink-secondary); }
 
-    /* 可打断顶部 Toast */
+    /* Toast（贴底悬浮在输入框上方，绝不遮挡顶部标题与宠物演出画面） */
     .toast {
       position: fixed;
       left: 50%;
-      top: 66px;
+      bottom: 124px;
       z-index: 200;
       max-width: min(90vw, 400px);
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: var(--r-pill);
       background: var(--ink);
       color: #FFFFFF;
@@ -1432,7 +1736,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate(-50%, -8px) scale(0.97);
+      transform: translate(-50%, 8px) scale(0.97);
       transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s linear var(--dur-ui);
     }
     .toast.is-visible {
@@ -1447,9 +1751,9 @@
     @media (hover: hover) and (pointer: fine) {
       .pet-capsule:hover { background: #F8E5B8; border-color: var(--honey); }
       .icon-btn:hover { background: var(--butter); border-color: var(--butter-line); color: var(--ink); }
-      .hero-art-btn:hover { transform: translateY(-2px) scale(1.02); }
-      .kb-open-btn:hover { background: var(--seal-soft); }
-      .food-chip:hover { background: var(--butter); border-color: var(--butter-line); }
+      .hero-stage-btn:hover { transform: translateY(-2px) scale(1.02); }
+      .pet-theater-btn:hover { transform: scale(1.03); }
+      .food-chip:hover:not(.active-taste) { background: var(--butter); border-color: var(--butter-line); }
       .scenario-row:hover { background: var(--paper-warm); }
       .btn:hover:not(:disabled) { background: var(--ground); border-color: var(--ink-secondary); }
       .btn.primary:hover:not(:disabled) { background: var(--seal-press); border-color: var(--seal-press); color: #fff; }
@@ -1459,34 +1763,34 @@
       .send-btn:hover:not(:disabled) { background: var(--seal-press); }
       .history-item:hover { background: var(--ground); }
       .mini-chip:hover:not(.selected) { background: var(--ground); border-color: var(--ink-secondary); }
+      .fridge-chip:hover:not(.selected) { background: var(--butter); border-color: var(--butter-line); }
+      .kb-shortcut-btn:hover { background: var(--butter); border-color: var(--butter-line); }
+      .kb-tab-btn:hover:not(.active) { color: var(--ink); }
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
     .spin { animation: spin 0.9s linear infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .spin, .sk-line, .hero-art-img { animation: none; }
-      .drawer,
-      .card-enter,
-      .toast,
-      .scroll-jump,
-      .pet-capsule:active,
-      .icon-btn:active,
-      .hero-art-btn:active,
-      .hero-art-btn.boop,
-      .scenario-row:active,
-      .btn:active,
-      .chip-btn:active,
-      .food-chip:active,
-      .tool-chip:active,
-      .send-btn:active {
+      .spin, .sk-line, .hero-art-img,
+      .pet-actor .actor-rig, .pet-actor .actor-head, .pet-actor .actor-ear-r,
+      .pet-actor .actor-tail, .pet-actor .actor-bowl, .pet-actor .actor-fx,
+      .pet-actor .actor-soul, .pet-actor .dizzy-eye,
+      .kitchen-actor .tail-wag-part, .kitchen-actor.cheering .kitchen-rig,
+      .voice-strip.is-playing .wave-bar,
+      .pet-theater-btn.is-speaking .actor-head,
+      .kitchen-actor.is-speaking .kitchen-rig {
+        animation: none !important;
+      }
+      .pet-actor.state-lie-flat .actor-rig { transform: translateY(6px) rotate(180deg); }
+      .drawer, .poster-modal, .card-enter, .toast, .scroll-jump,
+      .pet-capsule:active, .icon-btn:active, .hero-stage-btn:active,
+      .hero-stage-btn.boop, .scenario-row:active, .btn:active,
+      .chip-btn:active, .food-chip:active, .fridge-chip:active, .kb-shortcut-btn:active,
+      .tool-chip:active, .send-btn:active {
         transform: none !important;
       }
-      .drawer,
-      .drawer-backdrop,
-      .card-enter,
-      .toast,
-      .scroll-jump {
+      .drawer, .drawer-backdrop, .card-enter, .toast, .scroll-jump {
         transition-property: opacity, background-color, border-color !important;
         transition-duration: 150ms !important;
       }
@@ -1510,7 +1814,7 @@
         </div>
         <div class="brand-text">
           <h1 class="brand-title">宠食照妖镜</h1>
-          <div class="brand-sub">猫狗食安核验</div>
+          <div class="brand-sub">猫狗食安试吃台</div>
         </div>
       </div>
 
@@ -1519,7 +1823,15 @@
           <img id="petAvatarImg" class="pet-avatar" src="/assets/avatar-cat.webp" alt="" width="26" height="26" />
           <span id="petCapsuleLabel" class="pet-capsule-text">猫咪 · 建档</span>
         </button>
-        <button type="button" class="icon-btn" onclick="openDrawer('rules')" aria-label="打开 90 条猫狗食安知识库" title="90条毒理百科">
+        <button type="button" id="sfxToggleBtn" class="icon-btn" onclick="toggleSfx()" aria-label="开关宠物音效" aria-pressed="true" title="音效已开启">
+          <svg id="sfxIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="sfxIconOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" onclick="openDrawer('rules')" aria-label="翻看猫狗食安词典" title="食安词典与宠粮PK">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
           </svg>
@@ -1535,92 +1847,153 @@
       </div>
     </header>
 
-    <main id="chatMain" class="stream" aria-live="polite">
-      <section id="welcomeCard" aria-label="宠食照妖镜首页">
-        <!-- 阳光奶油猫狗互动主舞台 -->
-        <div class="pet-hero">
+    <div id="mainSplit" class="main-split">
+      <!-- 左栏（桌面端常驻）/ 首屏顶部（移动端自然滚动）：活宠物试吃小剧场 + 知识库入口 -->
+      <aside class="hero-rail" aria-label="宠食照妖镜试吃小剧场">
+        <!-- 阳光奶油「活宠物试吃小剧场」主舞台 -->
+        <div id="petHeroCard" class="pet-hero">
           <div class="hero-top">
             <div class="hero-copy">
-              <div class="species-toggle" role="group" aria-label="快速切换猫咪或狗狗模式">
+              <div class="species-toggle" role="group" aria-label="切换猫咪或狗狗试吃演员">
                 <button type="button" id="spCatBtn" class="species-pill active" onclick="quickSwitchSpecies('cat')">猫咪</button>
                 <button type="button" id="spDogBtn" class="species-pill" onclick="quickSwitchSpecies('dog')">狗狗</button>
               </div>
-              <h2>毛孩子能不能吃<br/><span style="white-space:nowrap;">3 秒给你准话</span></h2>
-              <div id="heroQuip" class="hero-quip">主子盯上桌上的啥了？先照一下再喂</div>
+              <h2>能不能吃<br/><span style="white-space:nowrap;">喂一口演给你看</span></h2>
+              <div id="heroQuip" class="hero-quip">点下面食物试试：能吃蹦高高，不能吃当场躺板板</div>
             </div>
-            <button type="button" id="heroArtBtn" class="hero-art-btn" onclick="boopMascot()" aria-label="点一下跟小猫小狗打招呼">
-              <img class="hero-art-img" src="/assets/hero-pets.webp" alt="可爱橘猫和小柯基趴在瓷碗边" width="578" height="460" />
-              <span class="boop-hint">摸摸头</span>
+            <button type="button" id="heroArtBtn" class="hero-stage-btn" onclick="onHeroStageTap()" aria-label="点击互动或拍醒小宠">
+              <div id="heroTastingStage" style="width:100%;height:100%;display:grid;place-items:center;">
+                <img class="hero-art-img" src="/assets/hero-pets.webp" alt="可爱橘猫和小柯基趴在瓷碗边" width="578" height="460" />
+              </div>
+              <span id="heroStageHint" class="boop-hint">摸摸头</span>
             </button>
           </div>
 
-          <div class="kb-strip">
-            <div class="kb-badges">
-              <button type="button" class="kb-dot-chip" style="cursor:pointer;" onclick="openDrawer('rules')"><span class="sig-dot RED"></span>90 条毒理硬库</button>
-              <button type="button" class="kb-dot-chip" style="cursor:pointer;" onclick="toggleBarcodeTray(true)"><span class="sig-dot GREEN"></span>开源条码库 + WSAVA 公式</button>
+          <div id="tasteResultBar" class="taste-result-bar hidden"></div>
+        </div>
+
+        <!-- 首屏「投喂试吃一下」横向食物芯片（点一下小宠立刻蹦跳 / 歪头 / 躺板板！） -->
+        <div class="quick-kb" style="margin-top:0;">
+          <div class="section-row-head">
+            <span class="section-cue">点一种食物投喂试吃</span>
+            <button type="button" class="section-more" onclick="openDrawer('rules')">食安词典 ›</button>
+          </div>
+          <div class="food-rail" id="tasteFoodRail" aria-label="投喂试吃食物选择">
+            <button type="button" class="food-chip" data-food="南瓜" onclick="playTasteDemo('南瓜', this)"><span class="sig-dot GREEN"></span>蒸南瓜</button>
+            <button type="button" class="food-chip" data-food="鸡胸肉" onclick="playTasteDemo('鸡胸肉', this)"><span class="sig-dot GREEN"></span>水煮鸡胸</button>
+            <button type="button" class="food-chip" data-food="牛油果" onclick="playTasteDemo('牛油果', this)"><span class="sig-dot YELLOW"></span>牛油果</button>
+            <button type="button" class="food-chip" data-food="木糖醇" onclick="playTasteDemo('木糖醇', this)"><span class="sig-dot RED"></span>木糖醇</button>
+            <button type="button" class="food-chip" data-food="青提" onclick="playTasteDemo('青提', this)"><span class="sig-dot RED"></span>阳光青提</button>
+            <button type="button" class="food-chip" data-food="洋葱" onclick="playTasteDemo('洋葱', this)"><span class="sig-dot RED"></span>洋葱大蒜</button>
+            <button type="button" class="food-chip" data-food="鸡骨头" onclick="playTasteDemo('鸡骨头', this)"><span class="sig-dot RED"></span>熟鸡骨头</button>
+            <button type="button" class="food-chip" data-food="卡拉胶" onclick="playTasteDemo('卡拉胶', this)"><span class="sig-dot YELLOW"></span>卡拉胶</button>
+          </div>
+        </div>
+
+        <!-- 三大外部/确定性知识库直达卡 -->
+        <div class="kb-shortcut-row" aria-label="宠食知识底座直达">
+          <button type="button" id="openBrandPkBtn" class="kb-shortcut-btn" onclick="openDrawer('pk')">
+            <strong>热门粮 PK</strong>
+            <span>52 款国产/进口</span>
+          </button>
+          <button type="button" class="kb-shortcut-btn" onclick="openDrawer('rules')">
+            <strong>毒理词典</strong>
+            <span>90 条硬核底线</span>
+          </button>
+          <button type="button" id="quickBarcodeKbBtn" class="kb-shortcut-btn" onclick="quickCheckSampleBarcode()">
+            <strong>扫码查配料</strong>
+            <span>全球条码库直连</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 右栏（桌面端主舞台）/ 下半流（移动端）：冰箱一键点选 + 4 场景 + 对话行动卡 -->
+      <main id="chatMain" class="stream" aria-live="polite">
+        <section id="welcomeCard" aria-label="冰箱快选与常见养宠场景">
+          <!-- 冰箱剩料一键点选（零打字直通排雷+称重食谱） -->
+          <div id="fridgePicker" class="fridge-picker">
+            <div class="fridge-head">
+              <span class="fridge-title">冰箱剩料一键点选</span>
+              <span class="fridge-sub">点 2–3 样立刻排雷算克重</span>
+            </div>
+            <div id="fridgeChipGrid" class="fridge-grid" role="group" aria-label="选择冰箱现有食材">
+              <button type="button" class="fridge-chip" data-ing="鸭胸肉" onclick="pickFridgeIng('鸭胸肉', this)">鸭胸肉</button>
+              <button type="button" class="fridge-chip" data-ing="鸡胸肉" onclick="pickFridgeIng('鸡胸肉', this)">鸡胸肉</button>
+              <button type="button" class="fridge-chip" data-ing="三文鱼" onclick="pickFridgeIng('三文鱼', this)">三文鱼</button>
+              <button type="button" class="fridge-chip" data-ing="南瓜" onclick="pickFridgeIng('南瓜', this)">蒸南瓜</button>
+              <button type="button" class="fridge-chip" data-ing="蛋黄" onclick="pickFridgeIng('蛋黄', this)">熟蛋黄</button>
+              <button type="button" class="fridge-chip" data-ing="西兰花" onclick="pickFridgeIng('西兰花', this)">西兰花</button>
+              <button type="button" class="fridge-chip" data-ing="胡萝卜" onclick="pickFridgeIng('胡萝卜', this)">胡萝卜</button>
+              <button type="button" class="fridge-chip is-hazard" data-ing="洋葱" onclick="pickFridgeIng('洋葱', this)"><span class="sig-dot RED"></span>洋葱(测排雷)</button>
+            </div>
+            <div id="fridgeActionBar" class="fridge-action-bar hidden">
+              <span id="fridgePickedText" class="fridge-picked-summary"></span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" id="fridgeSubmitBtn" class="btn sm primary" onclick="submitFridgeSelection()">排雷并算克重</button>
+                <button type="button" class="btn sm ghost" onclick="clearFridgeSelection()">清空</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- 热门食物能不能吃 · 知识库速查横向条 -->
-        <div class="quick-kb">
-          <div class="section-row-head">
-            <span class="section-cue">常见食物能不能吃（点一下查规则库）</span>
-            <button type="button" class="section-more" onclick="openDrawer('rules')">全部 90 条 ›</button>
+          <!-- 4 条真实养宠高频场景 -->
+          <div class="scenario-section">
+            <div class="section-row-head">
+              <span class="section-cue">或者点一个真实场景马上体验</span>
+            </div>
+            <div class="scenario-sheet">
+              <button type="button" class="scenario-row" onclick="sendPreset('我家柯基刚偷舔了两口0蔗糖酸奶，配料表写着木糖醇，现在怎么办？')">
+                <span class="scenario-main">
+                  <span class="scenario-title"><span class="sig-dot RED" aria-hidden="true"></span>柯基刚舔了两口 0 蔗糖酸奶，含木糖醇</span>
+                  <span class="scenario-sub">秒出躺板板警报、止损清单与急诊交接单</span>
+                </span>
+                <span class="scenario-tag urgent">急救</span>
+              </button>
+
+              <button type="button" class="scenario-row" onclick="sendPreset('帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉')">
+                <span class="scenario-main">
+                  <span class="scenario-title">看一款成猫粮背面配料表安不安全</span>
+                  <span class="scenario-sub">逐项核对 90 条毒理与常见营养成分</span>
+                </span>
+                <span class="scenario-tag">查配料</span>
+              </button>
+
+              <button type="button" class="scenario-row" onclick="sendPreset('冰箱里剩鸭胸肉、南瓜、蛋黄，还有半个洋葱，给 4.2kg 易软便英短煮顿加餐')">
+                <span class="scenario-main">
+                  <span class="scenario-title">冰箱剩鸭胸肉、南瓜、蛋黄和半个洋葱</span>
+                  <span class="scenario-sub">自动踢出洋葱，拖体重滑块实时算克重</span>
+                </span>
+                <span class="scenario-tag honey">算克重</span>
+              </button>
+
+              <button type="button" class="scenario-row" onclick="sendPreset('记住我家布偶吃三文鱼就拉软便，顺便帮我看看这款含鲜三文鱼的猫罐头能吃吗，并准备同步到支付宝小程序')">
+                <span class="scenario-main">
+                  <span class="scenario-title">记住布偶吃三文鱼软便，再查三文鱼罐头</span>
+                  <span class="scenario-sub">记入忌口立刻红灯拦截，支持同步支付宝</span>
+                </span>
+                <span class="scenario-tag">记忌口</span>
+              </button>
+            </div>
           </div>
-          <div class="food-rail" aria-label="热门食物速查">
-            <button type="button" class="food-chip" onclick="quickLookupRule('木糖醇')"><span class="sig-dot RED"></span>木糖醇</button>
-            <button type="button" class="food-chip" onclick="quickLookupRule('葡萄')"><span class="sig-dot RED"></span>青提/葡萄</button>
-            <button type="button" class="food-chip" onclick="quickLookupRule('洋葱')"><span class="sig-dot RED"></span>洋葱大蒜</button>
-            <button type="button" class="food-chip" onclick="quickLookupRule('鸡骨头')"><span class="sig-dot RED"></span>熟鸡骨头</button>
-            <button type="button" class="food-chip" onclick="quickLookupRule('牛油果')"><span class="sig-dot YELLOW"></span>牛油果</button>
-            <button type="button" class="food-chip" onclick="quickLookupRule('卡拉胶')"><span class="sig-dot YELLOW"></span>卡拉胶</button>
-            <button type="button" class="food-chip" onclick="quickLookupRule('南瓜')"><span class="sig-dot GREEN"></span>蒸南瓜</button>
-            <button type="button" class="food-chip" onclick="quickLookupRule('牛磺酸')"><span class="sig-dot GREEN"></span>牛磺酸</button>
+
+          <!-- 桌面端右栏底部：3 秒试吃钩子 + 非 AI 确定性数据底座总览 -->
+          <div class="desktop-hook-board" aria-label="确定性数据底座与三秒试吃体验">
+            <div class="hook-board-top">
+              <div>
+                <div class="hook-board-title">先用非 AI 硬数据锁死安全底线，再由宠物演给你看</div>
+                <div class="hook-board-sub">支持 3 秒出家庭群安检签海报、称重食谱动态装碗与阿宝 30 秒语音播报</div>
+              </div>
+              <button type="button" id="desktopHookBtn" class="btn danger" onclick="triggerTangbanbanHook()">喂柯基木糖醇看躺板板</button>
+            </div>
+            <div class="hook-pillar-row">
+              <div class="hook-pillar"><strong>90 条</strong><span>猫狗毒理硬红线</span></div>
+              <div class="hook-pillar"><strong>52 款</strong><span>国产/进口宠粮 PK</span></div>
+              <div class="hook-pillar"><strong>OPFF v3</strong><span>全球开源条码直连</span></div>
+              <div class="hook-pillar"><strong>WSAVA</strong><span>体重称重动态算</span></div>
+            </div>
           </div>
-        </div>
-
-        <!-- 4 条真实养宠高频场景 -->
-        <div class="scenario-section">
-          <div class="section-row-head">
-            <span class="section-cue">常见养宠麻烦，点一下直接体验</span>
-          </div>
-          <div class="scenario-sheet">
-            <button type="button" class="scenario-row" onclick="sendPreset('我家柯基刚偷舔了两口0蔗糖酸奶，配料表写着木糖醇，现在怎么办？')">
-              <span class="scenario-main">
-                <span class="scenario-title"><span class="sig-dot RED" aria-hidden="true"></span>柯基刚舔了两口 0 蔗糖酸奶，含木糖醇</span>
-                <span class="scenario-sub">秒出禁喂红线、止损清单与急诊交接单</span>
-              </span>
-              <span class="scenario-tag urgent">急救</span>
-            </button>
-
-            <button type="button" class="scenario-row" onclick="sendPreset('帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉')">
-              <span class="scenario-main">
-                <span class="scenario-title">看一款成猫粮背面配料表安不安全</span>
-                <span class="scenario-sub">逐项核对 90 条毒理与常见营养成分</span>
-              </span>
-              <span class="scenario-tag">查配料</span>
-            </button>
-
-            <button type="button" class="scenario-row" onclick="sendPreset('冰箱里剩鸭胸肉、南瓜、蛋黄，还有半个洋葱，给 4.2kg 易软便英短煮顿加餐')">
-              <span class="scenario-main">
-                <span class="scenario-title">冰箱剩鸭胸肉、南瓜、蛋黄和半个洋葱</span>
-                <span class="scenario-sub">自动踢出洋葱，拖体重滑块实时算克重</span>
-              </span>
-              <span class="scenario-tag honey">算克重</span>
-            </button>
-
-            <button type="button" class="scenario-row" onclick="sendPreset('记住我家布偶吃三文鱼就拉软便，顺便帮我看看这款含鲜三文鱼的猫罐头能吃吗，并准备同步到支付宝小程序')">
-              <span class="scenario-main">
-                <span class="scenario-title">记住布偶吃三文鱼软便，再查三文鱼罐头</span>
-                <span class="scenario-sub">记入忌口立刻红灯拦截，支持同步支付宝</span>
-              </span>
-              <span class="scenario-tag">记忌口</span>
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
 
     <button type="button" id="scrollJumpBtn" class="scroll-jump" onclick="scrollToBottom(true)">回到最新结果</button>
 
@@ -1671,12 +2044,12 @@
             <span id="voiceInputLabel">语音问</span>
           </button>
         </div>
-        <span class="sender-note">免费不限次</span>
+        <span class="sender-note">随时免费查</span>
       </div>
     </footer>
   </div>
 
-  <!-- 统一底抽屉/侧抽屉：毛孩子档案 | 历史记录 | 90 条毒理百科 -->
+  <!-- 统一底抽屉/侧抽屉 -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle">
     <div class="drawer">
       <div class="drawer-handle" aria-hidden="true"></div>
@@ -1737,23 +2110,70 @@
         </div>
       </div>
 
-      <!-- 2. 90 条知识库百科面板 -->
+      <!-- 2. 食安词典 & 热门宠粮配料 PK（非 AI 确定性数据底座） -->
       <div id="drawerRulesPane" class="hidden">
-        <div class="kb-sources-box">
-          <strong>三大非 AI 确定性数据底座（先锁底线，再润色）</strong>
-          <span>1. 内置 90 条猫狗毒理规则库（42 红灯 / 44 黄灯 / 4 绿灯）</span>
-          <span>2. 外接 Open Pet Food Facts v3 全球宠粮条码库</span>
-          <span>3. WSAVA 国际兽医营养公式（RER = 70 × W^0.75）</span>
+        <div class="kb-tabs" role="tablist" aria-label="切换知识库视图">
+          <button type="button" id="kbTabBrands" class="kb-tab-btn active" role="tab" aria-selected="true" onclick="switchKbTab('brands')">热门宠粮 &amp; 配料PK</button>
+          <button type="button" id="kbTabDict" class="kb-tab-btn" role="tab" aria-selected="false" onclick="switchKbTab('dict')">90 条毒理词典</button>
         </div>
-        <input id="kbSearchInput" class="kb-search" type="search" autocomplete="off" placeholder="搜食材、添加剂或编号，如：木糖醇、青提、卡拉胶…" style="margin-top:10px;" />
-        <div id="kbGroupFilters" class="kb-filter-row" style="margin-top:8px;"></div>
-        <div id="kbMetaCount" style="font-size:12px;color:var(--ink-secondary);margin:8px 2px 6px;font-variant-numeric:tabular-nums;">正在加载 90 条毒理规则库…</div>
-        <div id="kbRuleList"></div>
+
+        <!-- 子视图 A：国产/进口热门宠粮 & 两款对比 PK -->
+        <div id="kbBrandsView">
+          <div class="kb-sources-box" style="margin-top:10px;">
+            <strong>国产 + 进口市售宠粮真实配料速查（实时过毒理与忌口库）</strong>
+            <span>任选两款点「选去 PK」，同屏比对安全分、风险项与单价；也可一键试用推荐对比。</span>
+            <div style="margin-top:4px;display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" id="demoPkBtn" class="btn sm primary" onclick="runDemoBrandPk()">一键示例 PK（鲜朗 vs 平价商超粮）</button>
+              <button type="button" class="btn sm" onclick="closeDrawer();quickCheckSampleBarcode()">扫码查皇家条码库</button>
+              <button type="button" id="clearPkBtn" class="btn sm ghost hidden" onclick="clearPkSelection()">清空已选</button>
+            </div>
+          </div>
+
+          <div id="pkResultPanel" class="pk-panel hidden" aria-live="polite"></div>
+
+          <input id="brandSearchInput" class="kb-search" type="search" autocomplete="off" placeholder="搜品牌或配料，如：鲜朗、渴望、蓝氏、三文鱼、卡拉胶…" style="margin-top:10px;" />
+          <div id="brandOriginFilters" class="kb-filter-row" style="margin-top:8px;"></div>
+          <div id="brandMetaCount" style="font-size:12px;color:var(--ink-secondary);margin:8px 2px 6px;font-variant-numeric:tabular-nums;">正在加载热门宠粮配料库…</div>
+          <div id="brandFoodList"></div>
+        </div>
+
+        <!-- 子视图 B：90 条毒理词典 -->
+        <div id="kbDictView" class="hidden">
+          <div class="kb-sources-box" style="margin-top:10px;">
+            <strong>四大非 AI 确定性数据底座（先锁底线，再润色）</strong>
+            <span>1. 内置 90 条猫狗毒理规则库（42 红灯 / 44 黄灯 / 4 绿灯）</span>
+            <span>2. 国产/进口热门宠粮与餐桌高危对照库（支持两款对比）</span>
+            <span>3. 外接 Open Pet Food Facts v3 全球宠粮条码库</span>
+            <span>4. WSAVA 国际兽医营养公式（按体重实时算克重）</span>
+          </div>
+          <input id="kbSearchInput" class="kb-search" type="search" autocomplete="off" placeholder="搜食材、添加剂或关键词，如：木糖醇、青提、卡拉胶…" style="margin-top:10px;" />
+          <div id="kbGroupFilters" class="kb-filter-row" style="margin-top:8px;"></div>
+          <div id="kbMetaCount" style="font-size:12px;color:var(--ink-secondary);margin:8px 2px 6px;font-variant-numeric:tabular-nums;">正在加载食安规则库…</div>
+          <div id="kbRuleList"></div>
+        </div>
       </div>
 
-      <!-- 3. 历史记录面板 -->
+      <!-- 3. 历史记录 -->
       <div id="drawerHistoryPane" class="hidden">
         <div id="historyList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas 安检签海报预览与保存弹窗 -->
+  <div id="posterModal" class="poster-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="posterModalTitle">
+    <div class="poster-modal">
+      <div class="drawer-head">
+        <h2 id="posterModalTitle">毛孩子食安安检海报</h2>
+        <button type="button" class="icon-btn" onclick="closePosterModal()" aria-label="关闭海报预览">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <img id="posterPreviewImg" class="poster-preview-img" alt="毛孩子食安安检签海报" />
+      <div style="font-size:12px;color:var(--ink-secondary);text-align:center;">长按或点下方保存图片，发到家庭群提醒家里人别乱喂</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a id="posterDownloadLink" class="btn primary" style="flex:1;text-decoration:none;" download="宠食照妖镜-安检签.png" href="#">保存图片发家庭群</a>
+        <button type="button" id="posterCopyFallbackBtn" class="btn" onclick="copyCurrentPosterText()">复制文字版</button>
       </div>
     </div>
   </div>
@@ -1765,58 +2185,323 @@
     const FORCE_OFFLINE = new URLSearchParams(window.location.search).get('offline') === '1';
 
     const CAT_QUIPS = [
-      '主子盯上桌上的啥了？先照一下再喂',
+      '点下面食物试试：能吃蹦高高，不能吃当场躺板板',
       '拍背面配料表，3 秒查清有没有暗雷',
       '冰箱剩块鸭胸肉也能给喵煮顿加餐',
       '摸摸猫头，保佑今天便便成形不软便',
     ];
     const DOG_QUIPS = [
-      '汪星人又在餐桌下眼巴巴蹲守啦？',
-      '无糖酸奶和木糖醇对狗很危险，先查再喂',
+      '点下面食物试试：狗狗能吃蹦高高，木糖醇秒躺板板',
+      '无糖酸奶和木糖醇对狗超危险，先照一下再喂',
       '报一下冰箱食材，按狗狗体重算好克重',
       '摸摸狗头，今天也做健健康康的干饭汪',
     ];
 
-    /* 同画风暖可可手绘红灯警觉萌猫 SVG（与 hero/safe/warn 水粉插画色系与描边一致） */
-    const ALERT_CAT_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="120" height="120" fill="#FDF0EE"/>
-      <g stroke="#3A2B22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M97 22v14" stroke="#C8322B" stroke-width="4"/>
-        <circle cx="97" cy="43" r="2.6" fill="#C8322B" stroke="none"/>
-        <path d="M35 45 L29 22 L50 34 Z" fill="#F2A459"/>
-        <path d="M35 39 L33 27 L45 34 Z" fill="#F5B4B0" stroke="none"/>
-        <path d="M85 45 L91 22 L70 34 Z" fill="#F2A459"/>
-        <path d="M85 39 L87 27 L75 34 Z" fill="#F5B4B0" stroke="none"/>
-        <ellipse cx="60" cy="60" rx="31" ry="27" fill="#F4AC62"/>
-        <path d="M40 59 Q60 51 80 59 Q83 84 60 87 Q37 84 40 59 Z" fill="#FFFDF8" stroke="none"/>
-        <path d="M55 34 L55 43 M60 33 L60 44 M65 34 L65 43" stroke="#C97434" stroke-width="2.6"/>
-        <circle cx="48" cy="59" r="5.2" fill="#3A2B22"/>
-        <circle cx="46.5" cy="57.2" r="1.8" fill="#FFFFFF" stroke="none"/>
-        <circle cx="72" cy="59" r="5.2" fill="#3A2B22"/>
-        <circle cx="70.5" cy="57.2" r="1.8" fill="#FFFFFF" stroke="none"/>
-        <ellipse cx="39" cy="66" rx="5" ry="3" fill="#F4A39D" stroke="none"/>
-        <ellipse cx="81" cy="66" rx="5" ry="3" fill="#F4A39D" stroke="none"/>
-        <path d="M57 65 L63 65 L60 68 Z" fill="#E67E73" stroke-width="1.6"/>
-        <ellipse cx="60" cy="73.5" rx="4.2" ry="4.8" fill="#E67E73"/>
-        <path d="M23 62 L33 64 M22 69 L33 69 M97 62 L87 64 M98 69 L87 69" stroke-width="2"/>
-        <ellipse cx="34" cy="91" rx="11" ry="13" fill="#FFFDF8" transform="rotate(-14 34 91)"/>
-        <circle cx="34" cy="93" r="3.4" fill="#F29B98" stroke="none"/>
-        <circle cx="29" cy="86" r="1.8" fill="#F29B98" stroke="none"/>
-        <circle cx="34" cy="84" r="1.8" fill="#F29B98" stroke="none"/>
-        <circle cx="39" cy="86" r="1.8" fill="#F29B98" stroke="none"/>
-        <ellipse cx="86" cy="91" rx="11" ry="13" fill="#FFFDF8" transform="rotate(14 86 91)"/>
-        <circle cx="86" cy="93" r="3.4" fill="#F29B98" stroke="none"/>
-        <circle cx="81" cy="86" r="1.8" fill="#F29B98" stroke="none"/>
-        <circle cx="86" cy="84" r="1.8" fill="#F29B98" stroke="none"/>
-        <circle cx="91" cy="86" r="1.8" fill="#F29B98" stroke="none"/>
-      </g>
-    </svg>`;
+    /* 首屏试吃小剧场的确定性规则速查表（与 toxic_rules.json 规则号一一对应） */
+    const TASTE_FOODS = {
+      '南瓜': {
+        cat: { level: 'GREEN', ruleId: 'TOX_062', title: '蒸南瓜 · 放心干饭！', line: '啊呜！甜甜的蒸南瓜，开心原地蹦高高！', note: '去皮去籽蒸熟泥，富含膳食纤维，帮猫咪温和调理肠胃。' },
+        dog: { level: 'GREEN', ruleId: 'TOX_062', title: '蒸南瓜 · 放心干饭！', line: '汪呜！南瓜泥太香啦，尾巴摇成小风扇！', note: '无油无盐蒸熟后少量拌粮，帮助狗狗肠胃蠕动。' },
+      },
+      '鸡胸肉': {
+        cat: { level: 'GREEN', ruleId: 'TOX_061', title: '水煮鸡胸 · 放心干饭！', line: '真香！纯肉块吃一口直接蹦起来！', note: '优质低脂高蛋白，清水煮熟撕碎即可作每周 1–2 次加餐。' },
+        dog: { level: 'GREEN', ruleId: 'TOX_061', title: '水煮鸡胸 · 放心干饭！', line: '干饭啦！水煮鸡胸肉好吃到起飞！', note: '去皮去骨水煮无调味，安全又省心的训练与加餐肉源。' },
+      },
+      '牛油果': {
+        cat: { level: 'YELLOW', ruleId: 'TOX_010', title: '牛油果 · 歪头慎喂', line: '闻起来油油的…先用爪子把碗推远半寸', note: '果皮果核含 Persin 毒素且果肉高脂易诱发胰腺炎，不建议喂食。' },
+        dog: { level: 'YELLOW', ruleId: 'TOX_010', title: '牛油果 · 歪头慎喂', line: '歪头犹豫中…油太大了还是别吃吧', note: '高脂且果核易致肠道梗阻，建议避开人类餐桌牛油果。' },
+      },
+      '木糖醇': {
+        cat: { level: 'YELLOW', ruleId: 'TOX_079', title: '木糖醇 · 歪头劝阻', line: '代糖怪怪的，歪头推开不给碰！', note: '虽不如犬类低血糖剧烈，仍不建议猫咪接触含木糖醇人类无糖食品。' },
+        dog: { level: 'RED', ruleId: 'TOX_001', title: '木糖醇 · 当场躺板板！', line: '舔了一口无糖酸奶…啪叽！躺板板警告，快拿走！', note: '极微量即可引发犬类胰岛素骤升、致命低血糖与急性肝衰竭！切勿喂食。' },
+      },
+      '青提': {
+        cat: { level: 'RED', ruleId: 'TOX_003', title: '阳光青提 · 当场躺板板！', line: '碰到一颗葡萄…啪叽！四脚朝天躺板板，绝对不能吃！', note: '葡萄/青提/葡萄干中的酒石酸可引发猫狗急性肾衰竭，无安全剂量！' },
+        dog: { level: 'RED', ruleId: 'TOX_003', title: '阳光青提 · 当场躺板板！', line: '差点咬到青提…啪叽！躺板板警报，快收走！', note: '葡萄与葡萄干可致犬类急性肾衰，哪怕几颗都可能危及生命！' },
+      },
+      '洋葱': {
+        cat: { level: 'RED', ruleId: 'TOX_002', title: '洋葱大蒜 · 当场躺板板！', line: '嗅到葱蒜味…啪叽！躺板板警告，煮熟也有毒！', note: '葱属含正丙基二硫化物，破坏红细胞引发溶血性贫血，外卖洋葱粉也禁碰。' },
+        dog: { level: 'RED', ruleId: 'TOX_002', title: '洋葱大蒜 · 当场躺板板！', line: '沾到蒜泥葱油…啪叽！躺板板，绝对不能喂！', note: '葱蒜韭菜煮熟或脱水成粉依然有毒，可致犬类溶血性贫血。' },
+      },
+      '鸡骨头': {
+        cat: { level: 'RED', ruleId: 'TOX_008', title: '熟鸡骨头 · 当场躺板板！', line: '熟骨头会裂成尖刺…啪叽躺板板，千万别给！', note: '煮熟禽骨咬碎后呈尖锐针片，极易划破食道与肠胃引起内出血。' },
+        dog: { level: 'RED', ruleId: 'TOX_008', title: '熟鸡骨头 · 当场躺板板！', line: '熟鸡骨太危险啦…啪叽躺板板警告！', note: '熟鸡鸭鹅骨易碎裂划伤消化道或引发肠梗阻，严禁投喂剩菜骨头。' },
+      },
+      '卡拉胶': {
+        cat: { level: 'YELLOW', ruleId: 'TOX_030', title: '卡拉胶 · 歪头慎选', line: '软便星猫歪头盯紧…玻璃胃要少碰胶质罐', note: '常见争议增稠胶质，肠胃敏感/易软便猫咪建议优先选无胶主食罐。' },
+        dog: { level: 'YELLOW', ruleId: 'TOX_030', title: '卡拉胶 · 歪头慎选', line: '歪头看看配料表…敏感肠胃少吃点胶质', note: '玻璃胃狗狗长期高频食用含胶零食罐可能引起软便不适。' },
+      },
+    };
+
+    /**
+     * 双物种活态矢量演员生成器（猫 / 狗 × GREEN蹦高高 / YELLOW歪头推碗 / RED啪叽躺板板）
+     * 全部动画仅驱动 SVG 分层 <g> 的 transform 与 opacity，满足 120Hz 8ms 帧预算
+     */
+    function buildPetActorSvg(species = 'cat', level = 'GREEN') {
+      const isDog = species === 'dog';
+      const stateClass = level === 'RED' ? 'state-lie-flat' : level === 'YELLOW' ? 'state-caution-tilt' : 'state-happy-jump';
+      const actorClass = isDog ? 'pet-actor-dog' : 'pet-actor-cat';
+
+      const coat = isDog ? '#E99B42' : '#F3A75C';
+      const earInner = isDog ? '#F5B8B0' : '#F7BDB6';
+      const stripe = isDog ? '#D47E28' : '#C97532';
+
+      // 表情层：绿灯弯月牙笑眼 / 黄灯半眯怀疑眼 / 红灯卡通蚊香晕眼 + 吐小舌头
+      let eyesAndMouth = '';
+      if (level === 'GREEN') {
+        eyesAndMouth = `
+          <path d="M44 55 Q49 49 54 55" fill="none" stroke="#3A2B22" stroke-width="2.8"/>
+          <path d="M66 55 Q71 49 76 55" fill="none" stroke="#3A2B22" stroke-width="2.8"/>
+          <path d="M55 64 Q60 72 65 64 Z" fill="#E87A70" stroke="#3A2B22" stroke-width="2"/>
+        `;
+      } else if (level === 'YELLOW') {
+        eyesAndMouth = `
+          <circle cx="49" cy="55" r="4" fill="#3A2B22"/>
+          <circle cx="47.8" cy="53.6" r="1.4" fill="#fff" stroke="none"/>
+          <path d="M43 50 L55 51.5" stroke="#3A2B22" stroke-width="2.4"/>
+          <circle cx="71" cy="55" r="4" fill="#3A2B22"/>
+          <circle cx="69.8" cy="53.6" r="1.4" fill="#fff" stroke="none"/>
+          <path d="M65 51.5 L77 50" stroke="#3A2B22" stroke-width="2.4"/>
+          <path d="M55 66 Q60 63 65 66" fill="none" stroke="#3A2B22" stroke-width="2.3"/>
+        `;
+      } else {
+        // 红灯躺板板：旋转蚊香晕眼 @ @ + 吐小舌头
+        eyesAndMouth = `
+          <g class="dizzy-eye">
+            <circle cx="48.5" cy="55" r="5.5" fill="#fff" stroke="#3A2B22" stroke-width="2"/>
+            <path d="M48.5 55 m-3 0 a3 3 0 1 1 6 0 a1.8 1.8 0 1 1 -3.6 0" fill="none" stroke="#C8322B" stroke-width="1.8"/>
+          </g>
+          <g class="dizzy-eye">
+            <circle cx="71.5" cy="55" r="5.5" fill="#fff" stroke="#3A2B22" stroke-width="2"/>
+            <path d="M71.5 55 m-3 0 a3 3 0 1 1 6 0 a1.8 1.8 0 1 1 -3.6 0" fill="none" stroke="#C8322B" stroke-width="1.8"/>
+          </g>
+          <path d="M54 64 Q60 68 66 64" fill="none" stroke="#3A2B22" stroke-width="2.2"/>
+          <path d="M58 66 Q60 75 63 66 Z" fill="#F1807B" stroke="#3A2B22" stroke-width="1.8"/>
+        `;
+      }
+
+      // 物种专属耳朵与面部特征
+      const earsAndMuzzle = isDog
+        ? `
+          <g class="actor-ear-l">
+            <path d="M38 42 Q26 16 44 26 Q50 32 49 41 Z" fill="${coat}"/>
+            <path d="M39 38 Q32 23 43 29 Z" fill="${earInner}" stroke="none"/>
+          </g>
+          <g class="actor-ear-r">
+            <path d="M82 42 Q94 16 76 26 Q70 32 71 41 Z" fill="${coat}"/>
+            <path d="M81 38 Q88 23 77 29 Z" fill="${earInner}" stroke="none"/>
+          </g>
+          <ellipse cx="60" cy="54" rx="25" ry="21" fill="${coat}"/>
+          <path d="M56 34 Q60 47 64 34 L68 55 Q74 67 60 74 Q46 67 52 55 Z" fill="#FFFDF8" stroke="none"/>
+          <ellipse cx="60" cy="60" rx="4.2" ry="3.1" fill="#3A2B22"/>
+        `
+        : `
+          <g class="actor-ear-l">
+            <path d="M39 42 L33 21 L52 34 Z" fill="${coat}"/>
+            <path d="M39 38 L36 26 L47 34 Z" fill="${earInner}" stroke="none"/>
+          </g>
+          <g class="actor-ear-r">
+            <path d="M81 42 L87 21 L68 34 Z" fill="${coat}"/>
+            <path d="M81 38 L84 26 L73 34 Z" fill="${earInner}" stroke="none"/>
+          </g>
+          <ellipse cx="60" cy="54" rx="25" ry="21" fill="${coat}"/>
+          <path d="M42 54 Q60 46 78 54 Q80 74 60 75 Q40 74 42 54 Z" fill="#FFFDF8" stroke="none"/>
+          <path d="M55 34 L55 41 M60 33 L60 42 M65 34 L65 41" stroke="${stripe}" stroke-width="2.4"/>
+          <path d="M29 56 L38 58 M28 62 L38 62 M91 56 L82 58 M92 62 L82 62" stroke="#3A2B22" stroke-width="1.8"/>
+          <path d="M57.5 60 L62.5 60 L60 62.6 Z" fill="#E67E73" stroke-width="1.5"/>
+        `;
+
+      // 特效层：绿灯飘爱心闪星 / 黄灯问号 / 红灯躺板板飘小魂魄 + 感叹号
+      let fxLayer = '';
+      if (level === 'GREEN') {
+        fxLayer = `
+          <g class="actor-fx" stroke="none">
+            <path d="M22 28 c0-4 5-4 5 0 c0 3.5-5 6.5-5 6.5 s-5-3-5-6.5 c0-4 5-4 5 0z" fill="#E86A5D"/>
+            <path d="M98 22 l2 5 l5 2 l-5 2 l-2 5 l-2-5 l-5-2 l5-2 z" fill="#E59822"/>
+            <circle cx="96" cy="40" r="2.5" fill="#1F6E53"/>
+          </g>
+        `;
+      } else if (level === 'YELLOW') {
+        fxLayer = `
+          <g class="actor-fx">
+            <text x="93" y="34" font-size="20" font-weight="800" fill="#B26208" stroke="none">?</text>
+          </g>
+        `;
+      } else {
+        fxLayer = `
+          <g class="actor-soul">
+            <path d="M94 34 c0-7 10-7 10 0 c0 5-2 8-5 11 c-3-3-5-6-5-11 z" fill="#FFFFFF" stroke="#C8322B" stroke-width="1.8" opacity="0.92"/>
+            <circle cx="97.5" cy="33" r="1.1" fill="#3A2B22" stroke="none"/>
+            <circle cx="100.5" cy="33" r="1.1" fill="#3A2B22" stroke="none"/>
+          </g>
+          <path d="M18 20 v12" stroke="#C8322B" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="18" cy="38" r="2.3" fill="#C8322B" stroke="none"/>
+        `;
+      }
+
+      // 瓷碗（绿灯盛肉块 / 黄灯被推开 / 红灯放旁边打叉）
+      const bowlLayer = level === 'RED'
+        ? ''
+        : `
+          <g class="actor-bowl" stroke="#3A2B22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M39 95 L81 95 L76 108 L44 108 Z" fill="#FFFDF8"/>
+            <ellipse cx="60" cy="95" rx="21" ry="4.8" fill="#F2E2C4"/>
+            <circle cx="53" cy="94" r="3" fill="#C77B46" stroke-width="1.4"/>
+            <circle cx="60" cy="93" r="3.2" fill="#E58A28" stroke-width="1.4"/>
+            <circle cx="67" cy="94" r="3" fill="#C77B46" stroke-width="1.4"/>
+          </g>
+        `;
+
+      return `<svg class="pet-actor ${actorClass} ${stateClass}" viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isDog ? '狗狗' : '猫咪'}${level === 'RED' ? '躺板板警报动画' : level === 'YELLOW' ? '歪头犹豫动画' : '开心蹦跳动画'}">
+        ${fxLayer}
+        <g class="actor-rig" stroke="#3A2B22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <g class="actor-tail">
+            <path d="M84 82 Q103 74 97 58" fill="none" stroke="${coat}" stroke-width="7"/>
+            <path d="M84 82 Q103 74 97 58" fill="none" stroke="#3A2B22" stroke-width="2.3"/>
+          </g>
+          <ellipse cx="60" cy="79" rx="23" ry="16" fill="${coat}"/>
+          <ellipse cx="60" cy="81" rx="14" ry="11" fill="#FFFDF8" stroke="none"/>
+          <ellipse cx="44" cy="90" rx="7" ry="5.5" fill="#FFFDF8"/>
+          <ellipse cx="76" cy="90" rx="7" ry="5.5" fill="#FFFDF8"/>
+          <circle cx="44" cy="90.5" r="2.2" fill="#F29B98" stroke="none"/>
+          <circle cx="76" cy="90.5" r="2.2" fill="#F29B98" stroke="none"/>
+          <g class="actor-head">
+            ${earsAndMuzzle}
+            <ellipse cx="41" cy="61" rx="4.2" ry="2.5" fill="#F4A39D" stroke="none"/>
+            <ellipse cx="79" cy="61" rx="4.2" ry="2.5" fill="#F4A39D" stroke="none"/>
+            ${eyesAndMouth}
+          </g>
+        </g>
+        ${bowlLayer}
+      </svg>`;
+    }
+
+    /**
+     * 厨房加餐称重小舞台：摇尾巴等开饭的小宠 + 随体重滑块动态堆高的肉块与南瓜瓷碗
+     */
+    function buildKitchenActorSvg(species = 'cat', weightKg = 4.2, cid = 'rc') {
+      const isDog = species === 'dog';
+      const coat = isDog ? '#E99B42' : '#F3A75C';
+      const earInner = '#F7BDB6';
+      const fillRatio = Math.max(0.42, Math.min(1.22, 0.42 + ((weightKg - 1) / 34) * 0.8));
+      const ears = isDog
+        ? `<path d="M23 36 Q14 14 29 22 Q34 27 33 35 Z" fill="${coat}"/><path d="M55 36 Q64 14 49 22 Q44 27 45 35 Z" fill="${coat}"/>`
+        : `<path d="M24 35 L19 18 L34 29 Z" fill="${coat}"/><path d="M24 32 L22 22 L31 29 Z" fill="${earInner}" stroke="none"/><path d="M54 35 L59 18 L44 29 Z" fill="${coat}"/><path d="M54 32 L56 22 L47 29 Z" fill="${earInner}" stroke="none"/>`;
+
+      return `<svg viewBox="0 0 132 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isDog ? '狗狗' : '猫咪'}在陶瓷碗旁摇尾巴等加餐">
+        <g class="kitchen-rig" stroke="#3A2B22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <g class="tail-wag-part">
+            <path d="M18 74 Q4 63 10 46" fill="none" stroke="${coat}" stroke-width="6.5"/>
+            <path d="M18 74 Q4 63 10 46" fill="none" stroke="#3A2B22" stroke-width="2.2"/>
+          </g>
+          <ellipse cx="39" cy="70" rx="19" ry="15" fill="${coat}"/>
+          <ellipse cx="42" cy="72" rx="11" ry="10" fill="#FFFDF8" stroke="none"/>
+          <ellipse cx="29" cy="83" rx="6" ry="4.5" fill="#FFFDF8"/>
+          <ellipse cx="52" cy="83" rx="6" ry="4.5" fill="#FFFDF8"/>
+          ${ears}
+          <ellipse cx="39" cy="45" rx="20" ry="17" fill="${coat}"/>
+          <ellipse cx="40" cy="51" rx="14" ry="10" fill="#FFFDF8" stroke="none"/>
+          <path d="M29 44 Q33 39 37 44" fill="none" stroke="#3A2B22" stroke-width="2.4"/>
+          <path d="M43 44 Q47 39 51 44" fill="none" stroke="#3A2B22" stroke-width="2.4"/>
+          <ellipse cx="25" cy="50" rx="3.4" ry="2" fill="#F4A39D" stroke="none"/>
+          <ellipse cx="53" cy="50" rx="3.4" ry="2" fill="#F4A39D" stroke="none"/>
+          <path d="M36 53 Q40 59 44 53 Z" fill="#E87A70" stroke-width="1.8"/>
+        </g>
+        <!-- 动态随体重堆高的肉块与南瓜瓷碗 -->
+        <g stroke="#3A2B22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <g id="${cid}_bowlFill" class="bowl-fill-group" style="transform:scale(${fillRatio.toFixed(2)}, ${fillRatio.toFixed(2)});">
+            <g class="meat-cubes">
+              <rect x="77" y="61" width="12" height="10" rx="3" fill="#C97343"/>
+              <rect x="91" y="59" width="13" height="11" rx="3" fill="#E89A2C"/>
+              <rect x="103" y="62" width="11" height="9" rx="3" fill="#B5653B"/>
+              <circle cx="88" cy="57" r="5" fill="#F2B84B"/>
+              <circle cx="99" cy="56" r="4.8" fill="#D47E46"/>
+              <circle cx="94" cy="51" r="4.2" fill="#E89A2C"/>
+            </g>
+          </g>
+          <path d="M70 70 L122 70 L116 88 Q115 91 111 91 L81 91 Q77 91 76 88 Z" fill="#FFFDF8"/>
+          <ellipse cx="96" cy="70" rx="26" ry="5.5" fill="#F5E5C8"/>
+          <path d="M84 80 Q96 85 108 80" fill="none" stroke="#1F6E53" stroke-width="2.2"/>
+        </g>
+      </svg>`;
+    }
+
+    /* 轻量 Web Audio 拟真宠物音效合成器（零外部音频文件，遵守 CSP 与静音开关） */
+    let sfxEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!sfxEnabled) return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function playReactionSfx(kind = 'boop') {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const playTone = (freqStart, freqEnd, startOffset, duration, type = 'sine', peak = 0.09) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freqStart, now + startOffset);
+          if (freqEnd !== freqStart) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + startOffset + duration);
+          }
+          gain.gain.setValueAtTime(0.001, now + startOffset);
+          gain.gain.linearRampToValueAtTime(peak, now + startOffset + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        if (kind === 'GREEN') {
+          playTone(523.25, 523.25, 0, 0.11, 'triangle', 0.09);
+          playTone(659.25, 659.25, 0.08, 0.11, 'triangle', 0.09);
+          playTone(783.99, 880, 0.16, 0.18, 'sine', 0.1);
+        } else if (kind === 'YELLOW') {
+          playTone(349.23, 392.0, 0, 0.15, 'triangle', 0.08);
+          playTone(392.0, 466.16, 0.14, 0.16, 'sine', 0.07);
+        } else if (kind === 'RED') {
+          playTone(440, 260, 0, 0.14, 'sawtooth', 0.055);
+          playTone(250, 120, 0.12, 0.18, 'triangle', 0.08);
+          playTone(115, 58, 0.28, 0.14, 'sine', 0.11);
+        } else {
+          playTone(480, 660, 0, 0.075, 'sine', 0.07);
+        }
+      } catch {
+        // 静默兜底，不影响交互主链路
+      }
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById('sfxToggleBtn');
+      btn.classList.toggle('sfx-muted', !sfxEnabled);
+      btn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
+      btn.title = sfxEnabled ? '音效已开启' : '音效已静音';
+      document.getElementById('sfxIconOn').classList.toggle('hidden', !sfxEnabled);
+      document.getElementById('sfxIconOff').classList.toggle('hidden', sfxEnabled);
+      if (sfxEnabled) playReactionSfx('boop');
+      showToast(sfxEnabled ? '已开启宠物音效' : '已静音');
+    }
 
     let token = localStorage.getItem('pfm_token') || '';
     let pets = [];
     let activePet = null;
     let preferredSpecies = 'cat';
     let quipIndex = 0;
+    let currentTasteFood = null;
     let selectedTags = new Set();
     let conversationHistory = [];
     let pendingImageBase64 = null;
@@ -1830,10 +2515,24 @@
 
     let cachedRulesData = null;
     let kbActiveGroup = 'all';
+    let kbActiveTab = 'brands';
+    let cachedBrandFoods = [];
+    let brandActiveOrigin = '全部';
+    let pkSelectedIds = [];
+    let pickedFridgeSet = new Set();
+    let speakingStripEl = null;
+    let speakingActorEl = null;
+    let speakingFallbackTimer = null;
+    let currentPosterShareText = '';
 
+    const mainSplitEl = document.getElementById('mainSplit');
     const streamEl = document.getElementById('chatMain');
     const chatInputEl = document.getElementById('chatInput');
     const scrollJumpBtn = document.getElementById('scrollJumpBtn');
+
+    function getScrollBox() {
+      return window.innerWidth >= 1024 ? streamEl : mainSplitEl;
+    }
 
     function escapeHtml(str) {
       return String(str == null ? '' : str)
@@ -1849,7 +2548,7 @@
       el.textContent = msg;
       el.classList.add('is-visible');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2500);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 1600);
     }
 
     async function copyText(text, okMsg) {
@@ -1873,20 +2572,74 @@
     }
 
     function updateNearBottom() {
-      const gap = streamEl.scrollHeight - streamEl.scrollTop - streamEl.clientHeight;
+      const box = getScrollBox();
+      const gap = box.scrollHeight - box.scrollTop - box.clientHeight;
       userNearBottom = gap <= 80;
       if (userNearBottom) scrollJumpBtn.classList.remove('is-visible');
     }
     streamEl.addEventListener('scroll', updateNearBottom, { passive: true });
+    mainSplitEl.addEventListener('scroll', updateNearBottom, { passive: true });
 
     function scrollToBottom(force = false) {
+      const box = getScrollBox();
       if (force || userNearBottom) {
-        streamEl.scrollTop = streamEl.scrollHeight;
+        box.scrollTop = box.scrollHeight;
         scrollJumpBtn.classList.remove('is-visible');
         userNearBottom = true;
       } else {
         scrollJumpBtn.classList.add('is-visible');
       }
+    }
+
+    /* ============ 冰箱剩料一键点选（零打字直通排雷+称重） ============ */
+    function pickFridgeIng(ing, btnEl) {
+      if (pickedFridgeSet.has(ing)) {
+        pickedFridgeSet.delete(ing);
+        if (btnEl) btnEl.classList.remove('selected');
+      } else {
+        if (pickedFridgeSet.size >= 6) {
+          showToast('一次最多点选 6 样冰箱食材');
+          return;
+        }
+        pickedFridgeSet.add(ing);
+        if (btnEl) btnEl.classList.add('selected');
+      }
+      playReactionSfx(ing === '洋葱' ? 'YELLOW' : 'boop');
+      renderFridgeBar();
+    }
+
+    function renderFridgeBar() {
+      const bar = document.getElementById('fridgeActionBar');
+      const txt = document.getElementById('fridgePickedText');
+      const arr = Array.from(pickedFridgeSet);
+      if (!arr.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      txt.textContent = `已选 ${arr.length} 样：${arr.join('、')}`;
+    }
+
+    function clearFridgeSelection() {
+      pickedFridgeSet.clear();
+      document.querySelectorAll('#fridgeChipGrid .fridge-chip').forEach((c) => c.classList.remove('selected'));
+      renderFridgeBar();
+    }
+
+    function submitFridgeSelection() {
+      const arr = Array.from(pickedFridgeSet);
+      if (!arr.length) return;
+      const spWord = getCurrentSpecies() === 'dog' ? '狗狗' : '猫咪';
+      const wStr = activePet?.weight_kg ? `${activePet.weight_kg}kg ` : '';
+      const promptMsg = `冰箱里剩${arr.join('、')}，给 ${wStr}${activePet?.breed || spWord}煮顿加餐`;
+      clearFridgeSelection();
+      sendMessage(promptMsg);
+    }
+
+    function quickCheckSampleBarcode() {
+      pendingBarcode = '3182550702157';
+      renderAttachBar();
+      sendMessage('帮我按条码 3182550702157 查这款皇家犬粮的配料表安不安全');
     }
 
     function autoGrowInput() {
@@ -1911,40 +2664,165 @@
       document.getElementById('spCatBtn').classList.toggle('active', sp === 'cat');
       document.getElementById('spDogBtn').classList.toggle('active', sp === 'dog');
       document.getElementById('petAvatarImg').src = sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp';
-      const quips = sp === 'dog' ? DOG_QUIPS : CAT_QUIPS;
-      document.getElementById('heroQuip').textContent = quips[quipIndex % quips.length];
+      if (currentTasteFood) {
+        playTasteDemo(currentTasteFood, null);
+      } else {
+        const quips = sp === 'dog' ? DOG_QUIPS : CAT_QUIPS;
+        document.getElementById('heroQuip').textContent = quips[quipIndex % quips.length];
+      }
     }
 
     function quickSwitchSpecies(sp) {
       preferredSpecies = sp;
       const matched = pets.find((p) => p.species === sp);
-      if (matched) {
-        activePet = matched;
-      } else if (activePet && activePet.species !== sp) {
-        activePet = null;
-      }
+      if (matched) activePet = matched;
+      else if (activePet && activePet.species !== sp) activePet = null;
       quipIndex = 0;
       renderPetCapsule();
       syncSpeciesUI();
-      showToast(sp === 'dog' ? '已切到狗狗检测标准' : '已切到猫咪检测标准');
+      showToast(sp === 'dog' ? '已切到狗狗试吃标准' : '已切到猫咪试吃标准');
     }
 
-    function boopMascot() {
+    /* 首屏「活宠物试吃小剧场」：点一下食物，现场演出蹦高高 / 歪头推碗 / 啪叽躺板板 */
+    function playTasteDemo(foodKey, chipEl) {
+      const entry = TASTE_FOODS[foodKey];
+      if (!entry) {
+        openDrawer('rules', foodKey);
+        return;
+      }
+      currentTasteFood = foodKey;
+      const sp = getCurrentSpecies();
+      const info = entry[sp] || entry.cat;
+
+      document.querySelectorAll('#tasteFoodRail .food-chip').forEach((btn) => {
+        btn.classList.toggle('active-taste', btn.getAttribute('data-food') === foodKey);
+      });
+
+      const heroCard = document.getElementById('petHeroCard');
+      heroCard.classList.remove('mood-GREEN', 'mood-YELLOW', 'mood-RED');
+      heroCard.classList.add('mood-' + info.level);
+
+      const stage = document.getElementById('heroTastingStage');
+      stage.innerHTML = '';
+      // 触发重排以允许连续点击同款食物重播躺板板/蹦跳动画
+      void stage.offsetWidth;
+      stage.innerHTML = buildPetActorSvg(sp, info.level);
+      playReactionSfx(info.level);
+
+      const quipEl = document.getElementById('heroQuip');
+      quipEl.textContent = info.line;
+      quipEl.classList.add('pop');
+      setTimeout(() => quipEl.classList.remove('pop'), 220);
+
+      document.getElementById('heroStageHint').textContent =
+        info.level === 'RED' ? '点我拍醒' : info.level === 'YELLOW' ? '再演一遍' : '再蹦一下';
+
+      const stampLabel = info.level === 'RED' ? '禁喂 · 躺板板' : info.level === 'YELLOW' ? '慎喂 · 歪头看' : '放心 · 开心蹦';
+      const bar = document.getElementById('tasteResultBar');
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <div class="taste-result-top">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <span class="stamp ${info.level}">${stampLabel}</span>
+            <strong style="font-size:13.5px;color:var(--ink);">${escapeHtml(info.title)}</strong>
+          </div>
+          <span class="kb-rule-id">毒理词典 #${escapeHtml(String(info.ruleId || '').replace(/^TOX_/, ''))}</span>
+        </div>
+        <div class="taste-result-desc">${escapeHtml(info.note)}</div>
+        <div class="taste-result-actions">
+          <button type="button" class="btn sm ${info.level === 'RED' ? 'danger' : 'primary'}" onclick="sendTasteToChat('${escapeHtml(foodKey)}')">
+            ${info.level === 'RED' ? '出完整急救卡与交接单' : '结合我家档案深度核验'}
+          </button>
+          <button type="button" class="btn sm" onclick="exportTastePoster('${escapeHtml(foodKey)}')">${info.level === 'RED' ? '生成躺板板海报' : '生成试吃海报'}</button>
+          <button type="button" class="btn sm ghost" onclick="wakePet()">恢复合照</button>
+        </div>
+      `;
+    }
+
+    function exportTastePoster(foodKey) {
+      const sp = getCurrentSpecies();
+      const info = TASTE_FOODS[foodKey]?.[sp] || TASTE_FOODS[foodKey]?.cat;
+      if (!info) return;
+      const cleanId = String(info.ruleId || '').replace(/^TOX_/, '#');
+      exportVerdictPoster({
+        level: info.level,
+        species: sp,
+        headline: info.title,
+        points: [info.line, info.note],
+        tip: info.level === 'RED'
+          ? '立刻收走食物切勿盲目催吐，若已误食请保留包装照片并尽快联系附近 24 小时宠物医院。'
+          : info.level === 'YELLOW'
+          ? '敏感体质与易软便毛孩子建议避开，切勿把人类餐桌调味食品当零食喂。'
+          : '无油无盐水煮或蒸熟后少量作加餐，不要超过全天热量的 15%。',
+        source: `依据：猫狗毒理词典 ${cleanId}（兽医毒理共识）`,
+        shareText: `【宠食照妖镜 · ${info.title}】\n${info.line}\n${info.note}\n依据：猫狗毒理词典 ${cleanId}`,
+      });
+    }
+
+    function triggerTangbanbanHook() {
+      quickSwitchSpecies('dog');
+      playTasteDemo('木糖醇', null);
+    }
+
+    function sendTasteToChat(foodKey) {
+      const spWord = getCurrentSpecies() === 'dog' ? '狗' : '猫';
+      const entry = TASTE_FOODS[foodKey]?.[getCurrentSpecies()];
+      if (entry && entry.level === 'RED') {
+        sendMessage(`我家${spWord}刚才不小心舔了一点${foodKey}，现在怎么办？`);
+      } else {
+        sendMessage(`我家${spWord}能吃${foodKey}吗？`);
+      }
+    }
+
+    function wakePet() {
+      currentTasteFood = null;
+      document.querySelectorAll('#tasteFoodRail .food-chip').forEach((b) => b.classList.remove('active-taste'));
+      const heroCard = document.getElementById('petHeroCard');
+      heroCard.classList.remove('mood-GREEN', 'mood-YELLOW', 'mood-RED');
+      document.getElementById('heroTastingStage').innerHTML =
+        '<img class="hero-art-img" src="/assets/hero-pets.webp" alt="可爱橘猫和小柯基趴在瓷碗边" width="578" height="460" />';
+      document.getElementById('heroStageHint').textContent = '摸摸头';
+      document.getElementById('tasteResultBar').classList.add('hidden');
+      const quips = getCurrentSpecies() === 'dog' ? DOG_QUIPS : CAT_QUIPS;
+      document.getElementById('heroQuip').textContent = quips[0];
+    }
+
+    function onHeroStageTap() {
       const btn = document.getElementById('heroArtBtn');
       const quipEl = document.getElementById('heroQuip');
-      quipIndex += 1;
-      const quips = getCurrentSpecies() === 'dog' ? DOG_QUIPS : CAT_QUIPS;
-      quipEl.textContent = quips[quipIndex % quips.length];
       btn.classList.add('boop');
       quipEl.classList.add('pop');
       setTimeout(() => {
         btn.classList.remove('boop');
         quipEl.classList.remove('pop');
       }, 260);
+
+      if (currentTasteFood) {
+        const info = TASTE_FOODS[currentTasteFood]?.[getCurrentSpecies()];
+        if (info && info.level === 'RED') {
+          playReactionSfx('boop');
+          showToast('已拍醒！记住千万别喂 ' + currentTasteFood);
+          wakePet();
+          return;
+        }
+        playTasteDemo(currentTasteFood, null);
+        return;
+      }
+
+      playReactionSfx('boop');
+      quipIndex += 1;
+      const quips = getCurrentSpecies() === 'dog' ? DOG_QUIPS : CAT_QUIPS;
+      quipEl.textContent = quips[quipIndex % quips.length];
     }
 
-    function quickLookupRule(keyword) {
-      openDrawer('rules', keyword);
+    function replayTheater(containerEl, species, level) {
+      const svgWrap = containerEl.querySelector('.theater-svg-slot');
+      if (!svgWrap) return;
+      svgWrap.innerHTML = '';
+      void svgWrap.offsetWidth;
+      svgWrap.innerHTML = buildPetActorSvg(species, level);
+      playReactionSfx(level);
+      showToast(level === 'RED' ? '再演一遍躺板板：千万别喂！' : level === 'YELLOW' ? '歪头提醒：谨慎控量哦' : '开心蹦高高：可以放心吃！');
     }
 
     async function api(path, method = 'GET', body = null) {
@@ -2168,7 +3046,6 @@
       showToast(successMsg);
     }
 
-    /* 90 条知识库百科加载与检索 */
     async function loadRulesKnowledgeBase(presetQuery = '') {
       const searchEl = document.getElementById('kbSearchInput');
       if (typeof presetQuery === 'string') {
@@ -2181,7 +3058,7 @@
           cachedRulesData = res.data;
           renderKbGroups();
         } catch {
-          document.getElementById('kbMetaCount').textContent = '知识库加载失败，请稍后重试';
+          document.getElementById('kbMetaCount').textContent = '规则库加载失败，请稍后重试';
           return;
         }
       } else {
@@ -2233,7 +3110,7 @@
         card.innerHTML = `
           <div class="kb-rule-top">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="stamp" style="background:${r.level === 'RED' ? 'var(--red)' : r.level === 'YELLOW' ? 'var(--amber)' : 'var(--green)'};color:#fff;">${levelStamp[r.level]}</span>
+              <span class="stamp ${escapeHtml(r.level)}">${levelStamp[r.level]}</span>
               <span class="kb-rule-name">${escapeHtml(r.name)}</span>
               <span style="font-size:11.5px;color:var(--ink-secondary);">${escapeHtml(spText)}</span>
             </div>
@@ -2256,23 +3133,217 @@
 
     document.getElementById('kbSearchInput').addEventListener('input', renderKbList);
 
+    /* ============ 热门宠粮 & 两款配料 PK 引擎 ============ */
+    function switchKbTab(tab) {
+      kbActiveTab = tab === 'dict' ? 'dict' : 'brands';
+      const isBrands = kbActiveTab === 'brands';
+      document.getElementById('kbTabBrands').classList.toggle('active', isBrands);
+      document.getElementById('kbTabBrands').setAttribute('aria-selected', isBrands ? 'true' : 'false');
+      document.getElementById('kbTabDict').classList.toggle('active', !isBrands);
+      document.getElementById('kbTabDict').setAttribute('aria-selected', !isBrands ? 'true' : 'false');
+      document.getElementById('kbBrandsView').classList.toggle('hidden', !isBrands);
+      document.getElementById('kbDictView').classList.toggle('hidden', isBrands);
+      if (isBrands) {
+        loadBrandCatalog();
+      } else {
+        loadRulesKnowledgeBase();
+      }
+    }
+
+    async function loadBrandCatalog() {
+      const sp = getCurrentSpecies();
+      const allergens = (activePet?.allergens || []).join(',');
+      const metaEl = document.getElementById('brandMetaCount');
+      metaEl.textContent = '正在实时核验国产/进口宠粮配料…';
+      try {
+        const qs = new URLSearchParams({ species: sp, allergens });
+        const res = await fetch('/api/rules/brands?' + qs.toString()).then((r) => r.json());
+        cachedBrandFoods = res.data?.items || [];
+        renderBrandOrigins();
+        renderBrandList();
+      } catch {
+        metaEl.textContent = '宠粮对照库加载未成功，请稍后再试';
+      }
+    }
+
+    function renderBrandOrigins() {
+      const origins = ['全部', '国产', '进口', '餐桌人食'];
+      const wrap = document.getElementById('brandOriginFilters');
+      wrap.innerHTML = '';
+      origins.forEach((orig) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tag-btn' + (brandActiveOrigin === orig ? ' selected' : '');
+        btn.textContent = orig;
+        btn.addEventListener('click', () => {
+          brandActiveOrigin = orig;
+          renderBrandOrigins();
+          renderBrandList();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderBrandList() {
+      const q = document.getElementById('brandSearchInput').value.trim().toLowerCase();
+      let items = cachedBrandFoods || [];
+      if (brandActiveOrigin !== '全部') {
+        items = items.filter((b) => b.origin === brandActiveOrigin);
+      }
+      if (q) {
+        items = items.filter((b) =>
+          `${b.name} ${b.brand} ${b.category} ${b.ingredients_text} ${b.highlights}`.toLowerCase().includes(q)
+        );
+      }
+      const spName = getCurrentSpecies() === 'dog' ? '狗狗' : '猫咪';
+      document.getElementById('brandMetaCount').textContent =
+        `按当前${spName}标准实时判定 · 共 ${items.length} 款（已选 ${pkSelectedIds.length}/2 款去 PK）`;
+      document.getElementById('clearPkBtn').classList.toggle('hidden', pkSelectedIds.length === 0);
+
+      const wrap = document.getElementById('brandFoodList');
+      if (!items.length) {
+        wrap.innerHTML = '<div class="empty-state">没搜到这款宠粮，关掉面板直接拍包装背面配料表查更准。</div>';
+        return;
+      }
+      const levelLabel = { RED: '禁喂', YELLOW: '慎喂', GREEN: '放心' };
+      wrap.innerHTML = '';
+      items.forEach((b) => {
+        const picked = pkSelectedIds.includes(b.id);
+        const card = document.createElement('div');
+        card.className = `brand-card ${escapeHtml(b.level)}${picked ? ' pk-picked' : ''}`;
+        const hitSummary = b.risk_hits?.length
+          ? `风险命中：${b.risk_hits.slice(0, 3).map((h) => h.keyword).join('、')}`
+          : '未命中高危红线，配方干净';
+        card.innerHTML = `
+          <div class="kb-rule-top">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="stamp ${escapeHtml(b.level)}">${levelLabel[b.level] || b.level}</span>
+              <span class="kb-rule-name">${escapeHtml(b.name)}</span>
+            </div>
+            <span class="brand-origin-tag">${escapeHtml(b.origin)}</span>
+          </div>
+          <div class="brand-ing-preview">${escapeHtml(b.highlights)} · <span style="color:var(--ink);font-weight:600;">${escapeHtml(hitSummary)}</span></div>
+          <div class="brand-card-foot">
+            <span class="brand-stats">蛋白 ${escapeHtml(b.protein_pct)}% · 约 ¥${escapeHtml(b.price_per_kg)}/kg</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn sm ${picked ? 'primary' : 'ghost'} pk-pick-btn">${picked ? '已选 PK ✓' : '选去 PK'}</button>
+              <button type="button" class="btn sm ghost pk-ask-btn">深度查</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('.pk-pick-btn').addEventListener('click', () => togglePkPick(b.id));
+        card.querySelector('.pk-ask-btn').addEventListener('click', () => {
+          closeDrawer();
+          sendMessage(`帮我仔细看看「${b.name}」的配料表：${b.ingredients_text}`);
+        });
+        wrap.appendChild(card);
+      });
+    }
+
+    function togglePkPick(foodId) {
+      if (pkSelectedIds.includes(foodId)) {
+        pkSelectedIds = pkSelectedIds.filter((id) => id !== foodId);
+        document.getElementById('pkResultPanel').classList.add('hidden');
+      } else {
+        if (pkSelectedIds.length >= 2) pkSelectedIds.shift();
+        pkSelectedIds.push(foodId);
+      }
+      renderBrandList();
+      if (pkSelectedIds.length === 2) {
+        compareFoods(pkSelectedIds[0], pkSelectedIds[1]);
+      } else {
+        playReactionSfx('boop');
+        showToast('已选第 1 款，再挑 1 款立即出对比 PK');
+      }
+    }
+
+    function clearPkSelection() {
+      pkSelectedIds = [];
+      document.getElementById('pkResultPanel').classList.add('hidden');
+      renderBrandList();
+    }
+
+    function runDemoBrandPk() {
+      const sp = getCurrentSpecies();
+      const pair = sp === 'dog' ? ['FOOD_07', 'FOOD_08'] : ['FOOD_01', 'FOOD_09'];
+      pkSelectedIds = [...pair];
+      renderBrandList();
+      compareFoods(pair[0], pair[1]);
+    }
+
+    async function compareFoods(idA, idB) {
+      const panel = document.getElementById('pkResultPanel');
+      panel.classList.remove('hidden');
+      panel.innerHTML = '<div style="font-size:12.5px;color:var(--ink-secondary);">正在过 90 条毒理与位次规则库进行 PK…</div>';
+      try {
+        const res = await api('/api/rules/compare', 'POST', {
+          id_a: idA,
+          id_b: idB,
+          species: getCurrentSpecies(),
+          allergens: activePet?.allergens || [],
+        });
+        const { a, b, verdict } = res.data;
+        const levelLabel = { RED: '禁喂', YELLOW: '慎喂', GREEN: '放心' };
+        const aWin = a.safety_score >= b.safety_score;
+        const bWin = b.safety_score > a.safety_score;
+        const renderCol = (item, isWinner) => `
+          <div class="pk-col ${escapeHtml(item.level)}${isWinner ? ' winner' : ''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+              <span class="stamp ${escapeHtml(item.level)}">${levelLabel[item.level]}</span>
+              ${isWinner ? '<span style="font-size:11px;font-weight:800;color:var(--seal);">更稳妥</span>' : ''}
+            </div>
+            <div class="pk-name">${escapeHtml(item.name)}</div>
+            <div class="pk-score-num">${item.safety_score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-secondary);"> 分</span></div>
+            <div class="pk-meter-track"><div class="pk-meter-fill" style="transform:scaleX(${Math.max(0.08, item.safety_score / 100).toFixed(2)});"></div></div>
+            <div class="pk-meta">¥${escapeHtml(item.price_per_kg)}/kg · 蛋白 ${escapeHtml(item.protein_pct)}%</div>
+            <div class="pk-meta" style="margin-top:3px;">${item.risk_hits.length ? '踩雷：' + escapeHtml(item.risk_hits.map((h) => h.keyword).join('、')) : '零风险命中'}</div>
+          </div>
+        `;
+        panel.innerHTML = `
+          <div class="pk-panel-head">
+            <strong style="font-size:13.5px;color:var(--ink);">两款配料确定性 PK 结果</strong>
+            <button type="button" class="link-btn" onclick="clearPkSelection()">重选</button>
+          </div>
+          <div class="pk-grid">${renderCol(a, aWin)}${renderCol(b, bWin)}</div>
+          <div class="pk-verdict">${escapeHtml(verdict)}</div>
+        `;
+        playReactionSfx(a.level === 'RED' || b.level === 'RED' ? 'RED' : 'GREEN');
+      } catch {
+        panel.innerHTML = '<div style="font-size:12.5px;color:var(--red-ink);">PK 对比未完成，请重新选择两款试一次。</div>';
+      }
+    }
+
+    document.getElementById('brandSearchInput').addEventListener('input', renderBrandList);
+
     function openDrawer(mode, presetQuery = '') {
       const backdrop = document.getElementById('drawerBackdrop');
       backdrop.classList.add('is-open');
       backdrop.setAttribute('aria-hidden', 'false');
       const isHist = mode === 'history';
-      const isRules = mode === 'rules';
+      const isPk = mode === 'pk';
+      const isRules = mode === 'rules' || isPk;
       document.getElementById('drawerTitle').textContent = isRules
-        ? '猫狗饮食安全知识库（90条）'
+        ? '热门宠粮 PK 与食安词典'
         : isHist
         ? '最近核验记录'
         : '毛孩子档案';
       document.getElementById('drawerProfilePane').classList.toggle('hidden', isHist || isRules);
       document.getElementById('drawerRulesPane').classList.toggle('hidden', !isRules);
       document.getElementById('drawerHistoryPane').classList.toggle('hidden', !isHist);
-      if (isRules) loadRulesKnowledgeBase(presetQuery);
-      else if (isHist) loadHistory();
-      else loadPets();
+      if (isPk) {
+        switchKbTab('brands');
+      } else if (isRules) {
+        if (presetQuery) {
+          switchKbTab('dict');
+          loadRulesKnowledgeBase(presetQuery);
+        } else {
+          switchKbTab('dict');
+        }
+      } else if (isHist) {
+        loadHistory();
+      } else {
+        loadPets();
+      }
     }
 
     function closeDrawer() {
@@ -2288,8 +3359,12 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDrawer();
+        closePosterModal();
         toggleBarcodeTray(false);
       }
+    });
+    document.getElementById('posterModal').addEventListener('click', (e) => {
+      if (e.target.id === 'posterModal') closePosterModal();
     });
 
     async function loadHistory() {
@@ -2299,7 +3374,7 @@
         const res = await api('/api/food/history');
         const items = res.data || [];
         if (!items.length) {
-          wrap.innerHTML = '<div class="empty-state">还没有核验记录。<br/>回到首页点一个场景或食物标签马上试试。</div>';
+          wrap.innerHTML = '<div class="empty-state">还没有核验记录。<br/>回到首页点一个食物芯片或场景马上试试。</div>';
           return;
         }
         const levelLabel = { RED: '禁喂', YELLOW: '慎喂', GREEN: '放心' };
@@ -2446,39 +3521,319 @@
       rec.start();
     }
 
-    function toggleSpeakText(text, btn) {
-      if (!('speechSynthesis' in window)) {
-        copyText(text, '当前设备不支持朗读，已为你复制 30 秒口播版');
-        return;
-      }
-      if (speakingBtn === btn && window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        btn.textContent = '朗读 30 秒版';
+    function stopSpeakingVisuals() {
+      clearTimeout(speakingFallbackTimer);
+      speakingFallbackTimer = null;
+      if (speakingBtn) {
+        speakingBtn.textContent = '播报 30 秒版';
         speakingBtn = null;
+      }
+      if (speakingStripEl) {
+        speakingStripEl.classList.remove('is-playing');
+        speakingStripEl = null;
+      }
+      if (speakingActorEl) {
+        speakingActorEl.classList.remove('is-speaking');
+        speakingActorEl = null;
+      }
+    }
+
+    function toggleSpeakText(text, btn, cardEl) {
+      const stripEl = cardEl ? cardEl.querySelector('.voice-strip') : null;
+      const actorEl = cardEl ? (cardEl.querySelector('.pet-theater-btn') || cardEl.querySelector('.kitchen-actor')) : null;
+      if (speakingBtn === btn) {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        stopSpeakingVisuals();
         return;
       }
-      if (speakingBtn) speakingBtn.textContent = '朗读 30 秒版';
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN';
-      u.rate = 1.04;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopSpeakingVisuals();
+
       speakingBtn = btn;
-      btn.textContent = '停止朗读';
-      u.onend = u.onerror = () => {
-        btn.textContent = '朗读 30 秒版';
-        if (speakingBtn === btn) speakingBtn = null;
-      };
-      window.speechSynthesis.speak(u);
+      speakingStripEl = stripEl;
+      speakingActorEl = actorEl;
+      btn.textContent = '停止播报';
+      if (stripEl) stripEl.classList.add('is-playing');
+      if (actorEl) actorEl.classList.add('is-speaking');
+      playReactionSfx('boop');
+
+      const estimatedMs = Math.max(4500, Math.min(18000, String(text || '').length * 165));
+      speakingFallbackTimer = setTimeout(() => {
+        if (speakingBtn === btn) stopSpeakingVisuals();
+      }, estimatedMs);
+
+      if ('speechSynthesis' in window) {
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'zh-CN';
+          u.rate = 1.04;
+          u.onend = () => {
+            // 若真机朗读正常完成则收起波形；若无语音引擎瞬退则保留波形演示
+            if (u._startedAt && Date.now() - u._startedAt > 900 && speakingBtn === btn) {
+              stopSpeakingVisuals();
+            }
+          };
+          u._startedAt = Date.now();
+          window.speechSynthesis.speak(u);
+        } catch {
+          // 无声环境下保持波形视觉反馈
+        }
+      }
+    }
+
+    /* ============ HTML5 Canvas 2D 本地安检签海报生成器（零外部依赖，可一键保存发家庭群） ============ */
+    function drawPosterRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawPosterWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+      const chars = Array.from(String(text || ''));
+      let line = '';
+      let curY = y;
+      let lines = 0;
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines++;
+          if (lines >= maxLines) {
+            ctx.fillText(line.slice(0, -1) + '…', x, curY);
+            return curY + lineHeight;
+          }
+          ctx.fillText(line, x, curY);
+          line = chars[i];
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, curY);
+        curY += lineHeight;
+      }
+      return curY;
+    }
+
+    function drawPosterMascot(ctx, cx, cy, species, level) {
+      const isDog = species === 'dog';
+      const coat = isDog ? '#E99B42' : '#F3A75C';
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (level === 'RED') ctx.rotate(Math.PI);
+
+      ctx.strokeStyle = '#3A2B22';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // 耳朵
+      ctx.fillStyle = coat;
+      if (isDog) {
+        ctx.beginPath(); ctx.ellipse(-34, -22, 14, 24, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(34, -22, 14, 24, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(-36, -12); ctx.lineTo(-42, -46); ctx.lineTo(-14, -28); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(36, -12); ctx.lineTo(42, -46); ctx.lineTo(14, -28); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      // 脑袋
+      ctx.beginPath(); ctx.ellipse(0, 0, 44, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFDF8';
+      ctx.beginPath(); ctx.ellipse(0, 12, 30, 20, 0, 0, Math.PI * 2); ctx.fill();
+      // 腮红
+      ctx.fillStyle = '#F4A39D';
+      ctx.beginPath(); ctx.ellipse(-26, 9, 7, 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(26, 9, 7, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+      // 表情
+      if (level === 'GREEN') {
+        ctx.beginPath(); ctx.arc(-15, -2, 8, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+        ctx.beginPath(); ctx.arc(15, -2, 8, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+        ctx.fillStyle = '#E87A70';
+        ctx.beginPath(); ctx.arc(0, 14, 8, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (level === 'YELLOW') {
+        ctx.fillStyle = '#3A2B22';
+        ctx.beginPath(); ctx.arc(-15, -2, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(15, -2, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-24, -12); ctx.lineTo(-6, -9); ctx.moveTo(24, -12); ctx.lineTo(6, -9); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-8, 16); ctx.quadraticCurveTo(0, 11, 8, 16); ctx.stroke();
+      } else {
+        // 躺板板晕眼 + 吐小舌头
+        ctx.strokeStyle = '#C8322B';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(-15, -2, 7, 0, Math.PI * 1.6); ctx.stroke();
+        ctx.beginPath(); ctx.arc(15, -2, 7, 0, Math.PI * 1.6); ctx.stroke();
+        ctx.strokeStyle = '#3A2B22';
+        ctx.fillStyle = '#F1807B';
+        ctx.beginPath(); ctx.ellipse(0, 21, 6, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function exportVerdictPoster(opts) {
+      const W = 750;
+      const H = 1000;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const level = opts.level || 'GREEN';
+      const theme = level === 'RED'
+        ? { banner: '#FCEBE9', accent: '#C8322B', accentInk: '#7F1D1D', pill: '禁喂 · 当场躺板板' }
+        : level === 'YELLOW'
+        ? { banner: '#FDEECB', accent: '#B26208', accentInk: '#6B3A07', pill: '慎喂 · 歪头推碗' }
+        : { banner: '#E9F3E6', accent: '#1F6E53', accentInk: '#144A36', pill: opts.isRecipe ? '自制加餐 · 称重单' : '放心 · 开心蹦高高' };
+
+      // 背景底纸
+      ctx.fillStyle = '#FAF6EE';
+      ctx.fillRect(0, 0, W, H);
+
+      // 主卡片外框
+      drawPosterRoundedRect(ctx, 32, 32, W - 64, H - 64, 30);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#E5D8C1';
+      ctx.stroke();
+
+      // 顶部宠物情绪舞台横幅
+      drawPosterRoundedRect(ctx, 52, 52, W - 104, 210, 22);
+      ctx.fillStyle = theme.banner;
+      ctx.fill();
+
+      // 品牌眉标
+      ctx.fillStyle = '#2E231C';
+      ctx.font = 'bold 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('宠食照妖镜 · 家庭防乱喂安检签', 82, 102);
+
+      // 结论大印章
+      drawPosterRoundedRect(ctx, 82, 126, 252, 52, 14);
+      ctx.fillStyle = theme.accent;
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(theme.pill, 102, 161);
+
+      // 当前档案标签
+      const petTag = activePet
+        ? `当前档案：${activePet.breed || (opts.species === 'dog' ? '狗狗' : '猫咪')}${activePet.weight_kg ? ' · ' + activePet.weight_kg + 'kg' : ''}`
+        : `判定对象：${opts.species === 'dog' ? '狗狗标准' : '猫咪标准'}`;
+      ctx.fillStyle = '#65554A';
+      ctx.font = '600 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(petTag, 82, 222);
+
+      // 右上角手绘宠物反应头像
+      drawPosterMascot(ctx, W - 148, 158, opts.species || getCurrentSpecies(), level);
+
+      // 主结论标题
+      ctx.fillStyle = level === 'RED' ? '#7F1D1D' : '#2E231C';
+      ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", sans-serif';
+      let curY = drawPosterWrappedText(ctx, opts.headline || '宠食安全核验结论', 64, 326, W - 128, 46, 2);
+
+      // 分隔线
+      curY += 10;
+      ctx.strokeStyle = '#EAE0CF';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(64, curY); ctx.lineTo(W - 64, curY); ctx.stroke();
+      curY += 42;
+
+      // 核验要点列表
+      ctx.fillStyle = '#2E231C';
+      ctx.font = '600 24px "PingFang SC", "Microsoft YaHei", sans-serif';
+      (opts.points || []).slice(0, 4).forEach((pt) => {
+        curY = drawPosterWrappedText(ctx, '• ' + pt, 64, curY, W - 128, 36, 2);
+        curY += 10;
+      });
+
+      // 怎么做 / 急救提醒盒
+      if (opts.tip) {
+        curY = Math.min(curY + 8, 690);
+        drawPosterRoundedRect(ctx, 64, curY, W - 128, 122, 16);
+        ctx.fillStyle = level === 'RED' ? '#FDF0EE' : '#FFFBF2';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = level === 'RED' ? '#F2BBB6' : '#ECD6A4';
+        ctx.stroke();
+
+        ctx.fillStyle = theme.accentInk;
+        ctx.font = 'bold 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+        drawPosterWrappedText(ctx, (level === 'RED' ? '急救底线：' : '喂养建议：') + opts.tip, 84, curY + 42, W - 168, 34, 3);
+      }
+
+      // 底部依据条 + 本地二维码方阵
+      drawPosterRoundedRect(ctx, 52, H - 178, W - 104, 114, 18);
+      ctx.fillStyle = '#FCEFD1';
+      ctx.fill();
+
+      ctx.fillStyle = '#2E231C';
+      ctx.font = 'bold 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('转发家庭群 · 喂毛孩子前先照一下', 78, H - 130);
+      ctx.fillStyle = '#65554A';
+      ctx.font = '600 19px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(opts.source || '依据：90 条猫狗毒理词典').slice(0, 32), 78, H - 96);
+      ctx.fillStyle = '#1F6E53';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('petfood.cc.cd · 免费公益工具', 78, H - 68);
+
+      // 装饰性识别码方阵（确定性像素格）
+      const qx = W - 154;
+      const qy = H - 164;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(qx - 6, qy - 6, 88, 88);
+      ctx.fillStyle = '#2E231C';
+      const pattern = [
+        '1111101011',
+        '1000100101',
+        '1010101110',
+        '1000100011',
+        '1111101001',
+        '0000000110',
+        '1011011011',
+        '0100101100',
+        '1101010111',
+        '1011101001',
+      ];
+      pattern.forEach((row, r) => {
+        for (let c = 0; c < row.length; c++) {
+          if (row[c] === '1') ctx.fillRect(qx + c * 7.6, qy + r * 7.6, 6.4, 6.4);
+        }
+      });
+
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('posterPreviewImg').src = dataUrl;
+      document.getElementById('posterDownloadLink').href = dataUrl;
+      currentPosterShareText = opts.shareText || opts.headline || '';
+      const modal = document.getElementById('posterModal');
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      playReactionSfx('boop');
+    }
+
+    function closePosterModal() {
+      const modal = document.getElementById('posterModal');
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function copyCurrentPosterText() {
+      if (currentPosterShareText) copyText(currentPosterShareText, '已复制文字版，可直接发到家庭群');
     }
 
     function resetConversation() {
       if (isStreaming) return;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopSpeakingVisuals();
       conversationHistory = [];
       streamEl.querySelectorAll('.msg-row').forEach((r) => r.remove());
       document.getElementById('newChatBtn').classList.add('hidden');
       scrollJumpBtn.classList.remove('is-visible');
-      streamEl.scrollTop = 0;
+      getScrollBox().scrollTop = 0;
       showToast('已回到首页');
     }
 
@@ -2508,7 +3863,7 @@
         <summary>
           <span class="tc-head-left">
             <svg class="spin tc-status-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F6E53" stroke-width="2.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-            <span class="tc-title">正在比对 90 条猫狗毒理规则库…</span>
+            <span class="tc-title">正在核对猫狗食安规则库…</span>
           </span>
           <span style="display:inline-flex;align-items:center;gap:4px;">
             <span class="tc-count" style="font-variant-numeric:tabular-nums;">核验中</span>
@@ -2572,25 +3927,17 @@
       ui.tc.querySelector('.tc-count').textContent = `${ui.stepMap.size} 步`;
     }
 
-    function buildVerdictStickerHtml(level) {
-      if (level === 'RED') {
-        return `<div class="pet-sticker" title="警觉拦截">${ALERT_CAT_SVG}</div>`;
-      }
-      if (level === 'YELLOW') {
-        return `<div class="pet-sticker" title="仔细核对"><img src="/assets/pet-warn.webp" alt="歪头拿放大镜检查零食的小柯基" width="68" height="68" /></div>`;
-      }
-      return `<div class="pet-sticker" title="放心干饭"><img src="/assets/pet-safe.webp" alt="开心抱碗干饭的橘猫" width="68" height="68" /></div>`;
-    }
-
     function renderCard(ui, card) {
       if (ui.skeleton && ui.skeleton.parentNode) ui.skeleton.remove();
       const el = document.createElement('article');
 
       if (card.type === 'verdict_card') {
         const level = card.level || 'GREEN';
+        const sp = card.pet_context?.species || getCurrentSpecies();
         el.className = 'seal-card ' + escapeHtml(level);
         const stampText = level === 'RED' ? '禁喂' : level === 'YELLOW' ? '慎喂' : '放心';
-        const metaText = card.hard_locked ? '毒理库硬锁定' : '90条规则核验';
+        const metaText = card.hard_locked ? '规则硬锁定' : '已过毒理核验';
+        const captionText = level === 'RED' ? '躺板板警告' : level === 'YELLOW' ? '歪头推碗' : '开心蹦高高';
 
         const seenKws = new Set();
         const topHits = (card.rule_hits || []).filter((h) => {
@@ -2606,13 +3953,14 @@
         }).join('');
 
         const firstRuleId = card.rule_hits?.[0]?.id;
+        const cleanNum = firstRuleId ? String(firstRuleId).replace(/^TOX_/, '#') : '';
         const sourceText = card.product_info?.found
-          ? `外部条码库 Open Pet Food Facts v3 + 规则库${firstRuleId ? ' ' + firstRuleId : ''}`
+          ? `全球宠粮条码库 + 毒理词典 ${cleanNum || '核验'}`
           : firstRuleId && firstRuleId.startsWith('TOX_')
-          ? `内置毒理规则库 ${firstRuleId}（ASPCA 兽医毒理）`
+          ? `猫狗毒理词典 ${cleanNum}（兽医毒理共识）`
           : firstRuleId === 'ALLERGEN_MATCH'
-          ? '个体忌口记忆库（同义词家族匹配）'
-          : '内置 90 条猫狗毒理规则库（零红线命中）';
+          ? '毛孩子专属忌口记忆（同源成分自动拦截）'
+          : '90 条猫狗毒理词典（未命中高危红线）';
 
         const firstAllergenCandidate = level === 'YELLOW'
           ? topHits.find(
@@ -2635,55 +3983,93 @@
           `
           : '';
 
+        const voiceWaveHtml = card.voice_summary_30s
+          ? `
+            <div class="voice-strip">
+              <div class="voice-strip-head">
+                <span class="voice-strip-title">
+                  <span>阿宝 30 秒语音播报</span>
+                  <span class="voice-wave" aria-hidden="true">
+                    <i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i>
+                  </span>
+                </span>
+                <button type="button" class="link-btn voice-play-btn">播报 30 秒版</button>
+              </div>
+              <div>${escapeHtml(card.voice_summary_30s)}</div>
+            </div>
+          `
+          : '';
+
         el.innerHTML = `
           <div class="verdict-banner">
             <div class="verdict-head-main">
               <div class="seal-left">
                 <span class="stamp">${stampText}</span>
-                <span class="seal-meta">${metaText}</span>
+                <span class="seal-meta">${card.hard_locked ? '安全底线强拦截' : '已过毒理词典核验'}</span>
               </div>
               <h3 class="seal-title">${escapeHtml(card.headline)}</h3>
             </div>
-            ${buildVerdictStickerHtml(level)}
+            <button type="button" class="pet-theater-btn" aria-label="点击重播宠物试吃反应" title="点我再演一遍">
+              <div class="theater-svg-slot" style="width:100%;height:100%;">${buildPetActorSvg(sp, level)}</div>
+              <span class="theater-caption">${captionText}</span>
+            </button>
           </div>
           ${hitPills ? `<div class="pill-row">${hitPills}</div>` : ''}
           <ul class="reason-list">${(card.reasons || []).map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
           ${showFeedingTip ? `<div class="tip-block"><strong>怎么做：</strong>${escapeHtml(card.feeding_tip)}</div>` : ''}
           ${emergencyChecklist}
-          ${card.voice_summary_30s ? `<div class="voice-strip"><strong>30 秒语音摘要：</strong>${escapeHtml(card.voice_summary_30s)}</div>` : ''}
+          ${voiceWaveHtml}
           <div class="source-foot">
             <span class="source-pill">依据：${escapeHtml(sourceText)}</span>
-            ${card.voice_summary_30s ? '<button type="button" class="link-btn voice-play-btn">朗读 30 秒版</button>' : ''}
           </div>
           <div class="card-actions">
-            <button type="button" class="btn copy-verdict-btn">复制结论发家人</button>
+            <button type="button" class="btn primary export-poster-btn">生成安检海报</button>
+            <button type="button" class="btn copy-verdict-btn">复制文字发家人</button>
             ${firstAllergenCandidate ? `<button type="button" class="btn ghost mark-allergen-btn">把「${escapeHtml(firstAllergenCandidate)}」记入忌口</button>` : ''}
-            <button type="button" class="btn ghost open-kb-btn">翻看规则百科</button>
+            <button type="button" class="btn ghost open-kb-btn">查毒理词典</button>
           </div>
         `;
+
+        el.querySelector('.pet-theater-btn')?.addEventListener('click', (ev) => {
+          replayTheater(ev.currentTarget, sp, level);
+        });
+        playReactionSfx(level);
 
         el.querySelectorAll('.check-item input[type="checkbox"]').forEach((cb) => {
           cb.addEventListener('change', () => cb.closest('.check-item').classList.toggle('checked', cb.checked));
         });
 
         const playBtn = el.querySelector('.voice-play-btn');
-        if (playBtn) playBtn.addEventListener('click', () => toggleSpeakText(card.voice_summary_30s, playBtn));
+        if (playBtn) playBtn.addEventListener('click', () => toggleSpeakText(card.voice_summary_30s, playBtn, el));
 
         el.querySelector('.open-kb-btn')?.addEventListener('click', () => {
           openDrawer('rules', topHits[0]?.matched_keywords?.[0] || '');
         });
 
+        const buildShareText = () => [
+          `【宠食照妖镜 · ${stampText}】${card.headline}`,
+          ...(card.reasons || []).map((r) => `• ${r}`),
+          card.feeding_tip ? `建议：${card.feeding_tip}` : '',
+          card.emergency_tip ? `急救底线：${card.emergency_tip}` : '',
+          `依据：${sourceText}`,
+        ].filter(Boolean).join('\n');
+
+        el.querySelector('.export-poster-btn')?.addEventListener('click', () => {
+          exportVerdictPoster({
+            level,
+            species: sp,
+            headline: card.headline,
+            points: card.reasons || [],
+            tip: card.emergency_tip || card.feeding_tip || '',
+            source: `依据：${sourceText}`,
+            shareText: buildShareText(),
+          });
+        });
+
         const copyBtn = el.querySelector('.copy-verdict-btn');
         if (copyBtn) {
           copyBtn.addEventListener('click', () => {
-            const shareText = [
-              `【宠食照妖镜 · ${stampText}】${card.headline}`,
-              ...(card.reasons || []).map((r) => `• ${r}`),
-              card.feeding_tip ? `建议：${card.feeding_tip}` : '',
-              card.emergency_tip ? `急救底线：${card.emergency_tip}` : '',
-              `依据：${sourceText}`,
-            ].filter(Boolean).join('\n');
-            copyText(shareText, '已复制结论，可直接发给家人');
+            copyText(buildShareText(), '已复制结论，可直接发给家人');
           });
         }
 
@@ -2693,7 +4079,7 @@
             markBtn.disabled = true;
             try {
               await quickPersistPetPatch(
-                { addAllergen: firstAllergenCandidate, species: card.pet_context?.species },
+                { addAllergen: firstAllergenCandidate, species: sp },
                 `已把「${firstAllergenCandidate}」记入忌口`
               );
               markBtn.textContent = `已记入忌口：${firstAllergenCandidate}`;
@@ -2706,24 +4092,26 @@
         }
       } else if (card.type === 'recipe_card') {
         el.className = 'seal-card recipe';
+        const sp = card.pet_context?.species || getCurrentSpecies();
         const np = card.nutrition_plan || { weight_kg: 4, der_factor: 1.2, rer_kcal: 198, der_kcal: 238, treat_grams_range: [21, 31] };
         const cid = 'rc_' + Math.random().toString(36).slice(2, 8);
         const initWeight = Math.min(35, Math.max(1, Number(np.weight_kg) || 4));
         const initMin = np.treat_grams_range?.[0] || 21;
         const initMax = np.treat_grams_range?.[1] || 31;
         const initMid = Math.round((initMin + initMax) / 2);
+        const initFactor = Number(np.der_factor || 1.2);
 
         el.innerHTML = `
           <div class="verdict-banner">
             <div class="verdict-head-main">
               <div class="seal-left">
                 <span class="stamp">加餐称重</span>
-                <span class="seal-meta">WSAVA 公式实时换算</span>
+                <span class="seal-meta">拖体重看食碗实时变满</span>
               </div>
               <h3 class="seal-title">${escapeHtml(card.title || '极简水煮加餐')}</h3>
             </div>
-            <div class="pet-sticker" style="background:#E3EADC;border-color:var(--green-line);">
-              <img src="/assets/pet-safe.webp" alt="开心等加餐的小橘猫" width="68" height="68" />
+            <div id="${cid}_kitchen" class="kitchen-actor">
+              ${buildKitchenActorSvg(sp, initWeight, cid)}
             </div>
           </div>
           ${card.blocked_ingredients?.length ? `<div class="emergency-strip">已自动剔除高危食材：${card.blocked_ingredients.map((b) => escapeHtml(b.ingredient) + '（' + escapeHtml(String(b.reason || '').split('。')[0]) + '）').join('；')}</div>` : ''}
@@ -2741,21 +4129,48 @@
               <input id="${cid}_slider" type="range" min="1" max="35" step="0.5" value="${initWeight}" />
             </div>
             <div class="wsava-kpi">
-              <div class="kpi-cell"><div class="kpi-num" id="${cid}_rer">${np.rer_kcal}</div><div class="kpi-label">静息 RER (kcal)</div></div>
-              <div class="kpi-cell"><div class="kpi-num" id="${cid}_der">${np.der_kcal}</div><div class="kpi-label">每日 DER (kcal)</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="${cid}_rer">${np.rer_kcal}</div><div class="kpi-label">静息热量 (kcal)</div></div>
+              <div class="kpi-cell"><div class="kpi-num" id="${cid}_der">${np.der_kcal}</div><div class="kpi-label">每日需求 (kcal)</div></div>
               <div class="kpi-cell highlight"><div class="kpi-num" id="${cid}_grams">${initMin}-${initMax}g</div><div class="kpi-label">本次加餐克重</div></div>
+            </div>
+            <div class="wsava-formula-box">
+              <div class="wsava-eq-row">
+                <span id="${cid}_eq">按体重精算：静息 ${np.rer_kcal} 千卡 × 活跃度 ${initFactor} = 每日 ${np.der_kcal} 千卡</span>
+              </div>
+              <div class="wsava-bar-track" aria-hidden="true">
+                <div class="wsava-bar-main"></div>
+                <div id="${cid}_treatBar" class="wsava-bar-treat" style="transform:scaleX(0.62);"></div>
+              </div>
+              <div class="wsava-bar-legend">
+                <span>日常主粮占大头（约 85–90%）</span>
+                <span>本次加餐控在一成多，不挑食不发胖</span>
+              </div>
             </div>
             <div class="ratio-line" id="${cid}_split">参考配比：主肉约 ${Math.round(initMid * 0.72)}g + 蔬果/蛋黄约 ${Math.max(4, initMid - Math.round(initMid * 0.72))}g（无油无盐）</div>
             <ul class="check-list" aria-label="厨房制作步骤">
               ${(card.steps || []).map((s, idx) => `<li><label class="check-item"><input type="checkbox" /><span>${idx + 1}. ${escapeHtml(String(s).replace(/^\d+[\.\、\)\s]+/, ''))}</span></label></li>`).join('')}
             </ul>
+            ${card.voice_summary_30s ? `
+              <div class="voice-strip">
+                <div class="voice-strip-head">
+                  <span class="voice-strip-title">
+                    <span>阿宝 30 秒语音播报</span>
+                    <span class="voice-wave" aria-hidden="true">
+                      <i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i>
+                    </span>
+                  </span>
+                  <button type="button" class="link-btn voice-play-btn">播报 30 秒版</button>
+                </div>
+                <div>${escapeHtml(card.voice_summary_30s)}</div>
+              </div>
+            ` : ''}
             <div class="source-foot">
-              <span class="source-pill">公式：WSAVA RER = 70 × W^0.75 · 系数 ${Number(np.der_factor || 1.2)}</span>
-              ${card.voice_summary_30s ? '<button type="button" class="link-btn voice-play-btn">朗读 30 秒版</button>' : ''}
+              <span class="source-pill">依据：国际兽医营养公式 (WSAVA)</span>
             </div>
             <div class="card-actions">
               <button type="button" class="btn primary save-weight-btn">把 ${initWeight.toFixed(1)}kg 存进档案</button>
-              <button type="button" class="btn copy-recipe-btn">复制备料清单</button>
+              <button type="button" class="btn export-recipe-poster-btn">生成安检海报</button>
+              <button type="button" class="btn ghost copy-recipe-btn">复制备料清单</button>
             </div>
           ` : `<div class="tip-block">${escapeHtml(card.portion_guide || '')}</div>`}
         `;
@@ -2769,8 +4184,11 @@
         const slider = el.querySelector(`#${cid}_slider`);
         const saveWBtn = el.querySelector('.save-weight-btn');
         const bowlEl = el.querySelector(`#${cid}_bowl`);
+        const bowlFillEl = el.querySelector(`#${cid}_bowlFill`);
+        const kitchenEl = el.querySelector(`#${cid}_kitchen`);
+        const treatBarEl = el.querySelector(`#${cid}_treatBar`);
         if (slider) {
-          const factor = Number(np.der_factor) || 1.2;
+          const factor = initFactor;
           slider.addEventListener('input', (ev) => {
             const w = Number(ev.target.value);
             currentWeight = w;
@@ -2786,10 +4204,19 @@
             el.querySelector(`#${cid}_rer`).textContent = rer;
             el.querySelector(`#${cid}_der`).textContent = der;
             el.querySelector(`#${cid}_grams`).textContent = currentGrams;
+            el.querySelector(`#${cid}_eq`).textContent = `按体重精算：静息 ${rer} 千卡 × 活跃度 ${factor} = 每日 ${der} 千卡`;
             el.querySelector(`#${cid}_split`).textContent = `参考配比：主肉约 ${meatG}g + 蔬果/蛋黄约 ${vegG}g（无油无盐）`;
             if (bowlEl) {
               const s = (0.9 + Math.min(0.28, (w / 35) * 0.28)).toFixed(2);
               bowlEl.style.transform = `scale(${s})`;
+            }
+            if (bowlFillEl) {
+              const fillRatio = Math.max(0.42, Math.min(1.25, 0.42 + ((w - 1) / 34) * 0.83));
+              bowlFillEl.style.transform = `scale(${fillRatio.toFixed(2)}, ${fillRatio.toFixed(2)})`;
+            }
+            if (treatBarEl) {
+              const barScale = Math.max(0.45, Math.min(1, 0.45 + ((w - 1) / 34) * 0.55));
+              treatBarEl.style.transform = `scaleX(${barScale.toFixed(2)})`;
             }
             if (saveWBtn) {
               saveWBtn.disabled = false;
@@ -2805,6 +4232,12 @@
             saveWBtn.disabled = true;
             try {
               await quickPersistPetPatch({ weight_kg: currentWeight }, `已把 ${currentWeight.toFixed(1)}kg 存进档案`);
+              playReactionSfx('GREEN');
+              if (kitchenEl) {
+                kitchenEl.classList.remove('cheering');
+                void kitchenEl.offsetWidth;
+                kitchenEl.classList.add('cheering');
+              }
               saveWBtn.classList.remove('primary');
               saveWBtn.classList.add('done');
               saveWBtn.textContent = `已存入 ${currentWeight.toFixed(1)}kg`;
@@ -2815,22 +4248,40 @@
           });
         }
 
+        const buildRecipeShareText = () => [
+          `【${card.title || '自制加餐'}】适用体重 ${currentWeight.toFixed(1)}kg`,
+          `建议单次加餐：${currentGrams}`,
+          card.safe_ingredients?.length ? `安全食材：${card.safe_ingredients.join('、')}` : '',
+          card.blocked_ingredients?.length ? `已剔除禁忌：${card.blocked_ingredients.map((b) => b.ingredient).join('、')}` : '',
+          ...(card.steps || []).map((s, i) => `${i + 1}. ${String(s).replace(/^\d+[\.\、\)\s]+/, '')}`),
+        ].filter(Boolean).join('\n');
+
+        el.querySelector('.export-recipe-poster-btn')?.addEventListener('click', () => {
+          exportVerdictPoster({
+            level: 'GREEN',
+            isRecipe: true,
+            species: sp,
+            headline: `${card.title || '极简水煮加餐'}（${currentGrams}）`,
+            points: [
+              `适用体重：${currentWeight.toFixed(1)} kg · 单次加餐 ${currentGrams}`,
+              card.safe_ingredients?.length ? `放心食材：${card.safe_ingredients.join('、')}` : '无油无盐水煮熟透',
+              card.blocked_ingredients?.length ? `已自动剔除高危：${card.blocked_ingredients.map((b) => b.ingredient).join('、')}` : '全食材通过毒理词典核验',
+            ],
+            tip: '放凉至约 38℃ 不烫手再拌匀喂食，加餐控制在一周 1–2 次更健康。',
+            source: '依据：国际兽医营养公式 (WSAVA)',
+            shareText: buildRecipeShareText(),
+          });
+        });
+
         const copyRBtn = el.querySelector('.copy-recipe-btn');
         if (copyRBtn) {
           copyRBtn.addEventListener('click', () => {
-            const text = [
-              `【${card.title || '自制加餐'}】适用体重 ${currentWeight.toFixed(1)}kg`,
-              `建议单次加餐：${currentGrams}`,
-              card.safe_ingredients?.length ? `安全食材：${card.safe_ingredients.join('、')}` : '',
-              card.blocked_ingredients?.length ? `已剔除禁忌：${card.blocked_ingredients.map((b) => b.ingredient).join('、')}` : '',
-              ...(card.steps || []).map((s, i) => `${i + 1}. ${String(s).replace(/^\d+[\.\、\)\s]+/, '')}`),
-            ].filter(Boolean).join('\n');
-            copyText(text, '已复制备料清单');
+            copyText(buildRecipeShareText(), '已复制备料清单');
           });
         }
 
         const playBtn = el.querySelector('.voice-play-btn');
-        if (playBtn) playBtn.addEventListener('click', () => toggleSpeakText(card.voice_summary_30s, playBtn));
+        if (playBtn) playBtn.addEventListener('click', () => toggleSpeakText(card.voice_summary_30s, playBtn, el));
       } else if (card.type === 'alipay_hitl_card') {
         const isUrgent = card.card_kind === 'vet_emergency_triage';
         el.className = 'seal-card hitl' + (isUrgent ? ' urgent' : '');
@@ -2928,7 +4379,7 @@
               </div>
             `;
             resultBox.querySelector('.copy-triage-btn').addEventListener('click', () => copyText(handoffText, '已复制急诊交接单'));
-            showToast('已确认生成急诊交接单');
+            showToast('急诊交接单已备好，进门直接给医生看');
           } else {
             resultBox.innerHTML = `
               <div class="hitl-confirmed">
