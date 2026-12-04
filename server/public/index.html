@@ -153,54 +153,350 @@
       }
     }
 
-    /* 桌面端展示模式基础骨架（移动端 < 1024px 默认完全隐身，零负担） */
-    .pc-stage {
+    /* 桌面端两段式体验骨架：初始为满屏多宠物官网（2 按钮），点「立刻体验」后原页暗淡退幕，主应用居中占据主体；移动端 < 1024px 直进原生全屏 */
+    .landing-stage { display: none; }
+    .app-stage {
       width: 100%;
       height: 100%;
     }
-    .pc-landing { display: none; }
-    .phone-frame {
-      width: 100%;
-      height: 100%;
-    }
-    .wide-exit-btn { display: none; }
+    .app-topbar-pc-btn { display: none; }
 
-    /* 桌面端宽屏视图（由左侧展示区「切换宽屏视图」触发）：顶部横幅试吃台 + 下方全宽工作区 */
+    /* 桌面端主应用内部布局（点「立刻体验」后展示）：顶部横幅试吃台（左活宠 + 右搜食与 4×2 试吃）+ 下方全宽工作区 */
     @media (min-width: 1024px) {
-      body.wide-mode {
-        background: var(--ground-outer);
-        padding: 14px 20px;
-      }
-      body.wide-mode .pc-stage {
-        max-width: 1040px;
-        margin: 0 auto;
-        height: 100%;
-        display: block;
+      body {
         padding: 0;
+        overflow: hidden;
+        background: #FFF9EE;
       }
-      body.wide-mode .pc-landing { display: none; }
-      body.wide-mode .phone-frame {
+
+      /* ===== Stage 1：温暖治愈多宠物官网首页 ===== */
+      .landing-stage {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        overflow: hidden;
+        background:
+          radial-gradient(740px 520px at 18% 18%, rgba(251, 146, 60, 0.16), transparent 68%),
+          radial-gradient(660px 500px at 84% 22%, rgba(52, 211, 153, 0.13), transparent 68%),
+          radial-gradient(700px 480px at 50% 92%, rgba(251, 191, 36, 0.16), transparent 70%),
+          linear-gradient(160deg, #FFFDF7 0%, #FFF6E6 54%, #FDF0DA 100%);
+      }
+      .lp-inner {
+        position: relative;
         width: 100%;
         height: 100%;
-        padding: 0;
-        border-radius: 0;
-        background: none;
-        box-shadow: none;
+        max-width: 1480px;
+        margin: 0 auto;
+        display: grid;
+        place-items: center;
+        padding: 24px 32px;
+        transform: scale(1);
+        filter: brightness(1) saturate(1);
+        transition: transform 460ms var(--ease-out), filter 460ms var(--ease-out);
       }
-      body.wide-mode .phone-frame::before { display: none; }
-      body.wide-mode .shell {
-        max-width: 1040px;
-        height: calc(100dvh - 28px);
+      .lp-dim-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 8;
+        background: radial-gradient(circle at 50% 48%, rgba(16, 12, 9, 0.52) 0%, rgba(14, 10, 8, 0.72) 100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 460ms var(--ease-out);
+      }
+
+      /* 按下「立刻体验」后：原多宠物官网优雅暗淡退居幕后 */
+      body.app-active .landing-stage {
+        pointer-events: none;
+      }
+      body.app-active .lp-inner {
+        transform: scale(0.955);
+        filter: brightness(0.46) saturate(0.72);
+      }
+      body.app-active .lp-dim-scrim {
+        opacity: 1;
+      }
+      body.app-active .lp-pet-card {
+        animation-play-state: paused;
+      }
+
+      /* 官网背景装饰爪印（极柔和温暖质感） */
+      .lp-paw-bg {
+        position: absolute;
+        pointer-events: none;
+        color: #E79B48;
+        opacity: 0.14;
+      }
+      .lp-paw-bg.p1 { top: 10%; left: 26%; transform: rotate(-18deg); }
+      .lp-paw-bg.p2 { top: 14%; right: 26%; transform: rotate(22deg); }
+      .lp-paw-bg.p3 { bottom: 13%; left: 27%; transform: rotate(14deg); }
+      .lp-paw-bg.p4 { bottom: 11%; right: 27%; transform: rotate(-16deg); }
+
+      /* 四角环绕的 4 组手绘猫狗萌宠卡（柴犬比熊、布偶猫、侦探柯基、干饭橘猫） */
+      @keyframes lp-float-a {
+        0%, 100% { transform: translateY(0) rotate(-3.5deg); }
+        50% { transform: translateY(-8px) rotate(-2deg); }
+      }
+      @keyframes lp-float-b {
+        0%, 100% { transform: translateY(0) rotate(3deg); }
+        50% { transform: translateY(-9px) rotate(1.5deg); }
+      }
+      @keyframes lp-float-c {
+        0%, 100% { transform: translateY(0) rotate(3.5deg); }
+        50% { transform: translateY(-7px) rotate(2deg); }
+      }
+      @keyframes lp-float-d {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-8px) rotate(-1.5deg); }
+      }
+      .lp-pet-card {
+        position: absolute;
+        z-index: 2;
+        width: clamp(164px, 14.8vw, 212px);
+        padding: 10px 10px 11px;
         border-radius: 24px;
-        border: 1px solid var(--line-strong);
-        box-shadow: 0 14px 40px rgba(46, 35, 28, 0.08);
+        background: #FFFDF8;
+        border: 1.5px solid #F1E3CC;
+        box-shadow: 0 16px 36px rgba(124, 78, 30, 0.11);
         display: flex;
         flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        user-select: none;
       }
-      body.wide-mode .wide-exit-btn {
+      .lp-pet-card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 17px;
+        background: #FFF8E7;
+        display: block;
+      }
+      .lp-pet-tag {
         display: inline-flex;
         align-items: center;
         gap: 5px;
+        padding: 3px 10px;
+        border-radius: var(--r-pill);
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .lp-pet-tag.orange { background: #FFF3E0; color: #C2410C; }
+      .lp-pet-tag.green { background: #ECFDF5; color: #047857; }
+      .lp-pet-tag.amber { background: #FEF3C7; color: #92400E; }
+      .lp-pet-tag.blue { background: #EFF6FF; color: #1D4ED8; }
+
+      .lp-pet-card.c1 {
+        top: clamp(34px, 7.5vh, 84px);
+        left: clamp(20px, 4.2vw, 76px);
+        animation: lp-float-a 5.6s var(--ease-in-out) infinite;
+      }
+      .lp-pet-card.c2 {
+        bottom: clamp(34px, 7.5vh, 84px);
+        left: clamp(30px, 5.4vw, 96px);
+        animation: lp-float-b 6.2s var(--ease-in-out) infinite;
+      }
+      .lp-pet-card.c3 {
+        top: clamp(34px, 7.5vh, 84px);
+        right: clamp(20px, 4.2vw, 76px);
+        animation: lp-float-c 5.9s var(--ease-in-out) infinite;
+      }
+      .lp-pet-card.c4 {
+        bottom: clamp(34px, 7.5vh, 84px);
+        right: clamp(30px, 5.4vw, 96px);
+        animation: lp-float-d 6.4s var(--ease-in-out) infinite;
+      }
+
+      /* 官网中央主视觉：干净聚焦，仅留「立刻体验」与「手机扫码用」两枚主按钮 + 底部双宠合照 */
+      .lp-center {
+        position: relative;
+        z-index: 4;
+        max-width: 540px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+      }
+      .lp-brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 14px 5px 6px;
+        border-radius: var(--r-pill);
+        background: #FFFFFF;
+        border: 1.5px solid #F1DFC4;
+        box-shadow: 0 6px 18px rgba(146, 88, 28, 0.08);
+        font-size: 13px;
+        font-weight: 800;
+        color: #1F1916;
+      }
+      .lp-brand-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #FFA229 0%, #FB8500 100%);
+        color: #FFFFFF;
+        display: grid;
+        place-items: center;
+      }
+      .lp-brand-sep { color: #D4C3AD; font-weight: 500; }
+      .lp-brand-sub { color: #7C6A58; font-weight: 600; font-size: 12.5px; }
+
+      .lp-title {
+        margin: 2px 0 0;
+        font-size: clamp(34px, 3.6vw, 48px);
+        font-weight: 800;
+        line-height: 1.16;
+        letter-spacing: -0.03em;
+        color: #1D1510;
+      }
+      .lp-title-accent {
+        color: #EA580C;
+      }
+      .lp-subtitle {
+        margin: -4px 0 2px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #6B5D51;
+        max-width: 460px;
+      }
+
+      /* 仅保留 2 枚核心按钮：立刻体验 + 手机扫码用 */
+      .lp-cta-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 4px;
+        flex-wrap: wrap;
+      }
+      .lp-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: 176px;
+        height: 52px;
+        padding: 0 28px;
+        border: none;
+        border-radius: var(--r-pill);
+        background: linear-gradient(145deg, #FF991F 0%, #F97316 100%);
+        color: #FFFFFF;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(249, 115, 22, 0.34);
+        transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-press) ease;
+      }
+      .lp-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 34px rgba(249, 115, 22, 0.42);
+      }
+      .lp-btn-primary:active { transform: scale(0.97); }
+
+      .lp-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: 160px;
+        height: 52px;
+        padding: 0 24px;
+        border-radius: var(--r-pill);
+        border: 1.5px solid #E5D4BC;
+        background: #FFFFFF;
+        color: #2A2019;
+        font-size: 15.5px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(96, 64, 30, 0.07);
+        transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-press) ease, background-color var(--dur-press) ease;
+      }
+      .lp-btn-secondary:hover {
+        transform: translateY(-2px);
+        border-color: #F4B97A;
+        background: #FFFBF4;
+      }
+      .lp-btn-secondary:active { transform: scale(0.97); }
+
+      /* 中央下方猫狗双宠合影锚点（点一下也可以直接进体验） */
+      .lp-duo-card {
+        margin-top: 8px;
+        padding: 10px 18px 8px;
+        border-radius: 26px;
+        background: #FFFDF8;
+        border: 1.5px solid #F2E1C8;
+        box-shadow: 0 14px 34px rgba(124, 78, 30, 0.1);
+        cursor: pointer;
+        transition: transform var(--dur-ui) var(--ease-out), border-color var(--dur-ui) ease;
+      }
+      .lp-duo-card:hover {
+        transform: translateY(-3px);
+        border-color: #F4BA7A;
+      }
+      .lp-duo-card img {
+        width: clamp(200px, 19vw, 248px);
+        height: auto;
+        display: block;
+        border-radius: 16px;
+      }
+      .lp-trust-line {
+        font-size: 12px;
+        font-weight: 600;
+        color: #8C7C6D;
+        letter-spacing: 0.01em;
+      }
+
+      /* ===== Stage 2：项目主体主页（按下「立刻体验」后平滑浮现并直接占据视觉 C 位） ===== */
+      .app-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: grid;
+        place-items: center;
+        padding: 20px 36px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(28px) scale(0.96);
+        transition:
+          opacity 420ms var(--ease-out),
+          transform 440ms var(--ease-out),
+          visibility 0s linear 440ms;
+      }
+      body.app-active .app-stage {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+        transition:
+          opacity 420ms var(--ease-out),
+          transform 440ms var(--ease-out),
+          visibility 0s linear 0s;
+      }
+      .app-stage > .shell {
+        width: min(1020px, calc(100vw - 80px));
+        max-width: 1020px;
+        height: min(860px, calc(100dvh - 40px));
+        margin: 0;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 244, 228, 0.22);
+        box-shadow:
+          0 32px 86px rgba(0, 0, 0, 0.52),
+          0 0 0 1px rgba(255, 245, 232, 0.14);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+      .app-topbar-pc-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
         min-height: 36px;
         padding: 5px 11px;
         border-radius: var(--r-pill);
@@ -211,53 +507,162 @@
         font-weight: 700;
         cursor: pointer;
         white-space: nowrap;
-        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease;
+        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease, border-color var(--dur-press) ease;
       }
-      body.wide-mode .wide-exit-btn:active { transform: scale(0.96); }
-      body.wide-mode .topbar { padding: 11px 24px; min-height: 62px; }
-      body.wide-mode .main-split {
+      .app-topbar-pc-btn:hover {
+        background: var(--orange-soft);
+        border-color: var(--orange-line);
+        color: var(--orange-press);
+      }
+      .app-topbar-pc-btn:active { transform: scale(0.96); }
+
+      /* 主应用在居中宽窗下的舒适横幅排版：左活宠舞台 + 右搜食与 4×2 试吃 + 下方全宽工作区 */
+      .app-stage .topbar { padding: 11px 22px; min-height: 60px; }
+      .app-stage .main-split {
         flex: 1;
         min-height: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 16px 26px 24px;
+        padding: 15px 24px 22px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 15px;
         background: var(--paper);
       }
-      body.wide-mode .hero-rail {
+      .app-stage .hero-rail {
         display: grid;
         grid-template-columns: 1.06fr 1fr;
-        gap: 16px;
+        gap: 15px;
         align-items: stretch;
       }
-      body.wide-mode .hero-rail > .pet-hero {
+      .app-stage .hero-rail > .pet-hero {
         height: 100%;
-        padding: 14px 16px;
+        padding: 13px 16px;
         display: flex;
         flex-direction: column;
         justify-content: center;
       }
-      body.wide-mode .hero-rail > .quick-kb {
+      .app-stage .hero-rail > .quick-kb {
         background: #FFFDF8;
         border: 1px solid var(--line);
         border-radius: 22px;
-        padding: 13px 15px;
+        padding: 12px 15px;
         display: flex;
         flex-direction: column;
         justify-content: center;
       }
-      body.wide-mode .stream {
-        padding: 0;
-        background: transparent;
+      .app-stage .stream { padding: 0; background: transparent; }
+      .app-stage .sender-wrap { padding: 11px 24px 14px; }
+      .app-stage .scroll-jump { left: 50%; }
+      .app-stage .ws-header { padding: 0 2px 8px; gap: 3px; }
+      .app-stage .ws-title { font-size: 21px; }
+      .app-stage .ws-sub { font-size: 13px; }
+      .app-stage .ws-tabs { margin-bottom: 11px; }
+      .app-stage .scenario-row { padding: 12px 14px; }
+
+      /* 抽屉、海报与 Toast 严格限定在主应用窗口内 */
+      .app-stage .drawer-backdrop,
+      .app-stage .poster-backdrop,
+      .app-stage .onboard-backdrop {
+        position: absolute;
+        inset: 0;
+        border-radius: 26px;
       }
-      body.wide-mode .sender-wrap {
-        padding: 12px 26px 16px;
+      .app-stage .drawer {
+        height: 100%;
+        max-height: 100%;
       }
-      body.wide-mode .scroll-jump {
-        left: 50%;
+      .app-stage .toast {
+        position: absolute;
+        top: 12px;
       }
+    }
+
+    @media (min-width: 1024px) and (max-height: 760px) {
+      .lp-pet-card { width: clamp(146px, 13vw, 178px); padding: 8px; }
+      .lp-title { font-size: clamp(30px, 3.2vw, 40px); }
+      .lp-duo-card img { width: 180px; }
+      .lp-center { gap: 11px; }
+    }
+
+    /* 手机扫码弹窗（点击首页「手机扫码用」或应用顶栏「扫码」打开） */
+    .qr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 240;
+      background: rgba(20, 15, 11, 0.54);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), visibility 0s linear 220ms;
+    }
+    .qr-modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 220ms var(--ease-out), visibility 0s linear 0s;
+    }
+    .qr-modal-card {
+      width: min(92vw, 336px);
+      background: #FFFDF8;
+      border: 1.5px solid #EFE1CA;
+      border-radius: 26px;
+      padding: 20px 22px 22px;
+      box-shadow: 0 28px 64px rgba(18, 13, 9, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      transform: translateY(12px) scale(0.96);
+      transition: transform 260ms var(--ease-out);
+    }
+    .qr-modal-backdrop.is-open .qr-modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .qr-modal-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .qr-modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .qr-modal-box {
+      padding: 12px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1.5px solid #F1E5D2;
+      box-shadow: 0 8px 22px rgba(96, 64, 30, 0.08);
+    }
+    .qr-modal-box img {
+      width: 196px;
+      height: 196px;
+      display: block;
+      border-radius: 8px;
+    }
+    .qr-modal-sub {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .qr-modal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      background: var(--seal-soft);
+      color: var(--seal-press);
+      font-size: 12px;
+      font-weight: 700;
     }
 
     /* 顶栏（活力橘爪印徽标 + 立体胶囊按钮） */
@@ -392,9 +797,9 @@
       line-height: 1.5;
     }
     @media (min-width: 1024px) {
-      body.wide-mode .ws-header { padding: 2px 2px 12px; gap: 4px; }
-      body.wide-mode .ws-title { font-size: 22px; }
-      body.wide-mode .ws-sub { font-size: 13.5px; }
+      .app-stage .ws-header { padding: 0 2px 8px; gap: 3px; }
+      .app-stage .ws-title { font-size: 21px; }
+      .app-stage .ws-sub { font-size: 13px; }
     }
 
     /* 3 标签工作模式切换（问答 / 冰箱配餐 / 宠粮PK与词典） */
@@ -1099,16 +1504,16 @@
       .food-chip { padding: 5px 9px; font-size: 12px; }
     }
     @media (min-width: 1024px) {
-      body.wide-mode .hero-top { flex-direction: row; align-items: center; gap: 14px; }
-      body.wide-mode .hero-stage-btn { width: 132px; height: 122px; border-radius: 20px; }
-      body.wide-mode .hero-stage-tag { display: inline-flex; }
-      body.wide-mode .pet-hero h2 { display: block; font-size: 19px; }
-      body.wide-mode .food-rail {
+      .app-stage .hero-top { flex-direction: row; align-items: center; gap: 14px; }
+      .app-stage .hero-stage-btn { width: 132px; height: 122px; border-radius: 20px; }
+      .app-stage .hero-stage-tag { display: inline-flex; }
+      .app-stage .pet-hero h2 { display: block; font-size: 19px; }
+      .app-stage .food-rail {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 6px;
       }
-      body.wide-mode .food-chip { justify-content: center; min-height: 34px; padding: 4px 4px; font-size: 12px; }
+      .app-stage .food-chip { justify-content: center; min-height: 34px; padding: 4px 4px; font-size: 12px; }
     }
 
     /* 首屏试吃即时结果条（点食物芯片后直接在主舞台下方弹出） */
@@ -3573,380 +3978,99 @@
         animation: none !important;
       }
       .pet-actor.state-lie-flat .actor-rig { transform: translateY(6px) rotate(180deg); }
-      .drawer, .poster-modal, .card-enter, .toast, .scroll-jump,
+      .lp-pet-card { animation: none !important; }
+      .drawer, .poster-modal, .qr-modal-card, .card-enter, .toast, .scroll-jump,
       .pet-capsule:active, .icon-btn:active, .hero-stage-btn:active,
       .hero-stage-btn.boop, .scenario-row:active, .btn:active,
       .chip-btn:active, .food-chip:active, .fridge-chip:active, .kb-shortcut-btn:active,
       .tool-chip:active, .send-btn:active,
-      .pc-demo-btn:hover, .pc-demo-btn:active, .pc-wide-toggle:active, .wide-exit-btn:active {
+      .lp-btn-primary:hover, .lp-btn-primary:active,
+      .lp-btn-secondary:hover, .lp-btn-secondary:active,
+      .lp-duo-card:hover, .app-topbar-pc-btn:active {
         transform: none !important;
       }
-      .drawer, .drawer-backdrop, .card-enter, .toast, .scroll-jump {
-        transition-property: opacity, background-color, border-color !important;
+      .drawer, .drawer-backdrop, .card-enter, .toast, .scroll-jump,
+      .lp-inner, .lp-dim-scrim, .app-stage, .qr-modal-backdrop, .qr-modal-card {
+        transition-property: opacity, background-color, border-color, filter !important;
         transition-duration: 150ms !important;
       }
-    }
-
-    /* ============ 桌面端默认双栏：主角居中偏右宽敞主应用（560–600px）+ 左侧极简静默暗调扫码栏（248px） ============ */
-    @media (min-width: 1024px) {
-      body:not(.wide-mode) {
-        background-color: #151210;
-        background-image:
-          radial-gradient(620px 540px at 68% 46%, rgba(251, 133, 0, 0.09), transparent 68%),
-          radial-gradient(480px 420px at 20% 82%, rgba(5, 150, 105, 0.05), transparent 72%),
-          linear-gradient(155deg, #181412 0%, #120F0D 56%, #171310 100%);
-        padding: 0;
-        overflow: hidden;
-      }
-      body:not(.wide-mode) .pc-stage {
-        max-width: 1080px;
-        width: 100%;
-        height: 100dvh;
-        margin: 0 auto;
-        padding: 16px clamp(20px, 3.6vw, 44px);
-        display: grid;
-        grid-template-columns: 248px minmax(480px, 600px);
-        justify-content: center;
-        gap: clamp(28px, 4.6vw, 60px);
-        align-items: center;
-      }
-
-      /* 左侧极简静默陪伴栏：无大标题抢戏、无重复宠物大图、无厚重卡片，视线 100% 让位给右侧主应用 */
-      body:not(.wide-mode) .pc-landing {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 20px;
-        min-width: 0;
-        color: #CFC6BC;
-      }
-      .pc-brand-block {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .pc-brand-row {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-      }
-      .pc-brand-logo {
-        width: 30px;
-        height: 30px;
-        border-radius: 10px;
-        background: rgba(251, 133, 0, 0.16);
-        border: 1px solid rgba(251, 146, 60, 0.28);
-        color: #FB923C;
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-      }
-      .pc-brand-name {
-        font-size: 17px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: #E2D9CF;
-      }
-      .pc-brand-name .brand-dot { color: #EA7A1E; }
-      .pc-quiet-desc {
-        margin: 0;
-        font-size: 13px;
-        line-height: 1.65;
-        color: #8A8076;
-      }
-      .pc-quiet-divider {
-        width: 28px;
-        height: 1px;
-        background: rgba(255, 240, 224, 0.12);
-      }
-
-      /* 柔和降眩光扫码区：米白底不刺眼，手机一扫直开 */
-      .pc-qr-quiet {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      .pc-qr-frame {
-        width: 108px;
-        height: 108px;
-        padding: 7px;
-        border-radius: 14px;
-        background: #F4EEE5;
-        border: 1px solid rgba(255, 242, 226, 0.16);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-      }
-      .pc-qr-frame img {
-        width: 100%;
-        height: 100%;
-        display: block;
-        border-radius: 5px;
-      }
-      .pc-qr-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-      }
-      .pc-qr-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: #CFC6BC;
-      }
-      .pc-qr-sub {
-        font-size: 11.5px;
-        line-height: 1.5;
-        color: #786F66;
-      }
-
-      .pc-quiet-foot {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding-top: 2px;
-      }
-      .pc-wide-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 6px 12px;
-        border-radius: var(--r-pill);
-        border: 1px solid rgba(255, 240, 224, 0.13);
-        background: rgba(255, 245, 234, 0.03);
-        color: #A69B90;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
-      }
-      .pc-wide-toggle:hover {
-        background: rgba(255, 245, 234, 0.09);
-        border-color: rgba(255, 240, 224, 0.24);
-        color: #EAE2D8;
-      }
-      .pc-wide-toggle:active { transform: scale(0.96); }
-      .pc-quiet-note {
-        font-size: 11px;
-        line-height: 1.5;
-        color: #5C544C;
-      }
-
-      /* 右侧绝对主角：560–600px 舒展悬浮主应用窗口（无厚重假手机壳挤压） */
-      body:not(.wide-mode) .phone-frame {
-        position: relative;
-        width: 100%;
-        height: min(868px, calc(100dvh - 32px));
-        padding: 0;
-        border-radius: 26px;
-        background: transparent;
-        box-shadow:
-          0 28px 72px rgba(0, 0, 0, 0.5),
-          0 0 0 1px rgba(255, 240, 224, 0.13);
-        display: flex;
-        flex-direction: column;
-      }
-      body:not(.wide-mode) .phone-frame::before { display: none; }
-      body:not(.wide-mode) .phone-frame > .shell {
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        margin: 0;
-        border-radius: 26px;
-        border: none;
-        box-shadow: none;
-        background: var(--ground);
-        overflow: hidden;
-        position: relative;
-      }
-
-      /* 560–600px 主应用内部舒展排版：一屏容纳全部核心入口且不拥挤、不截断 */
-      body:not(.wide-mode) .phone-frame .topbar {
-        padding: 10px 18px;
-        min-height: 58px;
-        gap: 10px;
-      }
-      body:not(.wide-mode) .phone-frame .brand { gap: 9px; }
-      body:not(.wide-mode) .phone-frame .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
-      body:not(.wide-mode) .phone-frame .brand-title { font-size: 17px; }
-      body:not(.wide-mode) .phone-frame .brand-sub { font-size: 11px; }
-      body:not(.wide-mode) .phone-frame .top-actions { gap: 7px; }
-      body:not(.wide-mode) .phone-frame .pet-capsule {
-        padding: 3px 12px 3px 4px;
-        font-size: 12px;
-        min-height: 36px;
-        max-width: 186px;
-      }
-      body:not(.wide-mode) .phone-frame .pet-avatar { width: 26px; height: 26px; }
-      body:not(.wide-mode) .phone-frame .icon-btn { width: 35px; height: 35px; }
-
-      body:not(.wide-mode) .phone-frame .main-split {
-        padding: 12px 18px 20px;
-        gap: 12px;
-        background: var(--ground);
-      }
-      body:not(.wide-mode) .phone-frame .hero-rail {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      body:not(.wide-mode) .phone-frame .pet-hero {
-        padding: 13px 16px;
-        border-radius: 22px;
-      }
-      body:not(.wide-mode) .phone-frame .hero-bar { margin-bottom: 6px; }
-      body:not(.wide-mode) .phone-frame .pet-hero h2 { font-size: 18px; margin: 4px 0 5px; }
-      body:not(.wide-mode) .phone-frame .hero-quip { padding: 7px 11px; font-size: 12.5px; line-height: 1.42; }
-      body:not(.wide-mode) .phone-frame .hero-stage-btn { width: 112px; height: 104px; border-radius: 18px; padding: 5px; }
-      body:not(.wide-mode) .phone-frame .boop-hint { right: 6px; bottom: 6px; font-size: 10.5px; padding: 2px 8px; }
-      body:not(.wide-mode) .phone-frame .quick-kb { margin-top: 0; }
-      body:not(.wide-mode) .phone-frame .section-row-head { margin-bottom: 6px; }
-      body:not(.wide-mode) .phone-frame .home-search-wrap { margin-bottom: 8px; }
-      body:not(.wide-mode) .phone-frame .home-search-box { min-height: 40px; }
-      body:not(.wide-mode) .phone-frame .food-rail {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 7px;
-      }
-      body:not(.wide-mode) .phone-frame .food-chip {
-        min-height: 33px;
-        padding: 4px 6px;
-        gap: 6px;
-        font-size: 12px;
-        justify-content: center;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      body:not(.wide-mode) .phone-frame .ws-header { padding: 2px 2px 6px; gap: 3px; }
-      body:not(.wide-mode) .phone-frame .ws-title { font-size: 19px; }
-      body:not(.wide-mode) .phone-frame .ws-sub { font-size: 12.5px; }
-      body:not(.wide-mode) .phone-frame .ws-tabs { margin-bottom: 10px; }
-      body:not(.wide-mode) .phone-frame .ws-tab-btn { min-height: 36px; font-size: 13px; padding: 6px 8px; }
-      body:not(.wide-mode) .phone-frame .scenario-sheet {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 9px;
-      }
-      body:not(.wide-mode) .phone-frame .scenario-row { padding: 12px 13px; border-radius: 16px; }
-      body:not(.wide-mode) .phone-frame .scenario-icon { width: 34px; height: 34px; border-radius: 11px; }
-      body:not(.wide-mode) .phone-frame .scenario-title { font-size: 13.5px; }
-      body:not(.wide-mode) .phone-frame .scenario-sub { font-size: 11.5px; line-height: 1.38; }
-      body:not(.wide-mode) .phone-frame .sender-wrap { padding: 10px 18px 13px; }
-      body:not(.wide-mode) .phone-frame .sender-note { display: inline; }
-      body:not(.wide-mode) .phone-frame .tool-chip { font-size: 12px; min-height: 32px; padding: 4px 10px; }
-
-      /* 所有抽屉、海报、建档弹窗与 Toast 严格限定在主应用窗口内弹出 */
-      body:not(.wide-mode) .phone-frame .drawer-backdrop,
-      body:not(.wide-mode) .phone-frame .poster-backdrop,
-      body:not(.wide-mode) .phone-frame .onboard-backdrop {
-        position: absolute;
-        inset: 0;
-        border-radius: 26px;
-      }
-      body:not(.wide-mode) .phone-frame .drawer-backdrop {
-        align-items: flex-end;
-        justify-content: center;
-      }
-      body:not(.wide-mode) .phone-frame .drawer {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        max-height: 88%;
-        border-radius: 22px 22px 0 0;
-        padding: 4px 18px 20px;
-        transform: translateY(100%);
-      }
-      body:not(.wide-mode) .phone-frame .drawer.is-expanded {
-        width: 100%;
-        max-width: 100%;
-        height: 100%;
-        max-height: 100%;
-        border-radius: 0;
-      }
-      body:not(.wide-mode) .phone-frame .drawer-backdrop.is-open .drawer {
-        transform: translateY(0);
-      }
-      body:not(.wide-mode) .phone-frame .drawer-drag-zone {
-        display: flex;
-      }
-      body:not(.wide-mode) .phone-frame .poster-modal {
-        width: calc(100% - 28px);
-        max-width: 400px;
-        max-height: calc(100% - 24px);
-      }
-      body:not(.wide-mode) .phone-frame .onboard-modal {
-        width: calc(100% - 28px);
-        max-width: 390px;
-        max-height: calc(100% - 24px);
-      }
-      body:not(.wide-mode) .phone-frame .toast {
-        position: absolute;
-        top: 12px;
-        max-width: calc(100% - 32px);
-      }
-
-      /* 宽屏视图下轻微收紧内边距 */
-      body.wide-mode .ws-header { padding: 0 2px 10px; }
-      body.wide-mode .ws-tabs { margin-bottom: 12px; }
-      body.wide-mode .scenario-row { padding: 12px 14px; }
-    }
-
-    @media (min-width: 1024px) and (max-height: 760px) {
-      body:not(.wide-mode) .phone-frame .pet-hero { padding: 10px 14px; }
-      body:not(.wide-mode) .phone-frame .hero-stage-btn { width: 96px; height: 90px; }
-      body:not(.wide-mode) .phone-frame .scenario-row { padding: 10px 12px; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#chatMain">跳转到对话主区域</a>
 
-  <div class="pc-stage">
-    <!-- 桌面端左侧：极简静默暗调陪伴栏（仅保留轻品牌、手机扫码与宽屏切换，完全让位给右侧主应用） -->
-    <aside class="pc-landing" aria-label="手机扫码入口与视图切换">
-      <div class="pc-brand-block">
-        <div class="pc-brand-row">
-          <div class="pc-brand-logo" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+  <!-- Stage 1：桌面端满屏多宠物治愈官网（仅留「立刻体验」与「手机扫码用」两枚主按钮；点体验后平滑暗淡退居幕后） -->
+  <section id="landingStage" class="landing-stage" aria-label="宠食照妖镜欢迎首页">
+    <div class="lp-inner">
+      <!-- 柔和装饰爪印 -->
+      <svg class="lp-paw-bg p1" width="54" height="54" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8.5" r="2.1"/><circle cx="16" cy="8.5" r="2.1"/><circle cx="5.2" cy="13.2" r="1.8"/><circle cx="18.8" cy="13.2" r="1.8"/><path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/></svg>
+      <svg class="lp-paw-bg p2" width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8.5" r="2.1"/><circle cx="16" cy="8.5" r="2.1"/><circle cx="5.2" cy="13.2" r="1.8"/><circle cx="18.8" cy="13.2" r="1.8"/><path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/></svg>
+      <svg class="lp-paw-bg p3" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8.5" r="2.1"/><circle cx="16" cy="8.5" r="2.1"/><circle cx="5.2" cy="13.2" r="1.8"/><circle cx="18.8" cy="13.2" r="1.8"/><path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/></svg>
+      <svg class="lp-paw-bg p4" width="42" height="42" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8.5" r="2.1"/><circle cx="16" cy="8.5" r="2.1"/><circle cx="5.2" cy="13.2" r="1.8"/><circle cx="18.8" cy="13.2" r="1.8"/><path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/></svg>
+
+      <!-- 四周环绕的多组萌宠手绘卡 -->
+      <figure class="lp-pet-card c1" style="margin:0;">
+        <img src="/assets/pet-warn.webp" alt="手举放大镜排查配料的小柯基" width="240" height="240" />
+        <figcaption class="lp-pet-tag orange">拍配料 · 照暗雷</figcaption>
+      </figure>
+      <figure class="lp-pet-card c2" style="margin:0;">
+        <img src="/assets/pet-ragdoll.webp" alt="守着南瓜肉碗歪头看的可爱布偶猫" width="420" height="420" />
+        <figcaption class="lp-pet-tag amber">冰箱剩菜算克重</figcaption>
+      </figure>
+      <figure class="lp-pet-card c3" style="margin:0;">
+        <img src="/assets/pet-safe.webp" alt="捧着粮碗开心眯眼的橘猫" width="240" height="240" />
+        <figcaption class="lp-pet-tag green">1,215 条毒理核验</figcaption>
+      </figure>
+      <figure class="lp-pet-card c4" style="margin:0;">
+        <img src="/assets/pet-shiba.webp" alt="笑容治愈的柴犬和白比熊" width="420" height="420" />
+        <figcaption class="lp-pet-tag blue">附近 24h 宠物急诊</figcaption>
+      </figure>
+
+      <!-- 中央品牌主焦点与唯二主按钮 -->
+      <div class="lp-center">
+        <div class="lp-brand-pill">
+          <span class="lp-brand-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
               <circle cx="8" cy="8.5" r="2.1"/>
               <circle cx="16" cy="8.5" r="2.1"/>
               <circle cx="5.2" cy="13.2" r="1.8"/>
               <circle cx="18.8" cy="13.2" r="1.8"/>
               <path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/>
             </svg>
-          </div>
-          <span class="pc-brand-name">宠食照妖镜<span class="brand-dot">.</span></span>
+          </span>
+          <span>宠食照妖镜</span>
+          <span class="lp-brand-sep">·</span>
+          <span class="lp-brand-sub">猫狗饮食安全 AI 助手</span>
         </div>
-        <p class="pc-quiet-desc">
-          猫狗饮食安全与 24h 急诊助手<br />拍配料 · 查毒理 · 按体质排雷
-        </p>
-      </div>
 
-      <div class="pc-quiet-divider" aria-hidden="true"></div>
+        <h1 class="lp-title">喂毛孩子之前，<br /><span class="lp-title-accent">3 秒</span>照出真安全</h1>
+        <p class="lp-subtitle">搜食物、拍配料表、查毒理禁忌，按猫狗体重与体质实时排雷。</p>
 
-      <div class="pc-qr-quiet">
-        <div class="pc-qr-frame">
-          <img id="pcQrImg" src="/assets/qr-petfood.png" alt="手机扫码直接使用宠食照妖镜" width="240" height="240" />
+        <div class="lp-cta-row">
+          <button type="button" id="enterAppBtn" class="lp-btn-primary" onclick="enterAppExperience()">
+            <span>立刻体验</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <button type="button" id="openQrBtn" class="lp-btn-secondary" onclick="openQrModal()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3z"/><path d="M19 14h2v2"/><path d="M14 19h2v2"/><path d="M19 19h2v2"/></svg>
+            <span>手机扫码用</span>
+          </button>
         </div>
-        <div class="pc-qr-copy">
-          <div class="pc-qr-title">手机扫码直用</div>
-          <div class="pc-qr-sub">微信或浏览器扫一扫，免下载即开</div>
-        </div>
-      </div>
 
-      <div class="pc-quiet-foot">
-        <button type="button" id="pcWideModeBtn" class="pc-wide-toggle" onclick="toggleWideMode(true)">
-          展开宽屏视图 ↗
+        <button type="button" class="lp-duo-card" onclick="enterAppExperience()" aria-label="点击进入宠食照妖镜主界面">
+          <img src="/assets/hero-pets.webp" alt="可爱橘猫和小柯基趴在瓷碗边" width="578" height="460" />
         </button>
-        <div class="pc-quiet-note">毒理词典与 WSAVA 标准参考<br />不替代执业兽医临床诊断</div>
-      </div>
-    </aside>
 
-    <!-- 桌面端右侧真机交互壳（移动端自动全屏无边框） -->
-    <div class="phone-frame">
-      <div class="shell">
+        <div class="lp-trust-line">1,215 条猫狗毒理词典 · 238 款主流配方 + 16,314 开源条码 · 附近 24h 宠物医院导航</div>
+      </div>
+    </div>
+    <div class="lp-dim-scrim" aria-hidden="true"></div>
+  </section>
+
+  <!-- Stage 2：项目主体主页（移动端直接全屏；桌面端按下「立刻体验」后平滑浮现占据主体） -->
+  <div class="app-stage">
+    <div class="shell">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -3959,13 +4083,14 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 class="brand-title">宠食照妖镜<span class="brand-dot">.</span></h1>
+          <h2 class="brand-title">宠食照妖镜<span class="brand-dot">.</span></h2>
           <div class="brand-sub">猫狗饮食安全助手</div>
         </div>
       </div>
 
       <div class="top-actions">
-        <button type="button" id="wideModeExitBtn" class="wide-exit-btn" onclick="toggleWideMode(false)" aria-label="返回手机展示视图" title="返回暗调官网 + 手机预览">返回展示页</button>
+        <button type="button" id="backLandingBtn" class="app-topbar-pc-btn" onclick="exitAppExperience()" aria-label="返回欢迎首页" title="返回欢迎首页">首页</button>
+        <button type="button" id="topbarQrBtn" class="app-topbar-pc-btn" onclick="openQrModal()" aria-label="手机扫码使用" title="手机扫码直接用">扫码</button>
         <button type="button" id="petCapsuleBtn" class="pet-capsule" onclick="openDrawer('profile')" aria-label="切换或编辑毛孩子档案">
           <img id="petAvatarImg" class="pet-avatar" src="/assets/avatar-cat.webp" alt="" width="26" height="26" />
           <span id="petCapsuleLabel" class="pet-capsule-text">猫咪 · 建档</span>
@@ -4625,9 +4750,25 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-      </div><!-- /.shell -->
-    </div><!-- /.phone-frame -->
-  </div><!-- /.pc-stage -->
+    </div><!-- /.shell -->
+  </div><!-- /.app-stage -->
+
+  <!-- 手机扫码弹窗（真实可扫二维码） -->
+  <div id="qrModalBackdrop" class="qr-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qrModalTitle">
+    <div class="qr-modal-card">
+      <div class="qr-modal-head">
+        <span id="qrModalTitle" class="qr-modal-title">手机扫码直接用</span>
+        <button type="button" class="icon-btn" onclick="closeQrModal()" aria-label="关闭扫码弹窗">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="qr-modal-box">
+        <img id="pcQrImg" src="/assets/qr-petfood.png" alt="手机扫码打开宠食照妖镜" width="240" height="240" />
+      </div>
+      <p class="qr-modal-sub">微信或手机浏览器扫一扫，免下载即开。<br />带去超市查配料、在家防误食更顺手。</p>
+      <span class="qr-modal-pill">手机原生全屏体验</span>
+    </div>
+  </div>
 
   <script>
     const CORE_HEALTH_TAGS = ['易软便', '玻璃胃', '泌尿结石', '肾病', '胰腺炎', '肥胖', '已绝育', '挑食'];
@@ -5073,35 +5214,45 @@
       return mainSplitEl;
     }
 
-    function isDesktopPhoneShowcase() {
-      return window.innerWidth >= 1024 && !document.body.classList.contains('wide-mode');
+    function isDesktopLandingMode() {
+      return window.innerWidth >= 1024 && !document.body.classList.contains('app-active');
     }
 
-    function toggleWideMode(forceWide) {
-      const next = typeof forceWide === 'boolean' ? forceWide : !document.body.classList.contains('wide-mode');
-      closeDrawer();
-      document.body.classList.toggle('wide-mode', next);
-      try { sessionStorage.setItem('pfm_wide_mode', next ? '1' : '0'); } catch {}
-      showToast(next ? '已切换至宽屏视图' : '已返回官网 + 手机预览');
+    function enterAppExperience() {
+      closeQrModal();
+      document.body.classList.add('app-active');
+      playReactionSfx('boop');
     }
 
-    function runShowcaseDemo(kind) {
-      dismissOnboarding(false);
+    function exitAppExperience() {
       closeDrawer();
-      if (kind === 'emergency') {
-        quickSwitchSpecies('dog');
-        playTasteDemo('木糖醇', null);
-        setTimeout(() => {
-          jumpToChatMessage('我家狗刚才不小心舔了半勺无糖酸奶，配料有木糖醇，现在怎么办？');
-        }, 260);
-      } else if (kind === 'catfood') {
-        quickSwitchSpecies('cat');
-        jumpToChatMessage('帮我查下这款猫粮安全吗：鲜鸡肉、三文鱼粉、马铃薯、卡拉胶、迷迭香提取物');
-      } else if (kind === 'fridge') {
-        quickSwitchSpecies('cat');
-        switchWorkspaceTab('fridge');
-        jumpToChatMessage('冰箱剩鸡胸肉、南瓜和一点洋葱，按我家猫咪体重算下加餐克重怎么煮？');
-      }
+      closePosterModal();
+      closeQrModal();
+      document.body.classList.remove('app-active');
+    }
+
+    function openQrModal() {
+      const el = document.getElementById('qrModalBackdrop');
+      if (!el) return;
+      el.classList.add('is-open');
+      el.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeQrModal() {
+      const el = document.getElementById('qrModalBackdrop');
+      if (!el) return;
+      el.classList.remove('is-open');
+      el.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('qrModalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'qrModalBackdrop') closeQrModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeQrModal();
+    });
+    if (new URLSearchParams(window.location.search).get('app') === '1') {
+      document.body.classList.add('app-active');
     }
 
     function escapeHtml(str) {
@@ -5964,7 +6115,7 @@
       if (onboardCheckedOnce) return;
       onboardCheckedOnce = true;
       const skipParam = new URLSearchParams(window.location.search).get('skip_onboard') === '1';
-      if (skipParam || localStorage.getItem('pfm_onboarded') === '1' || pets.length > 0 || isDesktopPhoneShowcase()) return;
+      if (skipParam || localStorage.getItem('pfm_onboarded') === '1' || pets.length > 0 || window.innerWidth >= 1024) return;
       setTimeout(openOnboardingModal, 320);
     }
 
@@ -7702,7 +7853,7 @@
       let dragging = false;
 
       zone.addEventListener('pointerdown', (e) => {
-        if (window.innerWidth >= 680 && !isDesktopPhoneShowcase()) return;
+        if (window.innerWidth >= 680) return;
         startY = e.clientY;
         deltaY = 0;
         dragging = true;
