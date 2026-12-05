@@ -278,7 +278,12 @@ function createPetFoodMcpServer() {
       },
     },
     async (args = {}) => {
-      const uid = args.user_id || 'mcp_public_user';
+      // 强制命名空间隔离：MCP 公开沙箱用户统一限定在 mcp_ 前缀内，严禁跨界读写网页注册账号（usr_/guest_/ap_）
+      const rawUid = String(args.user_id || 'mcp_public_user')
+        .trim()
+        .replace(/[^a-zA-Z0-9_-]/g, '_')
+        .slice(0, 44);
+      const uid = rawUid.startsWith('mcp_') ? rawUid : `mcp_${rawUid || 'public_user'}`;
       if (args.action === 'upsert') {
         const pet = await store.withWriteLock((db) => {
           const existing = Object.values(db.pets).find((p) => (p.user_id || 'default_user') === uid);
@@ -338,7 +343,7 @@ function createPetFoodMcpServer() {
     {
       title: '可信闭环确认卡（24h 宠医急诊 / 档案同步 HITL）',
       description:
-        '生成强制 Human-in-the-Loop 用户本人确认的 24h 宠医急诊交接单或支付宝小程序档案同步确认卡（全程免费，绝不自动扣款）。',
+        '生成强制 Human-in-the-Loop 用户本人确认的 24h 宠医急诊交接单或支付宝小程序档案同步确认卡（绝不自动扣款）。',
       inputSchema: {
         card_kind: z.enum(['vet_emergency_triage', 'alipay_profile_sync']).default('vet_emergency_triage'),
         species: z.enum(['cat', 'dog']).default('dog'),
@@ -365,7 +370,7 @@ function createPetFoodMcpServer() {
       });
       const voice = clampSpeech(
         card.card_kind === 'vet_emergency_triage'
-          ? '已准备好24小时宠物急诊交接单，免费生成不扣款，需您本人确认后生效，同时请切勿盲目自行催吐。'
+          ? '已准备好24小时宠物急诊交接单，需您本人确认后生效且无任何扣费，同时请切勿盲目自行催吐。'
           : '已准备好支付宝小程序宠物档案同步授权卡，仅在您本人点击确认后同步喂养档案。'
       );
       return {
@@ -542,13 +547,6 @@ function createPetFoodMcpServer() {
 function createMcpRouter() {
   const router = express.Router();
 
-  router.use((_req, res, next) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept, Mcp-Session-Id');
-    next();
-  });
-
   router.options('/', (_req, res) => res.status(204).end());
 
   router.get('/', (_req, res) => {
@@ -564,6 +562,7 @@ function createMcpRouter() {
         'pet_lookup_barcode',
         'pet_manage_profile',
         'pet_emergency_triage_card',
+        'search_pet_knowledge_base',
       ],
     });
   });

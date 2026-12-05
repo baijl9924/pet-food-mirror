@@ -7,6 +7,8 @@ FROM node:20-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
+ENV ENABLE_WEB_UI=true
+ENV ALLOW_GUEST_SESSION=true
 
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 COPY --from=deps /app/node_modules ./node_modules

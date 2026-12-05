@@ -66,13 +66,13 @@ function execFileAsync(bin, args, timeoutMs = 9000) {
 async function synthesizeWithEdgeTts(text, voiceKey) {
   const voiceCfg = VOICE_MAP[voiceKey] || VOICE_MAP.xiaoxiao;
   const tmpFile = path.join(os.tmpdir(), `pfm_tts_${crypto.randomBytes(6).toString('hex')}.mp3`);
+  // 使用 --text=... 形式防止前导短横线被 Python argparse 误判为 CLI 参数
   const ttsArgs = [
     '--voice',
     voiceCfg.id,
     '--rate',
     voiceCfg.rate,
-    '--text',
-    text,
+    `--text=${text}`,
     '--write-media',
     tmpFile,
   ];
@@ -104,6 +104,7 @@ router.get('/', async (req, res) => {
   const rawText = String(req.query.text || '')
     .replace(/[\r\n\t<>]/g, ' ')
     .replace(/\s+/g, ' ')
+    .replace(/^[-–—]+/, '')
     .trim()
     .slice(0, 260);
   const voiceKey = Object.prototype.hasOwnProperty.call(VOICE_MAP, req.query.voice)

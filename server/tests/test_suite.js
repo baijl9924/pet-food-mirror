@@ -654,6 +654,56 @@ async function run() {
     passed += 1;
     console.log('  ✓ 严格 CORS 白名单（放行 *.qmuse.pub/*.alipay.com/petfood.cc.cd，403 拦截伪造与非 HTTPS 来源）通过');
 
+    // 3.16 专项安全与数据清洗回归：换粮 IDOR 防护 + MCP 命名空间隔离 + GET /api/mcp 6 工具 + 动态 238 品牌数 + kb 清洗 + favicon/robots + TTS 前导横线清洗
+    const victimPetId = extPetRes.data.data.pet_id;
+    const idorTrn = await reqJson(baseUrl, '/api/pet/transitions', {
+      method: 'POST',
+      token: famGuest.data.data.token,
+      body: { pet_id: victimPetId, target_food: '偷看别人宠物档案测试粮' },
+    });
+    assert.strictEqual(idorTrn.status, 403, 'Cross-user pet_id in transitions must return 403');
+
+    const mcpMeta = await reqJson(baseUrl, '/api/mcp');
+    assert.strictEqual(mcpMeta.status, 200);
+    assert.strictEqual(mcpMeta.data.tools.length, 6);
+    assert.ok(mcpMeta.data.tools.includes('search_pet_knowledge_base'));
+
+    const mcpCrossRead = await reqJson(baseUrl, '/api/mcp', {
+      method: 'POST',
+      headers: { Accept: 'application/json, text/event-stream' },
+      body: {
+        jsonrpc: '2.0',
+        id: 99,
+        method: 'tools/call',
+        params: { name: 'pet_manage_profile', arguments: { action: 'get', user_id: regRes.data.data.user_id } },
+      },
+    });
+    assert.strictEqual(mcpCrossRead.status, 200);
+    assert.strictEqual(
+      mcpCrossRead.data.result.structuredContent.count,
+      0,
+      'MCP pet_manage_profile must isolate namespace and never read web usr_* accounts'
+    );
+
+    assert.ok(
+      rulesRes.data.data.summary.brand_catalog_note.includes('238'),
+      'brand_catalog_note should reflect dynamic 238 brands'
+    );
+    const zzPlantRes = await reqJson(baseUrl, '/api/rules?q=' + encodeURIComponent('金钱树') + '&species=cat');
+    assert.strictEqual(zzPlantRes.status, 200);
+    assert.ok(zzPlantRes.data.data.items.some((x) => x.name === '金钱树' && x.level === 'RED'));
+
+    const favRes = await fetch(`${baseUrl}/favicon.ico`);
+    const robRes = await fetch(`${baseUrl}/robots.txt`);
+    assert.strictEqual(favRes.status, 200);
+    assert.strictEqual(robRes.status, 200);
+
+    const ttsDashOnly = await reqJson(baseUrl, '/api/tts?text=---');
+    assert.strictEqual(ttsDashOnly.status, 400);
+
+    passed += 1;
+    console.log('  ✓ 换粮 IDOR 拦截 + MCP 账号隔离 + 6 工具清单 + 238 动态文案 + 知识库清洗 + favicon/robots 回归通过');
+
     console.log(`\n✅ Pet-Food-Mirror v6.0 test suite passed (${passed}/${passed} checks)!`);
   } finally {
     server.close();

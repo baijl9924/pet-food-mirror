@@ -5,8 +5,15 @@ const { evaluateRules } = require('../rules/ruleEngine');
 const { getKnowledgeSummary, searchKnowledgeBase } = require('../rules/knowledgeBase');
 const { searchOpenPetFoodFacts } = require('../services/offService');
 const { generateIndividualizedCatalogAnalysis, formatRichPetProfile, extractIngredientsDetailed } = require('../services/qwenService');
+const { authMiddleware } = require('../middleware/auth');
 
 const router = express.Router();
+
+function findCatalogFoodById(id) {
+  if (!id) return null;
+  const community = store.listCommunityFoods();
+  return community.find((b) => b.id === id) || brandFoods.find((b) => b.id === id) || null;
+}
 
 function parseListParam(val) {
   if (Array.isArray(val)) {
@@ -183,8 +190,7 @@ function buildSummary() {
   return {
     ...kb,
     brand_catalog_count: brandFoods.length,
-    brand_catalog_note:
-      '内置 44 款为手工整理的常见品牌公开配方参考（非实时官方批次或实验室送检测评）；查 16,314+ 款全球真实条码商品请切「全球开源库」，查手头那袋最准方式是直接拍包装背面。',
+    brand_catalog_note: `内置 ${brandFoods.length} 款手工整理的常见品牌公开配方参考（非实时官方批次或实验室送检测评）；查 16,314+ 款全球真实条码商品请切「全球开源库」，查手头那袋最准方式是直接拍包装背面。`,
   };
 }
 
@@ -228,7 +234,7 @@ router.get('/', (req, res) => {
 
 /**
  * GET /api/rules/brands
- * 44 款手工整理的常见市售国产/进口宠粮公开配方参考（实时按当前毛孩子档案过规则引擎）
+ * 238 款手工整理的常见市售国产/进口宠粮公开配方参考（实时按当前毛孩子档案过规则引擎）
  */
 router.get('/brands', (req, res) => {
   const petProfile = buildPetProfileFromInput({
@@ -271,35 +277,39 @@ router.get('/brands', (req, res) => {
  * GET /api/rules/opff/search
  * 实时关键词搜索 Open Pet Food Facts (ODbL 开源库 16,314+ 款真实条码宠粮)，并同步结合当前宠物档案跑配料风险初筛
  */
-router.get('/opff/search', async (req, res) => {
-  const q = String(req.query.q || '').trim() || 'Royal Canin';
-  const petProfile = buildPetProfileFromInput({
-    species: req.query.species,
-    breed: req.query.breed,
-    weight_kg: req.query.weight_kg,
-    life_stage: req.query.life_stage,
-    allergens: req.query.allergens,
-    health_tags: req.query.health_tags,
-  });
-  const pageSize = Number(req.query.limit) || 18;
+router.get('/opff/search', async (req, res, next) => {
+  try {
+    const q = String(req.query.q || '').trim() || 'Royal Canin';
+    const petProfile = buildPetProfileFromInput({
+      species: req.query.species,
+      breed: req.query.breed,
+      weight_kg: req.query.weight_kg,
+      life_stage: req.query.life_stage,
+      allergens: req.query.allergens,
+      health_tags: req.query.health_tags,
+    });
+    const pageSize = Number(req.query.limit) || 18;
 
-  const remote = await searchOpenPetFoodFacts(q, { pageSize });
-  const evaluated = (remote.products || []).map((item) => evaluateCatalogFood(item, petProfile));
+    const remote = await searchOpenPetFoodFacts(q, { pageSize });
+    const evaluated = (remote.products || []).map((item) => evaluateCatalogFood(item, petProfile));
 
-  return res.json({
-    ok: true,
-    data: {
-      remote_ok: remote.ok,
-      cache_hit: Boolean(remote.cache_hit),
-      query: q,
-      mapped_query: remote.mapped_query || q,
-      total_remote: remote.total_remote || 0,
-      pet_summary: formatRichPetProfile(petProfile),
-      source: 'Open Pet Food Facts (ODbL 全球开源宠粮数据库)',
-      error: remote.error || '',
-      items: evaluated,
-    },
-  });
+    return res.json({
+      ok: true,
+      data: {
+        remote_ok: remote.ok,
+        cache_hit: Boolean(remote.cache_hit),
+        query: q,
+        mapped_query: remote.mapped_query || q,
+        total_remote: remote.total_remote || 0,
+        pet_summary: formatRichPetProfile(petProfile),
+        source: 'Open Pet Food Facts (ODbL 全球开源宠粮数据库)',
+        error: remote.error || '',
+        items: evaluated,
+      },
+    });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 function scoreEvaluatedFood(x) {
@@ -311,7 +321,7 @@ function scoreEvaluatedFood(x) {
 
 /**
  * POST /api/rules/compare
- * 两款宠粮配料风险初筛对比（支持内置 44 款参考品牌 + 16,314 款 Open Pet Food Facts 任意商品 + 当前宠物完整档案）
+ * 两款宠粮配料风险初筛对比（支持内置 238 款参考品牌 + 用户共建 + 16,314 款 Open Pet Food Facts 任意商品 + 当前宠物完整档案）
  */
 router.post('/compare', (req, res) => {
   const {
@@ -326,8 +336,8 @@ router.post('/compare', (req, res) => {
     weight_kg = null,
     breed = '',
   } = req.body || {};
-  const itemA = custom_a && custom_a.name ? custom_a : brandFoods.find((b) => b.id === id_a);
-  const itemB = custom_b && custom_b.name ? custom_b : brandFoods.find((b) => b.id === id_b);
+  const itemA = custom_a && custom_a.name ? custom_a : findCatalogFoodById(id_a);
+  const itemB = custom_b && custom_b.name ? custom_b : findCatalogFoodById(id_b);
 
   if (!itemA || !itemB) {
     return res.status(400).json({ ok: false, error: '请选择两款有效的宠粮进行配料初筛对比。' });
@@ -377,127 +387,139 @@ router.post('/compare', (req, res) => {
  * POST /api/rules/ai-analyze
  * 结合毛孩子个体档案（物种/品种/体重/年龄段/过敏原/病史体质）调用 AI 对 1 款或 2 款宠粮做个体化深度分析
  */
-router.post('/ai-analyze', async (req, res) => {
-  const { mode = 'compare', id_a, id_b, custom_a, custom_b, pet_profile = {} } = req.body || {};
-  const itemA = custom_a && custom_a.name ? custom_a : brandFoods.find((b) => b.id === id_a);
-  const itemB = mode === 'compare'
-    ? (custom_b && custom_b.name ? custom_b : brandFoods.find((b) => b.id === id_b))
-    : null;
+router.post('/ai-analyze', authMiddleware, async (req, res, next) => {
+  try {
+    const { mode = 'compare', id_a, id_b, custom_a, custom_b, pet_profile = {} } = req.body || {};
+    const itemA = custom_a && custom_a.name ? custom_a : findCatalogFoodById(id_a);
+    const itemB = mode === 'compare'
+      ? (custom_b && custom_b.name ? custom_b : findCatalogFoodById(id_b))
+      : null;
 
-  if (!itemA || (mode === 'compare' && !itemB)) {
-    return res.status(400).json({ ok: false, error: '请先选择需要结合宠物档案分析的宠粮条目。' });
-  }
+    if (!itemA || (mode === 'compare' && !itemB)) {
+      return res.status(400).json({ ok: false, error: '请先选择需要结合宠物档案分析的宠粮条目。' });
+    }
 
-  const petProfile = buildPetProfileFromInput(pet_profile);
-  const evalA = evaluateCatalogFood(itemA, petProfile);
-  const evaluatedItems = [{ ...evalA, safety_score: scoreEvaluatedFood(evalA) }];
-  if (itemB) {
-    const evalB = evaluateCatalogFood(itemB, petProfile);
-    evaluatedItems.push({ ...evalB, safety_score: scoreEvaluatedFood(evalB) });
-  }
+    const petProfile = buildPetProfileFromInput(pet_profile);
+    const evalA = evaluateCatalogFood(itemA, petProfile);
+    const evaluatedItems = [{ ...evalA, safety_score: scoreEvaluatedFood(evalA) }];
+    if (itemB) {
+      const evalB = evaluateCatalogFood(itemB, petProfile);
+      evaluatedItems.push({ ...evalB, safety_score: scoreEvaluatedFood(evalB) });
+    }
 
-  const analysis = await generateIndividualizedCatalogAnalysis({
-    mode: evaluatedItems.length === 2 ? 'compare' : 'single',
-    items: evaluatedItems,
-    petProfile,
-  });
-
-  return res.json({
-    ok: true,
-    data: {
+    const analysis = await generateIndividualizedCatalogAnalysis({
       mode: evaluatedItems.length === 2 ? 'compare' : 'single',
-      pet_summary: formatRichPetProfile(petProfile),
       items: evaluatedItems,
-      analysis,
-    },
-  });
+      petProfile,
+    });
+
+    return res.json({
+      ok: true,
+      data: {
+        mode: evaluatedItems.length === 2 ? 'compare' : 'single',
+        pet_summary: formatRichPetProfile(petProfile),
+        items: evaluatedItems,
+        analysis,
+      },
+    });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 /**
  * POST /api/rules/evaluate-custom
  * 支持用户直接粘贴/输入任意长尾国产或小众宠粮配料表，实时过规则引擎 + 宠物个体档案并生成可参与两款 PK 的条目
  */
-router.post('/evaluate-custom', async (req, res) => {
-  const { name, ingredients_text, protein_pct = null, price_per_kg = null, pet_profile = {}, contribute_community = false } = req.body || {};
-  const cleanName = String(name || '').trim().slice(0, 60);
-  const cleanIng = String(ingredients_text || '').trim().slice(0, 1200);
-  if (!cleanName || !cleanIng) {
-    return res.status(400).json({ ok: false, error: '请填写宠粮名称和配料表文字。' });
+router.post('/evaluate-custom', authMiddleware, async (req, res, next) => {
+  try {
+    const { name, ingredients_text, protein_pct = null, price_per_kg = null, pet_profile = {}, contribute_community = false } = req.body || {};
+    const cleanName = String(name || '').replace(/[\r\n<>]/g, ' ').trim().slice(0, 60);
+    const cleanIng = String(ingredients_text || '').replace(/[<>]/g, ' ').trim().slice(0, 1200);
+    if (!cleanName || !cleanIng) {
+      return res.status(400).json({ ok: false, error: '请填写宠粮名称和配料表文字。' });
+    }
+    const petProfile = buildPetProfileFromInput(pet_profile);
+    const customItem = {
+      id: `CUSTOM_${Date.now().toString(36)}`,
+      name: cleanName,
+      brand: cleanName.slice(0, 16),
+      origin: contribute_community ? '用户共建' : '自定义配料',
+      species: [petProfile.species],
+      category: contribute_community ? '用户实拍共建（仅作风险初筛）' : '用户自录配料',
+      protein_pct: Number.isFinite(Number(protein_pct)) && Number(protein_pct) > 0 ? Number(protein_pct) : null,
+      price_per_kg: Number.isFinite(Number(price_per_kg)) && Number(price_per_kg) > 0 ? Number(price_per_kg) : null,
+      ingredients_text: cleanIng,
+      highlights: contribute_community ? '用户实拍/粘贴共建配料 · 已实时过毒理规则初筛' : '按你粘贴的实际包装配料实时初筛',
+    };
+    if (contribute_community) {
+      await store.saveCommunityFood(customItem);
+    }
+    const evaluated = evaluateCatalogFood(customItem, petProfile);
+    return res.json({
+      ok: true,
+      data: {
+        ...evaluated,
+        contributed: Boolean(contribute_community),
+        safety_score: scoreEvaluatedFood(evaluated),
+      },
+    });
+  } catch (err) {
+    return next(err);
   }
-  const petProfile = buildPetProfileFromInput(pet_profile);
-  const customItem = {
-    id: `CUSTOM_${Date.now().toString(36)}`,
-    name: cleanName,
-    brand: cleanName.slice(0, 16),
-    origin: contribute_community ? '用户共建' : '自定义配料',
-    species: [petProfile.species],
-    category: contribute_community ? '用户实拍共建（仅作风险初筛）' : '用户自录配料',
-    protein_pct: Number.isFinite(Number(protein_pct)) && Number(protein_pct) > 0 ? Number(protein_pct) : null,
-    price_per_kg: Number.isFinite(Number(price_per_kg)) && Number(price_per_kg) > 0 ? Number(price_per_kg) : null,
-    ingredients_text: cleanIng,
-    highlights: contribute_community ? '用户实拍/粘贴共建配料 · 已实时过毒理规则初筛' : '按你粘贴的实际包装配料实时初筛',
-  };
-  if (contribute_community) {
-    await store.saveCommunityFood(customItem);
-  }
-  const evaluated = evaluateCatalogFood(customItem, petProfile);
-  return res.json({
-    ok: true,
-    data: {
-      ...evaluated,
-      contributed: Boolean(contribute_community),
-      safety_score: scoreEvaluatedFood(evaluated),
-    },
-  });
 });
 
 /**
  * POST /api/rules/ocr-ingredients
  * 拍任意长尾宠粮包装背面照片，调用视觉模型提取配料表文字回填至自定义 PK 框
  */
-router.post('/ocr-ingredients', async (req, res) => {
-  const { image_base64 } = req.body || {};
-  if (!image_base64 || typeof image_base64 !== 'string' || image_base64.trim().length < 30) {
-    return res.status(400).json({ ok: false, error: '请先选择或拍摄清晰的包装背面配料表图片。' });
-  }
-  const ocrDetail = await extractIngredientsDetailed(image_base64);
-  if (ocrDetail.ok && ocrDetail.text) {
-    return res.json({
-      ok: true,
-      data: {
-        recognized: true,
-        ingredients_text: ocrDetail.text,
-        mode: 'qwen_vl_ocr',
-        source: 'qwen_vl_ocr',
-      },
-    });
-  }
-  if (ocrDetail.rejectedSubject) {
+router.post('/ocr-ingredients', authMiddleware, async (req, res, next) => {
+  try {
+    const { image_base64 } = req.body || {};
+    if (!image_base64 || typeof image_base64 !== 'string' || image_base64.trim().length < 30) {
+      return res.status(400).json({ ok: false, error: '请先选择或拍摄清晰的包装背面配料表图片。' });
+    }
+    const ocrDetail = await extractIngredientsDetailed(image_base64);
+    if (ocrDetail.ok && ocrDetail.text) {
+      return res.json({
+        ok: true,
+        data: {
+          recognized: true,
+          ingredients_text: ocrDetail.text,
+          mode: 'qwen_vl_ocr',
+          source: 'qwen_vl_ocr',
+        },
+      });
+    }
+    if (ocrDetail.rejectedSubject) {
+      return res.json({
+        ok: true,
+        data: {
+          recognized: false,
+          rejected_non_food: true,
+          detected_subject: ocrDetail.rejectedSubject,
+          ingredients_text: '',
+          mode: 'rejected_non_food',
+          source: 'rejected_non_food',
+          note: `这张图看起来是「${ocrDetail.rejectedSubject}」，未识别到宠粮包装或配料表，请改拍包装背面配料表。`,
+          hint: `未识别到配料表（画面内容：${ocrDetail.rejectedSubject}），请重拍包装背面配料表或手动粘贴。`,
+        },
+      });
+    }
     return res.json({
       ok: true,
       data: {
         recognized: false,
-        rejected_non_food: true,
-        detected_subject: ocrDetail.rejectedSubject,
         ingredients_text: '',
-        mode: 'rejected_non_food',
-        source: 'rejected_non_food',
-        note: `这张图看起来是「${ocrDetail.rejectedSubject}」，未识别到宠粮包装或配料表，请改拍包装背面配料表。`,
-        hint: `未识别到配料表（画面内容：${ocrDetail.rejectedSubject}），请重拍包装背面配料表或手动粘贴。`,
+        mode: 'fallback_manual',
+        source: 'fallback_manual',
+        note: '离线或图片反光/模糊暂未自动提字，请贴近配料表重拍或直接粘贴文字，绝不凭空杜撰配料。',
+        hint: '离线或图片反光暂未自动提字，请直接粘贴或补充关键配料文字。',
       },
     });
+  } catch (err) {
+    return next(err);
   }
-  return res.json({
-    ok: true,
-    data: {
-      recognized: false,
-      ingredients_text: '',
-      mode: 'fallback_manual',
-      source: 'fallback_manual',
-      note: '离线或图片反光/模糊暂未自动提字，请贴近配料表重拍或直接粘贴文字，绝不凭空杜撰配料。',
-      hint: '离线或图片反光暂未自动提字，请直接粘贴或补充关键配料文字。',
-    },
-  });
 });
 
 module.exports = router;

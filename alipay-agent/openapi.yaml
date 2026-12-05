@@ -4,10 +4,10 @@ info:
   version: 6.0.0
   description: >
     面向猫狗宠物主的自主对话编排、毒理禁忌硬拦截、WSAVA 自制食谱与标准 Streamable HTTP MCP 智能体接口。
-    全功能永久免费开放，同时提供 /api/mcp（含 SEP-1865 MCP Apps ui:// 交互卡片）与 <=30 秒阿宝语音口播版。
+    同时提供 /api/mcp（6 个标准工具 + SEP-1865 MCP Apps ui:// 交互卡片）与 <=30 秒语音口播版。
 servers:
-  - url: https://your-production-domain.example
-    description: 生产环境 HTTPS 域名（接入百宝箱前替换为实际域名）
+  - url: https://petfood.cc.cd
+    description: 生产环境 HTTPS 域名
 components:
   securitySchemes:
     BearerAuth:

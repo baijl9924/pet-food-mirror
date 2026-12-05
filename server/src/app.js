@@ -118,10 +118,29 @@ app.use(
 app.use(express.json({ limit: '4mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
-// 本地演示 H5 沙盒（生产环境默认关闭，避免未授权访问；如需开启请设 ENABLE_DEMO_SANDBOX=true）
-if (config.nodeEnv !== 'production' || process.env.ENABLE_DEMO_SANDBOX === 'true') {
+// 静态 Web 界面托管：生产环境可通过 ENABLE_WEB_UI=true（或兼容 ENABLE_DEMO_SANDBOX=true）开启，与安全鉴权完全解耦
+if (
+  config.nodeEnv !== 'production' ||
+  process.env.ENABLE_WEB_UI === 'true' ||
+  process.env.ENABLE_DEMO_SANDBOX === 'true'
+) {
   app.use(express.static(path.join(__dirname, '../public')));
 }
+
+const FAVICON_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#FB8500"/><circle cx="11.5" cy="12" r="2.3" fill="#FFFFFF"/><circle cx="20.5" cy="12" r="2.3" fill="#FFFFFF"/><circle cx="8.5" cy="17" r="2" fill="#FFFFFF"/><circle cx="23.5" cy="17" r="2" fill="#FFFFFF"/><path d="M16 14.5c3 0 5.5 2.4 5.5 5 0 2-1.6 3.5-3.4 3.5-1 0-1.6-.4-2.1-.4s-1.1.4-2.1.4c-1.8 0-3.4-1.5-3.4-3.5 0-2.6 2.5-5 5.5-5z" fill="#FFFFFF"/></svg>';
+
+app.get('/favicon.ico', (_req, res) => {
+  res.setHeader('Content-Type', 'image/svg+xml');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  return res.status(200).send(FAVICON_SVG);
+});
+
+app.get('/robots.txt', (_req, res) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  return res.status(200).send('User-agent: *\nAllow: /\nDisallow: /api/\n');
+});
 
 app.get('/health', (_req, res) => {
   if (config.nodeEnv === 'production') {
@@ -150,9 +169,9 @@ function extractVerifiedGuestId(req) {
   return null;
 }
 
-// 游客会话：生产环境可按需禁用，开发/公开演示环境允许直接体验
+// 游客会话：生产环境默认关闭，如需公开免登录体验可显式配置 ALLOW_GUEST_SESSION=true（依然强制签发与校验 JWT）
 app.post('/api/auth/guest', rateLimiter({ max: 15 }), (_req, res) => {
-  if (config.nodeEnv === 'production') {
+  if (config.nodeEnv === 'production' && process.env.ALLOW_GUEST_SESSION !== 'true') {
     return res.status(403).json({
       ok: false,
       code: 'GUEST_DISABLED_IN_PROD',
@@ -287,6 +306,8 @@ app.post('/api/auth/alipay-login', rateLimiter({ max: 15 }), async (req, res, ne
   }
 });
 
+app.use('/api/rules/ai-analyze', rateLimiter({ max: 20 }));
+app.use('/api/rules/ocr-ingredients', rateLimiter({ max: 20 }));
 app.use('/api/rules', rateLimiter({ max: 60 }), rulesRoutes);
 app.use('/api/tts', rateLimiter({ max: 40 }), ttsRoutes);
 app.use('/api/vet', rateLimiter({ max: 40 }), vetRoutes);

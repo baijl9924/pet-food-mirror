@@ -1,7 +1,7 @@
 const { sanitizeComplianceText } = require('./qwenService');
 
 /**
- * 面向支付宝阿宝语音 / AI 眼镜的 <=30 秒极简口播版生成器
+ * 面向支付宝阿宝语音与端内播报的 <=30 秒极简口播版生成器
  * 约束：纯中文口语、<=120 字、无 Markdown/URL/代码符号、红灯先结论+急救动作
  */
 function stripForSpeech(text = '') {

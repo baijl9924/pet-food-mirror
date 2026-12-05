@@ -134,12 +134,27 @@ async function callDashScope(model, messages, { maxTokens = 600, timeoutMs = 100
   throw lastErr;
 }
 
+function normalizeImageDataUri(imageBase64) {
+  if (!imageBase64 || typeof imageBase64 !== 'string') return null;
+  const trimmed = imageBase64.trim();
+  if (trimmed.length < 24) return null;
+  if (trimmed.startsWith('data:')) {
+    return /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(trimmed)
+      ? trimmed.replace(/\s+/g, '')
+      : null;
+  }
+  const compact = trimmed.replace(/\s+/g, '');
+  if (!/^[A-Za-z0-9+/=]+$/.test(compact)) return null;
+  return `data:image/jpeg;base64,${compact}`;
+}
+
 /**
  * 拍图 AI 自动识别毛孩子物种/品种/生命阶段/体况（Qwen-VL）
  * 严格门禁：非猫狗图片（文本作业、文档截图、食物包装、物品、风景、纯人像等）必须如实拒识，绝不强行编造猫狗。
  */
 async function identifyPetFromImage(imageBase64) {
-  if (!imageBase64 || typeof imageBase64 !== 'string' || imageBase64.trim().length < 24) {
+  const dataUri = normalizeImageDataUri(imageBase64);
+  if (!dataUri) {
     return {
       is_pet: false,
       species: 'none',
@@ -177,9 +192,6 @@ async function identifyPetFromImage(imageBase64) {
 
   if (config.dashscope.apiKey) {
     try {
-      const dataUri = imageBase64.startsWith('data:')
-        ? imageBase64
-        : `data:image/jpeg;base64,${imageBase64}`;
       const content = await callDashScope(
         config.dashscope.vlModel,
         [
@@ -244,13 +256,10 @@ async function identifyPetFromImage(imageBase64) {
  * 图片 OCR 提取配料表/食物/植物/药品文本（Qwen-VL，带严格非相关图片拦截）
  */
 async function extractIngredientsDetailed(imageBase64) {
-  if (!config.dashscope.apiKey || !imageBase64) {
+  const dataUri = normalizeImageDataUri(imageBase64);
+  if (!config.dashscope.apiKey || !dataUri) {
     return { ok: false, text: null, rejectedSubject: null };
   }
-
-  const dataUri = imageBase64.startsWith('data:')
-    ? imageBase64
-    : `data:image/jpeg;base64,${imageBase64}`;
 
   try {
     const content = await callDashScope(
@@ -394,7 +403,7 @@ async function generateFoodVerdict({ foodText, petProfile, ruleResult, kbEvidenc
   "feeding_tip": "一句具体可执行的喂食、控量或替代建议",
   "memory_update": {
     "add_allergens": ["若用户新提到对某食材过敏/吃后拉稀则填入，否则空数组"],
-    "add_health_tags": ["仅可从 易软便/泌尿结石/肾病/胰腺炎/糖尿病/肥胖/已绝育/挑食 中选"],
+    "add_health_tags": ["仅可从 ${ALLOWED_HEALTH_TAGS.join('/')} 中选"],
     "preference_note": "可选一句偏好备注或null"
   }
 }`;

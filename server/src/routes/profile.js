@@ -154,7 +154,16 @@ router.post('/transitions', async (req, res, next) => {
     if (!targetFood) {
       return res.status(400).json({ ok: false, error: '请提供目标新粮名称' });
     }
-    const pet = body.pet_id ? store.getPet(body.pet_id) : store.listPets(req.user.userId)[0] || null;
+    let pet = null;
+    if (body.pet_id) {
+      const candidate = store.getPet(body.pet_id);
+      if (candidate && (candidate.user_id || 'default_user') !== req.user.userId) {
+        return res.status(403).json({ ok: false, code: 'FORBIDDEN', error: '无权使用他人宠物档案创建换粮计划' });
+      }
+      pet = candidate;
+    } else {
+      pet = store.listPets(req.user.userId)[0] || null;
+    }
     const tags = Array.isArray(body.health_tags) ? body.health_tags : pet?.health_tags || [];
     const stage = body.life_stage || pet?.life_stage || 'adult';
     const needsGentle =

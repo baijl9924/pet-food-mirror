@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFDF5" />
+  <meta name="description" content="能喂吗：喂毛孩子之前 3 秒查清能不能喂。内置 90 条毒理红灯硬规则、1,215 条猫狗饮食与植物毒理词典、238 款主流宠粮 AI 个体化 PK 与 24h 宠物急诊交接助手。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="能喂吗 — 猫狗禁食排雷与饮食安全助手" />
+  <meta property="og:description" content="喂毛孩子之前 3 秒查清红绿灯：拍配料表、查毒理红线、算 ASPCA 毒理剂量、直达 24h 宠医急诊。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23FB8500'/%3E%3Ccircle cx='11.5' cy='12' r='2.3' fill='%23FFFFFF'/%3E%3Ccircle cx='20.5' cy='12' r='2.3' fill='%23FFFFFF'/%3E%3Ccircle cx='8.5' cy='17' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='23.5' cy='17' r='2' fill='%23FFFFFF'/%3E%3Cpath d='M16 14.5c3 0 5.5 2.4 5.5 5 0 2-1.6 3.5-3.4 3.5-1 0-1.6-.4-2.1-.4s-1.1.4-2.1.4c-1.8 0-3.4-1.5-3.4-3.5 0-2.6 2.5-5 5.5-5z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <title>能喂吗 — 猫狗禁食排雷与饮食安全助手</title>
   <style>
@@ -5433,7 +5437,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <img id="posterPreviewImg" class="poster-preview-img" alt="毛孩子食安安检签海报" />
+      <img id="posterPreviewImg" class="poster-preview-img" alt="毛孩子食安安检签海报" hidden />
       <div style="font-size:12px;color:var(--ink-secondary);text-align:center;">长按或点下方保存图片，发到家庭群提醒家里人别乱喂</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a id="posterDownloadLink" class="btn primary" style="flex:1;text-decoration:none;" download="能喂吗-安检签.png" href="#">保存图片发家庭群</a>
@@ -9530,7 +9534,9 @@
       }
 
       const dataUrl = canvas.toDataURL('image/png');
-      document.getElementById('posterPreviewImg').src = dataUrl;
+      const previewImg = document.getElementById('posterPreviewImg');
+      previewImg.src = dataUrl;
+      previewImg.hidden = false;
       document.getElementById('posterDownloadLink').href = dataUrl;
       currentPosterShareText = opts.shareText || opts.headline || '';
       const modal = document.getElementById('posterModal');

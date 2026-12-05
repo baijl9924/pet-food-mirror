@@ -28,7 +28,7 @@ metadata:
 1. **人类自身饮食营养 / 减脂餐 / 婴幼儿辅食**：本技能仅服务猫（`cat`）与狗（`dog`），不回答人类饮食或异宠（仓鼠、龟、鹦鹉、兔）的专属配方。
 2. **专业兽医处方开药与临床确诊**：无法开具抗生素/驱虫药剂量或替代执业兽医诊断；遇到持续抽搐、昏迷、大出血必须立刻提醒线下 24 小时宠物急诊。
 3. **宠物用品选购比价 / 宠物保险理赔 / 宠物寄养订购**：非食品毒理与喂养安全范畴。
-4. **任何自动扣款或模拟支付诉求**：本服务全功能永久免费，绝不执行自主扣款或模拟支付确认。
+4. **任何自动扣款或模拟支付诉求**：本服务不含支付与扣费逻辑，绝不执行自主扣款或模拟支付确认。
 
 ---
 
@@ -41,6 +41,7 @@ metadata:
 | `pet_lookup_barcode` | Open Pet Food Facts v3 条码与双语配料检索 | `barcode`(6–32位, 必填) | 无 | `readOnlyHint: true`, `openWorldHint: true` |
 | `pet_manage_profile` | 查询或增量写入宠物档案与轻记忆 | `action`(`get`\|`upsert`), `user_id?`, `species?`, `breed?`, `weight_kg?`, `allergens?`, `health_tags?` | 无 | `readOnlyHint: false`, `idempotentHint: true` |
 | `pet_emergency_triage_card` | 生成 24h 合作宠医急诊导诊单或支付宝档案同步 HITL 确认卡 | `card_kind`(`vet_emergency_triage`\|`alipay_profile_sync`), `species`, `weight_kg?`, `hazard_summary?`, `ingestion_time?` | `ui://pet-food-mirror/verdict-card.html` | `readOnlyHint: true`, `idempotentHint: true` |
+| `search_pet_knowledge_base` | 检索 1,215 条猫狗食材/人药/ASPCA 植物毒理库并叠加个体体质二次排查 | `query`(必填), `species`(`cat`\|`dog`), `allergens?`, `health_tags?`, `limit?` | 无 | `readOnlyHint: true`, `idempotentHint: true` |
 
 ### 注册的 MCP Resources & Prompts
 - **MCP Apps 资源**（MIME: `text/html;profile=mcp-app`）：
@@ -59,10 +60,10 @@ metadata:
 
 ---
 
-## 四、AHA 跨端适配与阿宝语音 / AI 眼镜输出规范
+## 四、跨端适配与 30 秒语音播报输出规范
 
-- **支付宝端内 / Web / Antigravity**：优先渲染 `ui://` MCP Apps 或对话内交互卡片，支持拖动体重滑块、点击快捷追问芯片与人工确认 HITL 按钮。
-- **阿宝语音 / AI 眼镜端**：直接播报 `structuredContent.voice_summary_30s` 字段，严格满足：
+- **支付宝端内 / Web / MCP 客户端**：优先渲染 `ui://` MCP Apps 或对话内交互卡片，支持拖动体重滑块、点击快捷追问芯片与人工确认 HITL 按钮。
+- **阿宝语音 / 语音播报端**：直接播报 `structuredContent.voice_summary_30s` 字段，严格满足：
   - 纯口语中文，**≤120 字（≤30 秒）**；
   - 严禁包含 Markdown 符号、URL 链接、JSON 括号或英文代码；
   - 红灯必须首句点明“红灯严禁/红灯紧急警报”并紧跟“切勿盲目自行催吐，立刻联系附近24小时宠物医院”。
