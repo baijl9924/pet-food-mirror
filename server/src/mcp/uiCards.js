@@ -15,7 +15,7 @@ function getVerdictCardHtml() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宠食照妖镜 — 食品安检签</title>
+  <title>能喂吗 — 食品安检签</title>
   <style>
     :root {
       --bg: var(--color-background-primary, #FAF6EE);
@@ -119,7 +119,7 @@ function getVerdictCardHtml() {
 <body>
   <div id="root" class="card">
     <div class="top"><span class="stamp" id="levelBadge">等待核验</span></div>
-    <h2 id="headline">宠食照妖镜食品安检签</h2>
+    <h2 id="headline">能喂吗食品安检签</h2>
     <ul id="reasons"></ul>
     <div id="tip" class="tip" style="display:none;"></div>
     <div id="emergency" class="emergency" style="display:none;"></div>
@@ -204,7 +204,7 @@ function getRecipeCardHtml() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宠食照妖镜 — 厨房加餐称重卡</title>
+  <title>能喂吗 — 食材排雷与加餐卡</title>
   <style>
     :root {
       --bg: var(--color-background-primary, #FAF6EE);

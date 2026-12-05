@@ -1,5 +1,5 @@
 {
-  "name": "宠食照妖镜",
+  "name": "能喂吗",
   "slug": "pet-food-mirror",
   "alipay_app_id": "2021007131641235",
   "version": "6.0.0",
@@ -11,7 +11,7 @@
     "alipay_abao_voice",
     "ai_glasses"
   ],
-  "tagline": "打开即用、自主编排、3 秒出红绿灯结论的猫狗食品安全与 WSAVA 自制食谱智能体",
+  "tagline": "喂毛孩子之前 3 秒查清能不能喂，猫狗禁食排雷、配料审查与 24h 急诊助手",
   "persona": {
     "role": "严谨、说话接地气的猫狗饮食安全与极简喂食自主智能体",
     "guardrails": [

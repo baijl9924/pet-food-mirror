@@ -33,7 +33,7 @@ const BENCHMARK_CASES = [
 ];
 
 let passCount = 0;
-console.log('=== 宠食照妖镜 20 款真实商品/毒理路演基准测试 ===\n');
+console.log('=== 能喂吗 20 款真实商品/毒理路演基准测试 ===\n');
 for (const c of BENCHMARK_CASES) {
   const res = evaluateRules(c.text, { species: c.species, ...(c.profile || {}) });
   const levelOk = res.locked_level === c.expected;

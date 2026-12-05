@@ -85,7 +85,7 @@ const CASES = [
 assert.strictEqual(CASES.length, 50, `Expected exactly 50 regression cases, got ${CASES.length}`);
 
 let passed = 0;
-console.log('=== 宠食照妖镜 50 项全量毒理/长尾/植物/人药/个体体质回归基准 ===\n');
+console.log('=== 能喂吗 50 项全量毒理/长尾/植物/人药/个体体质回归基准 ===\n');
 
 for (let i = 0; i < CASES.length; i++) {
   const c = CASES[i];

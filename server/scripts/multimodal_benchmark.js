@@ -58,7 +58,7 @@ async function run() {
   let passed = 0;
 
   try {
-    console.log('=== 宠食照妖镜 12 项多模态识宠与包装 OCR 鲁棒性端到端实测 ===\n');
+    console.log('=== 能喂吗 12 项多模态识宠与包装 OCR 鲁棒性端到端实测 ===\n');
     const sess = await reqJson(baseUrl, '/api/auth/guest', { method: 'POST' });
     const token = sess.data.data.token;
 

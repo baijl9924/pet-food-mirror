@@ -1,7 +1,7 @@
 {
   "name": "pet-food-mirror-server",
   "version": "6.0.0",
-  "description": "宠食照妖镜（支付宝智能体）后端服务",
+  "description": "能喂吗（支付宝智能体）猫狗禁食排雷与饮食安全后端服务",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",

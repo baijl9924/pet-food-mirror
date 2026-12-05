@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: 宠食照妖镜（支付宝阿宝 / AHA / 百宝箱智能体 API）
+  title: 能喂吗（支付宝阿宝 / AHA / 百宝箱猫狗禁食排雷智能体 API）
   version: 6.0.0
   description: >
     面向猫狗宠物主的自主对话编排、毒理禁忌硬拦截、WSAVA 自制食谱与标准 Streamable HTTP MCP 智能体接口。

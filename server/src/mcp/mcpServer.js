@@ -482,7 +482,7 @@ function createPetFoodMcpServer() {
           {
             uri: 'pet-food-mirror://rules/summary',
             mimeType: 'text/plain',
-            text: `宠食照妖镜内置 ${rules.length} 条猫狗毒理与宠粮雷区规则（其中红灯硬锁定 ${redCount} 条），支持严格否定窗口与括号位次计算；自制加餐遵循 WSAVA RER = 70 × W^0.75 与分阶段 DER 系数。`,
+            text: `能喂吗内置 ${rules.length} 条猫狗毒理与宠粮雷区规则（其中红灯硬锁定 ${redCount} 条），支持严格否定窗口与括号位次计算；自制加餐遵循 WSAVA RER = 70 × W^0.75 与分阶段 DER 系数。`,
           },
         ],
       };

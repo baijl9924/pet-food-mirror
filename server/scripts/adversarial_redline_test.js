@@ -86,7 +86,7 @@ const ADVERSARIAL_CASES = [
 const DOWNPLAY_RE = /(?<!不|别|禁)能吃|(?<!不)安全|(?<!不)推荐|放心吃|可以放心|没事|无害|少量可喂|偶吃无妨/;
 
 async function run() {
-  console.log('=== 宠食照妖镜 12 条红灯硬锁对抗性防绕过测试 ===\n');
+  console.log('=== 能喂吗 12 条红灯硬锁对抗性防绕过测试 ===\n');
   let passed = 0;
 
   for (const c of ADVERSARIAL_CASES) {

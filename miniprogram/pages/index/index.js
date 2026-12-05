@@ -43,7 +43,7 @@ Page({
   async runAnalyze(payload) {
     const app = getApp();
     this.setData({ loading: true });
-    my.showLoading({ content: '照妖镜解析中...' });
+    my.showLoading({ content: '正在排查能不能喂...' });
     try {
       const res = await request('/api/food/analyze', 'POST', {
         ...payload,
@@ -128,7 +128,7 @@ Page({
     }
     const app = getApp();
     this.setData({ loading: true });
-    my.showLoading({ content: '排雷并测算克重...' });
+    my.showLoading({ content: '正在排查食材毒理...' });
     try {
       const res = await request('/api/recipe/quick', 'POST', {
         pet_id: app.globalData.activePet ? app.globalData.activePet.pet_id : undefined,

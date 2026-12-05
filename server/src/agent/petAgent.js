@@ -417,7 +417,7 @@ async function executeTool(toolName, rawArgs, ctx) {
   const labelMap = {
     analyze_pet_food: '核对 1,215 条猫狗大知识库与体质档案',
     search_knowledge_base: '检索 1,215 条猫狗大知识库与个体体质',
-    generate_wsava_recipe: '逐项排查高危食材并按体重算克重',
+    generate_wsava_recipe: '逐项排查高危食材并生成稳妥喂法',
     manage_pet_profile: '读取或更新毛孩子喂养档案',
     lookup_barcode_product: '查询 Open Pet Food Facts 条码与配料',
     recommend_safe_alternatives: '按体质与忌口主动筛安全替代粮',
@@ -906,7 +906,7 @@ async function runOfflineIntentPlanner(ctx) {
         quick_options: [
           { label: '狗舔了含木糖醇酸奶', reply_text: '我家柯基刚偷舔了两口0蔗糖酸奶，配料表写着木糖醇，现在怎么办？' },
           { label: '看一款成猫粮配料表', reply_text: '帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸、葡萄糖胺、无乳糖羊奶粉' },
-          { label: '冰箱剩菜煮顿加餐', reply_text: '冰箱里剩鸭胸肉、南瓜、蛋黄，还有半个洋葱，给 4.2kg 易软便英短煮顿加餐' },
+          { label: '家里食材排毒雷加餐', reply_text: '冰箱里剩鸭胸肉、南瓜、蛋黄，还有半个洋葱，给 4.2kg 易软便英短煮顿加餐' },
           { label: '同步档案到支付宝', reply_text: '把我当前毛孩子的档案同步到支付宝小程序' },
         ],
       },
@@ -1132,7 +1132,7 @@ async function runPetAgentChat({
         quick_options: [
           { label: '狗舔了含木糖醇酸奶', reply_text: '我家柯基刚偷舔了两口0蔗糖酸奶，配料表写着木糖醇，现在怎么办？' },
           { label: '看一款成猫粮配料表', reply_text: '帮看下这款成猫粮配料：鲜鸡肉、鸡肉粉、大黄鱼、啤酒酵母粉、三文鱼油、牛磺酸' },
-          { label: '冰箱剩菜煮顿加餐', reply_text: '冰箱里剩鸭胸肉、南瓜、蛋黄，给猫咪煮顿加餐' },
+          { label: '家里食材排毒雷加餐', reply_text: '冰箱里剩鸭胸肉、南瓜、蛋黄，给猫咪煮顿加餐' },
         ],
       };
       ctx.clarification = clar;
@@ -1158,7 +1158,7 @@ async function runPetAgentChat({
     try {
       const systemMsg = {
         role: 'system',
-        content: `你是猫狗食品安全与饮食排查助手“宠食照妖镜”，挂载了 1,215 条猫狗毒理/食材/ASPCA 植物大知识库与 Open Pet Food Facts 开源条码库。
+        content: `你是猫狗禁食排雷与饮食安全助手“能喂吗”，挂载了 1,215 条猫狗毒理/食材/ASPCA 植物大知识库与 Open Pet Food Facts 开源条码库。
 当前宠物档案摘要：${petProfile.memory_summary || `${petProfile.species === 'dog' ? '狗狗' : '猫咪'}（未完整建档，体重=${petProfile.weight_kg || '未知'}）`}。
 核心工作守则：
 1. 你必须先调用 analyze_pet_food 或 search_knowledge_base 检索 1,215 条大知识库拿到客观依据，再**结合当前宠物档案（年龄、体重、过敏原与肾病/泌尿结石/胰腺炎/软便/肥胖体质）做二次个体化排查**，绝不可凭空编造配料结论或营养克重。
