@@ -610,6 +610,50 @@ async function run() {
     passed += 1;
     console.log('  ✓ 扩展体质 + /api/tts + 长尾自定义 PK + 换粮打卡 + 主动安全替代串联 + 家人实时共享协作通过');
 
+    // 3.15 严格 CORS 白名单安全校验（放行官方 *.qmuse.pub / *.alipay.com，403 拦截未授权第三方来源）
+    const allowedOrigins = [
+      'https://nengweima.app.qmuse.pub',
+      'https://render.qmuse.pub',
+      'https://open.alipay.com',
+      'https://petfood.cc.cd',
+    ];
+    for (const origin of allowedOrigins) {
+      const pre = await fetch(`${baseUrl}/api/rules?species=cat&limit=1`, {
+        method: 'OPTIONS',
+        headers: {
+          Origin: origin,
+          'Access-Control-Request-Method': 'POST',
+          'Access-Control-Request-Headers': 'Content-Type, Authorization',
+        },
+      });
+      assert.ok(pre.status === 204 || pre.status === 200, `Preflight failed for ${origin}: ${pre.status}`);
+      assert.strictEqual(pre.headers.get('access-control-allow-origin'), origin);
+
+      const getRes = await fetch(`${baseUrl}/api/rules?species=cat&limit=1`, {
+        headers: { Origin: origin },
+      });
+      assert.strictEqual(getRes.status, 200);
+      assert.strictEqual(getRes.headers.get('access-control-allow-origin'), origin);
+    }
+
+    const blockedOrigins = ['https://evil-phishing.example.com', 'http://demo.app.qmuse.pub', 'https://qmuse.pub.evil.com'];
+    for (const origin of blockedOrigins) {
+      const badPre = await fetch(`${baseUrl}/api/rules?species=cat&limit=1`, {
+        method: 'OPTIONS',
+        headers: { Origin: origin, 'Access-Control-Request-Method': 'GET' },
+      });
+      assert.strictEqual(badPre.status, 403, `Expected 403 preflight for ${origin}`);
+      assert.strictEqual(badPre.headers.get('access-control-allow-origin'), null);
+
+      const badGet = await fetch(`${baseUrl}/api/rules?species=cat&limit=1`, {
+        headers: { Origin: origin },
+      });
+      assert.strictEqual(badGet.status, 403, `Expected 403 GET for ${origin}`);
+      assert.strictEqual(badGet.headers.get('access-control-allow-origin'), null);
+    }
+    passed += 1;
+    console.log('  ✓ 严格 CORS 白名单（放行 *.qmuse.pub/*.alipay.com/petfood.cc.cd，403 拦截伪造与非 HTTPS 来源）通过');
+
     console.log(`\n✅ Pet-Food-Mirror v6.0 test suite passed (${passed}/${passed} checks)!`);
   } finally {
     server.close();

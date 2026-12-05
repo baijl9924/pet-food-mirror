@@ -68,13 +68,53 @@ function rateLimiter({ windowMs = 60000, max = 30, skipPaths = [] } = {}) {
   };
 }
 
-// 生产环境收敛 CORS 域名，开发/沙箱环境允许本地调试
-const corsOrigin = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean)
-  : config.nodeEnv === 'production'
-    ? false
-    : true;
-app.use(cors({ origin: corsOrigin }));
+// 安全 CORS 白名单：仅放行本站、本地调试以及支付宝大赛官方托管域名（*.qmuse.pub / *.qmuse.cn / *.alipay.com / *.alipayobjects.com）
+const EXTRA_CORS_ORIGINS = new Set(
+  String(process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean)
+);
+const ALLOWED_ORIGIN_PATTERNS = [
+  /^https?:\/\/petfood\.cc\.cd$/i,
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i,
+  /^https:\/\/([a-z0-9-]+\.)*qmuse\.pub$/i,
+  /^https:\/\/([a-z0-9-]+\.)*qmuse\.cn$/i,
+  /^https:\/\/([a-z0-9-]+\.)*alipay\.com$/i,
+  /^https:\/\/([a-z0-9-]+\.)*alipayobjects\.com$/i,
+];
+
+function isAllowedCorsOrigin(origin) {
+  if (!origin) return true; // 同源导航、curl、服务端 MCP 调用无 Origin 头
+  const norm = String(origin).trim();
+  if (EXTRA_CORS_ORIGINS.has(norm.toLowerCase())) return true;
+  return ALLOWED_ORIGIN_PATTERNS.some((re) => re.test(norm));
+}
+
+// 严格拦截未授权第三方跨源直接调用 /api/*（OPTIONS 预检与正式请求均返回 403）
+app.use('/api', (req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && !isAllowedCorsOrigin(origin)) {
+    return res.status(403).json({
+      ok: false,
+      code: 'CORS_ORIGIN_FORBIDDEN',
+      error: '未授权的跨域来源，仅允许本站与支付宝/QMuse官方托管域名调用。',
+    });
+  }
+  return next();
+});
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      return callback(null, isAllowedCorsOrigin(origin));
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Mcp-Session-Id'],
+    exposedHeaders: ['Mcp-Session-Id'],
+    maxAge: 86400,
+  })
+);
 app.use(express.json({ limit: '4mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
