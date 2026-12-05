@@ -159,6 +159,20 @@
       width: 100%;
       height: 100%;
     }
+    .pc-sidebar { display: none; }
+    .app-main-col {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .pc-top-context { display: none; }
+    .sender-inner { width: 100%; }
     .app-topbar-pc-btn { display: none; }
 
     /* 桌面端主应用内部布局（点「立刻体验」后展示）：顶部横幅试吃台（左活宠 + 右搜食与 4×2 试吃）+ 下方全宽工作区 */
@@ -451,22 +465,21 @@
         letter-spacing: 0.01em;
       }
 
-      /* ===== Stage 2：项目主体主页（按下「立刻体验」后平滑浮现并直接占据视觉 C 位） ===== */
+      /* ===== Stage 2：100% 铺满视口的原生桌面双栏工作台（零外框、零空背景） ===== */
       .app-stage {
         position: fixed;
         inset: 0;
         z-index: 30;
-        display: grid;
-        place-items: center;
-        padding: 20px 36px;
+        display: block;
+        padding: 0;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transform: translateY(28px) scale(0.96);
+        transform: translateY(18px) scale(0.985);
         transition:
-          opacity 420ms var(--ease-out),
-          transform 440ms var(--ease-out),
-          visibility 0s linear 440ms;
+          opacity 380ms var(--ease-out),
+          transform 400ms var(--ease-out),
+          visibility 0s linear 400ms;
       }
       body.app-active .app-stage {
         opacity: 1;
@@ -474,107 +487,578 @@
         pointer-events: auto;
         transform: translateY(0) scale(1);
         transition:
-          opacity 420ms var(--ease-out),
-          transform 440ms var(--ease-out),
+          opacity 380ms var(--ease-out),
+          transform 400ms var(--ease-out),
           visibility 0s linear 0s;
       }
       .app-stage > .shell {
-        width: min(1020px, calc(100vw - 80px));
-        max-width: 1020px;
-        height: min(860px, calc(100dvh - 40px));
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
         margin: 0;
-        border-radius: 26px;
-        border: 1px solid rgba(255, 244, 228, 0.22);
-        box-shadow:
-          0 32px 86px rgba(0, 0, 0, 0.52),
-          0 0 0 1px rgba(255, 245, 232, 0.14);
-        display: flex;
-        flex-direction: column;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background: #FFFDF7;
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
         overflow: hidden;
         position: relative;
       }
-      .app-topbar-pc-btn {
+      body.sidebar-collapsed .app-stage > .shell {
+        grid-template-columns: 64px minmax(0, 1fr);
+      }
+
+      /* ----- 左侧常驻可折叠边栏（280px 展开 / 64px 图标轨） ----- */
+      .pc-sidebar {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        min-height: 0;
+        background: #FBF5E8;
+        border-right: 1px solid #EAE0CE;
+        overflow: hidden;
+        user-select: none;
+      }
+      .sb-head {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 56px;
+        padding: 10px 14px;
+        border-bottom: 1px solid #EFE6D6;
+      }
+      .sb-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+      }
+      .sb-brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #FFA229 0%, #FB8500 100%);
+        color: #FFFFFF;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 12px rgba(251, 133, 0, 0.25);
+        flex-shrink: 0;
+      }
+      .sb-brand-copy { min-width: 0; }
+      .sb-brand-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .sb-brand-sub {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--ink-faint);
+        line-height: 1.3;
+      }
+      .sb-icon-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-secondary);
+        display: inline-grid;
+        place-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease, border-color var(--dur-press) ease;
+      }
+      .sb-icon-btn:hover {
+        background: rgba(251, 133, 0, 0.1);
+        border-color: rgba(251, 133, 0, 0.2);
+        color: var(--orange-press);
+      }
+      .sb-icon-btn:active { transform: scale(0.94); }
+
+      .sb-new-wrap {
+        flex-shrink: 0;
+        padding: 10px 14px 6px;
+      }
+      .sb-new-btn {
+        width: 100%;
+        min-height: 38px;
+        padding: 7px 12px;
+        border-radius: 12px;
+        border: 1.5px solid #F2D8B3;
+        background: #FFFFFF;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(130, 82, 34, 0.06);
+        transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-press) ease, background-color var(--dur-press) ease;
+      }
+      .sb-new-btn:hover {
+        border-color: var(--orange);
+        background: #FFFBF2;
+      }
+      .sb-new-btn:active { transform: scale(0.98); }
+
+      .sb-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 8px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .sb-sec-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 7px;
+        padding: 0 2px;
+      }
+      .sb-sec-title {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #7E6F5F;
+        letter-spacing: 0.02em;
+      }
+      .sb-sec-link {
+        border: none;
+        background: transparent;
+        color: var(--orange-press);
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 0;
+      }
+      .sb-sec-link:hover { text-decoration: underline; }
+
+      /* 常驻毛孩子档案卡：多宠切换 + 体重/忌口/体质一眼对照 */
+      .sb-pet-card {
+        border-radius: 16px;
+        background: #FFFFFF;
+        border: 1px solid #EAE0CE;
+        padding: 11px 11px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        box-shadow: 0 4px 14px rgba(124, 86, 44, 0.05);
+      }
+      .sb-pet-switcher {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .sb-pet-pill {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        min-height: 36px;
-        padding: 5px 11px;
+        gap: 5px;
+        padding: 4px 9px 4px 4px;
         border-radius: var(--r-pill);
-        border: 1px solid var(--line-strong);
-        background: var(--ground);
+        border: 1px solid #E7DCCB;
+        background: #FDF9F1;
+        color: var(--ink-secondary);
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        max-width: 100%;
+        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
+      }
+      .sb-pet-pill:active { transform: scale(0.96); }
+      .sb-pet-pill img {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .sb-pet-pill span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 145px;
+      }
+      .sb-pet-pill.active {
+        background: #ECFDF5;
+        border-color: #6EE7B7;
+        color: #065F46;
+      }
+      .sb-pet-pill.is-sample { border-style: dashed; }
+
+      .sb-pet-active-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .sb-pet-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1.5px solid #F3E4CB;
+        background: #FFF8EC;
+        flex-shrink: 0;
+      }
+      .sb-pet-meta { min-width: 0; flex: 1; }
+      .sb-pet-name {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sb-pet-sub {
+        font-size: 11.5px;
+        color: var(--ink-secondary);
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .sb-pet-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .sb-tag-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      .sb-tag-chip.allergen {
+        background: var(--red-bg);
+        border: 1px solid var(--red-line);
+        color: var(--red-ink);
+      }
+      .sb-tag-chip.health {
+        background: var(--amber-bg);
+        border: 1px solid var(--amber-line);
+        color: var(--amber-ink);
+      }
+      .sb-tag-chip.clean {
+        background: var(--green-bg);
+        border: 1px solid var(--green-line);
+        color: var(--green-ink);
+      }
+      .sb-pet-card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 7px;
+        border-top: 1px dashed #EFE5D4;
+      }
+      .sb-mini-link {
+        border: none;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 2px 0;
+      }
+      .sb-mini-link:hover { color: var(--orange-press); }
+      .sb-empty-pet {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--ink-secondary);
+        line-height: 1.45;
+      }
+      .sb-empty-actions {
+        display: flex;
+        gap: 6px;
+      }
+      .sb-empty-actions button { flex: 1; font-size: 11.5px; min-height: 31px; padding: 4px 8px; }
+
+      /* 侧栏快捷功能导航 */
+      .sb-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .sb-nav-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 10px;
+        border-radius: 11px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease;
+      }
+      .sb-nav-btn:hover {
+        background: #FFFFFF;
+        border-color: #EAE0CE;
+      }
+      .sb-nav-btn:active { transform: scale(0.98); }
+      .sb-nav-ico {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .sb-nav-ico.orange { background: #FFF3E0; color: #EA580C; }
+      .sb-nav-ico.green { background: #ECFDF5; color: #059669; }
+      .sb-nav-ico.blue { background: #EFF6FF; color: #2563EB; }
+      .sb-nav-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sb-nav-badge {
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--ink-faint);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* 侧栏最近核验速览 */
+      .sb-hist-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .sb-hist-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 9px;
+        border-radius: 9px;
+        border: none;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color var(--dur-press) ease, color var(--dur-press) ease;
+      }
+      .sb-hist-item:hover {
+        background: #FFFFFF;
+        color: var(--ink);
+      }
+      .sb-hist-text {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sb-hist-empty {
+        padding: 6px 8px;
+        font-size: 11.5px;
+        color: var(--ink-faint);
+        line-height: 1.45;
+      }
+
+      /* 侧栏底部固定：手机扫码 + 返回首页 */
+      .sb-foot {
+        flex-shrink: 0;
+        padding: 10px 12px 12px;
+        border-top: 1px solid #EAE0CE;
+        background: #F8F1E2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .sb-foot-btn {
+        min-height: 34px;
+        padding: 5px 8px;
+        border-radius: 10px;
+        border: 1px solid #E5D9C5;
+        background: #FFFDF8;
         color: var(--ink-secondary);
         font-size: 12px;
         font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
         cursor: pointer;
         white-space: nowrap;
-        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, color var(--dur-press) ease, border-color var(--dur-press) ease;
+        transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) ease, border-color var(--dur-press) ease, color var(--dur-press) ease;
       }
-      .app-topbar-pc-btn:hover {
-        background: var(--orange-soft);
+      .sb-foot-btn:hover {
         border-color: var(--orange-line);
+        background: var(--orange-soft);
         color: var(--orange-press);
       }
-      .app-topbar-pc-btn:active { transform: scale(0.96); }
+      .sb-foot-btn:active { transform: scale(0.96); }
 
-      /* 主应用在居中宽窗下的舒适横幅排版：左活宠舞台 + 右搜食与 4×2 试吃 + 下方全宽工作区 */
-      .app-stage .topbar { padding: 11px 22px; min-height: 60px; }
+      /* 折叠成 64px 精简图标轨（类似 ChatGPT / Claude） */
+      .sb-rail-icons { display: none; }
+      body.sidebar-collapsed .sb-brand,
+      body.sidebar-collapsed .sb-new-wrap,
+      body.sidebar-collapsed .sb-body,
+      body.sidebar-collapsed .sb-foot {
+        display: none;
+      }
+      body.sidebar-collapsed .sb-head {
+        justify-content: center;
+        padding: 10px 8px;
+      }
+      body.sidebar-collapsed .sb-rail-icons {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0 14px;
+      }
+      .sb-rail-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .sb-rail-avatar-btn {
+        width: 36px;
+        height: 36px;
+        padding: 2px;
+        border-radius: 50%;
+        border: 1.5px solid var(--orange-line);
+        background: #FFFFFF;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .sb-rail-avatar-btn img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* ----- 右侧全高主工作区（铺满剩余宽度，内容列居中 max-width: 820px） ----- */
+      .app-stage .topbar {
+        padding: 8px 24px;
+        min-height: 56px;
+        background: #FFFDF7;
+        border-bottom: 1px solid #F1E8D8;
+      }
+      /* 侧栏展开时，右侧顶栏隐藏重复 Logo 与侧栏已有入口，改为展示当前排雷对象状态条 */
+      body:not(.sidebar-collapsed) .app-stage .topbar .brand { display: none; }
+      body:not(.sidebar-collapsed) .app-stage .topbar .pc-top-context {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink-secondary);
+      }
+      .pc-ctx-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--seal);
+        flex-shrink: 0;
+      }
+      .pc-ctx-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body:not(.sidebar-collapsed) .app-stage .topbar .mobile-only-top { display: none; }
+
       .app-stage .main-split {
         flex: 1;
         min-height: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 15px 24px 22px;
+        padding: 18px 28px 28px;
         display: flex;
         flex-direction: column;
-        gap: 15px;
-        background: var(--paper);
+        gap: 16px;
+        background: #FFFDF7;
+      }
+      .app-stage .hero-rail,
+      .app-stage .stream {
+        width: 100%;
+        max-width: 820px;
+        margin-left: auto;
+        margin-right: auto;
       }
       .app-stage .hero-rail {
         display: grid;
-        grid-template-columns: 1.06fr 1fr;
-        gap: 15px;
+        grid-template-columns: 1.04fr 1fr;
+        gap: 14px;
         align-items: stretch;
       }
       .app-stage .hero-rail > .pet-hero {
         height: 100%;
-        padding: 13px 16px;
+        padding: 13px 15px;
         display: flex;
         flex-direction: column;
         justify-content: center;
       }
       .app-stage .hero-rail > .quick-kb {
-        background: #FFFDF8;
+        background: #FFFFFF;
         border: 1px solid var(--line);
         border-radius: 22px;
-        padding: 12px 15px;
+        padding: 12px 14px;
         display: flex;
         flex-direction: column;
         justify-content: center;
       }
       .app-stage .stream { padding: 0; background: transparent; }
-      .app-stage .sender-wrap { padding: 11px 24px 14px; }
+      .app-stage .sender-wrap {
+        padding: 11px 28px 15px;
+      }
+      .app-stage .sender-inner {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+      }
       .app-stage .scroll-jump { left: 50%; }
       .app-stage .ws-header { padding: 0 2px 8px; gap: 3px; }
-      .app-stage .ws-title { font-size: 21px; }
+      .app-stage .ws-title { font-size: 20.5px; }
       .app-stage .ws-sub { font-size: 13px; }
       .app-stage .ws-tabs { margin-bottom: 11px; }
       .app-stage .scenario-row { padding: 12px 14px; }
 
-      /* 抽屉、海报与 Toast 严格限定在主应用窗口内 */
+      /* 抽屉、海报、建档弹窗与 Toast 全屏贴合在桌面工作台内 */
       .app-stage .drawer-backdrop,
       .app-stage .poster-backdrop,
       .app-stage .onboard-backdrop {
-        position: absolute;
+        position: fixed;
         inset: 0;
-        border-radius: 26px;
+        border-radius: 0;
       }
       .app-stage .drawer {
-        height: 100%;
-        max-height: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
       }
       .app-stage .toast {
-        position: absolute;
-        top: 12px;
+        position: fixed;
+        top: 64px;
+        left: calc(50% + 140px);
+      }
+      body.sidebar-collapsed .app-stage .toast {
+        left: calc(50% + 32px);
       }
     }
 
@@ -3992,7 +4476,9 @@
       .tool-chip:active, .send-btn:active,
       .lp-btn-primary:hover, .lp-btn-primary:active,
       .lp-btn-secondary:hover, .lp-btn-secondary:active,
-      .lp-duo-card:hover, .app-topbar-pc-btn:active {
+      .lp-duo-card:hover, .app-topbar-pc-btn:active,
+      .sb-icon-btn:active, .sb-new-btn:active, .sb-pet-pill:active,
+      .sb-nav-btn:active, .sb-foot-btn:active {
         transform: none !important;
       }
       .drawer, .drawer-backdrop, .card-enter, .toast, .scroll-jump,
@@ -4074,9 +4560,142 @@
     <div class="lp-dim-scrim" aria-hidden="true"></div>
   </section>
 
-  <!-- Stage 2：项目主体主页（移动端直接全屏；桌面端按下「立刻体验」后平滑浮现占据主体） -->
+  <!-- Stage 2：100% 铺满视口的原生桌面双栏工作台（左侧 280px 可折叠常驻边栏 + 右侧全高 820px 居中工作区；移动端 < 1024px 自动单栏直进） -->
   <div class="app-stage">
     <div class="shell">
+      <!-- 桌面端左侧常驻可折叠边栏（280px 展开 / 64px 精简图标轨） -->
+      <aside id="pcSidebar" class="pc-sidebar" aria-label="毛孩子档案与快捷工具侧栏">
+        <div class="sb-head">
+          <div class="sb-brand">
+            <div class="sb-brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="8" cy="8.5" r="2.1"/>
+                <circle cx="16" cy="8.5" r="2.1"/>
+                <circle cx="5.2" cy="13.2" r="1.8"/>
+                <circle cx="18.8" cy="13.2" r="1.8"/>
+                <path d="M12 11.2c2.8 0 5.1 2.2 5.1 4.6 0 1.8-1.5 3.2-3.2 3.2-.9 0-1.4-.4-1.9-.4s-1 .4-1.9.4c-1.7 0-3.2-1.4-3.2-3.2 0-2.4 2.3-4.6 5.1-4.6z"/>
+              </svg>
+            </div>
+            <div class="sb-brand-copy">
+              <div class="sb-brand-title">宠食照妖镜<span class="brand-dot">.</span></div>
+              <div class="sb-brand-sub">猫狗饮食安全工作台</div>
+            </div>
+          </div>
+          <button type="button" id="sidebarToggleBtn" class="sb-icon-btn" onclick="toggleDesktopSidebar()" aria-label="收起或展开左侧边栏" title="收起/展开侧栏 (Ctrl+B)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <path d="M9 3v18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sb-new-wrap">
+          <button type="button" id="sbNewChatBtn" class="sb-new-btn" onclick="resetConversation()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>新排查对话</span>
+          </button>
+        </div>
+
+        <div class="sb-body">
+          <!-- 1. 我家毛孩子常驻档案卡（多宠一键切 + 体重/忌口/体质标签常驻对照） -->
+          <div>
+            <div class="sb-sec-head">
+              <span class="sb-sec-title">我家毛孩子</span>
+              <button type="button" class="sb-sec-link" onclick="openDrawer('profile')">管理 / 新增 ›</button>
+            </div>
+            <div id="sbPetCard" class="sb-pet-card">
+              <div class="sb-empty-pet">
+                <div>建档后查食物自动按体重、过敏原与体质二次排雷。</div>
+                <div class="sb-empty-actions">
+                  <button type="button" class="btn sm primary" onclick="openDrawer('profile')">+ 建档</button>
+                  <button type="button" class="btn sm" onclick="applySampleProfile('cat')">试玩示例</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 核心食安工具直达 -->
+          <div>
+            <div class="sb-sec-head">
+              <span class="sb-sec-title">食安词典与工具</span>
+            </div>
+            <nav class="sb-nav" aria-label="食安工具切换">
+              <button type="button" class="sb-nav-btn" onclick="openKbFromSidebar('dict')">
+                <span class="sb-nav-ico orange" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </span>
+                <span class="sb-nav-label">毒理与植物大词典</span>
+                <span class="sb-nav-badge">1,215</span>
+              </button>
+              <button type="button" class="sb-nav-btn" onclick="openKbFromSidebar('brands')">
+                <span class="sb-nav-ico green" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <span class="sb-nav-label">宠粮配方初筛 &amp; PK</span>
+                <span class="sb-nav-badge">238+</span>
+              </button>
+              <button type="button" class="sb-nav-btn" onclick="openDrawer('history')">
+                <span class="sb-nav-ico blue" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+                </span>
+                <span class="sb-nav-label">历史核验记录</span>
+                <span class="sb-nav-badge">全部 ›</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- 3. 最近核验速览 -->
+          <div>
+            <div class="sb-sec-head">
+              <span class="sb-sec-title">最近排查</span>
+            </div>
+            <div id="sbHistList" class="sb-hist-list">
+              <div class="sb-hist-empty">暂无记录，点右侧食物或问一句立刻开测。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 侧栏底部固定：手机扫码 + 返回首页 -->
+        <div class="sb-foot">
+          <button type="button" id="sbQrBtn" class="sb-foot-btn" onclick="openQrModal()" title="手机扫码直接用">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3z"/><path d="M19 14h2v2"/><path d="M14 19h2v2"/><path d="M19 19h2v2"/></svg>
+            <span>手机扫码</span>
+          </button>
+          <button type="button" id="backLandingBtn" class="sb-foot-btn" onclick="exitAppExperience()" title="返回多宠物欢迎首页">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>返回首页</span>
+          </button>
+        </div>
+
+        <!-- 侧栏收起态（64px 精简图标轨） -->
+        <div class="sb-rail-icons" aria-label="精简侧栏快捷操作">
+          <div class="sb-rail-group">
+            <button type="button" class="sb-icon-btn" onclick="resetConversation()" aria-label="新排查对话" title="新排查对话">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+            <button type="button" class="sb-rail-avatar-btn" onclick="openDrawer('profile')" aria-label="毛孩子档案" title="我家毛孩子档案">
+              <img id="sbRailAvatarImg" src="/assets/avatar-cat.webp" alt="" width="32" height="32" />
+            </button>
+            <button type="button" class="sb-icon-btn" onclick="openKbFromSidebar('dict')" aria-label="毒理词典与宠粮PK" title="1,215 条毒理词典与宠粮 PK">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </button>
+            <button type="button" class="sb-icon-btn" onclick="openDrawer('history')" aria-label="核验历史" title="历史核验记录">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            </button>
+          </div>
+          <div class="sb-rail-group">
+            <button type="button" class="sb-icon-btn" onclick="openQrModal()" aria-label="手机扫码用" title="手机扫码直接用">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3z"/><path d="M19 19h2v2"/></svg>
+            </button>
+            <button type="button" class="sb-icon-btn" onclick="exitAppExperience()" aria-label="返回欢迎首页" title="返回欢迎首页">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧全高主工作区（移动端 100% 原生单栏；桌面端铺满剩余宽度、内部 820px 居中） -->
+      <div class="app-main-col">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -4094,10 +4713,13 @@
         </div>
       </div>
 
+      <div id="pcTopContext" class="pc-top-context">
+        <span class="pc-ctx-dot" aria-hidden="true"></span>
+        <span id="pcTopContextText" class="pc-ctx-text">当前按猫咪通用毒理标准排雷 · 点左侧可建档开启个体避坑</span>
+      </div>
+
       <div class="top-actions">
-        <button type="button" id="backLandingBtn" class="app-topbar-pc-btn" onclick="exitAppExperience()" aria-label="返回欢迎首页" title="返回欢迎首页">首页</button>
-        <button type="button" id="topbarQrBtn" class="app-topbar-pc-btn" onclick="openQrModal()" aria-label="手机扫码使用" title="手机扫码直接用">扫码</button>
-        <button type="button" id="petCapsuleBtn" class="pet-capsule" onclick="openDrawer('profile')" aria-label="切换或编辑毛孩子档案">
+        <button type="button" id="petCapsuleBtn" class="pet-capsule mobile-only-top" onclick="openDrawer('profile')" aria-label="切换或编辑毛孩子档案">
           <img id="petAvatarImg" class="pet-avatar" src="/assets/avatar-cat.webp" alt="" width="26" height="26" />
           <span id="petCapsuleLabel" class="pet-capsule-text">猫咪 · 建档</span>
         </button>
@@ -4109,7 +4731,7 @@
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>
           </svg>
         </button>
-        <button type="button" class="icon-btn" onclick="openDrawer('rules')" aria-label="翻看猫狗食安词典" title="食安词典与宠粮PK">
+        <button type="button" class="icon-btn mobile-only-top" onclick="openDrawer('rules')" aria-label="翻看猫狗食安词典" title="食安词典与宠粮PK">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
           </svg>
@@ -4117,7 +4739,7 @@
         <button type="button" id="newChatBtn" class="icon-btn hidden" onclick="resetConversation()" aria-label="开始新对话" title="新对话">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
         </button>
-        <button type="button" class="icon-btn" onclick="openDrawer('history')" aria-label="查看历史核验记录" title="核验历史">
+        <button type="button" class="icon-btn mobile-only-top" onclick="openDrawer('history')" aria-label="查看历史核验记录" title="核验历史">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
           </svg>
@@ -4369,6 +4991,7 @@
     <button type="button" id="scrollJumpBtn" class="scroll-jump" onclick="scrollToBottom(true)">回到最新结果</button>
 
     <footer class="sender-wrap">
+      <div class="sender-inner">
       <div class="sender-eyebrow">
         <span class="sender-eyebrow-title">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
@@ -4426,9 +5049,11 @@
         </div>
         <span class="sender-note">词库 + AI 实时核验</span>
       </div>
+      </div><!-- /.sender-inner -->
     </footer>
+      </div><!-- /.app-main-col -->
 
-  <!-- 统一底抽屉/侧抽屉（置于 .shell 内部，桌面手机预览模式时自动贴合在右侧手机屏内弹出） -->
+  <!-- 统一底抽屉/侧抽屉 -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle">
     <div id="drawerSheet" class="drawer">
       <div id="drawerDragZone" class="drawer-drag-zone" role="button" tabindex="0" aria-label="向上拖动或点击展开全屏" title="上拖全屏 / 下拉关闭">
@@ -5266,11 +5891,29 @@
       el.setAttribute('aria-hidden', 'true');
     }
 
+    function toggleDesktopSidebar(forceCollapsed) {
+      const next = typeof forceCollapsed === 'boolean'
+        ? forceCollapsed
+        : !document.body.classList.contains('sidebar-collapsed');
+      document.body.classList.toggle('sidebar-collapsed', next);
+      const btn = document.getElementById('sidebarToggleBtn');
+      if (btn) btn.setAttribute('aria-expanded', next ? 'false' : 'true');
+    }
+
+    function openKbFromSidebar(tab) {
+      openDrawer('rules');
+      if (typeof switchKbTab === 'function') switchKbTab(tab);
+    }
+
     document.getElementById('qrModalBackdrop').addEventListener('click', (e) => {
       if (e.target.id === 'qrModalBackdrop') closeQrModal();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeQrModal();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b' && window.innerWidth >= 1024 && document.body.classList.contains('app-active')) {
+        e.preventDefault();
+        toggleDesktopSidebar();
+      }
     });
     if (FORCE_APP || (!FORCE_LANDING && localStorage.getItem('pfm_has_pet') === '1')) {
       document.body.classList.add('app-active');
@@ -5555,6 +6198,7 @@
       document.getElementById('petAvatarImg').src =
         activePet?.avatar_data_url || (sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
       renderQuickFoodRail(sp);
+      renderDesktopSidebar();
       if (currentTasteKbItem) {
         playKbItemOnStage(currentTasteKbItem);
       } else if (currentTasteFood) {
@@ -6377,6 +7021,7 @@
       syncSpeciesUI();
       renderDrawerPets();
       loadTransitions();
+      loadSidebarHistory();
       maybeOpenOnboarding();
     }
 
@@ -6642,11 +7287,134 @@
       }
     }
 
+    function renderDesktopSidebar() {
+      const card = document.getElementById('sbPetCard');
+      const railImg = document.getElementById('sbRailAvatarImg');
+      const topCtx = document.getElementById('pcTopContextText');
+      const sp = getCurrentSpecies();
+      const stageMap = { kitten_puppy: '幼年', adult: '成年', senior: '老年' };
+
+      if (railImg) {
+        railImg.src = activePet && activePet.avatar_data_url
+          ? activePet.avatar_data_url
+          : (sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
+      }
+
+      if (topCtx) {
+        if (activePet) {
+          const cleanName = String(activePet.breed || (activePet.species === 'dog' ? '狗狗' : '猫咪')).replace(/（示例）/g, '').trim();
+          const bits = [cleanName];
+          if (activePet.weight_kg) bits.push(activePet.weight_kg + 'kg');
+          if (activePet.allergens && activePet.allergens.length) bits.push('忌 ' + activePet.allergens.slice(0, 2).join('、'));
+          else if (activePet.health_tags && activePet.health_tags.length) bits.push(activePet.health_tags.slice(0, 2).join('·'));
+          topCtx.textContent = `当前按「${bits.join(' · ')}」实时排雷`;
+        } else {
+          topCtx.textContent = `当前按${sp === 'dog' ? '狗狗' : '猫咪'}通用毒理标准排雷 · 点左侧建档开启个体避坑`;
+        }
+      }
+
+      if (!card) return;
+      if (!pets.length || !activePet) {
+        card.innerHTML = `
+          <div class="sb-empty-pet">
+            <div>建档后查食物自动按体重、过敏原与体质二次排雷。</div>
+            <div class="sb-empty-actions">
+              <button type="button" class="btn sm primary" onclick="openDrawer('profile')">+ 建档</button>
+              <button type="button" class="btn sm" onclick="applySampleProfile('cat')">布偶示例</button>
+              <button type="button" class="btn sm" onclick="applySampleProfile('dog')">柯基示例</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const switcherHtml = pets.length > 1
+        ? `<div class="sb-pet-switcher">${pets.map((p) => {
+            const isAct = activePet && activePet.pet_id === p.pet_id;
+            const isSample = p.source === 'sample_preset' || String(p.breed || '').includes('示例');
+            const av = p.avatar_data_url || (p.species === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
+            const nm = String(p.breed || (p.species === 'dog' ? '狗狗' : '猫咪')).replace(/（示例）/g, '').trim();
+            return `<button type="button" class="sb-pet-pill${isAct ? ' active' : ''}${isSample ? ' is-sample' : ''}" data-sb-pet="${escapeHtml(p.pet_id)}"><img src="${escapeHtml(av)}" alt="" width="18" height="18" /><span>${escapeHtml(nm)}${p.weight_kg ? ' ' + escapeHtml(p.weight_kg) + 'kg' : ''}</span></button>`;
+          }).join('')}</div>`
+        : '';
+
+      const av = activePet.avatar_data_url || (activePet.species === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
+      const isSample = activePet.source === 'sample_preset' || String(activePet.breed || '').includes('示例');
+      const cleanName = String(activePet.breed || (activePet.species === 'dog' ? '狗狗' : '猫咪')).replace(/（示例）/g, '').trim();
+      const stageTxt = stageMap[activePet.life_stage] || '成年';
+      const metaLine = [activePet.species === 'dog' ? '狗狗' : '猫咪', stageTxt, activePet.weight_kg ? `${activePet.weight_kg}kg` : '', activePet.body_condition || ''].filter(Boolean).join(' · ');
+
+      const tagPills = [];
+      (activePet.allergens || []).slice(0, 4).forEach((al) => {
+        tagPills.push(`<span class="sb-tag-chip allergen">忌 · ${escapeHtml(al)}</span>`);
+      });
+      (activePet.health_tags || []).slice(0, 4).forEach((tg) => {
+        tagPills.push(`<span class="sb-tag-chip health">${escapeHtml(tg)}</span>`);
+      });
+      if (!tagPills.length) {
+        tagPills.push('<span class="sb-tag-chip clean">暂无已知忌口 · 通用排雷中</span>');
+      }
+
+      card.innerHTML = `
+        ${switcherHtml}
+        <div class="sb-pet-active-row">
+          <img class="sb-pet-avatar" src="${escapeHtml(av)}" alt="" width="40" height="40" />
+          <div class="sb-pet-meta">
+            <div class="sb-pet-name">${escapeHtml(cleanName)}${isSample ? ' <span style="font-size:10.5px;color:var(--orange-press);font-weight:700;">示例</span>' : ''}</div>
+            <div class="sb-pet-sub">${escapeHtml(metaLine)}</div>
+          </div>
+        </div>
+        <div class="sb-pet-tags">${tagPills.join('')}</div>
+        <div class="sb-pet-card-foot">
+          <button type="button" class="sb-mini-link" onclick="openDrawer('profile')">编辑 / 拍照识宠</button>
+          <button type="button" class="sb-mini-link" onclick="exportFamilyFridgeCard()">忌口冰箱贴 ›</button>
+        </div>
+      `;
+
+      card.querySelectorAll('[data-sb-pet]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = pets.find((x) => x.pet_id === btn.getAttribute('data-sb-pet'));
+          if (target) selectPet(target);
+        });
+      });
+    }
+
+    async function loadSidebarHistory() {
+      const box = document.getElementById('sbHistList');
+      if (!box || !token) return;
+      try {
+        const res = await api('/api/food/history');
+        const items = (res.data || []).slice(0, 4);
+        if (!items.length) {
+          box.innerHTML = '<div class="sb-hist-empty">暂无记录，点右侧食物或问一句立刻开测。</div>';
+          return;
+        }
+        box.innerHTML = '';
+        items.forEach((h) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sb-hist-item';
+          const lv = ['RED', 'YELLOW', 'GREEN'].includes(h.level) ? h.level : 'GREEN';
+          const label = h.headline || h.input_preview || '食安核验';
+          btn.innerHTML = `<span class="sig-dot ${lv}"></span><span class="sb-hist-text">${escapeHtml(label)}</span>`;
+          btn.title = h.input_preview || label;
+          btn.addEventListener('click', () => {
+            if (h.input_preview) jumpToChatMessage(h.input_preview);
+            else openDrawer('history');
+          });
+          box.appendChild(btn);
+        });
+      } catch {
+        // 静默忽略侧栏历史刷新错误
+      }
+    }
+
     function renderPetCapsule() {
       const el = document.getElementById('petCapsuleLabel');
       const sp = getCurrentSpecies();
       if (!activePet) {
         el.textContent = sp === 'dog' ? '狗狗 · 建档' : '猫咪 · 建档';
+        renderDesktopSidebar();
         return;
       }
       const spName = activePet.species === 'dog' ? '狗狗' : '猫咪';
@@ -6655,6 +7423,7 @@
       const aCount = (activePet.allergens || []).length;
       const extra = aCount > 0 ? ' · 忌' + aCount : '';
       el.textContent = `${shortBreed}${w}${extra}`;
+      renderDesktopSidebar();
     }
 
     function renderDrawerPets() {
@@ -9817,6 +10586,7 @@
         isStreaming = false;
         document.getElementById('sendBtn').disabled = false;
         scrollToBottom(false);
+        loadSidebarHistory();
       }
     }
 
