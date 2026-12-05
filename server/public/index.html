@@ -4727,7 +4727,7 @@
           <div>
             <div class="sb-sec-head">
               <span class="sb-sec-title">我家毛孩子</span>
-              <button type="button" class="sb-sec-link" onclick="openDrawer('profile')">管理 / 新增 ›</button>
+              <span id="sbPetCountBadge" class="sb-nav-badge"></span>
             </div>
             <div id="sbPetCard" class="sb-pet-card">
               <div class="sb-empty-pet">
@@ -7437,14 +7437,20 @@
         }
       }
 
+      const countBadge = document.getElementById('sbPetCountBadge');
+      if (countBadge) {
+        countBadge.textContent = pets.length > 0 ? `${pets.length} 只已建档` : '';
+      }
+
       if (!card) return;
       if (!pets.length) {
+        const spAv = sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp';
         card.innerHTML = `
           <div class="sb-empty-pet">
             <div class="sb-empty-art">
               <img src="/assets/hero-pets.webp" alt="橘猫和小柯基" width="578" height="460" />
             </div>
-            <div>建档后查食物自动按体重、过敏原与体质二次排雷</div>
+            <div>当前按<strong>${sp === 'dog' ? '狗狗' : '猫咪'}通用标准</strong>排雷，建档后自动按体重与忌口二次核验</div>
             <button type="button" class="sb-pet-manage-btn solid" onclick="openDrawer('profile')">✨ 建档 / 管理毛孩子</button>
             <div class="sb-empty-actions">
               <button type="button" class="btn sm" onclick="applySampleProfile('cat')">布偶猫示例</button>
@@ -7466,10 +7472,19 @@
         : '';
 
       if (!activePet) {
+        const tempAv = sp === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp';
+        const spLabel = sp === 'dog' ? '狗狗' : '猫咪';
         card.innerHTML = `
+          <div class="sb-pet-active-row">
+            <img class="sb-pet-avatar" src="${tempAv}" alt="" width="52" height="52" />
+            <div class="sb-pet-meta">
+              <div class="sb-pet-name">${spLabel} · 通用模式</div>
+              <div class="sb-pet-sub">未建${spLabel}档案 · 仅按通用毒理排雷</div>
+            </div>
+          </div>
+          <div style="font-size:11px;font-weight:700;color:var(--ink-faint);margin-top:2px;">点下方切回已建档案：</div>
           ${switcherHtml}
-          <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45;">当前临时按「${sp === 'dog' ? '狗狗' : '猫咪'}」通用标准排雷，点上方卡片可切回已存档案。</div>
-          <button type="button" class="sb-pet-manage-btn" onclick="openDrawer('profile')">🐾 建档 / 管理毛孩子</button>
+          <button type="button" class="sb-pet-manage-btn" onclick="openDrawer('profile')">🐾 给${spLabel}建档 / 管理</button>
         `;
         card.querySelectorAll('[data-sb-pet]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -7497,8 +7512,10 @@
         tagPills.push('<span class="sb-tag-chip clean">暂无已知忌口 · 通用排雷中</span>');
       }
 
+      const multiSwitcherHtml = pets.length > 1 ? switcherHtml : '';
+
       card.innerHTML = `
-        ${switcherHtml}
+        ${multiSwitcherHtml}
         <div class="sb-pet-active-row">
           <img class="sb-pet-avatar" src="${escapeHtml(av)}" alt="" width="52" height="52" />
           <div class="sb-pet-meta">
