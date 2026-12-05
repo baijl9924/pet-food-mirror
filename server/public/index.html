@@ -703,17 +703,18 @@
         gap: 9px;
       }
       .sb-pet-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
         object-fit: cover;
-        border: 1.5px solid #F3E4CB;
+        border: 2px solid #F5DFBD;
         background: #FFF8EC;
+        box-shadow: 0 4px 12px rgba(154, 74, 5, 0.1);
         flex-shrink: 0;
       }
       .sb-pet-meta { min-width: 0; flex: 1; }
       .sb-pet-name {
-        font-size: 13.5px;
+        font-size: 14px;
         font-weight: 800;
         color: var(--ink);
         line-height: 1.25;
@@ -756,12 +757,43 @@
         border: 1px solid var(--green-line);
         color: var(--green-ink);
       }
+      .sb-pet-manage-btn {
+        width: 100%;
+        min-height: 38px;
+        padding: 7px 12px;
+        border-radius: 12px;
+        border: 1.5px solid #F6CA92;
+        background: linear-gradient(180deg, #FFF7E8 0%, #FFEED4 100%);
+        color: #B44106;
+        font-size: 13px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-press) ease, background-color var(--dur-press) ease;
+      }
+      .sb-pet-manage-btn:hover {
+        border-color: var(--orange);
+        background: #FFEBD0;
+      }
+      .sb-pet-manage-btn:active { transform: scale(0.98); }
+      .sb-pet-manage-btn.solid {
+        border: none;
+        background: linear-gradient(145deg, #FF9A22 0%, #F97316 100%);
+        color: #FFFFFF;
+        box-shadow: 0 6px 16px rgba(249, 115, 22, 0.24);
+      }
+      .sb-pet-manage-btn.solid:hover {
+        background: linear-gradient(145deg, #FFA230 0%, #EA580C 100%);
+      }
       .sb-pet-card-foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 6px;
-        padding-top: 7px;
+        padding-top: 6px;
         border-top: 1px dashed #EFE5D4;
       }
       .sb-mini-link {
@@ -777,16 +809,35 @@
       .sb-empty-pet {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        align-items: center;
+        text-align: center;
+        gap: 9px;
         font-size: 12px;
         color: var(--ink-secondary);
         line-height: 1.45;
       }
+      .sb-empty-art {
+        width: 100%;
+        padding: 8px 12px 4px;
+        border-radius: 14px;
+        background: linear-gradient(160deg, #FFF8EA 0%, #FEF0D7 100%);
+        border: 1px solid #F3E0C0;
+        display: grid;
+        place-items: center;
+      }
+      .sb-empty-art img {
+        width: 126px;
+        height: auto;
+        display: block;
+        border-radius: 10px;
+      }
       .sb-empty-actions {
-        display: flex;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 6px;
       }
-      .sb-empty-actions button { flex: 1; font-size: 11.5px; min-height: 31px; padding: 4px 8px; }
+      .sb-empty-actions button { font-size: 11.5px; min-height: 31px; padding: 4px 6px; }
 
       /* 侧栏快捷功能导航 */
       .sb-nav {
@@ -1069,6 +1120,81 @@
       .lp-center { gap: 11px; }
     }
 
+    /* 模型思考活态动效组件（桌面与移动端全局生效，100% 合成层 transform + opacity） */
+    @keyframes think-dot-bounce {
+      0%, 80%, 100% { transform: translateY(0) scale(0.85); opacity: 0.4; }
+      40% { transform: translateY(-5px) scale(1.1); opacity: 1; }
+    }
+    @keyframes think-bar-breathe {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.92; }
+    }
+    .ai-thinking-box {
+      border-radius: 14px;
+      background: linear-gradient(160deg, #FFFBF2 0%, #FFF5E4 100%);
+      border: 1px solid #F3D9B1;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ai-thinking-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ai-thinking-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .ai-think-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .ai-think-dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: block;
+      animation: think-dot-bounce 1.15s var(--ease-in-out) infinite;
+    }
+    .ai-think-dots i:nth-child(2) { animation-delay: 0.16s; background: #F59E0B; }
+    .ai-think-dots i:nth-child(3) { animation-delay: 0.32s; background: var(--seal); }
+    .ai-think-phase {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #7C3F0E;
+      line-height: 1.4;
+    }
+    .ai-think-timer {
+      font-size: 11px;
+      font-weight: 700;
+      color: #A16207;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ai-think-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ai-think-bar {
+      height: 8px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #F6E2C1 0%, #FBEBD0 55%, #F4D8AA 100%);
+      animation: think-bar-breathe 1.3s var(--ease-in-out) infinite;
+    }
+    .ai-think-bar.w1 { width: 82%; }
+    .ai-think-bar.w2 { width: 64%; animation-delay: 0.2s; }
+    .ai-think-bar.w3 { width: 46%; animation-delay: 0.4s; }
+
     /* 手机扫码弹窗（点击首页「手机扫码用」或应用顶栏「扫码」打开） */
     .qr-modal-backdrop {
       position: fixed;
@@ -1221,7 +1347,7 @@
       .brand-title { font-size: 14.5px; }
       .brand-sub { font-size: 10px; }
       .top-actions { gap: 4px; }
-      .pet-capsule { padding: 2px 7px 2px 3px; font-size: 11px; min-height: 31px; max-width: 120px; }
+      .pet-capsule { padding: 2px 8px 2px 3px; font-size: 11px; min-height: 31px; max-width: 148px; }
       .icon-btn { width: 31px; height: 31px; }
     }
     .pet-avatar {
@@ -1253,7 +1379,7 @@
       .brand-mark { width: 40px; height: 40px; border-radius: 14px; }
       .brand-title { font-size: 18px; }
       .top-actions { gap: 8px; }
-      .pet-capsule { max-width: 176px; font-size: 12.5px; min-height: 38px; padding: 4px 12px 4px 5px; }
+      .pet-capsule { max-width: 220px; font-size: 12.5px; min-height: 38px; padding: 4px 13px 4px 5px; }
       .pet-avatar { width: 28px; height: 28px; }
       .icon-btn { width: 38px; height: 38px; }
     }
@@ -4468,7 +4594,7 @@
         animation: none !important;
       }
       .pet-actor.state-lie-flat .actor-rig { transform: translateY(6px) rotate(180deg); }
-      .lp-pet-card { animation: none !important; }
+      .lp-pet-card, .ai-think-dots i, .ai-think-bar { animation: none !important; }
       .drawer, .poster-modal, .qr-modal-card, .card-enter, .toast, .scroll-jump,
       .pet-capsule:active, .icon-btn:active, .hero-stage-btn:active,
       .hero-stage-btn.boop, .scenario-row:active, .btn:active,
@@ -5859,7 +5985,6 @@
       closeQrModal();
       document.body.classList.add('app-active');
       playReactionSfx('boop');
-      maybeOpenOnboarding(420);
     }
 
     function exitAppExperience() {
@@ -7022,7 +7147,6 @@
       renderDrawerPets();
       loadTransitions();
       loadSidebarHistory();
-      maybeOpenOnboarding();
     }
 
     /* ============ 7/10 天科学换粮过渡日历 & 每日便便打卡追踪（持久化留存闭环） ============ */
@@ -7314,13 +7438,16 @@
       }
 
       if (!card) return;
-      if (!pets.length || !activePet) {
+      if (!pets.length) {
         card.innerHTML = `
           <div class="sb-empty-pet">
-            <div>建档后查食物自动按体重、过敏原与体质二次排雷。</div>
+            <div class="sb-empty-art">
+              <img src="/assets/hero-pets.webp" alt="橘猫和小柯基" width="578" height="460" />
+            </div>
+            <div>建档后查食物自动按体重、过敏原与体质二次排雷</div>
+            <button type="button" class="sb-pet-manage-btn solid" onclick="openDrawer('profile')">✨ 建档 / 管理毛孩子</button>
             <div class="sb-empty-actions">
-              <button type="button" class="btn sm primary" onclick="openDrawer('profile')">+ 建档</button>
-              <button type="button" class="btn sm" onclick="applySampleProfile('cat')">布偶示例</button>
+              <button type="button" class="btn sm" onclick="applySampleProfile('cat')">布偶猫示例</button>
               <button type="button" class="btn sm" onclick="applySampleProfile('dog')">柯基示例</button>
             </div>
           </div>
@@ -7328,7 +7455,7 @@
         return;
       }
 
-      const switcherHtml = pets.length > 1
+      const switcherHtml = pets.length > 0
         ? `<div class="sb-pet-switcher">${pets.map((p) => {
             const isAct = activePet && activePet.pet_id === p.pet_id;
             const isSample = p.source === 'sample_preset' || String(p.breed || '').includes('示例');
@@ -7337,6 +7464,21 @@
             return `<button type="button" class="sb-pet-pill${isAct ? ' active' : ''}${isSample ? ' is-sample' : ''}" data-sb-pet="${escapeHtml(p.pet_id)}"><img src="${escapeHtml(av)}" alt="" width="18" height="18" /><span>${escapeHtml(nm)}${p.weight_kg ? ' ' + escapeHtml(p.weight_kg) + 'kg' : ''}</span></button>`;
           }).join('')}</div>`
         : '';
+
+      if (!activePet) {
+        card.innerHTML = `
+          ${switcherHtml}
+          <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45;">当前临时按「${sp === 'dog' ? '狗狗' : '猫咪'}」通用标准排雷，点上方卡片可切回已存档案。</div>
+          <button type="button" class="sb-pet-manage-btn" onclick="openDrawer('profile')">🐾 建档 / 管理毛孩子</button>
+        `;
+        card.querySelectorAll('[data-sb-pet]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = pets.find((x) => x.pet_id === btn.getAttribute('data-sb-pet'));
+            if (target) selectPet(target);
+          });
+        });
+        return;
+      }
 
       const av = activePet.avatar_data_url || (activePet.species === 'dog' ? '/assets/avatar-dog.webp' : '/assets/avatar-cat.webp');
       const isSample = activePet.source === 'sample_preset' || String(activePet.breed || '').includes('示例');
@@ -7358,15 +7500,16 @@
       card.innerHTML = `
         ${switcherHtml}
         <div class="sb-pet-active-row">
-          <img class="sb-pet-avatar" src="${escapeHtml(av)}" alt="" width="40" height="40" />
+          <img class="sb-pet-avatar" src="${escapeHtml(av)}" alt="" width="52" height="52" />
           <div class="sb-pet-meta">
             <div class="sb-pet-name">${escapeHtml(cleanName)}${isSample ? ' <span style="font-size:10.5px;color:var(--orange-press);font-weight:700;">示例</span>' : ''}</div>
             <div class="sb-pet-sub">${escapeHtml(metaLine)}</div>
           </div>
         </div>
         <div class="sb-pet-tags">${tagPills.join('')}</div>
+        <button type="button" class="sb-pet-manage-btn" onclick="openDrawer('profile')">🐾 建档 / 管理毛孩子</button>
         <div class="sb-pet-card-foot">
-          <button type="button" class="sb-mini-link" onclick="openDrawer('profile')">编辑 / 拍照识宠</button>
+          <button type="button" class="sb-mini-link" onclick="launchPhotoOnboard()">📷 拍照识宠</button>
           <button type="button" class="sb-mini-link" onclick="exportFamilyFridgeCard()">忌口冰箱贴 ›</button>
         </div>
       `;
@@ -8319,11 +8462,76 @@
       `;
     }
 
+    function startAiThinkingMotion(container, phases = []) {
+      if (!container) return () => {};
+      const list = phases.length ? phases : [
+        '正在核对毛孩子档案、过敏原与体质标签…',
+        '正在逐项排查毒理禁忌与核心原料位次…',
+        '正在整理个性化喂养建议与安全结论…',
+      ];
+      const t0 = Date.now();
+      container.innerHTML = `
+        <div class="ai-thinking-box" role="status" aria-live="polite">
+          <div class="ai-thinking-head">
+            <div class="ai-thinking-left">
+              <svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+              <span class="ai-think-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ai-think-phase">${escapeHtml(list[0])}</span>
+            </div>
+            <span class="ai-think-timer">0.0s</span>
+          </div>
+          <div class="ai-think-bars" aria-hidden="true">
+            <div class="ai-think-bar w1"></div>
+            <div class="ai-think-bar w2"></div>
+            <div class="ai-think-bar w3"></div>
+          </div>
+        </div>
+      `;
+      const phaseEl = container.querySelector('.ai-think-phase');
+      const timerEl = container.querySelector('.ai-think-timer');
+      let idx = 0;
+      const iv = setInterval(() => {
+        if (!container.isConnected) {
+          clearInterval(iv);
+          return;
+        }
+        const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+        if (timerEl) timerEl.textContent = `${elapsed}s`;
+        const nextIdx = Math.min(list.length - 1, Math.floor((Date.now() - t0) / 1600));
+        if (nextIdx !== idx && phaseEl) {
+          idx = nextIdx;
+          phaseEl.textContent = list[idx];
+        }
+      }, 200);
+      return () => clearInterval(iv);
+    }
+
     async function runIndividualizedAiAnalysis({ mode, itemA, itemB, targetBox, triggerBtn, chatPrompt }) {
       if (!targetBox) return;
       targetBox.classList.remove('hidden');
-      targetBox.innerHTML = '<div style="font-size:12px;color:var(--ink-secondary);">正在结合当前毛孩子的品种、体重、体质标签与配料表生成个体化 AI 分析…</div>';
-      if (triggerBtn) triggerBtn.disabled = true;
+      const petLbl = activePet
+        ? `${String(activePet.breed || '').replace(/（示例）/g, '')}${activePet.weight_kg ? ' · ' + activePet.weight_kg + 'kg' : ''}`
+        : (getCurrentSpecies() === 'dog' ? '狗狗通用标准' : '猫咪通用标准');
+      const stopThink = startAiThinkingMotion(
+        targetBox,
+        mode === 'compare'
+          ? [
+              `正在按「${petLbl}」核对忌口与体质标签…`,
+              '正在逐项比对两款配料前 5 位肉源与争议添加剂…',
+              '正在按 WSAVA 能量标准测算喂食克重与换粮建议…',
+              '即将输出个体化对比结论，请稍候…',
+            ]
+          : [
+              `正在按「${petLbl}」核对忌口与体质标签…`,
+              '正在逐项排查配料成分与潜在敏感风险…',
+              '正在测算每日喂食克重与适口建议…',
+            ]
+      );
+      const origBtnText = triggerBtn ? triggerBtn.textContent : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'AI 正在深度思考对比中…';
+      }
       try {
         const payload = {
           mode,
@@ -8334,6 +8542,7 @@
           pet_profile: getActivePetPayload(),
         };
         const res = await api('/api/rules/ai-analyze', 'POST', payload);
+        stopThink();
         const defaultTarget = mode === 'single' ? (itemA?.name || '') : '';
         targetBox.innerHTML = renderAiFitBoxHtml(res.data, { chatPrompt, targetFoodName: defaultTarget, hideDupRisk: mode === 'compare' });
         const trnBtn = targetBox.querySelector('.ai-start-trn-btn');
@@ -8349,9 +8558,14 @@
         }
         playReactionSfx('boop');
       } catch {
+        stopThink();
         targetBox.innerHTML = '<div style="font-size:12px;color:var(--red-ink);">个体 AI 分析暂时未成功，可直接点下方带入主对话提问。</div>';
       } finally {
-        if (triggerBtn) triggerBtn.disabled = false;
+        stopThink();
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          if (origBtnText) triggerBtn.textContent = origBtnText;
+        }
       }
     }
 
@@ -9352,8 +9566,31 @@
 
       const skeleton = document.createElement('div');
       skeleton.className = 'skeleton-card';
-      skeleton.setAttribute('aria-hidden', 'true');
-      skeleton.innerHTML = '<div class="sk-line title"></div><div class="sk-line mid"></div><div class="sk-line short"></div>';
+      skeleton.style.padding = '0';
+      skeleton.style.border = 'none';
+      skeleton.style.background = 'transparent';
+      const petHint = activePet
+        ? `${String(activePet.breed || '').replace(/（示例）/g, '')}${activePet.weight_kg ? ' · ' + activePet.weight_kg + 'kg' : ''}`
+        : (getCurrentSpecies() === 'dog' ? '狗狗' : '猫咪');
+      const stopThinkBase = startAiThinkingMotion(skeleton, [
+        `正在核对 1,215 条猫狗毒理与植物知识库…`,
+        `正在结合「${petHint}」体重、忌口与体质交叉排查…`,
+        '正在整理安全结论、喂养建议与 30 秒语音播报…',
+        'AI 正在收尾生成完整结论卡片…',
+      ]);
+      const tStart = Date.now();
+      const tcCountEl = tc.querySelector('.tc-count');
+      const tcTick = setInterval(() => {
+        if (!tc.isConnected) {
+          clearInterval(tcTick);
+          return;
+        }
+        if (tcCountEl) tcCountEl.textContent = `思考中 ${((Date.now() - tStart) / 1000).toFixed(1)}s`;
+      }, 250);
+      const stopThinking = () => {
+        clearInterval(tcTick);
+        stopThinkBase();
+      };
 
       const replyBox = document.createElement('p');
       replyBox.className = 'reply-lead hidden';
@@ -9374,7 +9611,7 @@
       streamEl.appendChild(row);
       scrollToBottom(false);
 
-      return { row, tc, skeleton, replyBox, cardsBox, clarifyBox, disclaimer, stepMap: new Map() };
+      return { row, tc, skeleton, stopThinking, replyBox, cardsBox, clarifyBox, disclaimer, stepMap: new Map() };
     }
 
     function upsertThoughtStep(ui, step) {
@@ -9593,7 +9830,7 @@
               </div>
             `
             : `
-              <details class="dose-calc-box" data-dose-calc="1">
+              <details class="dose-calc-box" data-dose-calc="1" open>
                 <summary>
                   <span class="dose-summary-main" data-role="dose-summary-line">📊 正在按 ${initDoseWeight}kg 测算毒理剂量…</span>
                   <span class="dose-summary-toggle">调分量/时间轴 ▾</span>
@@ -10241,53 +10478,118 @@
               .join('');
           };
 
-          const fetchNearbyVets = async ({ lat, lng, q } = {}) => {
-            if (vetListEl) vetListEl.innerHTML = '<div style="font-size:12px;color:var(--ink-secondary);padding:4px 2px;">正在通过高德地图查询附近 24h 宠物医院…</div>';
-            try {
-              const qs = new URLSearchParams();
-              if (q) qs.set('q', q);
-              else if (Number.isFinite(lat) && Number.isFinite(lng)) {
-                qs.set('lat', String(lat));
-                qs.set('lng', String(lng));
-              }
-              const res = await fetch('/api/vet/nearby' + (qs.toString() ? `?${qs.toString()}` : '')).then((r) => r.json());
-              renderVetResults(res.data || {});
-            } catch {
-              renderVetResults({ hospitals: [] });
+          let vetLocateRunId = 0;
+          const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+
+          const queryVetApiWithRetry = async ({ lat, lng, q } = {}, runId, maxRetries = 3) => {
+            const qs = new URLSearchParams();
+            if (q) qs.set('q', q);
+            else if (Number.isFinite(lat) && Number.isFinite(lng)) {
+              qs.set('lat', String(lat));
+              qs.set('lng', String(lng));
             }
+            let lastData = { hospitals: [] };
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+              if (runId !== vetLocateRunId || !el.isConnected) return null;
+              if (attempt > 1 && vetListEl) {
+                vetListEl.innerHTML = `<div style="font-size:12px;color:var(--ink-secondary);padding:4px 2px;">正在自动重试查询附近 24h 宠物医院（第 ${attempt}/${maxRetries} 次）…</div>`;
+              }
+              try {
+                const res = await fetch('/api/vet/nearby' + (qs.toString() ? `?${qs.toString()}` : '')).then((r) => r.json());
+                lastData = res.data || { hospitals: [] };
+                if (Array.isArray(lastData.hospitals) && lastData.hospitals.length > 0) {
+                  return lastData;
+                }
+              } catch {
+                // 网络抖动时 1 秒后自动重试
+              }
+              if (attempt < maxRetries) await sleepMs(1000);
+            }
+            return lastData;
           };
 
-          const requestGpsAndFetch = (explicitUserClick = false) => {
+          const fetchNearbyVets = async ({ lat, lng, q } = {}) => {
+            const myRun = ++vetLocateRunId;
+            if (vetListEl) vetListEl.innerHTML = '<div style="font-size:12px;color:var(--ink-secondary);padding:4px 2px;">正在通过高德地图查询附近 24h 宠物医院…</div>';
+            const data = await queryVetApiWithRetry({ lat, lng, q }, myRun, 3);
+            if (data && myRun === vetLocateRunId) renderVetResults(data);
+          };
+
+          const tryGetBrowserGpsOnce = (timeoutMs) => new Promise((resolve) => {
             if (!navigator.geolocation) {
-              fetchNearbyVets();
+              resolve({ ok: false, denied: false });
               return;
             }
-            let settled = false;
-            const fallbackTimer = setTimeout(() => {
-              if (!settled) {
-                settled = true;
-                fetchNearbyVets();
+            let done = false;
+            const guard = setTimeout(() => {
+              if (!done) {
+                done = true;
+                resolve({ ok: false, denied: false });
               }
-            }, explicitUserClick ? 4000 : 2200);
+            }, timeoutMs + 250);
             navigator.geolocation.getCurrentPosition(
               (pos) => {
-                if (settled) return;
-                settled = true;
-                clearTimeout(fallbackTimer);
-                fetchNearbyVets({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+                if (done) return;
+                done = true;
+                clearTimeout(guard);
+                resolve({ ok: true, lat: pos.coords.latitude, lng: pos.coords.longitude });
               },
-              () => {
-                if (settled) return;
-                settled = true;
-                clearTimeout(fallbackTimer);
-                if (explicitUserClick) showToast('未获取定位权限，已按网络位置查医院或可手输区县');
-                fetchNearbyVets();
+              (err) => {
+                if (done) return;
+                done = true;
+                clearTimeout(guard);
+                resolve({ ok: false, denied: Boolean(err && err.code === 1) });
               },
-              { enableHighAccuracy: false, timeout: explicitUserClick ? 3800 : 2000, maximumAge: 60000 }
+              { enableHighAccuracy: false, timeout: timeoutMs, maximumAge: 180000 }
             );
+          });
+
+          const requestGpsAndFetch = async (explicitUserClick = false) => {
+            const myRun = ++vetLocateRunId;
+            if (vetListEl) {
+              vetListEl.innerHTML = '<div style="font-size:12px;color:var(--ink-secondary);padding:4px 2px;">正在自动获取当前位置并检索附近 24h 宠物医院…</div>';
+            }
+
+            // 若 5 分钟内已有成功坐标且非手动刷新，直接复用加速出结果
+            const cached = window._pfmLastCoords;
+            if (!explicitUserClick && cached && Date.now() - cached.ts < 300000) {
+              const data = await queryVetApiWithRetry({ lat: cached.lat, lng: cached.lng }, myRun, 3);
+              if (data && myRun === vetLocateRunId) renderVetResults(data);
+              return;
+            }
+
+            // 自动后台重试定位（最多 3 次，每次间隔 1 秒），免去用户反复手动点击「重新定位」
+            const maxGpsAttempts = navigator.geolocation ? 3 : 0;
+            for (let attempt = 1; attempt <= maxGpsAttempts; attempt++) {
+              if (myRun !== vetLocateRunId || !el.isConnected) return;
+              if (attempt > 1) {
+                if (vetListEl) {
+                  vetListEl.innerHTML = `<div style="font-size:12px;color:var(--ink-secondary);padding:4px 2px;">正在后台重新获取精准定位（第 ${attempt}/${maxGpsAttempts} 次）…</div>`;
+                }
+                await sleepMs(1000);
+                if (myRun !== vetLocateRunId || !el.isConnected) return;
+              }
+              const gps = await tryGetBrowserGpsOnce(attempt === 1 ? 3500 : 4200);
+              if (myRun !== vetLocateRunId || !el.isConnected) return;
+              if (gps.ok) {
+                window._pfmLastCoords = { lat: gps.lat, lng: gps.lng, ts: Date.now() };
+                const data = await queryVetApiWithRetry({ lat: gps.lat, lng: gps.lng }, myRun, 2);
+                if (data && myRun === vetLocateRunId) renderVetResults(data);
+                return;
+              }
+              if (gps.denied) {
+                if (explicitUserClick) showToast('未获取定位权限，已自动改按网络位置查找');
+                break;
+              }
+            }
+
+            // GPS 多次未返回或未授权时，自动降级 IP 位置检索并带 1 秒间隔重试
+            if (myRun !== vetLocateRunId || !el.isConnected) return;
+            const fallbackData = await queryVetApiWithRetry({}, myRun, 3);
+            if (fallbackData && myRun === vetLocateRunId) renderVetResults(fallbackData);
           };
 
-          // 立即加载附近医院（先轻探定位，无权限自动降级按 IP 所在城市查高德真实医院）
+          // 立即自动定位与后台重试加载附近 24h 宠物医院
           requestGpsAndFetch(false);
 
           vetGpsBtn?.addEventListener('click', () => requestGpsAndFetch(true));
@@ -10539,6 +10841,7 @@
           }
         }
 
+        if (ui.stopThinking) ui.stopThinking();
         if (ui.skeleton && ui.skeleton.parentNode) ui.skeleton.remove();
 
         if (finalResult) {
@@ -10563,6 +10866,7 @@
           conversationHistory.push({ role: 'assistant', content: finalResult.reply || '核验完成' });
         }
       } catch (err) {
+        if (ui.stopThinking) ui.stopThinking();
         if (ui.skeleton && ui.skeleton.parentNode) ui.skeleton.remove();
         const icon = ui.tc.querySelector('.tc-status-icon');
         if (icon) {
@@ -10583,6 +10887,7 @@
         });
         ui.cardsBox.appendChild(errBox);
       } finally {
+        if (ui.stopThinking) ui.stopThinking();
         isStreaming = false;
         document.getElementById('sendBtn').disabled = false;
         scrollToBottom(false);
